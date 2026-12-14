@@ -6,8 +6,8 @@
 
 <p align="center"><strong>Kein AURUM-Konto &nbsp;·&nbsp; Kein Abo &nbsp;·&nbsp; Lokal gespeichert</strong></p>
 
-<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.8/AURUM.exe"><img src="assets/download-windows-de.svg" width="342" height="57" alt="AURUM.exe für Windows herunterladen"></a></p>
-<p align="center"><sub>v0.1.0-beta.8 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64 Bit &nbsp;·&nbsp; Ohne Setup</sub></p>
+<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.9/AURUM.exe"><img src="assets/download-windows-de.svg" width="342" height="57" alt="AURUM.exe für Windows herunterladen"></a></p>
+<p align="center"><sub>v0.1.0-beta.9 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64 Bit &nbsp;·&nbsp; Ohne Setup</sub></p>
 <p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases">Alle Versionen</a> &nbsp;·&nbsp; <a href="GUIDE.de.md">Erste Schritte</a> &nbsp;·&nbsp; <a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/issues">Feedback &amp; Fehler</a></p>
 
 [![AURUM Bet Tracker: einzelne Wetten, Tagesbilanzen und gefilterte Kennzahlen](assets/aurum-overview.png)](assets/aurum-overview.png)
@@ -38,19 +38,19 @@
 
 **Außerdem dabei:** Filter, Analyse-Tabs mit eigenen Links, Einsatzfavoriten, Akzentfarben, Deutsch/Englisch, Währungsauswahl, Kalender-PNG/PDF, Wett-CSV und JSON-Sicherungen.
 
-## Neu in Beta 8
+## Neu in Beta 9
 
-**Einen Spieler verfolgen, ohne eine Journalwette anzulegen.** Einen eigenen Player Prop mit Spieler, Datum, Wettmarkt, Über/Unter und Linie hinzufügen. Quote und Einsatz brauchst du dafür nicht. Auch hier stehen die NBA-Spielervorschläge mit Nummer zur Verfügung.
+**Mehr Wettmärkte. Passende Eingaben.** Fußballtipps wie Beide Teams treffen, Doppelte Chance, Tore der Heim-/Auswärtsmannschaft, Halbzeitmärkte, Ecken und Karten erfassen. Darts besitzt jetzt eigene Match-, Set-, Leg-, 180er-, Checkout- und Spielermärkte.
 
-- **Nur im Prop Tracker:** Eigene Props und ihre Zähler bleiben von Bilanz, Kalender und Profitverlauf getrennt. Entferne eine eigene Karte, wenn du sie nicht mehr brauchst.
-- **Aufgeräumte Bedienung:** Laufende Journalwetten und offene Kombi-Tipps erscheinen weiterhin automatisch. Zusätzliche Backup-Buttons und der allgemeine Wettbutton entfallen im Prop Tracker.
-- **PRA, einheitlich:** Punkte + Rebounds + Assists, mit Zählern in dieser Reihenfolge. Vorhandene Zählerdateien und Dateien aus der letzten Testversion bleiben lesbar.
+- **Die passende Auswahl:** je nach Wettmarkt Ja/Nein, 1X/X2/12, Ergebnis, Handicap oder Über/Unter. Die Märkte sind nach Bereichen gruppiert – bei Einzelwetten und Kombis.
+- **Eigener Wettmarkt:** bei Spezialangeboten den vollständigen Markt und Tipp frei eintragen. Verfügbarkeit und Abrechnungsregeln hängen vom Buchmacher ab; Ergebnisse werden weiterhin manuell erfasst.
+- **Möglicher Nettogewinn:** offene Scheine zeigen, was bei einem Gewinn nach Abzug des Einsatzes übrig bliebe. Dieser Betrag fließt erst nach der Abrechnung in die erzielte Bilanz ein.
 
-[Anleitung zum Player Prop Tracker](LIVE.md) · [Getrennte Leiter für 1,30 / 1,50](LEITER.md)
+[Wettmarktkatalog](../app/PLAYER_MARKETS.md) · [Player Prop Tracker](LIVE.md) · [Getrennte Leiter](LEITER.md)
 
 ## Öffnen. Einrichten. Erste Wette erfassen.
 
-1. **[AURUM.exe herunterladen](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.8/AURUM.exe)** und auf deinem PC speichern.
+1. **[AURUM.exe herunterladen](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.9/AURUM.exe)** und auf deinem PC speichern.
 2. Öffnen und Sprache, Währung sowie Akzent wählen. Ein AURUM-Setup oder Konto brauchst du nicht.
 3. Eine Wette erfassen und später das Ergebnis eintragen. Zum Ausprobieren gibt es in den Einstellungen eine getrennte Demo mit Beispieldaten.
 

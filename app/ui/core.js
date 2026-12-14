@@ -1,7 +1,7 @@
 /* AURUM — pure accounting and validation. No network dependencies. */
 const Core = (() => {
   const statuses = ['pending', 'won', 'lost', 'void'];
-  const sportOptions = ['Fußball','Basketball','Handball','Eishockey','Tennis','E-Sport','Sonstiges'];
+  const sportOptions = ['Fußball','Basketball','Handball','Eishockey','Tennis','Darts','E-Sport','Sonstiges'];
   // Two-decimal currencies; amounts stay exact in hundredths, with no FX conversion.
   const currencies = [['EUR','Euro'],['USD','US-Dollar'],['GBP','Britisches Pfund'],['CHF','Schweizer Franken'],['CAD','Kanadischer Dollar'],['AUD','Australischer Dollar'],['PLN','Polnischer Złoty'],['SEK','Schwedische Krone'],['NOK','Norwegische Krone'],['DKK','Dänische Krone']].map(([code,label])=>({code,label}));
   const defaultStakePresetsCents = [500,1000,1500,2000,2500,5000,10000,25000,50000];
@@ -24,10 +24,15 @@ const Core = (() => {
     return ['PAR','PRA'].includes(bet.market) || (!bet.market && /^(über|over|unter|under)\s+[+−-]?\d.*\bPAR$/i.test(selection))
       ? selection.replace(/\bPAR\b/g, 'PRA') : selection;
   }
+  const expandedMarkets=/*__EXPANDED_MARKETS__*/null || require('../internal/storage/market-catalog.json');
+  const marketRules=new Map(Object.values(expandedMarkets).flatMap(s=>[...s.match,...s.player]).map(r=>[r.key,r]));
+  function marketRule(market){const r=marketRules.get(market);return r?{...r,line:r.mode!=='choice',choice:r.mode!=='total',choices:r.choices||[]}: {key:market,mode:market==='Sieger'?'choice':market==='Handicap'?'handicap':'total',line:market!=='Sieger',choice:['Sieger','Handicap'].includes(market),choices:[],group:'Weitere Märkte'};}
+  const validMarketChoice=(market,choice)=>{const r=marketRule(market),s=String(choice||'').trim();return !!s&&s!==market&&s!==marketLabel(market)&&(!r.choices.length||r.choices.includes(s));};
   // Curated statistical player markets; see PLAYER_MARKETS.md for primary sources.
   const playerMarkets = Object.freeze({
-    'Fußball': ['Tore','Assists','Schüsse','Schüsse aufs Tor','Pässe','Tackles'],
+    'Fußball': expandedMarkets.Fußball.player.map(r=>r.key),
     'Basketball': ['Punkte','Rebounds','Assists','PRA','Assists + Rebounds','Dreier','Steals','Blocks','Ballverluste'],
+    'Darts': expandedMarkets.Darts.player.map(r=>r.key),
     'Handball': ['Tore'],
     'Eishockey': ['Tore','Assists','Scorerpunkte','Schüsse aufs Tor','Torwartparaden','Powerplay-Punkte','Geblockte Schüsse'],
     'Tennis': ['Asse','Doppelfehler'],
@@ -37,11 +42,12 @@ const Core = (() => {
   function marketsFor(sport, eventType) {
     const player = playerMarkets[sportLabel(sport)] || [];
     if(eventType==='player') return [...player];
-    const match = isBasketball(sport) ? ['Sieger','Handicap','Gesamtpunkte']
+    const match = expandedMarkets[sport]?.match.map(r=>r.key) || (isBasketball(sport) ? ['Sieger','Handicap','Gesamtpunkte']
+
       : sport==='Tennis' ? ['Sieger','Handicap','Gesamtspiele']
       : sport==='E-Sport' ? ['Sieger','Handicap','Gesamtrunden']
       : sport==='Sonstiges' ? ['Sieger','Handicap','Gesamtpunkte','Gesamttore']
-      : ['Sieger','Handicap','Gesamttore'];
+      : ['Sieger','Handicap','Gesamttore']);
     // Undefined context is used only for loading/validating historical journals.
     return eventType==='match' ? match : [...new Set([...match,...player])];
   }
@@ -133,11 +139,12 @@ const Core = (() => {
   // The concrete pick stays in the existing selection string: older versions
   // can retain it without understanding a new field or schema.
   function chosenTip(bet) {
-    if(!['Sieger','Handicap'].includes(bet.market)) return '';
+    if(!marketRule(bet.market).choice) return '';
     const selection=String(bet.selection ?? '').trim();
+    if(bet.market==='Eigener Wettmarkt')return selection;
     if(!selection || /^(sieger|1x2|moneyline|winner|handicap)(?:\s+[+−-]?\d+(?:[.,]\d+)?)?$/i.test(selection)) return '';
     if(/^(über|over|unter|under)\s+[+−-]?\d/i.test(selection)) return '';
-    if(bet.market === 'Handicap') {
+    if(marketRule(bet.market).mode === 'handicap') {
       const line=String(bet.line ?? '').replace(',','.').replace('−','-');
       if(line && signedDecimal(selection,3) === signedDecimal(line,3)) return '';
       const suffix=/^(.*?)\s+([+−-]?\d+(?:[.,]\d+)?)$/.exec(selection);
@@ -151,8 +158,8 @@ const Core = (() => {
   }
   function pickSelection(market,side,line,choice='') {
     const pick=String(choice).trim();
-    if(market==='Sieger') return pick || 'Sieger';
-    if(market==='Handicap') return [pick || 'Handicap',line ? handicapLine(line) : ''].filter(Boolean).join(' ');
+    if(marketRule(market).mode==='choice') return pick || marketLabel(market);
+    if(marketRule(market).mode==='handicap') return [pick || 'Handicap',line ? handicapLine(line) : ''].filter(Boolean).join(' ');
     return side==='none'?[marketLabel(market),line].filter(Boolean).join(' '):[side==='over'?'Über':'Unter',line,marketLabel(market)].filter(Boolean).join(' ');
   }
   function validateLeg(raw) {
@@ -161,8 +168,9 @@ const Core = (() => {
     if(b.sport === 'Kombi') throw new Error('Bitte je Tipp eine Sportart auswählen.');
     const markets=marketsFor(b.sport);
     if(!markets.includes(b.market)) throw new Error('Bitte einen passenden Wettmarkt für jeden Tipp auswählen.');
-    if(b.market!=='Sieger'&&!b.line) throw new Error('Bitte die Linie für jeden Handicap-/Über-/Unter-Tipp eintragen.');
-    const straight=b.market==='Sieger'||b.market==='Handicap';
+    if(marketRule(b.market).line&&!b.line) throw new Error('Bitte die Linie für jeden Handicap-/Über-/Unter-Tipp eintragen.');
+    const straight=marketRule(b.market).choice;
+    if(straight&&marketRule(b.market).choices.length&&!validMarketChoice(b.market,chosenTip(b)))throw new Error('Bitte eine passende konkrete Auswahl eintragen.');
     if(straight?b.side!=='none':b.side==='none') throw new Error('Bitte eine passende Über-/Unter-Richtung je Tipp auswählen.');
     return {...(b.eventType?{eventType:b.eventType,...(b.eventType==='match'?{homeTeam:b.homeTeam,awayTeam:b.awayTeam}:{})}:{}),...Object.fromEntries(['id','event','selection','sport','status','odds','market','side','line'].map(key=>[key,b[key]]))};
   }
@@ -214,6 +222,10 @@ const Core = (() => {
     if (bet.status !== 'won') return 0;
     const scale = BigInt(decimal(bet.odds, 4));
     return Number((BigInt(bet.stakeCents) * (scale - 10000n) + 5000n) / 10000n);
+  }
+  // Hypothetical net profit is a display value; pending bets still realise zero.
+  function potentialProfit(bet) {
+    return bet.status==='pending' ? profit({...bet,status:'won',profitOverrideCents:null}) : null;
   }
   function stats(bets) {
     const result = { total: bets.length, won: 0, lost: 0, pending: 0, void: 0, profit: 0, stake: 0, settledStake: 0, pendingStake: 0, winrate: null, roi: null };
@@ -309,6 +321,6 @@ const Core = (() => {
     currencyHeaders.push(english?'Currency':'Währung');rows.forEach(row=>row.push(currency));
     return '\uFEFF' + [currencyHeaders, ...rows].map(row => row.join(';')).join('\r\n');
   }
-  return { playerMarkets, eventMetadata, eventParts, defaultStakePresetsCents, validStakePresets, themes, currencies, isCurrency, sportOptions, sportLabel, isBasketball, marketLabel, selectionLabel, marketsFor, marketForSport, schemaVersion, maxLegs, chosenTip, handicapLine, pickSelection, comboOdds, comboStatus, validateLeg, statuses, sports, decimal, signedDecimal, validDate, validateBet, validateBackup, profit, stats, days, monthStats, rangeBounds, profitSeries, csv };
+  return { marketRule, validMarketChoice, playerMarkets, eventMetadata, eventParts, defaultStakePresetsCents, validStakePresets, themes, currencies, isCurrency, sportOptions, sportLabel, isBasketball, marketLabel, selectionLabel, marketsFor, marketForSport, schemaVersion, maxLegs, chosenTip, handicapLine, pickSelection, comboOdds, comboStatus, validateLeg, statuses, sports, decimal, signedDecimal, validDate, validateBet, validateBackup, profit, potentialProfit, stats, days, monthStats, rangeBounds, profitSeries, csv };
 })();
 if (typeof module !== 'undefined') module.exports = Core;

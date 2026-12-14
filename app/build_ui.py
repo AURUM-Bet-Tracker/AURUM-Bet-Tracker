@@ -15,6 +15,7 @@ html=html.replace('<!--__STUDIO__-->',(source/'studio.html').read_text(encoding=
 for marker,name in [('/*__CSS__*/','style.css'),('/*__CORE__*/','core.js'),('/*__I18N__*/','i18n.js'),('/*__ANALYSIS__*/','analysis.js'),('/*__PROFIT_CHART_JS__*/','profit-chart.js'),('/*__APP__*/','app.js')]:
     content=(source/name).read_text(encoding='utf-8')
     if name == 'core.js':
+        content=content.replace('/*__EXPANDED_MARKETS__*/null',(root/'internal/storage/market-catalog.json').read_text(encoding='utf-8'))
         content+='\n'+(source/'ladder-core.js').read_text(encoding='utf-8')+'\n'+(source/'live-core.js').read_text(encoding='utf-8')+'\n'+(source/'player-art.js').read_text(encoding='utf-8')+'\n'+(source/'roster-core.js').read_text(encoding='utf-8').replace('/*__NBA_ROSTER__*/null',(source/'data/nba-roster.json').read_text(encoding='utf-8').replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026'))
     if name == 'style.css':
         font_data=base64.b64encode((source/'fonts'/'Manrope.ttf').read_bytes()).decode('ascii')

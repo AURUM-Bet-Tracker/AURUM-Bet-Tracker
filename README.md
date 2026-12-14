@@ -6,8 +6,8 @@
 
 <p align="center"><strong>No AURUM account &nbsp;·&nbsp; No subscription &nbsp;·&nbsp; Stored locally</strong></p>
 
-<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.8/AURUM.exe"><img src="docs/assets/download-windows-en.svg" width="300" height="57" alt="Download AURUM.exe for Windows"></a></p>
-<p align="center"><sub>v0.1.0-beta.8 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64-bit &nbsp;·&nbsp; No installer</sub></p>
+<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.9/AURUM.exe"><img src="docs/assets/download-windows-en.svg" width="300" height="57" alt="Download AURUM.exe for Windows"></a></p>
+<p align="center"><sub>v0.1.0-beta.9 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64-bit &nbsp;·&nbsp; No installer</sub></p>
 <p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases">All releases</a> &nbsp;·&nbsp; <a href="docs/GUIDE.en.md">Getting started</a> &nbsp;·&nbsp; <a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/issues">Feedback &amp; issues</a></p>
 
 [![AURUM Bet Tracker: individual bets, daily records and filtered totals](docs/assets/aurum-overview.png)](docs/assets/aurum-overview.png)
@@ -38,19 +38,19 @@
 
 **Also included:** filters, research tabs with your own links, stake favorites, accent themes, English/German, currency selection, calendar PNG/PDF, bet CSV and JSON backups.
 
-## New in Beta 8
+## New in Beta 9
 
-**Follow a player without adding a journal bet.** Add a custom Player Prop with a player, date, market, Over/Under and line. No odds or stake required. NBA name/number suggestions are available here too.
+**More markets. The right inputs.** Record football picks such as both teams to score, double chance, home/away team goals, half-time markets, corners and cards. Darts now has its own match, set, leg, 180s, checkout and player categories.
 
-- **Tracker only:** custom props and their counters stay separate from your record, calendar and profit curve. Remove a custom card when you no longer need it.
-- **A cleaner toolbar:** pending journal bets and accumulator legs still appear automatically. Redundant backup and general add-bet buttons have been removed from Player Props.
-- **PRA, consistently:** Points + Rebounds + Assists, with counters in that order. Existing counter files and files from the recent test build remain readable.
+- **Pick what fits:** Yes/No, 1X/X2/12, score, handicap or Over/Under inputs follow the selected market. Markets are grouped to keep long lists easy to browse, in singles and accumulators.
+- **Custom market:** write the full market and selection when your bookmaker offers a specialist option. Availability and settlement rules depend on the bookmaker; results are still recorded manually.
+- **Potential net profit:** pending tickets show what a win would earn after the stake is deducted. It stays separate from realised results until settlement.
 
-[Player Prop Tracker guide](docs/LIVE.md) · [Separate 1.30 / 1.50 ladder planner](docs/LEITER.md)
+[Market catalogue](app/PLAYER_MARKETS.md) · [Player Prop Tracker](docs/LIVE.md) · [Separate ladder planner](docs/LEITER.md)
 
 ## Open the app. Make your first entry.
 
-1. **[Download AURUM.exe](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.8/AURUM.exe)** and save it on your PC.
+1. **[Download AURUM.exe](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.9/AURUM.exe)** and save it on your PC.
 2. Open it, then choose your language, currency and accent. No AURUM setup or account is required.
 3. Add a bet and enter its result when settled. A separate demo in Settings lets you explore with sample data.
 

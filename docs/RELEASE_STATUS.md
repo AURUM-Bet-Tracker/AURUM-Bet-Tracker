@@ -1,12 +1,5 @@
-# Local test build · 0.1.0-beta.7-live.2
+# Prepared release · 0.1.0-beta.9
 
-Prepared 14 December 2026. No repository, release or website was modified.
-The public README download links intentionally remain on Beta 6.
+Prepared 14 December 2026 against the verified public Beta 8 source. Publication is performed by the owner; no repository, release or website was modified by this preparation. Both public README files contain the final Beta 9 asset links for use after publication.
 
-Added per-stage odds, inline previews, historical corrections and ladder-format-2 persistence. Existing version-1 ladder files remain readable. The previous test build cannot edit version-2 ladder files.
-Journal schema 5, financial calculations, existing AURUM data root and lock remain unchanged.
-Read [LEITER.md](LEITER.md) for calculation rules and data separation.
-Windows x64 GUI cross-build, arithmetic/storage tests and browser integration were verified.
-Actual execution on Windows remains a manual acceptance step.
-
-Includes manual Live counters and original jersey artwork. Includes offline roster autocomplete for 525 roster players / 30 teams, dated 14 December 2026, from Wikipedia templates under CC BY-SA 4.0. Journal and ladder formats remain unchanged; live counters use AURUM.Live/version 1 in a separate file.
+Scope: expanded football match/player markets, darts, grouped market-specific inputs, custom markets and potential net profit for pending tickets. Journal format 5 and the existing local data folder are retained. Player Prop and ladder storage are unchanged. Validation, browser integration, the inline native bridge, Windows x64 cross-build and release packaging are checked during preparation. Actual execution on Windows remains a manual acceptance step.

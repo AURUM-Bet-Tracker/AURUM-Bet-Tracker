@@ -561,3 +561,10 @@ dialog[open] { animation: aurum-dialog 180ms var(--ease); }
   #bet-edit-dialog { width: calc(100% - 20px); max-height: calc(100dvh - 20px); }
   #bet-edit-dialog #bet-form { max-height: calc(100dvh - 20px); }
 }
+
+/* Prospective profits remain visibly distinct from realised W/L amounts. */
+.bet-profit.is-potential{color:var(--accent)}
+.potential-profit-amount{display:block;font-variant-numeric:tabular-nums}
+.potential-profit-label{display:block;margin-top:2px;color:var(--muted);font-size:9px;font-weight:500;line-height:1.2;letter-spacing:.01em}
+
+#bet-choice-controls{display:flex;flex-wrap:wrap;gap:6px}#bet-choice-controls.hidden{display:none}#bet-choice-controls button{min-width:65px;flex:1}

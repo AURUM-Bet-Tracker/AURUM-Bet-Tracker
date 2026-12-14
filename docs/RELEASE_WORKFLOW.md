@@ -33,9 +33,9 @@ Keep developer documentation distinct from the two public introductions.
 
 ## Download button and version updates
 
-Verified public baseline: **v0.1.0-beta.7**. The download asset is:
+Verified public baseline: **v0.1.0-beta.8**. The download asset is:
 
-https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.7/AURUM.exe
+https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.8/AURUM.exe
 
 The root README and German README have both a linked button image and a normal
 text download link. Both link to the same public asset. Keep the separate release
@@ -106,7 +106,7 @@ Put concise numbered upload instructions and copyable bilingual patchnotes in
 the chat response. Root RELEASE_NOTES.md remains a repository file. Explain any
 necessary publishing order in chat; do not make a second upload package. Do
 not publish GitHub changes automatically. Check live releases before selecting
-a version; the observed published version is v0.1.0-beta.7.
+a version; the observed published version is v0.1.0-beta.8.
 
 Before handover, build from the matching source, run appropriate checks, confirm
 versions/assets/source match and preserve the existing journal. State actual
@@ -134,6 +134,8 @@ with the repository and refer to them during future work; they are not a promise
 of permanent chat memory. app/NEXT_RELEASE.md points future work to this workflow.
 
 
-## Prepared Beta 8 package
+## Prepared Beta 9 package
 
-Verified public baseline remains v0.1.0-beta.7. Beta 8 is prepared locally; publishing is performed by the owner. Commit and push the updated app source and release notes first. Create tag v0.1.0-beta.8 from that source commit, upload Release/AURUM.exe (and the optional portable ZIP), and publish the prerelease. Then commit the two final README files and docs/release-layout.json so the download links resolve immediately. Both phases use the same GitHub/ folder; no extra README variants are needed. The prepared files already contain the Beta-8 links. Keep only the GitHub/ and Release/ folders in the handover; instructions and copyable bilingual patchnotes belong in chat, not extra text files. Player Props reads formats 1 and 2, writes format 2, and never writes journal accounting through its own controls. Back up the Live folder directly; redundant Player-Prop backup buttons have been removed. The rejected Studio/X linkage experiment is not included.
+Verified public baseline is v0.1.0-beta.8, with its AURUM.exe asset. Beta 9 is prepared locally; publishing is performed by the owner. Commit and push the matching app source and release notes first. Create tag v0.1.0-beta.9 from that source commit, upload Release/AURUM.exe (and the optional portable ZIP), and publish the prerelease. Then commit the two final README files and docs/release-layout.json so the download links resolve immediately. Both phases use the same GitHub/ folder; no extra README variants are needed.
+
+Beta 9 includes the expanded football and darts catalogue, grouped market inputs and prospective net profit for pending journal bets. The existing journal format and data folder are retained. Results and any special bookmaker settlement remain manual. Existing Player Props, ladders, NBA roster data and analysis-tab behaviour are retained. The website remains discontinued, and the rejected Studio/X linkage experiment is excluded. Source remains unpacked in app/. Do not include an EXE or source ZIP at the repository root.

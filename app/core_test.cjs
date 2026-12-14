@@ -26,7 +26,7 @@ const single={id:'legacy',date:'2026-12-07',event:'Altbestand',selection:'Heimsi
 const migrated=Core.validateBackup({app:'AURUM',version:1,bets:[single],accent:'blue'});assert.equal(migrated.version,Core.schemaVersion);assert.equal(migrated.bets[0].selection,single.selection);assert.equal(migrated.bets[0].id,single.id);assert.equal(migrated.bets[0].notes,single.notes);assert.equal(migrated.bets[0].type,'single');assert.equal(Core.profit(migrated.bets[0]),875);
 keep('selected_winner',combo({legs:[{...leg('a','1.5'),selection:'Schalke'}, {...leg('b','2'),selection:'Unentschieden'}]}));
 keep('selected_handicap',combo({legs:[{...leg('a','1.5'),market:'Handicap',line:'1.5',selection:'Schalke +1,5'}, {...leg('b','2'),market:'Handicap',line:'-1.25',selection:'1860 München -1,25'}]}));
-assert.deepEqual(Core.sportOptions,['Fußball','Basketball','Handball','Eishockey','Tennis','E-Sport','Sonstiges']);
+assert.deepEqual(Core.sportOptions,['Fußball','Basketball','Handball','Eishockey','Tennis','Darts','E-Sport','Sonstiges']);
 assert.equal(Core.sportLabel('NBA'),'Basketball');assert.deepEqual(Core.marketsFor('NBA'),Core.marketsFor('Basketball'));assert.equal(Core.marketLabel('Sieger'),'1x2');
 keep('new_sports',combo({legs:[{...leg('a','1.2'),sport:'Basketball',market:'PRA',side:'over',line:'25.5',selection:'Über 25,5 PRA'},{...leg('b','1.3'),sport:'Tennis',market:'Gesamtspiele',side:'under',line:'21.5',selection:'Unter 21,5 Gesamtspiele'},{...leg('c','1.4'),sport:'E-Sport',market:'Gesamtrunden',side:'over',line:'20.5',selection:'Über 20,5 Gesamtrunden'}]}));
 const document={app:'AURUM',version:Core.schemaVersion,currency:'EUR',accent:'blue',bets:[...migrated.bets,...states]};

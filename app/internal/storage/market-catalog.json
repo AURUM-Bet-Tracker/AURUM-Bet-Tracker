@@ -1,0 +1,736 @@
+{
+  "Fußball": {
+    "match": [
+      {
+        "key": "Sieger",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Doppelte Chance",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "choices": [
+          "1X",
+          "X2",
+          "12"
+        ]
+      },
+      {
+        "key": "Unentschieden keine Wette",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Handicap",
+        "mode": "handicap",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Asiatisches Handicap",
+        "mode": "handicap",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Genaues Ergebnis",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Halbzeit / Endstand",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Qualifikation",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Ergebnis + Beide Teams treffen",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Ergebnis + Gesamttore",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Gesamttore",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Tore Heimmannschaft",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Tore Auswärtsmannschaft",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Asiatische Torlinie",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Beide Teams treffen",
+        "mode": "choice",
+        "group": "Tore",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Heimmannschaft trifft",
+        "mode": "choice",
+        "group": "Tore",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Auswärtsmannschaft trifft",
+        "mode": "choice",
+        "group": "Tore",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Heimmannschaft ohne Gegentor",
+        "mode": "choice",
+        "group": "Tore",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Auswärtsmannschaft ohne Gegentor",
+        "mode": "choice",
+        "group": "Tore",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Heimmannschaft gewinnt zu null",
+        "mode": "choice",
+        "group": "Tore",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Auswärtsmannschaft gewinnt zu null",
+        "mode": "choice",
+        "group": "Tore",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Erstes Tor",
+        "mode": "choice",
+        "group": "Tore"
+      },
+      {
+        "key": "Nächstes Tor",
+        "mode": "choice",
+        "group": "Tore"
+      },
+      {
+        "key": "Letztes Tor",
+        "mode": "choice",
+        "group": "Tore"
+      },
+      {
+        "key": "Tore gerade / ungerade",
+        "mode": "choice",
+        "group": "Tore",
+        "choices": [
+          "Gerade",
+          "Ungerade"
+        ]
+      },
+      {
+        "key": "1x2 – 1. Halbzeit",
+        "mode": "choice",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Gesamttore – 1. Halbzeit",
+        "mode": "total",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Tore Heimmannschaft – 1. Halbzeit",
+        "mode": "total",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Tore Auswärtsmannschaft – 1. Halbzeit",
+        "mode": "total",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Beide Teams treffen – 1. Halbzeit",
+        "mode": "choice",
+        "group": "Halbzeiten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Handicap – 1. Halbzeit",
+        "mode": "handicap",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "1x2 – 2. Halbzeit",
+        "mode": "choice",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Gesamttore – 2. Halbzeit",
+        "mode": "total",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Tore Heimmannschaft – 2. Halbzeit",
+        "mode": "total",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Tore Auswärtsmannschaft – 2. Halbzeit",
+        "mode": "total",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Beide Teams treffen – 2. Halbzeit",
+        "mode": "choice",
+        "group": "Halbzeiten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Handicap – 2. Halbzeit",
+        "mode": "handicap",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Ecken gesamt",
+        "mode": "total",
+        "group": "Ecken"
+      },
+      {
+        "key": "Ecken Heimmannschaft",
+        "mode": "total",
+        "group": "Ecken"
+      },
+      {
+        "key": "Ecken Auswärtsmannschaft",
+        "mode": "total",
+        "group": "Ecken"
+      },
+      {
+        "key": "Ecken – 1. Halbzeit",
+        "mode": "total",
+        "group": "Ecken"
+      },
+      {
+        "key": "Ecken – 2. Halbzeit",
+        "mode": "total",
+        "group": "Ecken"
+      },
+      {
+        "key": "Meiste Ecken",
+        "mode": "choice",
+        "group": "Ecken"
+      },
+      {
+        "key": "Ecken-Handicap",
+        "mode": "handicap",
+        "group": "Ecken"
+      },
+      {
+        "key": "Erste / nächste Ecke",
+        "mode": "choice",
+        "group": "Ecken"
+      },
+      {
+        "key": "Karten gesamt",
+        "mode": "total",
+        "group": "Karten"
+      },
+      {
+        "key": "Karten Heimmannschaft",
+        "mode": "total",
+        "group": "Karten"
+      },
+      {
+        "key": "Karten Auswärtsmannschaft",
+        "mode": "total",
+        "group": "Karten"
+      },
+      {
+        "key": "Karten – 1. Halbzeit",
+        "mode": "total",
+        "group": "Karten"
+      },
+      {
+        "key": "Karten – 2. Halbzeit",
+        "mode": "total",
+        "group": "Karten"
+      },
+      {
+        "key": "Rote Karte im Spiel",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Beide Teams erhalten eine Karte",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Elfmeter im Spiel",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Verlängerung",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Elfmeterschießen",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Schüsse gesamt",
+        "mode": "total",
+        "group": "Weitere Märkte"
+      },
+      {
+        "key": "Schüsse aufs Tor gesamt",
+        "mode": "total",
+        "group": "Weitere Märkte"
+      },
+      {
+        "key": "Abseits gesamt",
+        "mode": "total",
+        "group": "Weitere Märkte"
+      },
+      {
+        "key": "Fouls gesamt",
+        "mode": "total",
+        "group": "Weitere Märkte"
+      },
+      {
+        "key": "Freistöße gesamt",
+        "mode": "total",
+        "group": "Weitere Märkte"
+      },
+      {
+        "key": "Einwürfe gesamt",
+        "mode": "total",
+        "group": "Weitere Märkte"
+      },
+      {
+        "key": "Abstöße gesamt",
+        "mode": "total",
+        "group": "Weitere Märkte"
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Eigene Märkte",
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ],
+    "player": [
+      {
+        "key": "Tore",
+        "mode": "total",
+        "group": "Spielerstatistik"
+      },
+      {
+        "key": "Assists",
+        "mode": "total",
+        "group": "Spielerstatistik"
+      },
+      {
+        "key": "Schüsse",
+        "mode": "total",
+        "group": "Spielerstatistik"
+      },
+      {
+        "key": "Schüsse aufs Tor",
+        "mode": "total",
+        "group": "Spielerstatistik"
+      },
+      {
+        "key": "Pässe",
+        "mode": "total",
+        "group": "Spielerstatistik"
+      },
+      {
+        "key": "Tackles",
+        "mode": "total",
+        "group": "Spielerstatistik"
+      },
+      {
+        "key": "Fouls begangen",
+        "mode": "total",
+        "group": "Spielerstatistik"
+      },
+      {
+        "key": "Fouls erlitten",
+        "mode": "total",
+        "group": "Spielerstatistik"
+      },
+      {
+        "key": "Torschütze jederzeit",
+        "mode": "choice",
+        "group": "Spielermärkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Erster Torschütze",
+        "mode": "choice",
+        "group": "Spielermärkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Letzter Torschütze",
+        "mode": "choice",
+        "group": "Spielermärkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Tor oder Assist",
+        "mode": "choice",
+        "group": "Spielermärkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Spieler erhält eine Karte",
+        "mode": "choice",
+        "group": "Spielermärkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Spieler wird des Feldes verwiesen",
+        "mode": "choice",
+        "group": "Spielermärkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Eigene Märkte",
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ]
+  },
+  "Darts": {
+    "match": [
+      {
+        "key": "Matchsieger",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Setsieger",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Legsieger",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Genaues Ergebnis (Legs)",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Genaues Ergebnis (Sets)",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Führung nach Legs / Sets",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Rennen auf Legs",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Meiste 180er",
+        "mode": "choice",
+        "group": "180er & Checkouts"
+      },
+      {
+        "key": "Höchstes Checkout",
+        "mode": "choice",
+        "group": "180er & Checkouts"
+      },
+      {
+        "key": "Erster 180er",
+        "mode": "choice",
+        "group": "180er & Checkouts"
+      },
+      {
+        "key": "Erstes 100+ Checkout",
+        "mode": "choice",
+        "group": "180er & Checkouts"
+      },
+      {
+        "key": "Erstes Break",
+        "mode": "choice",
+        "group": "180er & Checkouts"
+      },
+      {
+        "key": "Leg-Handicap",
+        "mode": "handicap",
+        "group": "Handicaps"
+      },
+      {
+        "key": "Set-Handicap",
+        "mode": "handicap",
+        "group": "Handicaps"
+      },
+      {
+        "key": "180er-Handicap",
+        "mode": "handicap",
+        "group": "Handicaps"
+      },
+      {
+        "key": "Legs gesamt",
+        "mode": "total",
+        "group": "Summen"
+      },
+      {
+        "key": "Sets gesamt",
+        "mode": "total",
+        "group": "Summen"
+      },
+      {
+        "key": "180er gesamt",
+        "mode": "total",
+        "group": "Summen"
+      },
+      {
+        "key": "Checkout-Höhe",
+        "mode": "total",
+        "group": "Summen"
+      },
+      {
+        "key": "Bullseye-Finishes gesamt",
+        "mode": "total",
+        "group": "Summen"
+      },
+      {
+        "key": "9-Dart-Finish",
+        "mode": "choice",
+        "group": "Spezialmärkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "170er-Finish",
+        "mode": "choice",
+        "group": "Spezialmärkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "180er in jedem Set",
+        "mode": "choice",
+        "group": "Spezialmärkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Match / Set Double",
+        "mode": "choice",
+        "group": "Spezialmärkte"
+      },
+      {
+        "key": "Match / Set Treble",
+        "mode": "choice",
+        "group": "Spezialmärkte"
+      },
+      {
+        "key": "Erster Dart",
+        "mode": "choice",
+        "group": "Spezialmärkte"
+      },
+      {
+        "key": "Checkout-Farbe",
+        "mode": "choice",
+        "group": "Spezialmärkte"
+      },
+      {
+        "key": "Checkout-Doppel",
+        "mode": "choice",
+        "group": "Spezialmärkte"
+      },
+      {
+        "key": "Doppeltes Ergebnis (Legs / Sets)",
+        "mode": "choice",
+        "group": "Spezialmärkte"
+      },
+      {
+        "key": "Turniersieger",
+        "mode": "choice",
+        "group": "Spezialmärkte"
+      },
+      {
+        "key": "Turnierplatzierung",
+        "mode": "choice",
+        "group": "Spezialmärkte"
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Eigene Märkte",
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ],
+    "player": [
+      {
+        "key": "180er (Spieler)",
+        "mode": "total",
+        "group": "Spielerstatistik"
+      },
+      {
+        "key": "Legs gewonnen (Spieler)",
+        "mode": "total",
+        "group": "Spielerstatistik"
+      },
+      {
+        "key": "Sets gewonnen (Spieler)",
+        "mode": "total",
+        "group": "Spielerstatistik"
+      },
+      {
+        "key": "Höchstes Checkout (Spieler)",
+        "mode": "total",
+        "group": "Spielerstatistik"
+      },
+      {
+        "key": "100+ Checkouts (Spieler)",
+        "mode": "total",
+        "group": "Spielerstatistik"
+      },
+      {
+        "key": "Bullseye-Finishes (Spieler)",
+        "mode": "total",
+        "group": "Spielerstatistik"
+      },
+      {
+        "key": "3-Dart-Average",
+        "mode": "total",
+        "group": "Spielerstatistik"
+      },
+      {
+        "key": "9-Dart-Finish (Spieler)",
+        "mode": "choice",
+        "group": "Spielermärkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "170er-Finish (Spieler)",
+        "mode": "choice",
+        "group": "Spielermärkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "180er in jedem Set (Spieler)",
+        "mode": "choice",
+        "group": "Spielermärkte",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Eigene Märkte",
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ]
+  }
+}

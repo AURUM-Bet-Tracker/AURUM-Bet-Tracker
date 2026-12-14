@@ -27,3 +27,5 @@ select.select-native{position:absolute!important;inset:auto!important;left:0!imp
 @media(max-width:760px){.filter-controls>.select-field{flex:1 1 140px;max-width:none;width:auto}.select-option{min-height:40px}}
 @media(max-width:480px){.filter-controls>.select-field{flex:1 1 calc(50% - 5px)}.select-trigger{font-size:12px}.select-menu{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){.select-trigger,.select-trigger-arrow,.select-option{transition:none}}
+
+.select-group{padding:13px 12px 5px;color:var(--muted);font-size:9px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;pointer-events:none}.select-group:not(:first-child){border-top:1px solid var(--line);margin-top:5px}

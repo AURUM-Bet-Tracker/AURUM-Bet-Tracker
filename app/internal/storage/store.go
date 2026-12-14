@@ -341,7 +341,7 @@ func validateRecord(b bet) error {
 		return errors.New("Ungültige Wett-Beschreibung")
 	}
 	switch b.Sport {
-	case "Fußball", "Basketball", "Handball", "Eishockey", "Tennis", "E-Sport", "NBA", "Kombi", "Sonstiges":
+	case "Fußball", "Basketball", "Handball", "Eishockey", "Tennis", "Darts", "E-Sport", "NBA", "Kombi", "Sonstiges":
 	default:
 		return errors.New("Unbekannte Sportart")
 	}
@@ -455,6 +455,8 @@ func validateCombo(b bet) error {
 		validMarket := l.Market == "Sieger" || l.Market == "Handicap"
 		if l.Sport == "NBA" || l.Sport == "Basketball" {
 			validMarket = validMarket || l.Market == "Gesamtpunkte" || l.Market == "Punkte" || l.Market == "Rebounds" || l.Market == "Assists" || l.Market == "PRA"
+		} else if l.Sport == "Fußball" {
+			validMarket = validMarket || l.Market == "Gesamttore" || l.Market == "Tore Heimmannschaft" || l.Market == "Tore Auswärtsmannschaft"
 		} else if l.Sport == "Tennis" {
 			validMarket = validMarket || l.Market == "Gesamtspiele"
 		} else if l.Sport == "E-Sport" {
@@ -465,7 +467,26 @@ func validateCombo(b bet) error {
 			validMarket = validMarket || l.Market == "Gesamttore"
 		}
 		straight := l.Market == "Sieger" || l.Market == "Handicap"
-		if !validMarket || (l.Market != "Sieger" && l.Line == "") || (straight && l.Side != "none") || (!straight && l.Side != "over" && l.Side != "under") {
+		needsLine := l.Market != "Sieger"
+		if _, expanded := expandedCatalogue[l.Sport]; expanded {
+			rule, ok := extendedMarket(l.Sport, l.Market)
+			validMarket = ok
+			straight = rule.Mode != "total"
+			needsLine = rule.Mode != "choice"
+			if len(rule.Choices) > 0 {
+				found := false
+				for _, option := range rule.Choices {
+					if option == l.Selection {
+						found = true
+						break
+					}
+				}
+				if !found {
+					return errors.New("Ungültige feste Marktauswahl")
+				}
+			}
+		}
+		if !validMarket || (needsLine && l.Line == "") || (straight && l.Side != "none") || (!straight && l.Side != "over" && l.Side != "under") {
 			return errors.New("Ungültiger Tipp-Markt, Linie oder Richtung")
 		}
 		if err := validateRecord(bet{EventType: l.EventType, HomeTeam: l.HomeTeam, AwayTeam: l.AwayTeam, ID: l.ID, Date: b.Date, Event: l.Event, Selection: l.Selection, Sport: l.Sport, Status: l.Status, Odds: l.Odds, Market: l.Market, Side: l.Side, Line: l.Line, Stake: 1}); err != nil {

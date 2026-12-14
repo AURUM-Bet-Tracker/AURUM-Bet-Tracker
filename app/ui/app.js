@@ -13,6 +13,7 @@
   let shortMonths = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
   const labels = { won:'Gewonnen', lost:'Verloren', pending:'Ausstehend', void:'Storniert' };
   const paths = {
+    darts:'<circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="m11 13 9-10m-3 0h3v3"/>',
     tennis:'<circle cx="12" cy="12" r="9"/><path d="M5 6c8 2 5 10 14 12M6 19c2-8 10-5 12-14"/>',
     gamepad:'<path d="M7 7h10c3 0 5 10 3 12-1 1-4-3-5-3H9c-1 0-4 4-5 3C2 17 4 7 7 7Z"/><path d="M8 10v5m-2.5-2.5h5m5-1h.01m2 3h.01"/>',
     globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
@@ -119,7 +120,7 @@
   $('profit-chart-dialog').addEventListener('close',restoreProfitChart);
   const marketsFor = Core.marketsFor;
   const editableSport = sport => Core.sportOptions.includes(Core.sportLabel(sport)) ? Core.sportLabel(sport) : 'Sonstiges';
-  const sportSymbol = sport => Core.isBasketball(sport)?'basketball':sport==='Eishockey'?'hockey':sport==='Tennis'?'tennis':sport==='E-Sport'?'gamepad':sport==='Fußball'||sport==='Handball'?'ball':'layers';
+  const sportSymbol = sport => Core.isBasketball(sport)?'basketball':sport==='Darts'?'darts':sport==='Eishockey'?'hockey':sport==='Tennis'?'tennis':sport==='E-Sport'?'gamepad':sport==='Fußball'||sport==='Handball'?'ball':'layers';
   function showView(name) {
     if(name!=='tracker'&&$('profit-chart-dialog').open)closeProfitChart();
     currentView = ['calendar','analysis','ladder','live'].includes(name) ? name : 'tracker';
@@ -169,10 +170,14 @@
     if(retain && current && !options.includes(current))return [{value:current,legacy:true},...options.map(value=>({value}))];
     return options.map(value=>({value}));
   }
+  function marketOptionsMarkup(options,selected) {
+    let html='',group=null;for(const o of options){const next=o.legacy?'Bisheriger Eintrag':Core.marketRule(o.value).group||'Weitere Märkte';if(next!==group){if(group!==null)html+='</optgroup>';html+=`<optgroup label="${esc(next)}">`;group=next;}html+=`<option value="${esc(o.value)}" ${o.value===selected?'selected':''} ${o.legacy?'disabled':''}>${esc(o.legacy?I18n.t('Bisheriger Eintrag')+': '+Core.marketLabel(o.value):Core.marketLabel(o.value))}</option>`;}return html+(group!==null?'</optgroup>':'');
+  }
+  function marketChoiceHint(market,sport){const r=Core.marketRule(market);return r.hint|| (r.mode==='total'?'Über/Unter X':sport==='Darts'?'z. B. Luke Littler':r.mode==='handicap'?'z. B. Hertha BSC (Linie separat)':market.includes('Ergebnis')?'z. B. 2:1':'z. B. Hertha BSC oder Unentschieden');}
   function configureMarkets(sport, preferred = '', retain=false) {
     const options=editorMarkets(sport,eventDraft,preferred,retain);
     const selected=retain&&options.some(o=>o.value===preferred)?preferred:Core.marketForSport(sport,preferred,marketKind(eventDraft));
-    $('bet-market').innerHTML = options.length?options.map(({value,legacy})=>`<option value="${esc(value)}" ${value===selected?'selected':''} ${legacy?'disabled':''}>${esc(legacy?I18n.t('Bisheriger Eintrag')+': '+Core.marketLabel(value):Core.marketLabel(value))}</option>`).join(''):'<option value="" disabled selected>Sportart auswählen</option>';
+    $('bet-market').innerHTML = options.length?marketOptionsMarkup(options,selected):'<option value="" disabled selected>Sportart auswählen</option>';
     $('player-market-hint').classList.toggle('hidden',options.length>0);
   }
   function singleMarketSnapshot() {return {market:$('bet-market').value,choice:$('bet-pick').value,line:$('bet-line').value,side:$('bet-side').value,selection:$('bet-selection').value};}
@@ -193,27 +198,25 @@
     draft.marketDrafts ||= {};draft.marketDrafts[draft.kind]={market:leg.market,choice:leg.choice,line:leg.line,side:leg.side};
     draft.kind=kind;draft.dirty=true;
     const stored=draft.marketDrafts[kind],market=Core.marketForSport(leg.sport,stored?.market||'',kind);
-    Object.assign(leg,stored&&stored.market===market?stored:{market,choice:'',line:'',side:market==='Sieger'||market==='Handicap'?'none':'over'});
+    Object.assign(leg,stored&&stored.market===market?stored:{market,choice:'',line:'',side:Core.marketRule(market).choice?'none':'over'});
     leg.event=draftSubject(draft).event;leg.selectionDirty=true;leg.selection=draftSelection(leg);
     renderLegs();preview();
   }
   function applyMarketRules(resetValues = false) {
-    const market = $('bet-market').value;
-    const straight = market === 'Sieger' || market === 'Handicap';
-    const single=$('bet-type').value!=='combo';
+    const market=$('bet-market').value,r=Core.marketRule(market),straight=r.choice,single=$('bet-type').value!=='combo';
+    const current=$('bet-pick').value.trim(),legacyChoice=!!editorSource&&editorSource.market===market&&!editorSelectionDirty&&current&&!r.choices.includes(current);
+    const fixed=!!r.choices.length&&!legacyChoice;
     $('bet-pick').closest('.entry-pick').classList.toggle('hidden',!single||!straight);
-    $('bet-pick').closest('.entry-pick').classList.toggle('is-winner',market==='Sieger');
-    $('bet-pick').placeholder=eventDraft?.kind==='player'?'Über/Unter X':market==='Handicap'?'z. B. Hertha BSC (Linie separat)':'z. B. Hertha BSC oder Unentschieden';
+    $('bet-pick').closest('.entry-pick').classList.toggle('is-winner',!r.line);
+    $('bet-pick').placeholder=marketChoiceHint(market,$('bet-sport').value);
+    $('bet-pick').classList.toggle('hidden',fixed);$('bet-choice-controls').classList.toggle('hidden',!fixed);
+    $('bet-choice-controls').innerHTML=r.choices.map(value=>`<button type="button" data-form-choice="${esc(value)}" aria-pressed="${value===$('bet-pick').value}">${esc(I18n.t(value))}</button>`).join('');
     $('bet-side').closest('form').querySelector('.entry-side').classList.toggle('hidden',!single||straight);
-    $('bet-line').closest('.entry-line').classList.toggle('hidden',!single||market==='Sieger');
-    $('bet-line').disabled = market === 'Sieger';
+    $('bet-line').closest('.entry-line').classList.toggle('hidden',!single||!r.line);$('bet-line').disabled=!r.line;
     $('side-label').textContent=eventDraft?.kind==='player'?'Dein Tipp':'Richtung';
-    $('bet-line').placeholder = market === 'Sieger' ? '—' : market === 'Handicap' ? 'z. B. −3,5' : 'z. B. 24,5';
-    document.querySelectorAll('[data-form-side]').forEach(button=>{button.disabled=straight ? button.dataset.formSide!=='none' : button.dataset.formSide==='none';});
-    if(resetValues) {
-      $('bet-side').value = straight ? 'none' : 'over';
-      if(market==='Sieger') $('bet-line').value = '';
-    }
+    $('bet-line').placeholder=!r.line?'—':r.mode==='handicap'?'z. B. −3,5':'z. B. 2,5';
+    document.querySelectorAll('[data-form-side]').forEach(button=>{button.disabled=straight?button.dataset.formSide!=='none':button.dataset.formSide==='none';});
+    if(resetValues){$('bet-side').value=straight?'none':'over';if(!r.line)$('bet-line').value='';if(!r.choice)$('bet-pick').value='';if(r.choices.length&&!r.choices.includes($('bet-pick').value))$('bet-pick').value='';}
   }
   const active = () => isDemo ? demoState : state;
   const bets = () => active().bets;
@@ -414,12 +417,13 @@
     const rawLine = bet.line || legacy?.[2] || '';
     const line = rawLine ? new Intl.NumberFormat(I18n.locale(),{maximumFractionDigits:3}).format(Number(rawLine.replace(',','.').replace('−','-'))) : '';
     const market=bet.market || (/^(sieger|1x2|moneyline|winner)$/i.test(bet.selection.trim())?'Sieger':/^handicap(?:\s|$)/i.test(bet.selection.trim())?'Handicap':'');
-    const straight=side==='none'&&['Sieger','Handicap'].includes(market);
+    const straight=side==='none'&&Core.marketRule(market).choice;
     const choice=straight?Core.chosenTip({...bet,market}):'';
     let pick;
     if(side !== 'none' && line) pick = `${side === 'over' ? 'Über' : 'Unter'} ${line}`;
-    else if(straight) pick = choice ? (market==='Handicap'&&bet.line?choice+' '+I18n.number(Core.signedDecimal(bet.line,3)/1000,{maximumFractionDigits:3,signDisplay:'exceptZero'}):choice) : 'Auswahl fehlt';
+    else if(straight) pick = choice ? (Core.marketRule(market).mode==='handicap'&&bet.line?choice+' '+I18n.number(Core.signedDecimal(bet.line,3)/1000,{maximumFractionDigits:3,signDisplay:'exceptZero'}):choice) : 'Auswahl fehlt';
     else pick = [Core.marketLabel(bet.market),line].filter(Boolean).join(' ') || Core.selectionLabel(bet);
+    if(Core.marketRule(market).choices.includes(pick))pick=I18n.t(pick);
     return {side, pick, subtitle: market?I18n.t(Core.marketLabel(market)):Core.selectionLabel(bet), straight, missing:straight&&!choice};
   }
   function comboDetails(bet) {
@@ -493,7 +497,7 @@
         html += `<section class="bet-day-group" data-date="${esc(b.date)}" aria-labelledby="bet-day-${esc(b.date)}"><div class="bet-day-header"><h3 class="bet-day-title" id="bet-day-${esc(b.date)}">${esc(dateLabel(b.date))}<span>${d.won}W · ${d.lost}L${d.pending ? ' · ' + d.pending + 'P' : ''}</span></h3><div class="bet-day-profit num ${profitClass(d.profit)}">${money(d.profit,true)}</div></div>`;
         last=b.date;
       }
-      const profit = Core.profit(b), symbol = sportSymbol(b.sport);
+      const profit = Core.profit(b), potential=Core.potentialProfit(b), symbol = sportSymbol(b.sport);
       const combo=b.type==='combo';
       if(combo) html += '<div class="combo-ticket">';
       const presentation = combo ? {side:'none',pick:`${b.legs.length} Tipps`,subtitle:`Kombi · ${b.legs.filter(leg=>leg.status!=='pending').length}/${b.legs.length} entschieden${b.settlementMode==='cashout'?' · Cashout':''}`} : betPresentation(b);
@@ -503,7 +507,7 @@
       const resultControl = b.status === 'pending' && !combo
         ? `<div class="quick-results" role="group" aria-label="Ergebnis für ${esc(b.event)}"><button class="quick-result win" data-action="settle-won" data-id="${esc(b.id)}" title="Als gewonnen markieren" aria-label="${esc(b.event)} als gewonnen markieren">W</button><button class="quick-result loss" data-action="settle-lost" data-id="${esc(b.id)}" title="Als verloren markieren" aria-label="${esc(b.event)} als verloren markieren">L</button><button class="quick-result push" data-action="settle-void" data-id="${esc(b.id)}" title="Push / Einsatz zurück" aria-label="${esc(b.event)} als Push markieren">S</button></div>`
         : `<span class="result-badge ${b.status}" title="Ergebnis über Bearbeiten ändern">${labels[b.status]}</span>`;
-      html += `<article class="bet-row" data-id="${esc(b.id)}" aria-label="${esc(b.event)}"><div class="sport-icon" title="${esc(Core.sportLabel(b.sport))}" role="img" aria-label="${esc(Core.sportLabel(b.sport))}">${icon(symbol)}</div><div class="bet-main"><button class="bet-title" data-action="tip-preview" data-id="${esc(b.id)}" title="Wettschein-Vorschau öffnen" aria-haspopup="dialog">${esc(b.event)}</button><div class="bet-desc" title="${esc(Core.selectionLabel(b) + (b.notes?' · '+b.notes:''))}">${esc(combo?I18n.t(presentation.subtitle):presentation.subtitle)}</div></div><div class="bet-pick${presentation.straight?' chosen-pick':''}${presentation.missing?' pick-missing':''}" title="${esc(presentation.pick)}" aria-label="Wettauswahl: ${esc(presentation.pick)}">${selectionMarkup||marker+'<span>'+esc(presentation.pick)+'</span>'}</div><div class="bet-odds bet-number num" title="Quote" aria-label="Quote ${esc(odds)}">${odds}</div><div class="bet-stake bet-number num" title="Einsatz" aria-label="Einsatz ${esc(money(b.stakeCents))}">${money(b.stakeCents)}</div><div class="bet-status" aria-label="Ergebnis: ${labels[b.status]}">${resultControl}</div><div class="bet-profit bet-number num ${profitClass(profit)}" title="Profit / Verlust" aria-label="Profit / Verlust ${b.status==='pending'?'ausstehend':esc(money(profit,true))}">${b.status==='pending'?'—':money(profit,true)}${Number.isSafeInteger(b.profitOverrideCents)?'<span class="manual-marker" title="Manuell eingetragener Nettoprofit">*</span>':''}</div><div class="bet-actions"><button class="icon-btn" data-action="edit" data-id="${esc(b.id)}" title="Bearbeiten" aria-label="${esc(b.event)} bearbeiten">${icon('edit')}</button><button class="icon-btn delete" data-action="delete" data-id="${esc(b.id)}" title="Löschen" aria-label="${esc(b.event)} löschen">${icon('trash')}</button><button class="icon-btn tip-export" data-action="tip-image" data-id="${esc(b.id)}" title="${b.status==='pending'?'Tippbild speichern':'Ergebnisbild speichern'}" aria-label="${esc(b.event)}: ${I18n.t(b.status==='pending'?'Tippbild speichern':'Ergebnisbild speichern')}" aria-busy="${tipExportBusy}" ${tipExportBusy?'disabled':''}>${icon('share')}</button></div></article>`;
+      html += `<article class="bet-row" data-id="${esc(b.id)}" aria-label="${esc(b.event)}"><div class="sport-icon" title="${esc(Core.sportLabel(b.sport))}" role="img" aria-label="${esc(Core.sportLabel(b.sport))}">${icon(symbol)}</div><div class="bet-main"><button class="bet-title" data-action="tip-preview" data-id="${esc(b.id)}" title="Wettschein-Vorschau öffnen" aria-haspopup="dialog">${esc(b.event)}</button><div class="bet-desc" title="${esc(Core.selectionLabel(b) + (b.notes?' · '+b.notes:''))}">${esc(combo?I18n.t(presentation.subtitle):presentation.subtitle)}</div></div><div class="bet-pick${presentation.straight?' chosen-pick':''}${presentation.missing?' pick-missing':''}" title="${esc(presentation.pick)}" aria-label="Wettauswahl: ${esc(presentation.pick)}">${selectionMarkup||marker+'<span>'+esc(presentation.pick)+'</span>'}</div><div class="bet-odds bet-number num" title="Quote" aria-label="Quote ${esc(odds)}">${odds}</div><div class="bet-stake bet-number num" title="Einsatz" aria-label="Einsatz ${esc(money(b.stakeCents))}">${money(b.stakeCents)}</div><div class="bet-status" aria-label="Ergebnis: ${labels[b.status]}">${resultControl}</div><div class="bet-profit bet-number num ${potential!==null?'is-potential':profitClass(profit)}" title="${potential!==null?'Möglicher Nettogewinn':'Profit / Verlust'}" aria-label="${potential!==null?I18n.t('Möglicher Nettogewinn')+': '+esc(money(potential,true)):I18n.t('Profit / Verlust')+' '+esc(money(profit,true))}">${potential!==null?'<span class="potential-profit-amount" data-user-text>'+esc(money(potential,true))+'</span><small class="potential-profit-label">Möglich</small>':money(profit,true)}${Number.isSafeInteger(b.profitOverrideCents)?'<span class="manual-marker" title="Manuell eingetragener Nettoprofit">*</span>':''}</div><div class="bet-actions"><button class="icon-btn" data-action="edit" data-id="${esc(b.id)}" title="Bearbeiten" aria-label="${esc(b.event)} bearbeiten">${icon('edit')}</button><button class="icon-btn delete" data-action="delete" data-id="${esc(b.id)}" title="Löschen" aria-label="${esc(b.event)} löschen">${icon('trash')}</button><button class="icon-btn tip-export" data-action="tip-image" data-id="${esc(b.id)}" title="${b.status==='pending'?'Tippbild speichern':'Ergebnisbild speichern'}" aria-label="${esc(b.event)}: ${I18n.t(b.status==='pending'?'Tippbild speichern':'Ergebnisbild speichern')}" aria-busy="${tipExportBusy}" ${tipExportBusy?'disabled':''}>${icon('share')}</button></div></article>`;
     if(combo) html += comboDetails(b)+'</div>';
     }
     if(last) html += '</section>';
@@ -594,12 +598,15 @@
   function renderEventInputs() {
     if(!eventDraft)return;
     const combo=$('bet-type').value==='combo',match=eventDraft.kind==='match',unassigned=!!eventDraft.original&&!eventDraft.original.eventType&&!eventDraft.dirty&&!match;
+    const darts=$('bet-sport').value==='Darts';
+    $('bet-home-team').previousElementSibling.textContent=darts?'Spieler 1':'Heimmannschaft';$('bet-away-team').previousElementSibling.textContent=darts?'Spieler 2':'Auswärtsmannschaft';
+    $('bet-home-team').placeholder=darts?'z. B. Luke Littler':'z. B. Hertha BSC';$('bet-away-team').placeholder=darts?'z. B. Luke Humphries':'z. B. Bayern München';
     $('bet-home-team').value=eventDraft.home;$('bet-away-team').value=eventDraft.away;
     $('bet-editor').querySelector('.entry-event-kind').classList.toggle('hidden',combo);
     $('bet-editor').querySelector('.entry-teams').classList.toggle('hidden',combo||!match);
     $('bet-editor').querySelector('.entry-match').classList.toggle('hidden',!combo&&match);
     $('bet-event-label').textContent=combo?'Scheinname':unassigned?'Spieler / Match':'Spieler';
-    $('bet-event').placeholder=combo?'z. B. Abend-Kombi (sonst automatisch benannt)':'z. B. Tatum';
+    $('bet-event').placeholder=combo?'z. B. Abend-Kombi (sonst automatisch benannt)':darts?'z. B. Luke Littler':'z. B. Tatum';
     $('bet-event').value=combo?comboNameDraft:match?draftSubject(eventDraft).event:eventDraft.player;
     document.querySelectorAll('[data-event-kind]').forEach(n=>n.setAttribute('aria-pressed',String(!unassigned&&n.dataset.eventKind===eventDraft.kind)));
     I18n.localize($('bet-editor'));
@@ -620,7 +627,7 @@
   for(const [name,key] of [['bet-home-team','home'],['bet-away-team','away']])$(name).addEventListener('input',()=>{eventDraft[key]=$(name).value;eventDraft.dirty=true;$('bet-event').value=draftSubject(eventDraft).event;});
   $('bet-event').addEventListener('input',()=>{if($('bet-type').value==='combo')comboNameDraft=$('bet-event').value;else if(eventDraft?.kind==='player'){eventDraft.player=$('bet-event').value;eventDraft.dirty=true;}});
   function blankLeg() {
-    const sport=editorLegs.at(-1)?.sport||'Fußball',market=Core.marketForSport(sport,'','match'),side=market==='Sieger'?'none':'over';
+    const sport=editorLegs.at(-1)?.sport||'Fußball',market=Core.marketForSport(sport,'','match'),side=Core.marketRule(market).choice?'none':'over';
     return prepareLeg({id:id(),event:'',choice:'',sport,market,side,line:'',odds:'',status:'pending',selection:Core.pickSelection(market,side,'','')},true);
   }
   function draftSelection(leg) {
@@ -628,20 +635,20 @@
   }
   function renderLegs() {
     $('combo-legs').innerHTML = editorLegs.map((leg,index)=>{
-      const straight=leg.market==='Sieger'||leg.market==='Handicap',draft=leg.eventDraft,unassigned=!!draft.original&&!draft.original.eventType&&!draft.dirty&&draft.kind==='player';
-      const field=(name,label,content)=>`<div class="leg-field leg-${name}${name==='choice'&&!straight||name==='side'&&straight||name==='line'&&leg.market==='Sieger'?' hidden':''}"><label for="leg-${esc(leg.id)}-${name}">${label}</label>${content}</div>`;
-      const input=(name,placeholder='')=>`<input id="leg-${esc(leg.id)}-${name}" data-leg-field="${name}" value="${esc(leg[name]??'')}" ${['event','choice'].includes(name)?'maxlength="180" autocomplete="off"':'inputmode="decimal" maxlength="14"'} placeholder="${placeholder}" ${name==='line'&&leg.market==='Sieger'?'disabled':''}>`;
-      const select=(name,options)=>`<select id="leg-${esc(leg.id)}-${name}" data-leg-field="${name}">${options.map(([value,label,disabled])=>`<option ${disabled?'disabled ':''}value="${esc(value)}" ${(name==='sport'?Core.sportLabel(leg[name]):leg[name])===value?'selected':''}>${esc(label)}</option>`).join('')}</select>`;
-      return `<section class="leg-editor${leg.market==='Handicap'?' is-handicap':''}${leg.market==='Sieger'?' is-straight':''}${draft.kind==='player'?' is-player':''}" data-leg-id="${esc(leg.id)}" aria-label="Tipp ${index+1}"><div class="leg-editor-head"><strong>Tipp ${index+1}</strong><button type="button" class="icon-btn" data-action="leg-remove" data-leg="${esc(leg.id)}" aria-label="Tipp ${index+1} entfernen" ${editorLegs.length<=2?'disabled':''}>${icon('trash')}</button></div><div class="leg-grid">`+
+      const rule=Core.marketRule(leg.market),straight=rule.choice,draft=leg.eventDraft,unassigned=!!draft.original&&!draft.original.eventType&&!draft.dirty&&draft.kind==='player';
+      const field=(name,label,content)=>`<div class="leg-field leg-${name}${name==='choice'&&!straight||name==='side'&&straight||name==='line'&&!rule.line?' hidden':''}"><label for="leg-${esc(leg.id)}-${name}">${label}</label>${content}</div>`;
+      const input=(name,placeholder='')=>`<input id="leg-${esc(leg.id)}-${name}" data-leg-field="${name}" value="${esc(leg[name]??'')}" ${['event','choice'].includes(name)?'maxlength="180" autocomplete="off"':'inputmode="decimal" maxlength="14"'} placeholder="${placeholder}" ${name==='line'&&!rule.line?'disabled':''}>`;
+      const select=(name,options)=>name==='market'?`<select id="leg-${esc(leg.id)}-${name}" data-leg-field="${name}">${marketOptionsMarkup(editorMarkets(leg.sport,draft,leg.market,!!editorSource&&!leg.selectionDirty),leg.market)}</select>`:`<select id="leg-${esc(leg.id)}-${name}" data-leg-field="${name}">${options.map(([value,label,disabled])=>`<option ${disabled?'disabled ':''}value="${esc(value)}" ${(name==='sport'?Core.sportLabel(leg[name]):leg[name])===value?'selected':''}>${esc(label)}</option>`).join('')}</select>`;
+      return `<section class="leg-editor${rule.mode==='handicap'?' is-handicap':''}${!rule.line?' is-straight':''}${draft.kind==='player'?' is-player':''}" data-leg-id="${esc(leg.id)}" aria-label="Tipp ${index+1}"><div class="leg-editor-head"><strong>Tipp ${index+1}</strong><button type="button" class="icon-btn" data-action="leg-remove" data-leg="${esc(leg.id)}" aria-label="Tipp ${index+1} entfernen" ${editorLegs.length<=2?'disabled':''}>${icon('trash')}</button></div><div class="leg-grid">`+
         `<div class="leg-field leg-kind"><label>Wettbezug</label><div class="segmented" role="group" aria-label="Wettbezug"><button type="button" data-leg-kind="match" aria-pressed="${!unassigned&&draft.kind==='match'}">Spielwette</button><button type="button" data-leg-kind="player" aria-pressed="${!unassigned&&draft.kind==='player'}">Spielerwette</button></div></div>`+
         field('sport','Sportart',select('sport',Core.sportOptions.map(s=>[s,s])))+
-        `<div class="leg-field leg-teams${draft.kind==='match'?'':' hidden'}"><div><label for="leg-${esc(leg.id)}-home">Heimmannschaft</label><input id="leg-${esc(leg.id)}-home" data-leg-field="home" maxlength="176" autocomplete="off" placeholder="z. B. Hertha BSC" value="${esc(draft.home)}"></div><span class="teams-dash" aria-hidden="true">-</span><div><label for="leg-${esc(leg.id)}-away">Auswärtsmannschaft</label><input id="leg-${esc(leg.id)}-away" data-leg-field="away" maxlength="176" autocomplete="off" placeholder="z. B. Bayern München" value="${esc(draft.away)}"></div></div>`+
-        `<div class="leg-field leg-event${draft.kind==='player'?'':' hidden'}"><label for="leg-${esc(leg.id)}-event">${unassigned?'Spieler / Match':'Spieler'}</label>${input('event','z. B. Tatum')}</div>`+
+        `<div class="leg-field leg-teams${draft.kind==='match'?'':' hidden'}"><div><label for="leg-${esc(leg.id)}-home">${leg.sport==='Darts'?'Spieler 1':'Heimmannschaft'}</label><input id="leg-${esc(leg.id)}-home" data-leg-field="home" maxlength="176" autocomplete="off" placeholder="${leg.sport==='Darts'?'z. B. Luke Littler':'z. B. Hertha BSC'}" value="${esc(draft.home)}"></div><span class="teams-dash" aria-hidden="true">-</span><div><label for="leg-${esc(leg.id)}-away">${leg.sport==='Darts'?'Spieler 2':'Auswärtsmannschaft'}</label><input id="leg-${esc(leg.id)}-away" data-leg-field="away" maxlength="176" autocomplete="off" placeholder="${leg.sport==='Darts'?'z. B. Luke Humphries':'z. B. Bayern München'}" value="${esc(draft.away)}"></div></div>`+
+        `<div class="leg-field leg-event${draft.kind==='player'?'':' hidden'}"><label for="leg-${esc(leg.id)}-event">${unassigned?'Spieler / Match':'Spieler'}</label>${input('event',leg.sport==='Darts'?'z. B. Luke Littler':'z. B. Tatum')}</div>`+
         field('market','Wettmarkt',select('market',editorMarkets(leg.sport,draft,leg.market,!!editorSource&&!leg.selectionDirty).map(({value,legacy})=>[value,legacy?I18n.t('Bisheriger Eintrag')+': '+Core.marketLabel(value):Core.marketLabel(value),!!legacy])))+
-        field('choice','Dein Tipp',input('choice',draft.kind==='player'?'Über/Unter X':leg.market==='Handicap'?'z. B. Hertha BSC (Linie separat)':'z. B. Hertha BSC oder Unentschieden'))+
+        field('choice','Dein Tipp',rule.choices.length?select('choice',[['','Bitte auswählen'],...rule.choices.map(c=>[c,c])]):input('choice',marketChoiceHint(leg.market,leg.sport)))+
         (!marketsFor(leg.sport,marketKind(draft)).length?'<div class="leg-field leg-market-help field-help">Wähle für Spielerwetten eine konkrete Sportart.</div>':'')+
-        field('side',draft.kind==='player'?'Dein Tipp':'Richtung',select('side',(leg.market==='Sieger'||leg.market==='Handicap'?[['none','Keine']]:[['over','▲ Über'],['under','▼ Unter']])) )+
-        field('line','Linie',input('line',leg.market==='Sieger'?'—':'z. B. 2,5'))+
+        field('side',draft.kind==='player'?'Dein Tipp':'Richtung',select('side',(straight?[['none','Keine']]:[['over','▲ Über'],['under','▼ Unter']])) )+
+        field('line','Linie',input('line',!rule.line?'—':'z. B. 2,5'))+
         field('odds','Einzelquote',input('odds','1,35'))+
         field('status','Ergebnis',select('status',Core.statuses.map(status=>[status,labels[status]])))+
         '</div></section>';
@@ -685,7 +692,7 @@
     for(const leg of editorLegs) {
       const existing=editorSource?.type==='combo'&&editorSource.legs.find(item=>item.id===leg.id);
       if((!existing||leg.selectionDirty)&&!marketsFor(leg.sport,marketKind(leg.eventDraft)).includes(leg.market))throw new Error('Bitte einen passenden Wettmarkt für jeden Tipp auswählen.');
-      if(['Sieger','Handicap'].includes(leg.market)&&(!existing||leg.selectionDirty)&&!Core.chosenTip({...leg,selection:draftSelection(leg)}))throw new Error('Bitte bei jedem 1x2-/Handicap-Tipp die konkrete Auswahl eintragen.');
+      if(Core.marketRule(leg.market).choice&&(!existing||leg.selectionDirty)&&!Core.validMarketChoice(leg.market,Core.chosenTip({...leg,selection:draftSelection(leg)})))throw new Error('Bitte bei jedem Tipp die passende Auswahl eintragen.');
     }
     return Core.validateBet({type:'combo',id:$('bet-id').value||'draft_combo',date:$('bet-date').value||(forPreview?today:''),
       event:$('bet-event').value,stakeCents:Core.decimal($('bet-stake').value)||(forPreview?1:null),
@@ -738,13 +745,13 @@
     if(field==='sport'){
       leg.market=Core.marketForSport(leg.sport,previousMarket,marketKind(leg.eventDraft));
       if(leg.market!==previousMarket){
-        leg.choice='';leg.line='';leg.side=leg.market==='Sieger'||leg.market==='Handicap'?'none':'over';
+        leg.choice='';leg.line='';leg.side=Core.marketRule(leg.market).choice?'none':'over';
         leg.selectionDirty=true;leg.selection=draftSelection(leg);
       }
       renderLegs();
     }else if(field==='market'){
-      leg.side=leg.market==='Sieger'||leg.market==='Handicap'?'none':'over';leg.line='';leg.selectionDirty=true;leg.selection=draftSelection(leg);renderLegs();
-    } else if(field==='side'){leg.selectionDirty=true;leg.selection=draftSelection(leg);}
+      leg.side=Core.marketRule(leg.market).choice?'none':'over';leg.line='';leg.selectionDirty=true;leg.selection=draftSelection(leg);renderLegs();
+    } else if(field==='side'||field==='choice'){leg.selectionDirty=true;leg.selection=draftSelection(leg);}
     preview();
   });
   for(const name of ['combo-odds-mode','combo-settlement']) $(name).addEventListener('change',preview);
@@ -818,8 +825,8 @@
         const keepSelection=editorSource&&!editorSelectionDirty&&editorSource.type!=='combo';
         if(!keepSelection) {
           if(!marketsFor($('bet-sport').value,marketKind(eventDraft)).includes($('bet-market').value))throw new Error('Bitte einen passenden Wettmarkt auswählen.');
-          if($('bet-market').value!=='Sieger'&&!$('bet-line').value.trim())throw new Error('Bitte eine Linie für diesen Wettmarkt eingeben.');
-          if(['Sieger','Handicap'].includes($('bet-market').value)&&!Core.chosenTip({market:$('bet-market').value,line:$('bet-line').value,selection:Core.pickSelection($('bet-market').value,'none',$('bet-line').value,$('bet-pick').value)}))throw new Error('Bitte bei \"Dein Tipp\" ein Team oder eine konkrete Auswahl eintragen.');
+          if(Core.marketRule($('bet-market').value).line&&!$('bet-line').value.trim())throw new Error('Bitte eine Linie für diesen Wettmarkt eingeben.');
+          if(Core.marketRule($('bet-market').value).choice&&!Core.validMarketChoice($('bet-market').value,Core.chosenTip({market:$('bet-market').value,line:$('bet-line').value,selection:Core.pickSelection($('bet-market').value,'none',$('bet-line').value,$('bet-pick').value)})))throw new Error('Bitte bei \"Dein Tipp\" ein Team oder eine konkrete Auswahl eintragen.');
           structuredSelection();
         }
         const override=$('bet-profit-override').value.trim();
@@ -852,7 +859,7 @@
     configureMarkets($('bet-sport').value,previousMarket);
     const changedMarket=$('bet-market').value!==previousMarket;
     if(changedMarket){$('bet-line').value='';$('bet-pick').value='';}
-    applyMarketRules(changedMarket);
+    applyMarketRules(changedMarket);renderEventInputs();
     if(changedMarket)structuredSelection();else preview();
   });
   async function settleBet(betId,value) {
@@ -1193,6 +1200,8 @@
     if(type) {setEditorType(type.dataset.betType);return;}
     const status=event.target.closest('[data-form-status]');
     if(status){$('bet-status').value=status.dataset.formStatus;preview();}
+    const choice=event.target.closest('[data-form-choice]');
+    if(choice){$('bet-pick').value=choice.dataset.formChoice;editorSelectionDirty=true;applyMarketRules();structuredSelection();}
     const side=event.target.closest('[data-form-side]');
     if(side){$('bet-side').value=side.dataset.formSide;structuredSelection();}
     const amount=event.target.closest('[data-stake]');

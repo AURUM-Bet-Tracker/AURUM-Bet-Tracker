@@ -7,7 +7,7 @@ const SelectMenus=(()=>{
   const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
   function attr(node,name,value){if(value===null){if(node.hasAttribute(name))node.removeAttribute(name);}else if(node.getAttribute(name)!==String(value))node.setAttribute(name,String(value));}
   function text(node,value){if(node.textContent!==value)node.textContent=value;}
-  function options(select){return Array.from(select.options,(o,index)=>({index,value:o.value,label:o.label||o.textContent,disabled:o.disabled||o.parentElement?.disabled===true}));}
+  function options(select){return Array.from(select.options,(o,index)=>({index,value:o.value,label:o.label||o.textContent,group:o.parentElement?.tagName==='OPTGROUP'?o.parentElement.label:'',disabled:o.disabled||o.parentElement?.disabled===true}));}
   function available(entry){return entry.select.isConnected&&!entry.select.disabled&&!entry.select.closest('.hidden,[hidden],dialog:not([open])')&&!document.body.classList.contains('is-saving');}
   function enable(entry){return entry.items.filter(item=>!item.disabled).map(item=>item.index);}
   function close({focus=false,instant=false}={}){
@@ -53,14 +53,15 @@ const SelectMenus=(()=>{
     if(!active)return;
     const state=active,item=state.entry.items.find(item=>item.index===index);if(!item||item.disabled)return;
     state.index=index;
-    for(const row of state.menu.children)row.classList.toggle('is-highlighted',Number(row.dataset.index)===index);
+    for(const row of state.menu.querySelectorAll('[data-index]'))row.classList.toggle('is-highlighted',Number(row.dataset.index)===index);
     const row=state.menu.querySelector(`[data-index="${index}"]`);if(!row)return;
     attr(state.entry.button,'aria-activedescendant',row.id);
     if(scroll){const r=row.getBoundingClientRect(),m=state.menu.getBoundingClientRect();if(r.top<m.top+6)state.menu.scrollTop-=m.top+6-r.top;else if(r.bottom>m.bottom-6)state.menu.scrollTop+=r.bottom-m.bottom+6;}
   }
   function paint(state){
     state.menu.replaceChildren();
-    for(const item of state.entry.items){
+    let group='';for(const item of state.entry.items){
+      if(item.group&&item.group!==group){const title=$('div');title.className='select-group';title.setAttribute('role','presentation');title.setAttribute('aria-hidden','true');title.textContent=I18n.t(item.group);state.menu.append(title);group=item.group;}
       const row=$('div');row.className='select-option';row.id=state.id+'-'+item.index;row.dataset.index=String(item.index);row.setAttribute('role','option');row.setAttribute('aria-selected',String(item.index===state.entry.select.selectedIndex));
       if(item.disabled)row.setAttribute('aria-disabled','true');
       const mark=$('span');mark.className='select-option-check';mark.innerHTML=check;
@@ -106,7 +107,7 @@ const SelectMenus=(()=>{
     document.dispatchEvent(new CustomEvent('aurum-overlay-opening',{detail:{owner:'select'}}));close({instant:true});sync(entry);
     prepare(entry);const state=entry.prepared;if(!state)return;entry.prepared=null;
     const {menu,id}=state;active=state;state.index=entry.select.selectedIndex;
-    for(const row of menu.children)attr(row,'aria-selected',String(Number(row.dataset.index)===entry.select.selectedIndex));
+    for(const row of menu.querySelectorAll('[data-index]'))attr(row,'aria-selected',String(Number(row.dataset.index)===entry.select.selectedIndex));
     (entry.select.closest('dialog[open]')||document.body).append(menu);
     try{if(menu.showPopover)menu.showPopover();else menu.removeAttribute('popover');}catch{menu.removeAttribute('popover');}
     attr(entry.button,'aria-expanded','true');attr(entry.button,'aria-controls',id);
@@ -145,7 +146,7 @@ const SelectMenus=(()=>{
     const disabled=select.disabled||!enable(entry).length;if(button.disabled!==disabled)button.disabled=disabled;
     attr(button,'aria-describedby',select.getAttribute('aria-describedby'));attr(button,'aria-invalid',select.getAttribute('aria-invalid'));attr(button,'aria-required',select.required?'true':null);
     const hidden=select.hidden||select.classList.contains('hidden');if(entry.wrapper.hidden!==hidden)entry.wrapper.hidden=hidden;
-    if(active?.entry===entry){if(!available(entry)||disabled){close({instant:true});return;}if(changed){paint(active);const ids=enable(entry);highlight(ids.includes(active.index)?active.index:ids[0]);}else for(const row of active.menu.children)attr(row,'aria-selected',String(Number(row.dataset.index)===select.selectedIndex));}
+    if(active?.entry===entry){if(!available(entry)||disabled){close({instant:true});return;}if(changed){paint(active);const ids=enable(entry);highlight(ids.includes(active.index)?active.index:ids[0]);}else for(const row of active.menu.querySelectorAll('[data-index]'))attr(row,'aria-selected',String(Number(row.dataset.index)===select.selectedIndex));}
   }
   function enhance(select){
     const wrapper=$('span'),button=$('button'),value=$('span'),label=$('span'),arrow=$('span');

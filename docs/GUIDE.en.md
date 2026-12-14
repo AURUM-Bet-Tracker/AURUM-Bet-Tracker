@@ -7,7 +7,7 @@ Every bet. Every result.
 
 Windows 10/11 · 64-bit · Deutsch / English · Free · Open source (MIT)
 
-**Version v0.1.0-beta.8** · [Release notes](../RELEASE_NOTES.md)
+**Version v0.1.0-beta.9** · [Release notes](../RELEASE_NOTES.md)
 
 AURUM is a local journal for singles and accumulators. Record your selections, review your results and use the calendar to see how individual days, months and the year have developed.
 
@@ -86,7 +86,7 @@ The normal journal is stored separately from the executable:
 %LOCALAPPDATA%\AURUM . Wettjournal\Daten\journal.json
 ```
 
-Export a JSON backup and close AURUM before replacing the executable. **Beta 8 retains the existing data folder and version-5 journal format.** Existing entries remain readable; ambiguous legacy descriptions are not blindly split. Studio previews and PNG exports do not write bets. Exports from demo mode are labeled as example data.
+Export a JSON backup and close AURUM before replacing the executable. **Beta 9 retains the existing data folder and version-5 journal format.** Existing entries remain readable; ambiguous legacy descriptions are not blindly split. Studio previews and PNG exports do not write bets. Exports from demo mode are labeled as example data.
 
 Previous test-lab data under `%LOCALAPPDATA%\AURUM Testlabor` remains separate. This build does not automatically adopt it. If needed, export a JSON backup there and deliberately import it into the normal journal.
 
@@ -106,3 +106,8 @@ The updated documentation images show the Beta 5 interface with historical Decem
 ## Player Props and Ladder
 
 The Player Props tab contains manually updated basketball counters; see [the guide](LIVE.md). The Ladder tab is a separate bankroll/checkpoint planner; see [the guide](LEITER.md). The Ladder tab has its own backup/import controls. Player Props adds custom tracker-only entries, with NBA suggestions and automatic local saving. To keep an additional copy, close AURUM and copy `%LOCALAPPDATA%\AURUM . Wettjournal\Live`. Journal JSON backup does not include these separate files. Neither area changes the journal record or profit statistics.
+
+
+## Beta 9 markets
+
+Football and darts markets are grouped by category. Pick a market first, then use its Yes/No, double-chance, score, handicap or Over/Under fields. Team goal totals describe the home or away team, not an individual player. For specialist markets, Custom market accepts the complete market and pick, including the period. Results remain manual; use the existing net-profit override when the actual settlement differs. Pending tickets show potential net profit separately from realised statistics. See [market coverage](../app/PLAYER_MARKETS.md). Older versions may not support newly saved market types.
