@@ -1,10 +1,11 @@
 /* Per-bet PNG cards. Read-only snapshots; financial values come from Core. */
 const AurumTipCards=(()=>{
+ const art=()=>typeof AurumPlayerArt!=='undefined'?AurumPlayerArt:require('./player-art.js');
  const words=['Tipp','Ergebnis','Ausstehend','Gewonnen','Verloren','Storniert','Datum','Quote','Gesamtquote','Einsatz','Nettoprofit','Nettoverlust','Profit / Verlust','Kombiwette','Tipps','Auswahl','Cashout','Manuell eingetragener Nettoprofit','DEMO · BEISPIELDATEN','Offener Tipp','Erfasst in AURUM','Bild konnte nicht erstellt werden.','Bitte die konkrete Wettauswahl über Bearbeiten ergänzen.'];
- function snapshot(bet,{describe,translate=s=>s,language='de',currency='EUR',accent='#e5c27c',demo=false}={}){
+ function snapshot(bet,{playerBadge,describe,translate=s=>s,language='de',currency='EUR',accent='#e5c27c',demo=false}={}){
   if(!bet||!Core.validDate(bet.date)||!Core.statuses.includes(bet.status))throw Error('Ungültiger Wettdatensatz.');
   const combo=bet.type==='combo',labels=Object.fromEntries(words.map(s=>[s,translate(s)]));
-  function pick(item){const p=describe(item);if(p.missing)throw Error('Bitte die konkrete Wettauswahl über Bearbeiten ergänzen.');const selection=p.side!=='none'?translate(p.pick):p.pick;const legacyMarket=Core.selectionLabel(item).replace(/^(über|over|unter|under)\s+[+−-]?\d+(?:[.,]\d+)?\s*/i,'').trim();const market=item.market?translate(Core.marketLabel(item.market)):(p.side!=='none'?translate(legacyMarket):(p.subtitle!==p.pick?translate(p.subtitle):''));return Object.freeze({subject:Object.freeze(Core.eventParts(item)),event:String(item.event),selection:String(selection),market:String(market),side:p.side,status:item.status,odds:String(item.odds)});}
+  function pick(item){const p=describe(item);if(p.missing)throw Error('Bitte die konkrete Wettauswahl über Bearbeiten ergänzen.');const selection=p.side!=='none'?translate(p.pick):p.pick;const legacyMarket=Core.selectionLabel(item).replace(/^(über|over|unter|under)\s+[+−-]?\d+(?:[.,]\d+)?\s*/i,'').trim();const market=item.market?translate(Core.marketLabel(item.market)):(p.side!=='none'?translate(legacyMarket):(p.subtitle!==p.pick?translate(p.subtitle):''));const subject=Core.eventParts(item),raw=Core.isBasketball(item.sport)&&subject.kind==='player'?(playerBadge?.(item)||art().parse(item.event)):null,badge=raw?Object.freeze({name:String(raw.name||item.event),number:/^\d{0,2}$/.test(raw.number||'')?String(raw.number||''):''}):null;return Object.freeze({badge,subject:Object.freeze(subject),event:String(item.event),selection:String(selection),market:String(market),side:p.side,status:item.status,odds:String(item.odds)});}
   const parts=combo?bet.legs.map(pick):[pick(bet)];
   const model={event:String(bet.event),date:bet.date,status:bet.status,combo,parts:Object.freeze(parts),odds:String(bet.odds),stakeCents:bet.stakeCents,profitCents:Core.profit(bet),manual:Number.isSafeInteger(bet.profitOverrideCents),cashout:bet.settlementMode==='cashout',language:language==='en'?'en':'de',currency:Core.isCurrency(currency)?currency:'EUR',accent:/^#[a-f0-9]{6}$/i.test(accent)?accent:'#e5c27c',demo:!!demo,labels:Object.freeze(labels)};
   return Object.freeze(model);
@@ -42,11 +43,11 @@ const AurumTipCards=(()=>{
    const b=measured([subject.home,subject.away,'-'],shared,700);setfont(shared,700);
    return {...b,pair:true,home:subject.home,away:subject.away,dashWidth:c.measureText('-').width,height:b.ascent+b.descent,lines:[event]};
   }
-  const main=m.combo?singleLine(m.event,inner,48,700):eventLayout(m.parts[0].subject,m.event,inner,54),contentX=pad+83,contentW=inner-360;
-  const partLayouts=m.parts.map(p=>({p,title:m.combo?eventLayout(p.subject,p.event,inner-166,38):null,pick:block(p.selection,m.combo?contentW-42:inner-126,m.combo?42:58,m.combo?30:38,3,700),market:block(p.market,m.combo?contentW:inner-100,m.combo?28:31,24,2,500)}));
+  const main=m.combo?singleLine(m.event,inner,48,700):eventLayout(m.parts[0].subject,m.parts[0].badge?.name||m.event,inner,54),contentX=pad+83,contentW=inner-360;
+  const partLayouts=m.parts.map(p=>({p,title:m.combo?eventLayout(p.subject,p.badge?.name||p.event,inner-166,38):null,pick:block(p.selection,m.combo?contentW-42:inner-126,m.combo?42:58,m.combo?30:38,3,700),market:block(p.market,m.combo?contentW:inner-100,m.combo?28:31,24,2,500)}));
   const pickGroupH=x=>(x.p.market.trim()?x.market.height+16:0)+x.pick.height;
   const rowHeight=x=>Math.max(214,26+x.title.height+24+pickGroupH(x)+32);
-  const singlePickH=Math.max(190,partLayouts[0].pick.height+2*((partLayouts[0].p.market.trim()?partLayouts[0].market.height+16:0)+28)),mainH=m.combo?108:128,listH=m.combo?partLayouts.reduce((n,x)=>n+rowHeight(x)+18,0)-18:singlePickH;
+  const singlePickH=Math.max(190,partLayouts[0].pick.height+2*((partLayouts[0].p.market.trim()?partLayouts[0].market.height+16:0)+28)),mainH=m.combo?108:m.parts[0].badge?238:128,listH=m.combo?partLayouts.reduce((n,x)=>n+rowHeight(x)+18,0)-18:singlePickH;
   const mainY=settled?610:314,selectionY=mainY+mainH+40,metricsY=selectionY+listH+54,H=Math.ceil(Math.max(settled?1440:1120,metricsY+310));canvas.width=W;canvas.height=H;
   const text=(s,x,y,size,color=white,weight=500,align='left')=>{setfont(size,weight);c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic';c.fillText(String(s),x,y);};
   const rect=(x,y,w,h,fill,stroke,r=18)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.lineWidth=1;c.strokeStyle=stroke;c.stroke();}};
@@ -82,10 +83,11 @@ const AurumTipCards=(()=>{
   }else{
    text(t('Datum').toLocaleUpperCase(locale),pad,251,20,muted,500);text(new Intl.DateTimeFormat(locale,{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'}).format(new Date(m.date+'T12:00:00Z')),W-pad,254,31,white,550,'right');
   }
-  drawEvent(main,W/2,mainY+(mainH-main.height)/2);
+  if(!m.combo&&m.parts[0].badge){art().paint(c,m.parts[0].badge,W/2-46,mainY,92,110,m.accent);drawEvent(main,W/2,mainY+122+(mainH-122-main.height)/2);}else drawEvent(main,W/2,mainY+(mainH-main.height)/2);
   if(m.combo){let y=selectionY;partLayouts.forEach((x,i)=>{
    const {p,title}=x,h=rowHeight(x);rect(pad,y,inner,h,panel,border,16);text(String(i+1).padStart(2,'0'),pad+24,y+43,22,muted,550);
    drawEvent(title,W/2,y+26);
+   if(p.badge)art().paint(c,p.badge,pad+26,y+h-111,76,91,m.accent);
    const contentTop=y+26+title.height+24,contentBottom=y+h-24;
    centeredPick(x,W/2,contentTop+(contentBottom-contentTop-pickGroupH(x))/2);
    const value=odds(p.odds),size=fit(value,142,44,20,600),valueBlock=measured([value],size,600);

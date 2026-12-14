@@ -1,13 +1,12 @@
-# Beta 6 · prepared release status
+# Local test build · 0.1.0-beta.7-live.2
 
-Prepared on 11 December 2026 at the owner's request. The agent has not published
-a tag, release, README commit or website. The last observed public version is
-v0.1.0-beta.5. Follow the delivery's GITHUB-ANLEITUNG.txt to publish Beta 6.
+Prepared 14 December 2026. No repository, release or website was modified.
+The public README download links intentionally remain on Beta 6.
 
-The preview change is included in the prepared executable and source. Runtime
-version is 0.1.0-beta.6; manifest is 0.1.0.6. Journal format 5 and the existing data
-folder remain unchanged. Actual Windows execution is still a manual acceptance
-step. Build/functional evidence is under app/verification/beta6/.
+Added per-stage odds, inline previews, historical corrections and ladder-format-2 persistence. Existing version-1 ladder files remain readable. The previous test build cannot edit version-2 ladder files.
+Journal schema 5, financial calculations, existing AURUM data root and lock remain unchanged.
+Read [LEITER.md](LEITER.md) for calculation rules and data separation.
+Windows x64 GUI cross-build, arithmetic/storage tests and browser integration were verified.
+Actual execution on Windows remains a manual acceptance step.
 
-After the release asset exists, upload Nach-Release/ to switch the English and
-German README download links to Beta 6. No website is part of this release.
+Includes manual Live counters and original jersey artwork. Includes offline roster autocomplete for 525 roster players / 30 teams, dated 14 December 2026, from Wikipedia templates under CC BY-SA 4.0. Journal and ladder formats remain unchanged; live counters use AURUM.Live/version 1 in a separate file.

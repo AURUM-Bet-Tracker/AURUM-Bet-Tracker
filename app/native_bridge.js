@@ -1,6 +1,6 @@
 (()=>{
   const token=/*__SESSION_TOKEN__*/"";
-  let revision='',catalogRevision='',requestSequence=0;
+  let liveRevision='',ladderRevision='',revision='',catalogRevision='',requestSequence=0;
   const requests=new Map();
   const call=async(operation,payload='',recover=false)=>{
     const result=await window.aurumRPC(token,operation,payload,revision,recover);
@@ -27,6 +27,10 @@
   }
   const analysisOpen=(site,rect,fresh=false)=>analysisRequest('analysis-open',{site,rect,fresh:!!fresh});
   window.aurumDesktop=Object.freeze({
+    liveLoad:async()=>{const result=await call('live-load');liveRevision=result.revision;return result;},
+    liveSave:async(data,recover=false)=>{const result=await call('live-save',JSON.stringify({data,expected:liveRevision,recover}));liveRevision=result.revision;return result;},
+    ladderLoad:async()=>{const result=await call('ladder-load');ladderRevision=result.revision;return result;},
+    ladderSave:async(data,recover=false)=>{const result=await call('ladder-save',JSON.stringify({data,expected:ladderRevision,recover}));ladderRevision=result.revision;return result;},
     clipboardRead:()=>call('clipboard-read'),clipboardWrite:text=>call('clipboard-write',text),
     load:()=>call('load'),save:(data,recover)=>call('save',data,recover),noteBackup:()=>call('noteBackup'),openFolder:()=>call('folder'),
     setLanguage:language=>call('language',language),

@@ -1,0 +1,9 @@
+<section id="live-section" class="hidden" aria-labelledby="page-title">
+ <div class="live-toolbar"><div><span class="live-manual-badge"><i></i>Manuell · keine Live-Daten</span><p>Deine offenen Basketball-Spielerwetten. Werte selbst mit + und − nachführen.</p></div><div class="live-tools"><select id="live-scope" aria-label="Zeitraum für Live-Tipps"><option value="all">Alle offenen Tipps</option><option value="today">Heute</option></select><button class="btn ghost small" data-live="export">Live-Backup</button><button class="btn ghost small" data-live="import">Backup einlesen</button></div></div>
+ <p id="live-error" class="ladder-error hidden" role="alert"></p><div id="live-recovery" class="hidden live-recovery"><button class="btn ghost small" data-live="reload">Neu laden</button><button class="btn ghost small" data-live="recover" id="live-recover">Vorigen Live-Stand retten</button></div>
+ <div class="live-summary"><span id="live-count" aria-live="polite"></span><span>Keine automatische Abrechnung</span></div>
+ <div id="live-grid" class="live-grid"></div>
+ <div id="live-empty" class="live-empty hidden"><span class="live-empty-mark">＋</span><h2>Noch keine offenen Player Props</h2><p>Erfasse eine Basketball-Spielerwette im Tracker. Auch offene Tipps aus Kombiwetten erscheinen hier.</p><button class="btn primary" data-action="add">Wette hinzufügen</button></div>
+ <p class="live-footnote">Manuelle Zwischenstände sind kein offizielles Endergebnis. Journal, Bilanz und Profitchart werden dadurch nicht verändert. Zähler und Trikotnummern werden separat auf deinem Gerät gespeichert.</p>
+ <input id="live-import-file" type="file" accept=".json,application/json" class="hidden">
+</section>

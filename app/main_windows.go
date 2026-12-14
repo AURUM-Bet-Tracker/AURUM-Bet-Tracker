@@ -23,13 +23,15 @@ import (
 
 	"aurum.local/desktop/internal/analysis"
 	"aurum.local/desktop/internal/datahome"
+	"aurum.local/desktop/internal/ladder"
+	"aurum.local/desktop/internal/live"
 	"aurum.local/desktop/internal/storage"
 	webview "github.com/jchv/go-webview2"
 	"github.com/jchv/go-webview2/webviewloader"
 	"golang.org/x/sys/windows"
 )
 
-const Version = "0.1.0-beta.6"
+const Version = "0.1.0-beta.7"
 const runtimeDownload = "https://developer.microsoft.com/microsoft-edge/webview2/"
 
 //go:embed ui.html
@@ -75,6 +77,8 @@ func main() {
 		return
 	}
 	root := home.Dir
+	ladderStore := ladder.New(filepath.Join(root, "Leiter"))
+	liveStore := live.New(filepath.Join(root, "Live"))
 	store, err := storage.New(filepath.Join(root, "Daten"))
 	if err != nil {
 		message("Der Datenordner konnte nicht geöffnet werden: "+err.Error(), 0x10)
@@ -134,6 +138,38 @@ func main() {
 			return nil, errors.New("Nicht erlaubter Anwendungszugriff")
 		}
 		switch operation {
+		case "live-load":
+			return liveStore.Load()
+		case "live-save":
+			if len(payload) > live.MaxBytes+1024 {
+				return nil, errors.New("Live-Datei ist zu groß")
+			}
+			var request struct {
+				Data     string `json:"data"`
+				Expected string `json:"expected"`
+				Recover  bool   `json:"recover"`
+			}
+			if err := json.Unmarshal([]byte(payload), &request); err != nil {
+				return nil, err
+			}
+			return liveStore.Save(request.Data, request.Expected, request.Recover)
+
+		case "ladder-load":
+			return ladderStore.Load()
+		case "ladder-save":
+			if len(payload) > ladder.MaxBytes+1024 {
+				return nil, errors.New("Leiterdatei ist zu groß")
+			}
+			var request struct {
+				Data     string `json:"data"`
+				Expected string `json:"expected"`
+				Recover  bool   `json:"recover"`
+			}
+			if err := json.Unmarshal([]byte(payload), &request); err != nil {
+				return nil, err
+			}
+			return ladderStore.Save(request.Data, request.Expected, request.Recover)
+
 		case "analysis-catalog-load":
 			return catalog.Load()
 		case "analysis-catalog-save":

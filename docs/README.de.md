@@ -6,9 +6,9 @@
 
 <p align="center"><strong>Kein AURUM-Konto &nbsp;·&nbsp; Kein Abo &nbsp;·&nbsp; Lokal gespeichert</strong></p>
 
-<p align="center"><a href="https://github.com/RhypeDE/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.5/AURUM.exe"><img src="assets/download-windows-de.svg" width="342" height="57" alt="AURUM.exe für Windows herunterladen"></a></p>
-<p align="center"><sub>v0.1.0-beta.5 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64 Bit &nbsp;·&nbsp; Ohne Setup</sub></p>
-<p align="center"><a href="https://github.com/RhypeDE/AURUM-Bet-Tracker/releases">Alle Versionen</a> &nbsp;·&nbsp; <a href="GUIDE.de.md">Erste Schritte</a> &nbsp;·&nbsp; <a href="https://github.com/RhypeDE/AURUM-Bet-Tracker/issues">Feedback &amp; Fehler</a></p>
+<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.7/AURUM.exe"><img src="assets/download-windows-de.svg" width="342" height="57" alt="AURUM.exe für Windows herunterladen"></a></p>
+<p align="center"><sub>v0.1.0-beta.7 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64 Bit &nbsp;·&nbsp; Ohne Setup</sub></p>
+<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases">Alle Versionen</a> &nbsp;·&nbsp; <a href="GUIDE.de.md">Erste Schritte</a> &nbsp;·&nbsp; <a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/issues">Feedback &amp; Fehler</a></p>
 
 [![AURUM Bet Tracker: einzelne Wetten, Tagesbilanzen und gefilterte Kennzahlen](assets/aurum-overview.png)](assets/aurum-overview.png)
 
@@ -26,6 +26,8 @@
 
 <sub>Links: Tippschein · Rechts: Ergebnisbild. Dasselbe historische Beispiel mit beispielhaftem Einsatz. Beide PNGs stammen aus dem tatsächlichen AURUM-Export. Zum Vergrößern anklicken.</sub>
 
+**Wettschein-Vorschau:** Ein Klick auf Spiel-, Spielername oder Kombititel öffnet genau diese Grafik als Vorschau mit Download. Bearbeiten bleibt über den Stift erreichbar; beim Schließen bleibt deine Scrollposition erhalten.
+
 **Akzentfarbe, Währung und Sprache deines Journals werden übernommen.** Das AURUM-Branding bleibt enthalten. Für Tages-, Wochen- oder Monatsrückblicke gestaltet Studio zusätzlich quadratische Beiträge und 9:16-Storys.
 
 ## Erfassen. Auswerten. Teilen.
@@ -36,9 +38,17 @@
 
 **Außerdem dabei:** Filter, Analyse-Tabs mit eigenen Links, Einsatzfavoriten, Akzentfarben, Deutsch/Englisch, Währungsauswahl, Kalender-PNG/PDF, Wett-CSV und JSON-Sicherungen.
 
+## Neu in Beta 7
+
+| Player Props | Leiter |
+| :--- | :--- |
+| Offene Basketball-Spielerwetten mit manuellen Zählern verfolgen. Offline-NBA-Spielervorschläge mit Nummer und Team-Jerseys erscheinen auch auf geteilten Spieler-Tipps. [So funktioniert es](LIVE.md) | Eine Leiter mit Quote 1,30 oder 1,50 planen, Checkpoints nutzen und einzelne Stufenquoten anpassen. Fortschritt getrennt von der Journalstatistik speichern. [So funktioniert es](LEITER.md) |
+
+<sub>Player Props verwendet manuelle Werte. NBA-Kaderstand: 14.12.2026. Leiter und Zähler haben eigene lokale Dateien und Sicherungen.</sub>
+
 ## Öffnen. Einrichten. Erste Wette erfassen.
 
-1. **[AURUM.exe herunterladen](https://github.com/RhypeDE/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.5/AURUM.exe)** und auf deinem PC speichern.
+1. **[AURUM.exe herunterladen](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.7/AURUM.exe)** und auf deinem PC speichern.
 2. Öffnen und Sprache, Währung sowie Akzent wählen. Ein AURUM-Setup oder Konto brauchst du nicht.
 3. Eine Wette erfassen und später das Ergebnis eintragen. Zum Ausprobieren gibt es in den Einstellungen eine getrennte Demo mit Beispieldaten.
 
@@ -81,3 +91,5 @@ Für ein Update ein JSON-Backup exportieren, AURUM vollständig schließen und d
 Entwickelt von [RhypeDE](https://github.com/RhypeDE) · [Änderungen](../RELEASE_NOTES.md) · [Quellcode](../app) · [MIT-Lizenz](../LICENSE) · [Drittanbieter-Lizenzen](../Lizenzen)
 
 AURUM dokumentiert deine Wetten; es platziert sie nicht und sagt keine Gewinne voraus. Die bisherige Trefferquote beschreibt vergangene Ergebnisse.
+
+The separately identified NBA roster dataset is adapted from Wikipedia contributors under CC BY-SA 4.0. Original AURUM code remains MIT. See [Quellen und Datensatzlizenz](ROSTER-SOURCES.md).

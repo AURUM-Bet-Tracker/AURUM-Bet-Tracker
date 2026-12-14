@@ -1,8 +1,8 @@
 {
   "project": "AURUM",
-  "repository": "RhypeDE/AURUM-Bet-Tracker",
-  "recordedOn": "2026-12-11",
-  "lastVerifiedRelease": "v0.1.0-beta.5",
+  "repository": "AURUM-Bet-Tracker/AURUM-Bet-Tracker",
+  "recordedOn": "2026-12-14",
+  "lastVerifiedRelease": "v0.1.0-beta.6",
   "repositoryPaths": {
     "appSource": "app",
     "readmeEnglish": "README.md",
@@ -17,15 +17,13 @@
     ]
   },
   "deliveryFolders": {
-    "repositoryUpdate": "Repository",
-    "releaseAssets": "Release",
-    "instructions": "GITHUB-ANLEITUNG.txt",
-    "afterPublication": "Nach-Release"
+    "repositoryUpdate": "GitHub",
+    "releaseAssets": "Release"
   },
   "releaseAssets": {
     "exe": "AURUM.exe",
     "portableZip": "AURUM-v{version}-Windows-x64.zip",
-    "checksums": "SHA256SUMS.txt"
+    "checksums": null
   },
   "defaultLanguage": "en",
   "releaseNotesGermanInDetails": true,
@@ -76,8 +74,8 @@
     "downloadButton": {
       "assetEN": "docs/assets/download-windows-en.svg",
       "assetDE": "docs/assets/download-windows-de.svg",
-      "directExeUrl": "https://github.com/RhypeDE/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.5/AURUM.exe",
-      "release": "v0.1.0-beta.5",
+      "directExeUrl": "https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.7/AURUM.exe",
+      "release": "v0.1.0-beta.7",
       "pinPrereleaseAsset": true,
       "updateBothLanguagesAfterReleaseAssetExists": true
     },
@@ -103,6 +101,24 @@
       "titlePreviewPreparedIn": "v0.1.0-beta.6"
     }
   },
-  "preparedRelease": "v0.1.0-beta.6",
-  "preparedReleasePublished": false
+  "preparedRelease": "v0.1.0-beta.7",
+  "preparedReleasePublished": false,
+  "publicationStatus": "beta7-prepared-pending-release-assets",
+  "deliveryPolicy": {
+    "minimalUploadOnly": true,
+    "folderDepthBeforeActualUploadPaths": 1,
+    "includeOnlyFilesToUpload": true,
+    "extraInstructionsTxt": false,
+    "startHereTxt": false,
+    "testReports": false,
+    "previewDeliverables": false,
+    "afterReleaseFolder": false,
+    "copyablePatchnotesInChat": true,
+    "instructionsInChatOnly": true,
+    "finalReadmeVersionAndDownloadUrlInSingleRepositoryFolder": true,
+    "doNotCreateNewWebsiteFiles": true,
+    "keepRequiredLicensesAndEditableSource": true,
+    "keepTestEvidenceLocal": true,
+    "doNotDeleteTrackedFilesRemotelyWithoutScope": "Do not mutate GitHub as part of packaging."
+  }
 }

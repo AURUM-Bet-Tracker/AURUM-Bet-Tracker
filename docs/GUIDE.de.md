@@ -7,7 +7,7 @@ Jede Wette. Jedes Ergebnis.
 
 Windows 10/11 · 64 Bit · Deutsch / English · Kostenlos · Open Source (MIT)
 
-**Version v0.1.0-beta.5** · [Versionshinweise](../RELEASE_NOTES.md)
+**Version v0.1.0-beta.7** · [Versionshinweise](../RELEASE_NOTES.md)
 
 AURUM ist ein lokales Wettjournal für Einzel- und Kombiwetten. Erfasse deine Tipps, behalte die Bilanz im Blick und sieh im Kalender, wie sich Tage, Monate und dein Jahr entwickelt haben.
 
@@ -58,7 +58,7 @@ Das gespeicherte PNG kannst du selbst in deinem Kanal oder Feed hochladen.
 
 ## Starten
 
-1. Unter **[Releases](https://github.com/RhypeDE/AURUM-Bet-Tracker/releases)** eine Version auswählen und **AURUM.exe** herunterladen. Ein gegebenenfalls angebotenes ZIP zuerst entpacken.
+1. Unter **[Releases](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases)** eine Version auswählen und **AURUM.exe** herunterladen. Ein gegebenenfalls angebotenes ZIP zuerst entpacken.
 2. **AURUM.exe** starten; ein Setup ist nicht erforderlich.
 3. Sprache, Akzent und Währung wählen und dein Journal beginnen.
 
@@ -77,7 +77,7 @@ Die Beispiele zeigen die englische Programmoberfläche, keine Windows-Sicherheit
 
 ### Windows-Meldungen und Prüfsummen
 
-Die Beta ist derzeit nicht signiert. Prüfe Windows- oder Virenschutzmeldungen vor dem Fortfahren und melde die genaue Nachricht bei Bedarf unter [Issues](https://github.com/RhypeDE/AURUM-Bet-Tracker/issues). Weder eine Warnung noch ein unauffälliger Scan beweist allein die Sicherheit oder Gefährlichkeit einer Datei. Falls eine Version eine Prüfsumme bereitstellt, bestätigt ein übereinstimmender Wert lediglich die Dateigleichheit; er ist kein Sicherheitszertifikat.
+Die Beta ist derzeit nicht signiert. Prüfe Windows- oder Virenschutzmeldungen vor dem Fortfahren und melde die genaue Nachricht bei Bedarf unter [Issues](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/issues). Weder eine Warnung noch ein unauffälliger Scan beweist allein die Sicherheit oder Gefährlichkeit einer Datei. Falls eine Version eine Prüfsumme bereitstellt, bestätigt ein übereinstimmender Wert lediglich die Dateigleichheit; er ist kein Sicherheitszertifikat.
 
 ## Daten und Updates
 
@@ -95,7 +95,7 @@ Die Datei ist lokal und nicht verschlüsselt. Automatische lokale Sicherungen so
 
 ## Entwicklung und Lizenz
 
-Der vollständige Quellcode mit verwendeten Abhängigkeiten liegt unter [app/](../app). Bau- und Prüfhinweise stehen in [DEVELOPMENT.md](../app/DEVELOPMENT.md) und [TESTBERICHT.txt](../app/TESTBERICHT.txt). Der Windows-x64-Build und automatisierte Prüfungen ersetzen keine praktische Abnahme auf deinem Windows-/WebView2-System.
+Der vollständige Quellcode mit verwendeten Abhängigkeiten liegt unter [app/](../app). Bau- und Prüfhinweise stehen in [DEVELOPMENT.md](../app/DEVELOPMENT.md). Der Windows-x64-Build und automatisierte Prüfungen ersetzen keine praktische Abnahme auf deinem Windows-/WebView2-System.
 
 AURUM-Code: [MIT-Lizenz](../LICENSE). Fremdkomponenten und lokale Anpassungen: [Lizenzen](../Lizenzen) und [vendor](../app/vendor). Externe Analyseseiten werden von unabhängigen Anbietern betrieben.
 
@@ -103,3 +103,7 @@ AURUM-Code: [MIT-Lizenz](../LICENSE). Fremdkomponenten und lokale Anpassungen: [
 
 Die aktualisierten Dokumentationsbilder zeigen die Oberfläche der Beta 5 mit historischen Spielen aus Dezember 2024 und beispielhaften Tipps und Einsätzen. [Details und Quellen](EXAMPLE_DATA.md). Aufgenommen wurde eine Browservorschau mit isolierter Schnittstelle im Arbeitsspeicher, keine Ausführung der Windows-EXE. Es wurde kein persönliches Journal gelesen.
 
+
+## Player Props und Leiter
+
+Der Reiter Player Props enthält manuell gepflegte Basketball-Zähler; siehe [Anleitung](LIVE.md). Die Leiter ist ein getrennter Stufen-/Checkpoint-Planer; siehe [Anleitung](LEITER.md). Beide Bereiche haben eigene Sicherungs- und Importfunktionen. Sie sind nicht in der Journal-Sicherung enthalten und verändern keine Wettstatistik.

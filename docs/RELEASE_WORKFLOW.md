@@ -33,9 +33,9 @@ Keep developer documentation distinct from the two public introductions.
 
 ## Download button and version updates
 
-Verified public baseline: **v0.1.0-beta.5**. The download asset is:
+Verified public baseline: **v0.1.0-beta.7**. The download asset is:
 
-https://github.com/RhypeDE/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.5/AURUM.exe
+https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.7/AURUM.exe
 
 The root README and German README have both a linked button image and a normal
 text download link. Both link to the same public asset. Keep the separate release
@@ -47,11 +47,10 @@ resolves to the newest beta. Check the actual release and AURUM.exe asset first.
 For the next app release, update both language files' download URLs, both visible
 version labels and release-layout.json only after the new public asset exists.
 
-The owner has requested the Beta 6 release package, including the bet-slip
-preview. It is prepared locally, not published by the agent. Repository/ keeps
-verified Beta 5 README links working during source upload. After publishing the
-Beta 6 EXE asset, upload the contents of Nach-Release/ to switch the two README
-files and download metadata. Follow GITHUB-ANLEITUNG.txt in the delivery.
+Beta 6 and its AURUM.exe asset have been observed publicly. The owner has
+superseded the former two-step README delivery: future packages contain one
+final version of each README directly in Repository/. There is no Nach-Release/
+overlay and no separate instruction file. See the minimal handover policy below.
 
 ## Sharing as a visible product benefit
 
@@ -59,7 +58,7 @@ Keep the dedicated post-ready bet-card section prominent in both README
 languages. Show the difference between a pending pick and a settled result with
 net profit/loss. Name Telegram, X and Instagram as places users can upload the
 exported PNG; do not imply automatic posting or platform integrations. The share
-icon is already in public Beta 5. The click-on-title preview is prepared for Beta 6.
+icon is already in public Beta 5. The click-on-title preview is included in public Beta 6.
 Use the actual public exporter for example images and retain example labels.
 
 ## Content standard
@@ -84,36 +83,35 @@ Use the actual public exporter for example images and retain example labels.
   profit guarantees or claims that a checksum/antivirus check certifies safety.
 - Future patchnotes remain English first, with German in a details block.
 
-## Packaging and publishing
+## Minimal handover · owner instruction of 11 December 2026
 
-For app releases deliver:
+Deliver only files that the owner will upload, in two direct folders:
 
-- Repository/: actual repository paths with unpacked app/ source and docs.
-- Release/: AURUM.exe, optional portable ZIP and SHA256SUMS.txt.
-- GITHUB-ANLEITUNG.txt: numbered manual publishing instructions.
+- Repository/: actual repository paths: unpacked app/ source, final README.md,
+  docs/README.de.md, required assets/docs, RELEASE_NOTES.md and licences.
+- Release/: only assets intended for upload to the GitHub release.
 
-Repeat the instructions in the chat response. The user publishes manually;
-preparing files does not authorize pushing commits, making a release, changing
-Pages or sending third-party messages.
+No GITHUB-ANLEITUNG.txt, START_HIER.txt, TESTBERICHT.txt, separate PATCHNOTES.txt,
+preview folders/screenshots, generated test reports, or Nach-Release/ overlay.
+Do not add helper documents just to explain the package. Keep build and test
+logs locally. Required licences, vendored code and meaningful source tests stay.
+Do not add a website or enable Pages. Do not copy obsolete helper TXT documents
+from prior handovers into the next delivered source folder; preserve licences.
 
-1. Read the latest user request, this file and release-layout.json. Check the live
-   repository and releases before choosing a new version.
-2. Start from the matching current app/ source, retaining authorized unreleased
-   work. Perform relevant checks and build the Windows EXE when an app release is
-   requested. Record its SHA-256, size and any Windows acceptance still pending.
-3. Prepare matching source/version labels and English/German patchnotes. Include
-   required vendor/resource/licence files; exclude private journals, login
-   profiles, credentials, caches and build outputs from source publication.
-4. Commit unpacked source and documentation, create the tag at the corresponding
-   commit, attach the exact executable/checksums and mark betas as prereleases.
-5. After the public asset exists, update both README download links and version
-   labels. Do not enable a website. Check relative paths at their final locations.
-6. Preserve old releases and the user's data. Never overwrite an old tag or EXE
-   to publish a different build under an already used version.
+Both README files in Repository/ must already show the final new version and
+its exact release-asset URL. No second README variant, staged README, or extra
+post-publication folder: the owner wants a single obvious final file set.
 
-For README-only work, ship only the relevant repository files and instructions.
-Do not rebuild the app or invent a new version. Local preview HTML/images belong
-outside Repository/ and must not be uploaded as a replacement website.
+Put concise numbered upload instructions and copyable bilingual patchnotes in
+the chat response. Root RELEASE_NOTES.md remains a repository file. Explain any
+necessary publishing order in chat; do not make a second upload package. Do
+not publish GitHub changes automatically. Check live releases before selecting
+a version; the observed published version is v0.1.0-beta.7.
+
+Before handover, build from the matching source, run appropriate checks, confirm
+versions/assets/source match and preserve the existing journal. State actual
+Windows acceptance limits in chat. Do not change old releases. This packaging
+preference does not authorize deleting files on GitHub or altering the app.
 
 ## Archived website preferences
 

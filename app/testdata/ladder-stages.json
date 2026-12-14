@@ -1,0 +1,1789 @@
+[
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 500,
+      "goalCents": 50100,
+      "checkpoints": [
+        {
+          "atCents": 2530,
+          "takeCents": 500
+        },
+        {
+          "atCents": 4567,
+          "takeCents": 500
+        },
+        {
+          "atCents": 13725,
+          "takeCents": 725
+        },
+        {
+          "atCents": 19500,
+          "takeCents": 1500
+        },
+        {
+          "atCents": 27000,
+          "takeCents": 2000
+        },
+        {
+          "atCents": 37500,
+          "takeCents": 4100
+        }
+      ],
+      "stageOdds": [],
+      "completed": 0
+    },
+    "stages": 13
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 500,
+      "goalCents": 50100,
+      "checkpoints": [
+        {
+          "atCents": 2530,
+          "takeCents": 500
+        },
+        {
+          "atCents": 4567,
+          "takeCents": 500
+        },
+        {
+          "atCents": 13725,
+          "takeCents": 725
+        },
+        {
+          "atCents": 19500,
+          "takeCents": 1500
+        },
+        {
+          "atCents": 27000,
+          "takeCents": 2000
+        },
+        {
+          "atCents": 37500,
+          "takeCents": 4100
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.40"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 13
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 500,
+      "goalCents": 50100,
+      "checkpoints": [
+        {
+          "atCents": 2530,
+          "takeCents": 500
+        },
+        {
+          "atCents": 4567,
+          "takeCents": 500
+        },
+        {
+          "atCents": 13725,
+          "takeCents": 725
+        },
+        {
+          "atCents": 19500,
+          "takeCents": 1500
+        },
+        {
+          "atCents": 27000,
+          "takeCents": 2000
+        },
+        {
+          "atCents": 37500,
+          "takeCents": 4100
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.60"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 13
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 500,
+      "goalCents": 50100,
+      "checkpoints": [
+        {
+          "atCents": 2530,
+          "takeCents": 500
+        },
+        {
+          "atCents": 4567,
+          "takeCents": 500
+        },
+        {
+          "atCents": 13725,
+          "takeCents": 725
+        },
+        {
+          "atCents": 19500,
+          "takeCents": 1500
+        },
+        {
+          "atCents": 27000,
+          "takeCents": 2000
+        },
+        {
+          "atCents": 37500,
+          "takeCents": 4100
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.40"
+        }
+      ],
+      "completed": 4
+    },
+    "stages": 13
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 500,
+      "goalCents": 50100,
+      "checkpoints": [
+        {
+          "atCents": 2530,
+          "takeCents": 500
+        },
+        {
+          "atCents": 4567,
+          "takeCents": 500
+        },
+        {
+          "atCents": 13725,
+          "takeCents": 725
+        },
+        {
+          "atCents": 19500,
+          "takeCents": 1500
+        },
+        {
+          "atCents": 27000,
+          "takeCents": 2000
+        },
+        {
+          "atCents": 37500,
+          "takeCents": 4100
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 5,
+          "odds": "1.42"
+        }
+      ],
+      "completed": 4
+    },
+    "stages": 13
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 500,
+      "goalCents": 50100,
+      "checkpoints": [
+        {
+          "atCents": 2530,
+          "takeCents": 500
+        },
+        {
+          "atCents": 4567,
+          "takeCents": 500
+        },
+        {
+          "atCents": 13725,
+          "takeCents": 725
+        },
+        {
+          "atCents": 19500,
+          "takeCents": 1500
+        },
+        {
+          "atCents": 27000,
+          "takeCents": 2000
+        },
+        {
+          "atCents": 37500,
+          "takeCents": 4100
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "10"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 8
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.30",
+      "odds": "1.30",
+      "startCents": 500,
+      "goalCents": 50100,
+      "checkpoints": [
+        {
+          "atCents": 2530,
+          "takeCents": 500
+        },
+        {
+          "atCents": 4567,
+          "takeCents": 500
+        },
+        {
+          "atCents": 13725,
+          "takeCents": 725
+        },
+        {
+          "atCents": 19500,
+          "takeCents": 1500
+        },
+        {
+          "atCents": 27000,
+          "takeCents": 2000
+        },
+        {
+          "atCents": 37500,
+          "takeCents": 4100
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.50"
+        },
+        {
+          "stage": 2,
+          "odds": "1.37"
+        },
+        {
+          "stage": 3,
+          "odds": "1.72"
+        },
+        {
+          "stage": 4,
+          "odds": "1.19"
+        },
+        {
+          "stage": 5,
+          "odds": "1.72"
+        },
+        {
+          "stage": 6,
+          "odds": "1.41"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 17
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.30",
+      "odds": "1.30",
+      "startCents": 625,
+      "goalCents": 62625,
+      "checkpoints": [
+        {
+          "atCents": 3162,
+          "takeCents": 625
+        },
+        {
+          "atCents": 5708,
+          "takeCents": 625
+        },
+        {
+          "atCents": 17156,
+          "takeCents": 906
+        },
+        {
+          "atCents": 24375,
+          "takeCents": 1875
+        },
+        {
+          "atCents": 33750,
+          "takeCents": 2500
+        },
+        {
+          "atCents": 46875,
+          "takeCents": 5125
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.75"
+        },
+        {
+          "stage": 2,
+          "odds": "1.16"
+        },
+        {
+          "stage": 3,
+          "odds": "1.22"
+        },
+        {
+          "stage": 4,
+          "odds": "1.53"
+        },
+        {
+          "stage": 5,
+          "odds": "1.21"
+        },
+        {
+          "stage": 6,
+          "odds": "1.70"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 18
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.30",
+      "odds": "1.30",
+      "startCents": 750,
+      "goalCents": 75150,
+      "checkpoints": [
+        {
+          "atCents": 3795,
+          "takeCents": 750
+        },
+        {
+          "atCents": 6850,
+          "takeCents": 750
+        },
+        {
+          "atCents": 20587,
+          "takeCents": 1087
+        },
+        {
+          "atCents": 29250,
+          "takeCents": 2250
+        },
+        {
+          "atCents": 40500,
+          "takeCents": 3000
+        },
+        {
+          "atCents": 56250,
+          "takeCents": 6150
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.27"
+        },
+        {
+          "stage": 2,
+          "odds": "1.46"
+        },
+        {
+          "stage": 3,
+          "odds": "1.54"
+        },
+        {
+          "stage": 4,
+          "odds": "1.40"
+        },
+        {
+          "stage": 5,
+          "odds": "1.66"
+        },
+        {
+          "stage": 6,
+          "odds": "1.67"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 17
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.30",
+      "odds": "1.30",
+      "startCents": 875,
+      "goalCents": 87675,
+      "checkpoints": [
+        {
+          "atCents": 4427,
+          "takeCents": 875
+        },
+        {
+          "atCents": 7992,
+          "takeCents": 875
+        },
+        {
+          "atCents": 24018,
+          "takeCents": 1268
+        },
+        {
+          "atCents": 34125,
+          "takeCents": 2625
+        },
+        {
+          "atCents": 47250,
+          "takeCents": 3500
+        },
+        {
+          "atCents": 65625,
+          "takeCents": 7175
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.54"
+        },
+        {
+          "stage": 2,
+          "odds": "1.28"
+        },
+        {
+          "stage": 3,
+          "odds": "1.61"
+        },
+        {
+          "stage": 4,
+          "odds": "1.47"
+        },
+        {
+          "stage": 5,
+          "odds": "1.17"
+        },
+        {
+          "stage": 6,
+          "odds": "1.50"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 18
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.30",
+      "odds": "1.30",
+      "startCents": 1000,
+      "goalCents": 100200,
+      "checkpoints": [
+        {
+          "atCents": 5060,
+          "takeCents": 1000
+        },
+        {
+          "atCents": 9134,
+          "takeCents": 1000
+        },
+        {
+          "atCents": 27450,
+          "takeCents": 1450
+        },
+        {
+          "atCents": 39000,
+          "takeCents": 3000
+        },
+        {
+          "atCents": 54000,
+          "takeCents": 4000
+        },
+        {
+          "atCents": 75000,
+          "takeCents": 8200
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.26"
+        },
+        {
+          "stage": 2,
+          "odds": "1.58"
+        },
+        {
+          "stage": 3,
+          "odds": "1.52"
+        },
+        {
+          "stage": 4,
+          "odds": "1.50"
+        },
+        {
+          "stage": 5,
+          "odds": "1.21"
+        },
+        {
+          "stage": 6,
+          "odds": "1.36"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 19
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.30",
+      "odds": "1.30",
+      "startCents": 1125,
+      "goalCents": 112725,
+      "checkpoints": [
+        {
+          "atCents": 5692,
+          "takeCents": 1125
+        },
+        {
+          "atCents": 10275,
+          "takeCents": 1125
+        },
+        {
+          "atCents": 30881,
+          "takeCents": 1631
+        },
+        {
+          "atCents": 43875,
+          "takeCents": 3375
+        },
+        {
+          "atCents": 60750,
+          "takeCents": 4500
+        },
+        {
+          "atCents": 84375,
+          "takeCents": 9225
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.23"
+        },
+        {
+          "stage": 2,
+          "odds": "1.47"
+        },
+        {
+          "stage": 3,
+          "odds": "1.58"
+        },
+        {
+          "stage": 4,
+          "odds": "1.61"
+        },
+        {
+          "stage": 5,
+          "odds": "1.20"
+        },
+        {
+          "stage": 6,
+          "odds": "1.37"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 19
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.30",
+      "odds": "1.30",
+      "startCents": 1250,
+      "goalCents": 125250,
+      "checkpoints": [
+        {
+          "atCents": 6325,
+          "takeCents": 1250
+        },
+        {
+          "atCents": 11417,
+          "takeCents": 1250
+        },
+        {
+          "atCents": 34312,
+          "takeCents": 1812
+        },
+        {
+          "atCents": 48750,
+          "takeCents": 3750
+        },
+        {
+          "atCents": 67500,
+          "takeCents": 5000
+        },
+        {
+          "atCents": 93750,
+          "takeCents": 10250
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.33"
+        },
+        {
+          "stage": 3,
+          "odds": "1.56"
+        },
+        {
+          "stage": 4,
+          "odds": "1.63"
+        },
+        {
+          "stage": 5,
+          "odds": "1.41"
+        },
+        {
+          "stage": 6,
+          "odds": "1.20"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 19
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.30",
+      "odds": "1.30",
+      "startCents": 1375,
+      "goalCents": 137775,
+      "checkpoints": [
+        {
+          "atCents": 6957,
+          "takeCents": 1375
+        },
+        {
+          "atCents": 12559,
+          "takeCents": 1375
+        },
+        {
+          "atCents": 37743,
+          "takeCents": 1993
+        },
+        {
+          "atCents": 53625,
+          "takeCents": 4125
+        },
+        {
+          "atCents": 74250,
+          "takeCents": 5500
+        },
+        {
+          "atCents": 103125,
+          "takeCents": 11275
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.61"
+        },
+        {
+          "stage": 2,
+          "odds": "1.56"
+        },
+        {
+          "stage": 3,
+          "odds": "1.15"
+        },
+        {
+          "stage": 4,
+          "odds": "1.48"
+        },
+        {
+          "stage": 5,
+          "odds": "1.36"
+        },
+        {
+          "stage": 6,
+          "odds": "1.15"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 19
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.30",
+      "odds": "1.30",
+      "startCents": 1500,
+      "goalCents": 150300,
+      "checkpoints": [
+        {
+          "atCents": 7590,
+          "takeCents": 1500
+        },
+        {
+          "atCents": 13701,
+          "takeCents": 1500
+        },
+        {
+          "atCents": 41175,
+          "takeCents": 2175
+        },
+        {
+          "atCents": 58500,
+          "takeCents": 4500
+        },
+        {
+          "atCents": 81000,
+          "takeCents": 6000
+        },
+        {
+          "atCents": 112500,
+          "takeCents": 12300
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.15"
+        },
+        {
+          "stage": 2,
+          "odds": "1.36"
+        },
+        {
+          "stage": 3,
+          "odds": "1.70"
+        },
+        {
+          "stage": 4,
+          "odds": "1.62"
+        },
+        {
+          "stage": 5,
+          "odds": "1.17"
+        },
+        {
+          "stage": 6,
+          "odds": "1.31"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 19
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.30",
+      "odds": "1.30",
+      "startCents": 1625,
+      "goalCents": 162825,
+      "checkpoints": [
+        {
+          "atCents": 8222,
+          "takeCents": 1625
+        },
+        {
+          "atCents": 14842,
+          "takeCents": 1625
+        },
+        {
+          "atCents": 44606,
+          "takeCents": 2356
+        },
+        {
+          "atCents": 63375,
+          "takeCents": 4875
+        },
+        {
+          "atCents": 87750,
+          "takeCents": 6500
+        },
+        {
+          "atCents": 121875,
+          "takeCents": 13325
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.27"
+        },
+        {
+          "stage": 2,
+          "odds": "1.18"
+        },
+        {
+          "stage": 3,
+          "odds": "1.56"
+        },
+        {
+          "stage": 4,
+          "odds": "1.32"
+        },
+        {
+          "stage": 5,
+          "odds": "1.41"
+        },
+        {
+          "stage": 6,
+          "odds": "1.41"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 19
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.30",
+      "odds": "1.30",
+      "startCents": 1750,
+      "goalCents": 175350,
+      "checkpoints": [
+        {
+          "atCents": 8855,
+          "takeCents": 1750
+        },
+        {
+          "atCents": 15984,
+          "takeCents": 1750
+        },
+        {
+          "atCents": 48037,
+          "takeCents": 2537
+        },
+        {
+          "atCents": 68250,
+          "takeCents": 5250
+        },
+        {
+          "atCents": 94500,
+          "takeCents": 7000
+        },
+        {
+          "atCents": 131250,
+          "takeCents": 14350
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.72"
+        },
+        {
+          "stage": 2,
+          "odds": "1.48"
+        },
+        {
+          "stage": 3,
+          "odds": "1.36"
+        },
+        {
+          "stage": 4,
+          "odds": "1.62"
+        },
+        {
+          "stage": 5,
+          "odds": "1.25"
+        },
+        {
+          "stage": 6,
+          "odds": "1.59"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 17
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.30",
+      "odds": "1.30",
+      "startCents": 1875,
+      "goalCents": 187875,
+      "checkpoints": [
+        {
+          "atCents": 9487,
+          "takeCents": 1875
+        },
+        {
+          "atCents": 17126,
+          "takeCents": 1875
+        },
+        {
+          "atCents": 51468,
+          "takeCents": 2718
+        },
+        {
+          "atCents": 73125,
+          "takeCents": 5625
+        },
+        {
+          "atCents": 101250,
+          "takeCents": 7500
+        },
+        {
+          "atCents": 140625,
+          "takeCents": 15375
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.41"
+        },
+        {
+          "stage": 2,
+          "odds": "1.44"
+        },
+        {
+          "stage": 3,
+          "odds": "1.70"
+        },
+        {
+          "stage": 5,
+          "odds": "1.29"
+        },
+        {
+          "stage": 6,
+          "odds": "1.49"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 18
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 500,
+      "goalCents": 50100,
+      "checkpoints": [
+        {
+          "atCents": 2530,
+          "takeCents": 500
+        },
+        {
+          "atCents": 4567,
+          "takeCents": 500
+        },
+        {
+          "atCents": 13725,
+          "takeCents": 725
+        },
+        {
+          "atCents": 19500,
+          "takeCents": 1500
+        },
+        {
+          "atCents": 27000,
+          "takeCents": 2000
+        },
+        {
+          "atCents": 37500,
+          "takeCents": 4100
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.16"
+        },
+        {
+          "stage": 2,
+          "odds": "1.28"
+        },
+        {
+          "stage": 3,
+          "odds": "1.19"
+        },
+        {
+          "stage": 4,
+          "odds": "1.27"
+        },
+        {
+          "stage": 5,
+          "odds": "1.72"
+        },
+        {
+          "stage": 6,
+          "odds": "1.68"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 15
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 625,
+      "goalCents": 62625,
+      "checkpoints": [
+        {
+          "atCents": 3162,
+          "takeCents": 625
+        },
+        {
+          "atCents": 5708,
+          "takeCents": 625
+        },
+        {
+          "atCents": 17156,
+          "takeCents": 906
+        },
+        {
+          "atCents": 24375,
+          "takeCents": 1875
+        },
+        {
+          "atCents": 33750,
+          "takeCents": 2500
+        },
+        {
+          "atCents": 46875,
+          "takeCents": 5125
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.27"
+        },
+        {
+          "stage": 2,
+          "odds": "1.61"
+        },
+        {
+          "stage": 3,
+          "odds": "1.28"
+        },
+        {
+          "stage": 4,
+          "odds": "1.29"
+        },
+        {
+          "stage": 5,
+          "odds": "1.40"
+        },
+        {
+          "stage": 6,
+          "odds": "1.38"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 14
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 750,
+      "goalCents": 75150,
+      "checkpoints": [
+        {
+          "atCents": 3795,
+          "takeCents": 750
+        },
+        {
+          "atCents": 6850,
+          "takeCents": 750
+        },
+        {
+          "atCents": 20587,
+          "takeCents": 1087
+        },
+        {
+          "atCents": 29250,
+          "takeCents": 2250
+        },
+        {
+          "atCents": 40500,
+          "takeCents": 3000
+        },
+        {
+          "atCents": 56250,
+          "takeCents": 6150
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.61"
+        },
+        {
+          "stage": 2,
+          "odds": "1.67"
+        },
+        {
+          "stage": 3,
+          "odds": "1.72"
+        },
+        {
+          "stage": 4,
+          "odds": "1.32"
+        },
+        {
+          "stage": 5,
+          "odds": "1.25"
+        },
+        {
+          "stage": 6,
+          "odds": "1.40"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 13
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 875,
+      "goalCents": 87675,
+      "checkpoints": [
+        {
+          "atCents": 4427,
+          "takeCents": 875
+        },
+        {
+          "atCents": 7992,
+          "takeCents": 875
+        },
+        {
+          "atCents": 24018,
+          "takeCents": 1268
+        },
+        {
+          "atCents": 34125,
+          "takeCents": 2625
+        },
+        {
+          "atCents": 47250,
+          "takeCents": 3500
+        },
+        {
+          "atCents": 65625,
+          "takeCents": 7175
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.17"
+        },
+        {
+          "stage": 2,
+          "odds": "1.29"
+        },
+        {
+          "stage": 3,
+          "odds": "1.58"
+        },
+        {
+          "stage": 4,
+          "odds": "1.23"
+        },
+        {
+          "stage": 5,
+          "odds": "1.56"
+        },
+        {
+          "stage": 6,
+          "odds": "1.33"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 15
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 1000,
+      "goalCents": 100200,
+      "checkpoints": [
+        {
+          "atCents": 5060,
+          "takeCents": 1000
+        },
+        {
+          "atCents": 9134,
+          "takeCents": 1000
+        },
+        {
+          "atCents": 27450,
+          "takeCents": 1450
+        },
+        {
+          "atCents": 39000,
+          "takeCents": 3000
+        },
+        {
+          "atCents": 54000,
+          "takeCents": 4000
+        },
+        {
+          "atCents": 75000,
+          "takeCents": 8200
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.72"
+        },
+        {
+          "stage": 2,
+          "odds": "1.32"
+        },
+        {
+          "stage": 3,
+          "odds": "1.22"
+        },
+        {
+          "stage": 4,
+          "odds": "1.52"
+        },
+        {
+          "stage": 5,
+          "odds": "1.65"
+        },
+        {
+          "stage": 6,
+          "odds": "1.57"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 13
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 1125,
+      "goalCents": 112725,
+      "checkpoints": [
+        {
+          "atCents": 5692,
+          "takeCents": 1125
+        },
+        {
+          "atCents": 10275,
+          "takeCents": 1125
+        },
+        {
+          "atCents": 30881,
+          "takeCents": 1631
+        },
+        {
+          "atCents": 43875,
+          "takeCents": 3375
+        },
+        {
+          "atCents": 60750,
+          "takeCents": 4500
+        },
+        {
+          "atCents": 84375,
+          "takeCents": 9225
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.64"
+        },
+        {
+          "stage": 2,
+          "odds": "1.71"
+        },
+        {
+          "stage": 3,
+          "odds": "1.48"
+        },
+        {
+          "stage": 4,
+          "odds": "1.62"
+        },
+        {
+          "stage": 5,
+          "odds": "1.64"
+        },
+        {
+          "stage": 6,
+          "odds": "1.66"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 12
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 1250,
+      "goalCents": 125250,
+      "checkpoints": [
+        {
+          "atCents": 6325,
+          "takeCents": 1250
+        },
+        {
+          "atCents": 11417,
+          "takeCents": 1250
+        },
+        {
+          "atCents": 34312,
+          "takeCents": 1812
+        },
+        {
+          "atCents": 48750,
+          "takeCents": 3750
+        },
+        {
+          "atCents": 67500,
+          "takeCents": 5000
+        },
+        {
+          "atCents": 93750,
+          "takeCents": 10250
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.41"
+        },
+        {
+          "stage": 2,
+          "odds": "1.60"
+        },
+        {
+          "stage": 3,
+          "odds": "1.31"
+        },
+        {
+          "stage": 4,
+          "odds": "1.16"
+        },
+        {
+          "stage": 5,
+          "odds": "1.48"
+        },
+        {
+          "stage": 6,
+          "odds": "1.66"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 14
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 1375,
+      "goalCents": 137775,
+      "checkpoints": [
+        {
+          "atCents": 6957,
+          "takeCents": 1375
+        },
+        {
+          "atCents": 12559,
+          "takeCents": 1375
+        },
+        {
+          "atCents": 37743,
+          "takeCents": 1993
+        },
+        {
+          "atCents": 53625,
+          "takeCents": 4125
+        },
+        {
+          "atCents": 74250,
+          "takeCents": 5500
+        },
+        {
+          "atCents": 103125,
+          "takeCents": 11275
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.53"
+        },
+        {
+          "stage": 2,
+          "odds": "1.74"
+        },
+        {
+          "stage": 3,
+          "odds": "1.46"
+        },
+        {
+          "stage": 4,
+          "odds": "1.46"
+        },
+        {
+          "stage": 5,
+          "odds": "1.21"
+        },
+        {
+          "stage": 6,
+          "odds": "1.51"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 13
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 1500,
+      "goalCents": 150300,
+      "checkpoints": [
+        {
+          "atCents": 7590,
+          "takeCents": 1500
+        },
+        {
+          "atCents": 13701,
+          "takeCents": 1500
+        },
+        {
+          "atCents": 41175,
+          "takeCents": 2175
+        },
+        {
+          "atCents": 58500,
+          "takeCents": 4500
+        },
+        {
+          "atCents": 81000,
+          "takeCents": 6000
+        },
+        {
+          "atCents": 112500,
+          "takeCents": 12300
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.24"
+        },
+        {
+          "stage": 2,
+          "odds": "1.66"
+        },
+        {
+          "stage": 3,
+          "odds": "1.73"
+        },
+        {
+          "stage": 4,
+          "odds": "1.63"
+        },
+        {
+          "stage": 5,
+          "odds": "1.46"
+        },
+        {
+          "stage": 6,
+          "odds": "1.25"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 13
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 1625,
+      "goalCents": 162825,
+      "checkpoints": [
+        {
+          "atCents": 8222,
+          "takeCents": 1625
+        },
+        {
+          "atCents": 14842,
+          "takeCents": 1625
+        },
+        {
+          "atCents": 44606,
+          "takeCents": 2356
+        },
+        {
+          "atCents": 63375,
+          "takeCents": 4875
+        },
+        {
+          "atCents": 87750,
+          "takeCents": 6500
+        },
+        {
+          "atCents": 121875,
+          "takeCents": 13325
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.30"
+        },
+        {
+          "stage": 2,
+          "odds": "1.64"
+        },
+        {
+          "stage": 3,
+          "odds": "1.43"
+        },
+        {
+          "stage": 4,
+          "odds": "1.73"
+        },
+        {
+          "stage": 5,
+          "odds": "1.27"
+        },
+        {
+          "stage": 6,
+          "odds": "1.17"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 14
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 1750,
+      "goalCents": 175350,
+      "checkpoints": [
+        {
+          "atCents": 8855,
+          "takeCents": 1750
+        },
+        {
+          "atCents": 15984,
+          "takeCents": 1750
+        },
+        {
+          "atCents": 48037,
+          "takeCents": 2537
+        },
+        {
+          "atCents": 68250,
+          "takeCents": 5250
+        },
+        {
+          "atCents": 94500,
+          "takeCents": 7000
+        },
+        {
+          "atCents": 131250,
+          "takeCents": 14350
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.36"
+        },
+        {
+          "stage": 2,
+          "odds": "1.53"
+        },
+        {
+          "stage": 3,
+          "odds": "1.39"
+        },
+        {
+          "stage": 4,
+          "odds": "1.67"
+        },
+        {
+          "stage": 5,
+          "odds": "1.71"
+        },
+        {
+          "stage": 6,
+          "odds": "1.54"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 13
+  },
+  {
+    "plan": {
+      "id": "one",
+      "name": "Test",
+      "variant": "1.50",
+      "odds": "1.50",
+      "startCents": 1875,
+      "goalCents": 187875,
+      "checkpoints": [
+        {
+          "atCents": 9487,
+          "takeCents": 1875
+        },
+        {
+          "atCents": 17126,
+          "takeCents": 1875
+        },
+        {
+          "atCents": 51468,
+          "takeCents": 2718
+        },
+        {
+          "atCents": 73125,
+          "takeCents": 5625
+        },
+        {
+          "atCents": 101250,
+          "takeCents": 7500
+        },
+        {
+          "atCents": 140625,
+          "takeCents": 15375
+        }
+      ],
+      "stageOdds": [
+        {
+          "stage": 1,
+          "odds": "1.57"
+        },
+        {
+          "stage": 2,
+          "odds": "1.54"
+        },
+        {
+          "stage": 3,
+          "odds": "1.38"
+        },
+        {
+          "stage": 4,
+          "odds": "1.64"
+        },
+        {
+          "stage": 5,
+          "odds": "1.60"
+        },
+        {
+          "stage": 6,
+          "odds": "1.26"
+        }
+      ],
+      "completed": 0
+    },
+    "stages": 13
+  }
+]

@@ -53,7 +53,7 @@
   const themeCarousel=ThemeCarousel.create({viewport:$('theme-palette'),previous:$('theme-previous'),next:$('theme-next')});
   $('settings-dialog').addEventListener('close',()=>themeCarousel.stop());
   const blank = () => ({app:'AURUM',version:Core.schemaVersion,bets:[],currency:'EUR',accent:'gold',language:'de',updatedAt:null});
-  let studio=null;
+  let studio=null,ladderUI=null,liveUI=null,rosterUI=null;
   let firstLaunch = false;
   let state = blank(), demoState = null, isDemo = false, corrupt = false, pageLimit = 100;
   let view = {year:Number(today.slice(0,4)),month:Number(today.slice(5,7)) - 1,day:null};
@@ -122,26 +122,31 @@
   const sportSymbol = sport => Core.isBasketball(sport)?'basketball':sport==='Eishockey'?'hockey':sport==='Tennis'?'tennis':sport==='E-Sport'?'gamepad':sport==='Fußball'||sport==='Handball'?'ball':'layers';
   function showView(name) {
     if(name!=='tracker'&&$('profit-chart-dialog').open)closeProfitChart();
-    currentView = ['calendar','analysis'].includes(name) ? name : 'tracker';
+    currentView = ['calendar','analysis','ladder','live'].includes(name) ? name : 'tracker';
     const calendar = currentView === 'calendar', analysis = currentView === 'analysis', tracker = currentView === 'tracker';
     $('tracker-view').classList.toggle('hidden',!tracker);
     $('calendar-section').classList.toggle('hidden',!calendar);
     $('analysis-section').classList.toggle('hidden',!analysis);
+    $('ladder-section').classList.toggle('hidden',currentView!=='ladder');
+    $('live-section').classList.toggle('hidden',currentView!=='live');
     $('global-stats').classList.toggle('hidden',!tracker);
     if(!tracker) Array.from(statTransitions.keys()).forEach(stopStatTransition);
     $('tracker-actions').classList.toggle('hidden',!tracker);
-    $('page-title').textContent = analysis ? 'Analysen' : calendar ? 'Kalender' : 'AURUM - Dein Tracker';
-    $('page-subtitle').textContent = analysis ? 'Deine Tools. Ein Klick entfernt.' : calendar ? 'Klicke auf den Tag um die Wetten zu sehen' : 'Jede Wette. Jedes Ergebnis';
-    const selectedAction=analysis?'view-analysis':calendar?'view-calendar':'view-tracker';
+    $('page-title').textContent = currentView==='live' ? 'Player Prop Tracker' : currentView==='ladder' ? 'Leiter' : analysis ? 'Analysen' : calendar ? 'Kalender' : 'AURUM - Dein Tracker';
+    $('page-subtitle').textContent = currentView==='live' ? 'Deine Spieler. Dein Zwischenstand.' : currentView==='ladder' ? 'Dein Plan. Schritt für Schritt.' : analysis ? 'Deine Tools. Ein Klick entfernt.' : calendar ? 'Klicke auf den Tag um die Wetten zu sehen' : 'Jede Wette. Jedes Ergebnis';
+    const selectedAction=currentView==='live'?'view-live':currentView==='ladder'?'view-ladder':analysis?'view-analysis':calendar?'view-calendar':'view-tracker';
     document.querySelectorAll('.navigation a').forEach(link=>{
       const selected = link.dataset.action === selectedAction;
       link.classList.toggle('active',selected);
       if(selected) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
     });
     analysisUI?.setActive(analysis);
+    if(currentView==='ladder')ladderUI?.refresh();
+    if(currentView==='live')liveUI?.refresh();
     if(tracker)profitChart.resize();
   }
   function closeEditor() {
+    rosterUI?.close();
     const modal=editorModal,position=editorReturn;
     editorModal=false;editorReturn=null;
     if($('bet-edit-dialog').open)$('bet-edit-dialog').close();
@@ -566,6 +571,9 @@
     if(!$('bet-editor').classList.contains('hidden'))preview();
     $('demo-banner').classList.toggle('hidden',!isDemo);
     studio?.refresh();
+    ladderUI?.refresh();
+    liveUI?.refresh();
+    rosterUI?.refresh();
     document.querySelectorAll('.demo-toggle').forEach(button => {button.textContent=isDemo?'Demo verlassen':'Demo ansehen';button.dataset.action=isDemo?'demo-exit':'demo';});
     if(isDemo) $('save-badge').innerHTML='<span class="gold">Demo · nicht gespeichert</span>';
     else if(saving)$('save-badge').innerHTML='<span class="gold">Wird gespeichert …</span>';
@@ -931,7 +939,7 @@
   }
   function tipImageSnapshot(source) {
     const current=active();
-    return AurumTipCards.snapshot(source,{describe:betPresentation,translate:I18n.t,language:current.language,currency:current.currency,accent:Core.themes.find(theme=>theme.id===current.accent)?.color,demo:isDemo});
+    return AurumTipCards.snapshot(source,{playerBadge:item=>liveUI?.badgeFor(source.id,item,source.type==='combo'),describe:betPresentation,translate:I18n.t,language:current.language,currency:current.currency,accent:Core.themes.find(theme=>theme.id===current.accent)?.color,demo:isDemo});
   }
   async function renderTipImage(model) {
     if(document.fonts?.ready)await document.fonts.ready;
@@ -1129,6 +1137,8 @@
       case 'profit-chart':openProfitChart();break;
       case 'profit-close':closeProfitChart();break;
       case 'profit-reset':resetProfitRange();break;
+      case 'view-live':event.preventDefault();showView('live');window.scrollTo({top:0,behavior:scrollBehavior()});break;
+      case 'view-ladder':event.preventDefault();showView('ladder');window.scrollTo({top:0,behavior:scrollBehavior()});break;
       case 'view-analysis':event.preventDefault();showView('analysis');window.scrollTo({top:0,behavior:scrollBehavior()});break;
       case 'view-calendar':event.preventDefault();showView('calendar');window.scrollTo({top:0,behavior:scrollBehavior()});break;
       case 'view-tracker':event.preventDefault();showView('tracker');window.scrollTo({top:0,behavior:scrollBehavior()});break;
@@ -1209,6 +1219,9 @@
   const onboarding=Onboarding.create({Core,I18n,getState:active,save:options=>commit({...active(),...options}),restore:render,onStart:openBet,onDemo:demoEnter});
   analysisUI=Analysis.create({native,icon,toast});
   studio=AurumStudio.create({getState:active,download,toast,today,prefix,isDemo:()=>isDemo});
+  rosterUI=AurumRoster.create({eligible:node=>{if(node.id==='bet-event')return $('bet-type').value!=='combo'&&eventDraft?.kind==='player'&&Core.isBasketball($('bet-sport').value);if(node.dataset.legField!=='event')return false;const leg=editorLegs.find(x=>x.id===node.closest('[data-leg-id]')?.dataset.legId);return !!leg&&leg.eventDraft.kind==='player'&&Core.isBasketball(leg.sport);}});
+  liveUI=AurumLive.create({native,getBets:()=>bets(),getPrefs:()=>active(),isDemo:()=>isDemo,download,toast,confirm:confirmAction});
+  ladderUI=AurumLadder.create({native,download,toast,confirm:confirmAction,getPrefs:()=>active(),isDemo:()=>isDemo});
   UIChrome.configure({toast});hydrateIcons();render();showView('tracker');
   if(firstLaunch&&!corrupt)onboarding.open();
   if(native&&nativeSnapshot){const element=$('native-data-path');if(element)element.textContent=nativeSnapshot.file;}

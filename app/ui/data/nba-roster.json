@@ -1,0 +1,3927 @@
+{
+  "app": "AURUM.NBARoster",
+  "version": 1,
+  "asOf": "2026-12-14",
+  "season": "2026-27",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Wikipedia contributors",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Extracted current roster names, team abbreviations, jersey numbers and two-way markers; omitted other fields and unsigned/free-agent rows; normalized team abbreviations. No NBA database used.",
+  "teams": [
+    {
+      "id": "BOS",
+      "name": "Boston Celtics",
+      "source": "https://en.wikipedia.org/wiki/Template:Boston_Celtics_roster",
+      "sourceUpdated": "December 13, 2026",
+      "players": [
+        {
+          "id": "Devin_Carter",
+          "name": "Devin Carter",
+          "team": "BOS",
+          "jersey": "99",
+          "twoWay": true
+        },
+        {
+          "id": "Chris_Cenac_Jr.",
+          "name": "Chris Cenac Jr.",
+          "team": "BOS",
+          "jersey": "12",
+          "twoWay": false
+        },
+        {
+          "id": "Mike_Conley_(basketball)",
+          "name": "Mike Conley",
+          "team": "BOS",
+          "jersey": "45",
+          "twoWay": false
+        },
+        {
+          "id": "Luka_Garza",
+          "name": "Luka Garza",
+          "team": "BOS",
+          "jersey": "52",
+          "twoWay": false
+        },
+        {
+          "id": "Paul_George",
+          "name": "Paul George",
+          "team": "BOS",
+          "jersey": "13",
+          "twoWay": false
+        },
+        {
+          "id": "Hugo_González_(basketball)",
+          "name": "Hugo González",
+          "team": "BOS",
+          "jersey": "28",
+          "twoWay": false
+        },
+        {
+          "id": "Ron_Harper_Jr.",
+          "name": "Ron Harper Jr.",
+          "team": "BOS",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Sam_Hauser",
+          "name": "Sam Hauser",
+          "team": "BOS",
+          "jersey": "30",
+          "twoWay": false
+        },
+        {
+          "id": "Dillon_Mitchell_(basketball)",
+          "name": "Dillon Mitchell",
+          "team": "BOS",
+          "jersey": "20",
+          "twoWay": true
+        },
+        {
+          "id": "Payton_Pritchard",
+          "name": "Payton Pritchard",
+          "team": "BOS",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Neemias_Queta",
+          "name": "Neemias Queta",
+          "team": "BOS",
+          "jersey": "88",
+          "twoWay": false
+        },
+        {
+          "id": "Mitchell_Robinson",
+          "name": "Mitchell Robinson",
+          "team": "BOS",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Baylor_Scheierman",
+          "name": "Baylor Scheierman",
+          "team": "BOS",
+          "jersey": "55",
+          "twoWay": false
+        },
+        {
+          "id": "Jayson_Tatum",
+          "name": "Jayson Tatum",
+          "team": "BOS",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Jordan_Walsh",
+          "name": "Jordan Walsh",
+          "team": "BOS",
+          "jersey": "27",
+          "twoWay": false
+        },
+        {
+          "id": "Derrick_White",
+          "name": "Derrick White",
+          "team": "BOS",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Amari_Williams",
+          "name": "Amari Williams",
+          "team": "BOS",
+          "jersey": "77",
+          "twoWay": true
+        }
+      ]
+    },
+    {
+      "id": "BKN",
+      "name": "Brooklyn Nets",
+      "source": "https://en.wikipedia.org/wiki/Template:Brooklyn_Nets_roster",
+      "sourceUpdated": "December 13, 2026",
+      "players": [
+        {
+          "id": "Tyler_Bilodeau",
+          "name": "Tyler Bilodeau",
+          "team": "BKN",
+          "jersey": "34",
+          "twoWay": true
+        },
+        {
+          "id": "Mikel_Brown_Jr.",
+          "name": "Mikel Brown Jr.",
+          "team": "BKN",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Noah_Clowney",
+          "name": "Noah Clowney",
+          "team": "BKN",
+          "jersey": "21",
+          "twoWay": false
+        },
+        {
+          "id": "Egor_Dëmin",
+          "name": "Egor Dëmin",
+          "team": "BKN",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Keon_Ellis",
+          "name": "Keon Ellis",
+          "team": "BKN",
+          "jersey": "1",
+          "twoWay": false
+        },
+        {
+          "id": "Joshua_Jefferson",
+          "name": "Joshua Jefferson",
+          "team": "BKN",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Chaney_Johnson",
+          "name": "Chaney Johnson",
+          "team": "BKN",
+          "jersey": "31",
+          "twoWay": true
+        },
+        {
+          "id": "Josh_Minott",
+          "name": "Josh Minott",
+          "team": "BKN",
+          "jersey": "00",
+          "twoWay": false
+        },
+        {
+          "id": "Trey_Murphy_III",
+          "name": "Trey Murphy III",
+          "team": "BKN",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Grant_Nelson_(basketball)",
+          "name": "Grant Nelson",
+          "team": "BKN",
+          "jersey": "16",
+          "twoWay": true
+        },
+        {
+          "id": "Jordan_Poole",
+          "name": "Jordan Poole",
+          "team": "BKN",
+          "jersey": "12",
+          "twoWay": false
+        },
+        {
+          "id": "Drake_Powell",
+          "name": "Drake Powell",
+          "team": "BKN",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Julius_Randle",
+          "name": "Julius Randle",
+          "team": "BKN",
+          "jersey": "30",
+          "twoWay": false
+        },
+        {
+          "id": "Ben_Saraf",
+          "name": "Ben Saraf",
+          "team": "BKN",
+          "jersey": "77",
+          "twoWay": false
+        },
+        {
+          "id": "Day'Ron_Sharpe",
+          "name": "Day'Ron Sharpe",
+          "team": "BKN",
+          "jersey": "20",
+          "twoWay": false
+        },
+        {
+          "id": "Nolan_Traoré",
+          "name": "Nolan Traoré",
+          "team": "BKN",
+          "jersey": "10",
+          "twoWay": false
+        },
+        {
+          "id": "Moritz_Wagner_(basketball)",
+          "name": "Moritz Wagner",
+          "team": "BKN",
+          "jersey": "13",
+          "twoWay": false
+        },
+        {
+          "id": "Danny_Wolf",
+          "name": "Danny Wolf",
+          "team": "BKN",
+          "jersey": "2",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "NYK",
+      "name": "New York Knicks",
+      "source": "https://en.wikipedia.org/wiki/Template:New_York_Knicks_roster",
+      "sourceUpdated": "December 11, 2026",
+      "players": [
+        {
+          "id": "Jaden_Akins",
+          "name": "Jaden Akins",
+          "team": "NYK",
+          "jersey": "14",
+          "twoWay": true
+        },
+        {
+          "id": "Jose_Alvarado_(basketball)",
+          "name": "Jose Alvarado",
+          "team": "NYK",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "OG_Anunoby",
+          "name": "OG Anunoby",
+          "team": "NYK",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Mikal_Bridges",
+          "name": "Mikal Bridges",
+          "team": "NYK",
+          "jersey": "25",
+          "twoWay": false
+        },
+        {
+          "id": "Jalen_Brunson",
+          "name": "Jalen Brunson",
+          "team": "NYK",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Jordan_Clarkson",
+          "name": "Jordan Clarkson",
+          "team": "NYK",
+          "jersey": "00",
+          "twoWay": false
+        },
+        {
+          "id": "Pacôme_Dadiet",
+          "name": "Pacôme Dadiet",
+          "team": "NYK",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Mohamed_Diawara",
+          "name": "Mohamed Diawara",
+          "team": "NYK",
+          "jersey": "51",
+          "twoWay": false
+        },
+        {
+          "id": "Andre_Drummond",
+          "name": "Andre Drummond",
+          "team": "NYK",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Josh_Hart",
+          "name": "Josh Hart",
+          "team": "NYK",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Dalton_Knecht",
+          "name": "Dalton Knecht",
+          "team": "NYK",
+          "jersey": "1",
+          "twoWay": true
+        },
+        {
+          "id": "Tyler_Kolek_(basketball)",
+          "name": "Tyler Kolek",
+          "team": "NYK",
+          "jersey": "13",
+          "twoWay": false
+        },
+        {
+          "id": "Miles_McBride",
+          "name": "Miles McBride",
+          "team": "NYK",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Tyler_Nickel",
+          "name": "Tyler Nickel",
+          "team": "NYK",
+          "jersey": "55",
+          "twoWay": true
+        },
+        {
+          "id": "Landry_Shamet",
+          "name": "Landry Shamet",
+          "team": "NYK",
+          "jersey": "44",
+          "twoWay": false
+        },
+        {
+          "id": "Karl-Anthony_Towns",
+          "name": "Karl-Anthony Towns",
+          "team": "NYK",
+          "jersey": "32",
+          "twoWay": false
+        },
+        {
+          "id": "James_Wiseman",
+          "name": "James Wiseman",
+          "team": "NYK",
+          "jersey": "35",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "PHI",
+      "name": "Philadelphia 76ers",
+      "source": "https://en.wikipedia.org/wiki/Template:Philadelphia_76ers_roster",
+      "sourceUpdated": "December 6, 2026",
+      "players": [
+        {
+          "id": "Dominick_Barlow",
+          "name": "Dominick Barlow",
+          "team": "PHI",
+          "jersey": "25",
+          "twoWay": false
+        },
+        {
+          "id": "Adem_Bona",
+          "name": "Adem Bona",
+          "team": "PHI",
+          "jersey": "30",
+          "twoWay": false
+        },
+        {
+          "id": "Jaylen_Brown",
+          "name": "Jaylen Brown",
+          "team": "PHI",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Kentavious_Caldwell-Pope",
+          "name": "Kentavious Caldwell-Pope",
+          "team": "PHI",
+          "jersey": "1",
+          "twoWay": false
+        },
+        {
+          "id": "V._J._Edgecombe",
+          "name": "V. J. Edgecombe",
+          "team": "PHI",
+          "jersey": "77",
+          "twoWay": false
+        },
+        {
+          "id": "Justin_Edwards_(basketball,_born_2003)",
+          "name": "Justin Edwards",
+          "team": "PHI",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Joel_Embiid",
+          "name": "Joel Embiid",
+          "team": "PHI",
+          "jersey": "21",
+          "twoWay": false
+        },
+        {
+          "id": "Tacko_Fall",
+          "name": "Tacko Fall",
+          "team": "PHI",
+          "jersey": "99",
+          "twoWay": true
+        },
+        {
+          "id": "Ariel_Hukporti",
+          "name": "Ariel Hukporti",
+          "team": "PHI",
+          "jersey": "55",
+          "twoWay": false
+        },
+        {
+          "id": "LeBron_James",
+          "name": "LeBron James",
+          "team": "PHI",
+          "jersey": "23",
+          "twoWay": false
+        },
+        {
+          "id": "Caleb_Love",
+          "name": "Caleb Love",
+          "team": "PHI",
+          "jersey": "8",
+          "twoWay": true
+        },
+        {
+          "id": "Tyrese_Maxey",
+          "name": "Tyrese Maxey",
+          "team": "PHI",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Labaron_Philon_Jr.",
+          "name": "Labaron Philon Jr.",
+          "team": "PHI",
+          "jersey": "00",
+          "twoWay": false
+        },
+        {
+          "id": "Rayan_Rupert",
+          "name": "Rayan Rupert",
+          "team": "PHI",
+          "jersey": "12",
+          "twoWay": true
+        },
+        {
+          "id": "Anfernee_Simons",
+          "name": "Anfernee Simons",
+          "team": "PHI",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Dean_Wade",
+          "name": "Dean Wade",
+          "team": "PHI",
+          "jersey": "45",
+          "twoWay": false
+        },
+        {
+          "id": "Jabari_Walker",
+          "name": "Jabari Walker",
+          "team": "PHI",
+          "jersey": "33",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "TOR",
+      "name": "Toronto Raptors",
+      "source": "https://en.wikipedia.org/wiki/Template:Toronto_Raptors_roster",
+      "sourceUpdated": "December 13, 2026",
+      "players": [
+        {
+          "id": "Kyle_Anderson_(basketball)",
+          "name": "Kyle Anderson",
+          "team": "TOR",
+          "jersey": "13",
+          "twoWay": false
+        },
+        {
+          "id": "Scottie_Barnes",
+          "name": "Scottie Barnes",
+          "team": "TOR",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "RJ_Barrett",
+          "name": "RJ Barrett",
+          "team": "TOR",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Jamison_Battle",
+          "name": "Jamison Battle",
+          "team": "TOR",
+          "jersey": "77",
+          "twoWay": false
+        },
+        {
+          "id": "Nate_Bittle",
+          "name": "Nate Bittle",
+          "team": "TOR",
+          "jersey": "12",
+          "twoWay": true
+        },
+        {
+          "id": "Jaden_Bradley",
+          "name": "Jaden Bradley",
+          "team": "TOR",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Allen_Graves",
+          "name": "Allen Graves",
+          "team": "TOR",
+          "jersey": "22",
+          "twoWay": false
+        },
+        {
+          "id": "Trayce_Jackson-Davis",
+          "name": "Trayce Jackson-Davis",
+          "team": "TOR",
+          "jersey": "32",
+          "twoWay": false
+        },
+        {
+          "id": "Kawhi_Leonard",
+          "name": "Kawhi Leonard",
+          "team": "TOR",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Alijah_Martin",
+          "name": "Alijah Martin",
+          "team": "TOR",
+          "jersey": "55",
+          "twoWay": false
+        },
+        {
+          "id": "Kevin_McCullar_Jr.",
+          "name": "Kevin McCullar Jr.",
+          "team": "TOR",
+          "jersey": "11",
+          "twoWay": true
+        },
+        {
+          "id": "Collin_Murray-Boyles",
+          "name": "Collin Murray-Boyles",
+          "team": "TOR",
+          "jersey": "30",
+          "twoWay": false
+        },
+        {
+          "id": "Jakob_Pöltl",
+          "name": "Jakob Pöltl",
+          "team": "TOR",
+          "jersey": "19",
+          "twoWay": false
+        },
+        {
+          "id": "Immanuel_Quickley",
+          "name": "Immanuel Quickley",
+          "team": "TOR",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Jamal_Shead",
+          "name": "Jamal Shead",
+          "team": "TOR",
+          "jersey": "1",
+          "twoWay": false
+        },
+        {
+          "id": "Malachi_Smith_(basketball)",
+          "name": "Malachi Smith",
+          "team": "TOR",
+          "jersey": "18",
+          "twoWay": true
+        },
+        {
+          "id": "Ja'Kobe_Walter",
+          "name": "Ja'Kobe Walter",
+          "team": "TOR",
+          "jersey": "14",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "CHI",
+      "name": "Chicago Bulls",
+      "source": "https://en.wikipedia.org/wiki/Template:Chicago_Bulls_roster",
+      "sourceUpdated": "December 13, 2026",
+      "players": [
+        {
+          "id": "Tobe_Awaka",
+          "name": "Tobe Awaka",
+          "team": "CHI",
+          "jersey": "19",
+          "twoWay": true
+        },
+        {
+          "id": "Matas_Buzelis",
+          "name": "Matas Buzelis",
+          "team": "CHI",
+          "jersey": "14",
+          "twoWay": false
+        },
+        {
+          "id": "Nic_Claxton",
+          "name": "Nic Claxton",
+          "team": "CHI",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Zach_Collins",
+          "name": "Zach Collins",
+          "team": "CHI",
+          "jersey": "12",
+          "twoWay": false
+        },
+        {
+          "id": "Noa_Essengue",
+          "name": "Noa Essengue",
+          "team": "CHI",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Josh_Giddey",
+          "name": "Josh Giddey",
+          "team": "CHI",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Jordan_Hawkins",
+          "name": "Jordan Hawkins",
+          "team": "CHI",
+          "jersey": "15",
+          "twoWay": true
+        },
+        {
+          "id": "Buddy_Hield",
+          "name": "Buddy Hield",
+          "team": "CHI",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Tre_Jones",
+          "name": "Tre Jones",
+          "team": "CHI",
+          "jersey": "30",
+          "twoWay": false
+        },
+        {
+          "id": "Leonard_Miller_(basketball)",
+          "name": "Leonard Miller",
+          "team": "CHI",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Isaac_Okoro",
+          "name": "Isaac Okoro",
+          "team": "CHI",
+          "jersey": "35",
+          "twoWay": false
+        },
+        {
+          "id": "Norman_Powell",
+          "name": "Norman Powell",
+          "team": "CHI",
+          "jersey": "24",
+          "twoWay": false
+        },
+        {
+          "id": "Jaylin_Sellers",
+          "name": "Jaylin Sellers",
+          "team": "CHI",
+          "jersey": "22",
+          "twoWay": true
+        },
+        {
+          "id": "Jalen_Smith",
+          "name": "Jalen Smith",
+          "team": "CHI",
+          "jersey": "25",
+          "twoWay": false
+        },
+        {
+          "id": "Dailyn_Swain",
+          "name": "Dailyn Swain",
+          "team": "CHI",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Patrick_Williams_(basketball)",
+          "name": "Patrick Williams",
+          "team": "CHI",
+          "jersey": "44",
+          "twoWay": false
+        },
+        {
+          "id": "Caleb_Wilson",
+          "name": "Caleb Wilson",
+          "team": "CHI",
+          "jersey": "8",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "CLE",
+      "name": "Cleveland Cavaliers",
+      "source": "https://en.wikipedia.org/wiki/Template:Cleveland_Cavaliers_roster",
+      "sourceUpdated": "December 11, 2026",
+      "players": [
+        {
+          "id": "Jarrett_Allen",
+          "name": "Jarrett Allen",
+          "team": "CLE",
+          "jersey": "31",
+          "twoWay": false
+        },
+        {
+          "id": "Zack_Austin",
+          "name": "Zack Austin",
+          "team": "CLE",
+          "jersey": "55",
+          "twoWay": true
+        },
+        {
+          "id": "Thomas_Bryant",
+          "name": "Thomas Bryant",
+          "team": "CLE",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Khalifa_Diop",
+          "name": "Khalifa Diop",
+          "team": "CLE",
+          "jersey": "18",
+          "twoWay": false
+        },
+        {
+          "id": "James_Harden",
+          "name": "James Harden",
+          "team": "CLE",
+          "jersey": "1",
+          "twoWay": false
+        },
+        {
+          "id": "Mario_Hezonja",
+          "name": "Mario Hezonja",
+          "team": "CLE",
+          "jersey": "33",
+          "twoWay": false
+        },
+        {
+          "id": "Sam_Merrill",
+          "name": "Sam Merrill",
+          "team": "CLE",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Donovan_Mitchell",
+          "name": "Donovan Mitchell",
+          "team": "CLE",
+          "jersey": "45",
+          "twoWay": false
+        },
+        {
+          "id": "Evan_Mobley",
+          "name": "Evan Mobley",
+          "team": "CLE",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Norchad_Omier",
+          "name": "Norchad Omier",
+          "team": "CLE",
+          "jersey": "77",
+          "twoWay": true
+        },
+        {
+          "id": "Craig_Porter_Jr.",
+          "name": "Craig Porter Jr.",
+          "team": "CLE",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Tyrese_Proctor",
+          "name": "Tyrese Proctor",
+          "team": "CLE",
+          "jersey": "24",
+          "twoWay": false
+        },
+        {
+          "id": "Meleek_Thomas",
+          "name": "Meleek Thomas",
+          "team": "CLE",
+          "jersey": "15",
+          "twoWay": false
+        },
+        {
+          "id": "Nae'Qwan_Tomlin",
+          "name": "Nae'Qwan Tomlin",
+          "team": "CLE",
+          "jersey": "35",
+          "twoWay": false
+        },
+        {
+          "id": "Jaylon_Tyson",
+          "name": "Jaylon Tyson",
+          "team": "CLE",
+          "jersey": "20",
+          "twoWay": false
+        },
+        {
+          "id": "Ernest_Udeh_Jr.",
+          "name": "Ernest Udeh Jr.",
+          "team": "CLE",
+          "jersey": "88",
+          "twoWay": true
+        },
+        {
+          "id": "Peyton_Watson",
+          "name": "Peyton Watson",
+          "team": "CLE",
+          "jersey": "8",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "DET",
+      "name": "Detroit Pistons",
+      "source": "https://en.wikipedia.org/wiki/Template:Detroit_Pistons_roster",
+      "sourceUpdated": "December 13, 2026",
+      "players": [
+        {
+          "id": "John_Collins_(basketball)",
+          "name": "John Collins",
+          "team": "DET",
+          "jersey": "20",
+          "twoWay": false
+        },
+        {
+          "id": "Cade_Cunningham",
+          "name": "Cade Cunningham",
+          "team": "DET",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Jalen_Duren",
+          "name": "Jalen Duren",
+          "team": "DET",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Javonte_Green",
+          "name": "Javonte Green",
+          "team": "DET",
+          "jersey": "31",
+          "twoWay": false
+        },
+        {
+          "id": "Elijah_Harkless",
+          "name": "Elijah Harkless",
+          "team": "DET",
+          "jersey": "94",
+          "twoWay": true
+        },
+        {
+          "id": "Ron_Holland_II",
+          "name": "Ron Holland II",
+          "team": "DET",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Kevin_Huerter",
+          "name": "Kevin Huerter",
+          "team": "DET",
+          "jersey": "27",
+          "twoWay": false
+        },
+        {
+          "id": "Daniss_Jenkins",
+          "name": "Daniss Jenkins",
+          "team": "DET",
+          "jersey": "24",
+          "twoWay": false
+        },
+        {
+          "id": "Isaiah_Joe",
+          "name": "Isaiah Joe",
+          "team": "DET",
+          "jersey": "17",
+          "twoWay": false
+        },
+        {
+          "id": "Isaac_Jones_(basketball)",
+          "name": "Isaac Jones",
+          "team": "DET",
+          "jersey": "13",
+          "twoWay": true
+        },
+        {
+          "id": "Chaz_Lanier",
+          "name": "Chaz Lanier",
+          "team": "DET",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Ebuka_Okorie",
+          "name": "Ebuka Okorie",
+          "team": "DET",
+          "jersey": "23",
+          "twoWay": false
+        },
+        {
+          "id": "Ugonna_Onyenso",
+          "name": "Ugonna Onyenso",
+          "team": "DET",
+          "jersey": "34",
+          "twoWay": true
+        },
+        {
+          "id": "Taurean_Prince",
+          "name": "Taurean Prince",
+          "team": "DET",
+          "jersey": "12",
+          "twoWay": false
+        },
+        {
+          "id": "Paul_Reed_(basketball)",
+          "name": "Paul Reed",
+          "team": "DET",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Duncan_Robinson",
+          "name": "Duncan Robinson",
+          "team": "DET",
+          "jersey": "55",
+          "twoWay": false
+        },
+        {
+          "id": "Tolu_Smith",
+          "name": "Tolu Smith",
+          "team": "DET",
+          "jersey": "35",
+          "twoWay": false
+        },
+        {
+          "id": "Ausar_Thompson",
+          "name": "Ausar Thompson",
+          "team": "DET",
+          "jersey": "9",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "IND",
+      "name": "Indiana Pacers",
+      "source": "https://en.wikipedia.org/wiki/Template:Indiana_Pacers_roster",
+      "sourceUpdated": "December 13, 2026",
+      "players": [
+        {
+          "id": "Kobe_Brown",
+          "name": "Kobe Brown",
+          "team": "IND",
+          "jersey": "24",
+          "twoWay": true
+        },
+        {
+          "id": "Johnny_Furphy",
+          "name": "Johnny Furphy",
+          "team": "IND",
+          "jersey": "12",
+          "twoWay": false
+        },
+        {
+          "id": "Tyrese_Haliburton",
+          "name": "Tyrese Haliburton",
+          "team": "IND",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Jay_Huff",
+          "name": "Jay Huff",
+          "team": "IND",
+          "jersey": "32",
+          "twoWay": false
+        },
+        {
+          "id": "Quenton_Jackson",
+          "name": "Quenton Jackson",
+          "team": "IND",
+          "jersey": "29",
+          "twoWay": false
+        },
+        {
+          "id": "T._J._McConnell",
+          "name": "T. J. McConnell",
+          "team": "IND",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Larry_Nance_Jr.",
+          "name": "Larry Nance Jr.",
+          "team": "IND",
+          "jersey": "22",
+          "twoWay": false
+        },
+        {
+          "id": "Andrew_Nembhard",
+          "name": "Andrew Nembhard",
+          "team": "IND",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Aaron_Nesmith",
+          "name": "Aaron Nesmith",
+          "team": "IND",
+          "jersey": "23",
+          "twoWay": false
+        },
+        {
+          "id": "Kelly_Oubre_Jr.",
+          "name": "Kelly Oubre Jr.",
+          "team": "IND",
+          "jersey": "10",
+          "twoWay": false
+        },
+        {
+          "id": "Ben_Sheppard_(basketball)",
+          "name": "Ben Sheppard",
+          "team": "IND",
+          "jersey": "26",
+          "twoWay": false
+        },
+        {
+          "id": "Pascal_Siakam",
+          "name": "Pascal Siakam",
+          "team": "IND",
+          "jersey": "43",
+          "twoWay": false
+        },
+        {
+          "id": "Jalen_Slawson",
+          "name": "Jalen Slawson",
+          "team": "IND",
+          "jersey": "18",
+          "twoWay": true
+        },
+        {
+          "id": "Braden_Smith_(basketball)",
+          "name": "Braden Smith",
+          "team": "IND",
+          "jersey": "3",
+          "twoWay": true
+        },
+        {
+          "id": "Obi_Toppin",
+          "name": "Obi Toppin",
+          "team": "IND",
+          "jersey": "1",
+          "twoWay": false
+        },
+        {
+          "id": "Jarace_Walker",
+          "name": "Jarace Walker",
+          "team": "IND",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Ivica_Zubac",
+          "name": "Ivica Zubac",
+          "team": "IND",
+          "jersey": "40",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "MIL",
+      "name": "Milwaukee Bucks",
+      "source": "https://en.wikipedia.org/wiki/Template:Milwaukee_Bucks_roster",
+      "sourceUpdated": "December 11, 2026",
+      "players": [
+        {
+          "id": "Nate_Ament",
+          "name": "Nate Ament",
+          "team": "MIL",
+          "jersey": "15",
+          "twoWay": false
+        },
+        {
+          "id": "Brayden_Burries",
+          "name": "Brayden Burries",
+          "team": "MIL",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Ousmane_Dieng",
+          "name": "Ousmane Dieng",
+          "team": "MIL",
+          "jersey": "21",
+          "twoWay": false
+        },
+        {
+          "id": "A._J._Green_(basketball)",
+          "name": "A. J. Green",
+          "team": "MIL",
+          "jersey": "20",
+          "twoWay": false
+        },
+        {
+          "id": "Tyler_Herro",
+          "name": "Tyler Herro",
+          "team": "MIL",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Kasparas_Jakučionis",
+          "name": "Kasparas Jakučionis",
+          "team": "MIL",
+          "jersey": "25",
+          "twoWay": false
+        },
+        {
+          "id": "Jaime_Jaquez_Jr.",
+          "name": "Jaime Jaquez Jr.",
+          "team": "MIL",
+          "jersey": "24",
+          "twoWay": false
+        },
+        {
+          "id": "Kam_Jones",
+          "name": "Kam Jones",
+          "team": "MIL",
+          "jersey": "19",
+          "twoWay": true
+        },
+        {
+          "id": "Kyle_Kuzma",
+          "name": "Kyle Kuzma",
+          "team": "MIL",
+          "jersey": "18",
+          "twoWay": false
+        },
+        {
+          "id": "Caris_LeVert",
+          "name": "Caris LeVert",
+          "team": "MIL",
+          "jersey": "12",
+          "twoWay": false
+        },
+        {
+          "id": "Bogoljub_Marković",
+          "name": "Bogoljub Marković",
+          "team": "MIL",
+          "jersey": "23",
+          "twoWay": false
+        },
+        {
+          "id": "Pete_Nance",
+          "name": "Pete Nance",
+          "team": "MIL",
+          "jersey": "35",
+          "twoWay": true
+        },
+        {
+          "id": "Ryan_Rollins",
+          "name": "Ryan Rollins",
+          "team": "MIL",
+          "jersey": "13",
+          "twoWay": false
+        },
+        {
+          "id": "Cormac_Ryan",
+          "name": "Cormac Ryan",
+          "team": "MIL",
+          "jersey": "30",
+          "twoWay": true
+        },
+        {
+          "id": "Jericho_Sims",
+          "name": "Jericho Sims",
+          "team": "MIL",
+          "jersey": "00",
+          "twoWay": false
+        },
+        {
+          "id": "Gary_Trent_Jr.",
+          "name": "Gary Trent Jr.",
+          "team": "MIL",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Myles_Turner",
+          "name": "Myles Turner",
+          "team": "MIL",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Kel'el_Ware",
+          "name": "Kel'el Ware",
+          "team": "MIL",
+          "jersey": "9",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "ATL",
+      "name": "Atlanta Hawks",
+      "source": "https://en.wikipedia.org/wiki/Template:Atlanta_Hawks_roster",
+      "sourceUpdated": "December 6, 2026",
+      "players": [
+        {
+          "id": "Nickeil_Alexander-Walker",
+          "name": "Nickeil Alexander-Walker",
+          "team": "ATL",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Rafael_Castro",
+          "name": "Rafael Castro",
+          "team": "ATL",
+          "jersey": "30",
+          "twoWay": true
+        },
+        {
+          "id": "Dyson_Daniels",
+          "name": "Dyson Daniels",
+          "team": "ATL",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "RayJ_Dennis",
+          "name": "RayJ Dennis",
+          "team": "ATL",
+          "jersey": "10",
+          "twoWay": true
+        },
+        {
+          "id": "Luguentz_Dort",
+          "name": "Luguentz Dort",
+          "team": "ATL",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Zuby_Ejiofor",
+          "name": "Zuby Ejiofor",
+          "team": "ATL",
+          "jersey": "20",
+          "twoWay": false
+        },
+        {
+          "id": "Dorian_Finney-Smith",
+          "name": "Dorian Finney-Smith",
+          "team": "ATL",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Kingston_Flemings",
+          "name": "Kingston Flemings",
+          "team": "ATL",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Mouhamed_Gueye",
+          "name": "Mouhamed Gueye",
+          "team": "ATL",
+          "jersey": "18",
+          "twoWay": false
+        },
+        {
+          "id": "Jalen_Johnson",
+          "name": "Jalen Johnson",
+          "team": "ATL",
+          "jersey": "1",
+          "twoWay": false
+        },
+        {
+          "id": "Corey_Kispert",
+          "name": "Corey Kispert",
+          "team": "ATL",
+          "jersey": "24",
+          "twoWay": false
+        },
+        {
+          "id": "Jock_Landale",
+          "name": "Jock Landale",
+          "team": "ATL",
+          "jersey": "31",
+          "twoWay": false
+        },
+        {
+          "id": "CJ_McCollum",
+          "name": "CJ McCollum",
+          "team": "ATL",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Asa_Newell",
+          "name": "Asa Newell",
+          "team": "ATL",
+          "jersey": "14",
+          "twoWay": false
+        },
+        {
+          "id": "Onyeka_Okongwu",
+          "name": "Onyeka Okongwu",
+          "team": "ATL",
+          "jersey": "17",
+          "twoWay": false
+        },
+        {
+          "id": "Henri_Veesaar",
+          "name": "Henri Veesaar",
+          "team": "ATL",
+          "jersey": "13",
+          "twoWay": false
+        },
+        {
+          "id": "Aaron_Wiggins",
+          "name": "Aaron Wiggins",
+          "team": "ATL",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Jalen_Wilson",
+          "name": "Jalen Wilson",
+          "team": "ATL",
+          "jersey": "22",
+          "twoWay": true
+        }
+      ]
+    },
+    {
+      "id": "CHA",
+      "name": "Charlotte Hornets",
+      "source": "https://en.wikipedia.org/wiki/Template:Charlotte_Hornets_roster",
+      "sourceUpdated": "December 10, 2026",
+      "players": [
+        {
+          "id": "Michael_Ajayi",
+          "name": "Michael Ajayi",
+          "team": "CHA",
+          "jersey": "10",
+          "twoWay": true
+        },
+        {
+          "id": "Grayson_Allen",
+          "name": "Grayson Allen",
+          "team": "CHA",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Christian_Anderson_Jr.",
+          "name": "Christian Anderson Jr.",
+          "team": "CHA",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Kylan_Boswell",
+          "name": "Kylan Boswell",
+          "team": "CHA",
+          "jersey": "18",
+          "twoWay": true
+        },
+        {
+          "id": "Moussa_Diabaté",
+          "name": "Moussa Diabaté",
+          "team": "CHA",
+          "jersey": "14",
+          "twoWay": false
+        },
+        {
+          "id": "PJ_Hall",
+          "name": "PJ Hall",
+          "team": "CHA",
+          "jersey": "16",
+          "twoWay": true
+        },
+        {
+          "id": "Sion_James",
+          "name": "Sion James",
+          "team": "CHA",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Ryan_Kalkbrenner",
+          "name": "Ryan Kalkbrenner",
+          "team": "CHA",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Kon_Knueppel",
+          "name": "Kon Knueppel",
+          "team": "CHA",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Liam_McNeeley",
+          "name": "Liam McNeeley",
+          "team": "CHA",
+          "jersey": "33",
+          "twoWay": false
+        },
+        {
+          "id": "Brandon_Miller_(basketball,_born_2002)",
+          "name": "Brandon Miller",
+          "team": "CHA",
+          "jersey": "24",
+          "twoWay": false
+        },
+        {
+          "id": "Royce_O'Neale",
+          "name": "Royce O'Neale",
+          "team": "CHA",
+          "jersey": "00",
+          "twoWay": false
+        },
+        {
+          "id": "Naz_Reid",
+          "name": "Naz Reid",
+          "team": "CHA",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Tidjane_Salaün",
+          "name": "Tidjane Salaün",
+          "team": "CHA",
+          "jersey": "31",
+          "twoWay": false
+        },
+        {
+          "id": "Dennis_Schröder",
+          "name": "Dennis Schröder",
+          "team": "CHA",
+          "jersey": "17",
+          "twoWay": false
+        },
+        {
+          "id": "Hannes_Steinbach",
+          "name": "Hannes Steinbach",
+          "team": "CHA",
+          "jersey": "22",
+          "twoWay": false
+        },
+        {
+          "id": "Grant_Williams_(basketball)",
+          "name": "Grant Williams",
+          "team": "CHA",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Coby_White",
+          "name": "Coby White",
+          "team": "CHA",
+          "jersey": "3",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "MIA",
+      "name": "Miami Heat",
+      "source": "https://en.wikipedia.org/wiki/Template:Miami_Heat_roster",
+      "sourceUpdated": "October 17, 2026",
+      "players": [
+        {
+          "id": "Bam_Adebayo",
+          "name": "Bam Adebayo",
+          "team": "MIA",
+          "jersey": "13",
+          "twoWay": false
+        },
+        {
+          "id": "Giannis_Antetokounmpo",
+          "name": "Giannis Antetokounmpo",
+          "team": "MIA",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Ryan_Conwell",
+          "name": "Ryan Conwell",
+          "team": "MIA",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Tre_Donaldson",
+          "name": "Tre Donaldson",
+          "team": "MIA",
+          "jersey": "24",
+          "twoWay": true
+        },
+        {
+          "id": "Simone_Fontecchio",
+          "name": "Simone Fontecchio",
+          "team": "MIA",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Myron_Gardner",
+          "name": "Myron Gardner",
+          "team": "MIA",
+          "jersey": "15",
+          "twoWay": false
+        },
+        {
+          "id": "Vladislav_Goldin",
+          "name": "Vladislav Goldin",
+          "team": "MIA",
+          "jersey": "50",
+          "twoWay": true
+        },
+        {
+          "id": "Tim_Hardaway_Jr.",
+          "name": "Tim Hardaway Jr.",
+          "team": "MIA",
+          "jersey": "10",
+          "twoWay": false
+        },
+        {
+          "id": "Keshad_Johnson",
+          "name": "Keshad Johnson",
+          "team": "MIA",
+          "jersey": "16",
+          "twoWay": true
+        },
+        {
+          "id": "Nikola_Jović",
+          "name": "Nikola Jović",
+          "team": "MIA",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Pelle_Larsson",
+          "name": "Pelle Larsson",
+          "team": "MIA",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Davion_Mitchell",
+          "name": "Davion Mitchell",
+          "team": "MIA",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Bobby_Portis",
+          "name": "Bobby Portis",
+          "team": "MIA",
+          "jersey": "95",
+          "twoWay": false
+        },
+        {
+          "id": "Nick_Richards",
+          "name": "Nick Richards",
+          "team": "MIA",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Dru_Smith",
+          "name": "Dru Smith",
+          "team": "MIA",
+          "jersey": "12",
+          "twoWay": false
+        },
+        {
+          "id": "Klay_Thompson",
+          "name": "Klay Thompson",
+          "team": "MIA",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Andrew_Wiggins",
+          "name": "Andrew Wiggins",
+          "team": "MIA",
+          "jersey": "22",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "ORL",
+      "name": "Orlando Magic",
+      "source": "https://en.wikipedia.org/wiki/Template:Orlando_Magic_roster",
+      "sourceUpdated": "December 13, 2026",
+      "players": [
+        {
+          "id": "Paolo_Banchero",
+          "name": "Paolo Banchero",
+          "team": "ORL",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Desmond_Bane",
+          "name": "Desmond Bane",
+          "team": "ORL",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Goga_Bitadze",
+          "name": "Goga Bitadze",
+          "team": "ORL",
+          "jersey": "35",
+          "twoWay": false
+        },
+        {
+          "id": "Anthony_Black_(basketball)",
+          "name": "Anthony Black",
+          "team": "ORL",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Jamal_Cain",
+          "name": "Jamal Cain",
+          "team": "ORL",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Jevon_Carter",
+          "name": "Jevon Carter",
+          "team": "ORL",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Wendell_Carter_Jr.",
+          "name": "Wendell Carter Jr.",
+          "team": "ORL",
+          "jersey": "34",
+          "twoWay": false
+        },
+        {
+          "id": "Colin_Castleton",
+          "name": "Colin Castleton",
+          "team": "ORL",
+          "jersey": "14",
+          "twoWay": true
+        },
+        {
+          "id": "Tristan_da_Silva",
+          "name": "Tristan da Silva",
+          "team": "ORL",
+          "jersey": "23",
+          "twoWay": false
+        },
+        {
+          "id": "Jonathan_Isaac",
+          "name": "Jonathan Isaac",
+          "team": "ORL",
+          "jersey": "1",
+          "twoWay": false
+        },
+        {
+          "id": "Alex_Morales",
+          "name": "Alex Morales",
+          "team": "ORL",
+          "jersey": "30",
+          "twoWay": true
+        },
+        {
+          "id": "Izaiyah_Nelson",
+          "name": "Izaiyah Nelson",
+          "team": "ORL",
+          "jersey": "25",
+          "twoWay": true
+        },
+        {
+          "id": "Noah_Penda",
+          "name": "Noah Penda",
+          "team": "ORL",
+          "jersey": "93",
+          "twoWay": false
+        },
+        {
+          "id": "Kevin_Porter_Jr.",
+          "name": "Kevin Porter Jr.",
+          "team": "ORL",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Jase_Richardson",
+          "name": "Jase Richardson",
+          "team": "ORL",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Jalen_Suggs",
+          "name": "Jalen Suggs",
+          "team": "ORL",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Nikola_Vučević",
+          "name": "Nikola Vučević",
+          "team": "ORL",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Franz_Wagner",
+          "name": "Franz Wagner",
+          "team": "ORL",
+          "jersey": "22",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "WAS",
+      "name": "Washington Wizards",
+      "source": "https://en.wikipedia.org/wiki/Template:Washington_Wizards_roster",
+      "sourceUpdated": "December 8, 2026",
+      "players": [
+        {
+          "id": "Deandre_Ayton",
+          "name": "Deandre Ayton",
+          "team": "WAS",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Bub_Carrington",
+          "name": "Bub Carrington",
+          "team": "WAS",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Justin_Champagnie",
+          "name": "Justin Champagnie",
+          "team": "WAS",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Bilal_Coulibaly",
+          "name": "Bilal Coulibaly",
+          "team": "WAS",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Anthony_Davis",
+          "name": "Anthony Davis",
+          "team": "WAS",
+          "jersey": "23",
+          "twoWay": false
+        },
+        {
+          "id": "AJ_Dybantsa",
+          "name": "AJ Dybantsa",
+          "team": "WAS",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Kyshawn_George",
+          "name": "Kyshawn George",
+          "team": "WAS",
+          "jersey": "18",
+          "twoWay": false
+        },
+        {
+          "id": "Anthony_Gill_(basketball)",
+          "name": "Anthony Gill",
+          "team": "WAS",
+          "jersey": "16",
+          "twoWay": false
+        },
+        {
+          "id": "Tre_Johnson_(basketball)",
+          "name": "Tre Johnson",
+          "team": "WAS",
+          "jersey": "12",
+          "twoWay": false
+        },
+        {
+          "id": "Tre_Mann",
+          "name": "Tre Mann",
+          "team": "WAS",
+          "jersey": "1",
+          "twoWay": false
+        },
+        {
+          "id": "Khris_Middleton",
+          "name": "Khris Middleton",
+          "team": "WAS",
+          "jersey": "22",
+          "twoWay": false
+        },
+        {
+          "id": "Felix_Okpara",
+          "name": "Felix Okpara",
+          "team": "WAS",
+          "jersey": "34",
+          "twoWay": true
+        },
+        {
+          "id": "Will_Riley",
+          "name": "Will Riley",
+          "team": "WAS",
+          "jersey": "27",
+          "twoWay": false
+        },
+        {
+          "id": "Alex_Sarr",
+          "name": "Alex Sarr",
+          "team": "WAS",
+          "jersey": "20",
+          "twoWay": false
+        },
+        {
+          "id": "John_Ukomadu",
+          "name": "John Ukomadu",
+          "team": "WAS",
+          "jersey": "14",
+          "twoWay": true
+        },
+        {
+          "id": "Tristan_Vukčević",
+          "name": "Tristan Vukčević",
+          "team": "WAS",
+          "jersey": "00",
+          "twoWay": false
+        },
+        {
+          "id": "Jamir_Watkins",
+          "name": "Jamir Watkins",
+          "team": "WAS",
+          "jersey": "5",
+          "twoWay": true
+        },
+        {
+          "id": "Trae_Young",
+          "name": "Trae Young",
+          "team": "WAS",
+          "jersey": "3",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "DEN",
+      "name": "Denver Nuggets",
+      "source": "https://en.wikipedia.org/wiki/Template:Denver_Nuggets_roster",
+      "sourceUpdated": "October 17, 2026",
+      "players": [
+        {
+          "id": "Marvin_Bagley_III",
+          "name": "Marvin Bagley III",
+          "team": "DEN",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Christian_Braun",
+          "name": "Christian Braun",
+          "team": "DEN",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Trevon_Brazile",
+          "name": "Trevon Brazile",
+          "team": "DEN",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "DeMar_DeRozan",
+          "name": "DeMar DeRozan",
+          "team": "DEN",
+          "jersey": "10",
+          "twoWay": false
+        },
+        {
+          "id": "Alpha_Diallo_(basketball,_born_1997)",
+          "name": "Alpha Diallo",
+          "team": "DEN",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Aaron_Gordon",
+          "name": "Aaron Gordon",
+          "team": "DEN",
+          "jersey": "32",
+          "twoWay": false
+        },
+        {
+          "id": "DaRon_Holmes_II",
+          "name": "DaRon Holmes II",
+          "team": "DEN",
+          "jersey": "14",
+          "twoWay": false
+        },
+        {
+          "id": "Bryce_Hopkins",
+          "name": "Bryce Hopkins",
+          "team": "DEN",
+          "jersey": "13",
+          "twoWay": true
+        },
+        {
+          "id": "Cameron_Johnson",
+          "name": "Cameron Johnson",
+          "team": "DEN",
+          "jersey": "23",
+          "twoWay": false
+        },
+        {
+          "id": "Nikola_Jokić",
+          "name": "Nikola Jokić",
+          "team": "DEN",
+          "jersey": "15",
+          "twoWay": false
+        },
+        {
+          "id": "Spencer_Jones_(basketball)",
+          "name": "Spencer Jones",
+          "team": "DEN",
+          "jersey": "21",
+          "twoWay": false
+        },
+        {
+          "id": "Tyus_Jones",
+          "name": "Tyus Jones",
+          "team": "DEN",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Jamal_Murray",
+          "name": "Jamal Murray",
+          "team": "DEN",
+          "jersey": "27",
+          "twoWay": false
+        },
+        {
+          "id": "Ryan_Nembhard",
+          "name": "Ryan Nembhard",
+          "team": "DEN",
+          "jersey": "9",
+          "twoWay": true
+        },
+        {
+          "id": "Zeke_Nnaji",
+          "name": "Zeke Nnaji",
+          "team": "DEN",
+          "jersey": "22",
+          "twoWay": false
+        },
+        {
+          "id": "Julian_Strawther",
+          "name": "Julian Strawther",
+          "team": "DEN",
+          "jersey": "1",
+          "twoWay": false
+        },
+        {
+          "id": "Cam_Whitmore",
+          "name": "Cam Whitmore",
+          "team": "DEN",
+          "jersey": "00",
+          "twoWay": true
+        }
+      ]
+    },
+    {
+      "id": "MIN",
+      "name": "Minnesota Timberwolves",
+      "source": "https://en.wikipedia.org/wiki/Template:Minnesota_Timberwolves_roster",
+      "sourceUpdated": "December 13, 2026",
+      "players": [
+        {
+          "id": "LaMelo_Ball",
+          "name": "LaMelo Ball",
+          "team": "MIN",
+          "jersey": "1",
+          "twoWay": false
+        },
+        {
+          "id": "Joan_Beringer",
+          "name": "Joan Beringer",
+          "team": "MIN",
+          "jersey": "19",
+          "twoWay": false
+        },
+        {
+          "id": "Johni_Broome",
+          "name": "Johni Broome",
+          "team": "MIN",
+          "jersey": "12",
+          "twoWay": true
+        },
+        {
+          "id": "Jaylen_Clark",
+          "name": "Jaylen Clark",
+          "team": "MIN",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Donte_DiVincenzo",
+          "name": "Donte DiVincenzo",
+          "team": "MIN",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Ayo_Dosunmu",
+          "name": "Ayo Dosunmu",
+          "team": "MIN",
+          "jersey": "13",
+          "twoWay": false
+        },
+        {
+          "id": "Anthony_Edwards_(basketball)",
+          "name": "Anthony Edwards",
+          "team": "MIN",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Isaiah_Evans",
+          "name": "Isaiah Evans",
+          "team": "MIN",
+          "jersey": "33",
+          "twoWay": false
+        },
+        {
+          "id": "Rudy_Gobert",
+          "name": "Rudy Gobert",
+          "team": "MIN",
+          "jersey": "27",
+          "twoWay": false
+        },
+        {
+          "id": "Bones_Hyland",
+          "name": "Bones Hyland",
+          "team": "MIN",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Jonathan_Kuminga",
+          "name": "Jonathan Kuminga",
+          "team": "MIN",
+          "jersey": "24",
+          "twoWay": false
+        },
+        {
+          "id": "Trey_Lyles",
+          "name": "Trey Lyles",
+          "team": "MIN",
+          "jersey": "41",
+          "twoWay": false
+        },
+        {
+          "id": "Jaden_McDaniels",
+          "name": "Jaden McDaniels",
+          "team": "MIN",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Zyon_Pullin",
+          "name": "Zyon Pullin",
+          "team": "MIN",
+          "jersey": "15",
+          "twoWay": true
+        },
+        {
+          "id": "Terrence_Shannon_Jr.",
+          "name": "Terrence Shannon Jr.",
+          "team": "MIN",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Cody_Williams",
+          "name": "Cody Williams",
+          "team": "MIN",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Rocco_Zikarsky",
+          "name": "Rocco Zikarsky",
+          "team": "MIN",
+          "jersey": "44",
+          "twoWay": true
+        }
+      ]
+    },
+    {
+      "id": "OKC",
+      "name": "Oklahoma City Thunder",
+      "source": "https://en.wikipedia.org/wiki/Template:Oklahoma_City_Thunder_roster",
+      "sourceUpdated": "December 13, 2026",
+      "players": [
+        {
+          "id": "Brooks_Barnhizer",
+          "name": "Brooks Barnhizer",
+          "team": "OKC",
+          "jersey": "23",
+          "twoWay": true
+        },
+        {
+          "id": "Alex_Caruso",
+          "name": "Alex Caruso",
+          "team": "OKC",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Nique_Clifford",
+          "name": "Nique Clifford",
+          "team": "OKC",
+          "jersey": "18",
+          "twoWay": false
+        },
+        {
+          "id": "Josh_Dix",
+          "name": "Josh Dix",
+          "team": "OKC",
+          "jersey": "21",
+          "twoWay": true
+        },
+        {
+          "id": "Shai_Gilgeous-Alexander",
+          "name": "Shai Gilgeous-Alexander",
+          "team": "OKC",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Isaiah_Hartenstein",
+          "name": "Isaiah Hartenstein",
+          "team": "OKC",
+          "jersey": "55",
+          "twoWay": false
+        },
+        {
+          "id": "Chet_Holmgren",
+          "name": "Chet Holmgren",
+          "team": "OKC",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Aday_Mara",
+          "name": "Aday Mara",
+          "team": "OKC",
+          "jersey": "15",
+          "twoWay": false
+        },
+        {
+          "id": "Jared_McCain",
+          "name": "Jared McCain",
+          "team": "OKC",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Ajay_Mitchell",
+          "name": "Ajay Mitchell",
+          "team": "OKC",
+          "jersey": "25",
+          "twoWay": false
+        },
+        {
+          "id": "Micah_Peavy",
+          "name": "Micah Peavy",
+          "team": "OKC",
+          "jersey": "16",
+          "twoWay": true
+        },
+        {
+          "id": "Thomas_Sorber",
+          "name": "Thomas Sorber",
+          "team": "OKC",
+          "jersey": "12",
+          "twoWay": false
+        },
+        {
+          "id": "Bennett_Stirtz",
+          "name": "Bennett Stirtz",
+          "team": "OKC",
+          "jersey": "14",
+          "twoWay": false
+        },
+        {
+          "id": "Nikola_Topić",
+          "name": "Nikola Topić",
+          "team": "OKC",
+          "jersey": "44",
+          "twoWay": false
+        },
+        {
+          "id": "Cason_Wallace",
+          "name": "Cason Wallace",
+          "team": "OKC",
+          "jersey": "22",
+          "twoWay": false
+        },
+        {
+          "id": "Jalen_Williams",
+          "name": "Jalen Williams",
+          "team": "OKC",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Jaylin_Williams_(basketball,_born_2002)",
+          "name": "Jaylin Williams",
+          "team": "OKC",
+          "jersey": "6",
+          "twoWay": false
+        },
+        {
+          "id": "Kenrich_Williams",
+          "name": "Kenrich Williams",
+          "team": "OKC",
+          "jersey": "34",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "POR",
+      "name": "Portland Trail Blazers",
+      "source": "https://en.wikipedia.org/wiki/Template:Portland_Trail_Blazers_roster",
+      "sourceUpdated": "December 11, 2026",
+      "players": [
+        {
+          "id": "Deni_Avdija",
+          "name": "Deni Avdija",
+          "team": "POR",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Toumani_Camara",
+          "name": "Toumani Camara",
+          "team": "POR",
+          "jersey": "33",
+          "twoWay": false
+        },
+        {
+          "id": "Branden_Carlson",
+          "name": "Branden Carlson",
+          "team": "POR",
+          "jersey": "10",
+          "twoWay": false
+        },
+        {
+          "id": "Sidy_Cissoko",
+          "name": "Sidy Cissoko",
+          "team": "POR",
+          "jersey": "91",
+          "twoWay": false
+        },
+        {
+          "id": "Donovan_Clingan",
+          "name": "Donovan Clingan",
+          "team": "POR",
+          "jersey": "23",
+          "twoWay": false
+        },
+        {
+          "id": "Scoot_Henderson",
+          "name": "Scoot Henderson",
+          "team": "POR",
+          "jersey": "00",
+          "twoWay": false
+        },
+        {
+          "id": "Jrue_Holiday",
+          "name": "Jrue Holiday",
+          "team": "POR",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Jayson_Kent",
+          "name": "Jayson Kent",
+          "team": "POR",
+          "jersey": "29",
+          "twoWay": true
+        },
+        {
+          "id": "Vít_Krejčí",
+          "name": "Vít Krejčí",
+          "team": "POR",
+          "jersey": "27",
+          "twoWay": false
+        },
+        {
+          "id": "Damian_Lillard",
+          "name": "Damian Lillard",
+          "team": "POR",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Ja_Morant",
+          "name": "Ja Morant",
+          "team": "POR",
+          "jersey": "1",
+          "twoWay": false
+        },
+        {
+          "id": "Micah_Potter",
+          "name": "Micah Potter",
+          "team": "POR",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Shaedon_Sharpe",
+          "name": "Shaedon Sharpe",
+          "team": "POR",
+          "jersey": "17",
+          "twoWay": false
+        },
+        {
+          "id": "John_Tonje",
+          "name": "John Tonje",
+          "team": "POR",
+          "jersey": "2",
+          "twoWay": true
+        },
+        {
+          "id": "Robert_Williams_III",
+          "name": "Robert Williams III",
+          "team": "POR",
+          "jersey": "35",
+          "twoWay": false
+        },
+        {
+          "id": "Yang_Hansen",
+          "name": "Yang Hansen",
+          "team": "POR",
+          "jersey": "16",
+          "twoWay": false
+        },
+        {
+          "id": "Chris_Youngblood_(basketball)",
+          "name": "Chris Youngblood",
+          "team": "POR",
+          "jersey": "11",
+          "twoWay": true
+        }
+      ]
+    },
+    {
+      "id": "UTA",
+      "name": "Utah Jazz",
+      "source": "https://en.wikipedia.org/wiki/Template:Utah_Jazz_roster",
+      "sourceUpdated": "December 13, 2026",
+      "players": [
+        {
+          "id": "Jonas_Aidoo",
+          "name": "Jonas Aidoo",
+          "team": "UTA",
+          "jersey": "25",
+          "twoWay": true
+        },
+        {
+          "id": "Ace_Bailey_(basketball)",
+          "name": "Ace Bailey",
+          "team": "UTA",
+          "jersey": "19",
+          "twoWay": false
+        },
+        {
+          "id": "Mo_Bamba",
+          "name": "Mo Bamba",
+          "team": "UTA",
+          "jersey": "44",
+          "twoWay": false
+        },
+        {
+          "id": "Kobe_Bufkin",
+          "name": "Kobe Bufkin",
+          "team": "UTA",
+          "jersey": "0",
+          "twoWay": true
+        },
+        {
+          "id": "Isaiah_Collier",
+          "name": "Isaiah Collier",
+          "team": "UTA",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Kyle_Filipowski",
+          "name": "Kyle Filipowski",
+          "team": "UTA",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Keyonte_George",
+          "name": "Keyonte George",
+          "team": "UTA",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Josh_Green_(basketball)",
+          "name": "Josh Green",
+          "team": "UTA",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Jaxson_Hayes",
+          "name": "Jaxson Hayes",
+          "team": "UTA",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Harrison_Ingram",
+          "name": "Harrison Ingram",
+          "team": "UTA",
+          "jersey": "00",
+          "twoWay": true
+        },
+        {
+          "id": "Jaren_Jackson_Jr.",
+          "name": "Jaren Jackson Jr.",
+          "team": "UTA",
+          "jersey": "20",
+          "twoWay": false
+        },
+        {
+          "id": "Lauri_Markkanen",
+          "name": "Lauri Markkanen",
+          "team": "UTA",
+          "jersey": "23",
+          "twoWay": false
+        },
+        {
+          "id": "Sviatoslav_Mykhailiuk",
+          "name": "Sviatoslav Mykhailiuk",
+          "team": "UTA",
+          "jersey": "10",
+          "twoWay": false
+        },
+        {
+          "id": "Jusuf_Nurkić",
+          "name": "Jusuf Nurkić",
+          "team": "UTA",
+          "jersey": "30",
+          "twoWay": false
+        },
+        {
+          "id": "Josh_Okogie",
+          "name": "Josh Okogie",
+          "team": "UTA",
+          "jersey": "21",
+          "twoWay": false
+        },
+        {
+          "id": "Darryn_Peterson",
+          "name": "Darryn Peterson",
+          "team": "UTA",
+          "jersey": "22",
+          "twoWay": false
+        },
+        {
+          "id": "Brice_Sensabaugh",
+          "name": "Brice Sensabaugh",
+          "team": "UTA",
+          "jersey": "28",
+          "twoWay": false
+        },
+        {
+          "id": "Cam_Thomas",
+          "name": "Cam Thomas",
+          "team": "UTA",
+          "jersey": "24",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "GSW",
+      "name": "Golden State Warriors",
+      "source": "https://en.wikipedia.org/wiki/Template:Golden_State_Warriors_roster",
+      "sourceUpdated": "December 13, 2026",
+      "players": [
+        {
+          "id": "Charles_Bassey",
+          "name": "Charles Bassey",
+          "team": "GSW",
+          "jersey": "28",
+          "twoWay": false
+        },
+        {
+          "id": "Jimmy_Butler",
+          "name": "Jimmy Butler",
+          "team": "GSW",
+          "jersey": "10",
+          "twoWay": false
+        },
+        {
+          "id": "LJ_Cryer",
+          "name": "LJ Cryer",
+          "team": "GSW",
+          "jersey": "18",
+          "twoWay": true
+        },
+        {
+          "id": "Stephen_Curry",
+          "name": "Stephen Curry",
+          "team": "GSW",
+          "jersey": "30",
+          "twoWay": false
+        },
+        {
+          "id": "Draymond_Green",
+          "name": "Draymond Green",
+          "team": "GSW",
+          "jersey": "23",
+          "twoWay": false
+        },
+        {
+          "id": "Al_Horford",
+          "name": "Al Horford",
+          "team": "GSW",
+          "jersey": "20",
+          "twoWay": false
+        },
+        {
+          "id": "Graham_Ike",
+          "name": "Graham Ike",
+          "team": "GSW",
+          "jersey": "45",
+          "twoWay": true
+        },
+        {
+          "id": "Yaxel_Lendeborg",
+          "name": "Yaxel Lendeborg",
+          "team": "GSW",
+          "jersey": "1",
+          "twoWay": false
+        },
+        {
+          "id": "Malevy_Leons",
+          "name": "Malevy Leons",
+          "team": "GSW",
+          "jersey": "33",
+          "twoWay": true
+        },
+        {
+          "id": "Georges_Niang",
+          "name": "Georges Niang",
+          "team": "GSW",
+          "jersey": "32",
+          "twoWay": false
+        },
+        {
+          "id": "De'Anthony_Melton",
+          "name": "De'Anthony Melton",
+          "team": "GSW",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Moses_Moody",
+          "name": "Moses Moody",
+          "team": "GSW",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Gary_Payton_II",
+          "name": "Gary Payton II",
+          "team": "GSW",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Brandin_Podziemski",
+          "name": "Brandin Podziemski",
+          "team": "GSW",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Kristaps_Porziņģis",
+          "name": "Kristaps Porziņģis",
+          "team": "GSW",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Will_Richard",
+          "name": "Will Richard",
+          "team": "GSW",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Gui_Santos",
+          "name": "Gui Santos",
+          "team": "GSW",
+          "jersey": "15",
+          "twoWay": false
+        },
+        {
+          "id": "Brandon_Williams_(basketball,_born_1999)",
+          "name": "Brandon Williams",
+          "team": "GSW",
+          "jersey": "12",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "LAC",
+      "name": "Los Angeles Clippers",
+      "source": "https://en.wikipedia.org/wiki/Template:Los_Angeles_Clippers_roster",
+      "sourceUpdated": "December 11, 2026",
+      "players": [
+        {
+          "id": "Bradley_Beal",
+          "name": "Bradley Beal",
+          "team": "LAC",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Cam_Christie",
+          "name": "Cam Christie",
+          "team": "LAC",
+          "jersey": "24",
+          "twoWay": true
+        },
+        {
+          "id": "Gradey_Dick",
+          "name": "Gradey Dick",
+          "team": "LAC",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Kris_Dunn",
+          "name": "Kris Dunn",
+          "team": "LAC",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Darius_Garland",
+          "name": "Darius Garland",
+          "team": "LAC",
+          "jersey": "10",
+          "twoWay": false
+        },
+        {
+          "id": "Rui_Hachimura",
+          "name": "Rui Hachimura",
+          "team": "LAC",
+          "jersey": "28",
+          "twoWay": false
+        },
+        {
+          "id": "Brandon_Ingram",
+          "name": "Brandon Ingram",
+          "team": "LAC",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Isaiah_Jackson_(basketball)",
+          "name": "Isaiah Jackson",
+          "team": "LAC",
+          "jersey": "23",
+          "twoWay": false
+        },
+        {
+          "id": "Derrick_Jones_Jr.",
+          "name": "Derrick Jones Jr.",
+          "team": "LAC",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Brook_Lopez",
+          "name": "Brook Lopez",
+          "team": "LAC",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Nick_Martinelli_(basketball)",
+          "name": "Nick Martinelli",
+          "team": "LAC",
+          "jersey": "12",
+          "twoWay": true
+        },
+        {
+          "id": "Baba_Miller",
+          "name": "Baba Miller",
+          "team": "LAC",
+          "jersey": "18",
+          "twoWay": false
+        },
+        {
+          "id": "Jordan_Miller_(basketball)",
+          "name": "Jordan Miller",
+          "team": "LAC",
+          "jersey": "22",
+          "twoWay": false
+        },
+        {
+          "id": "Yanic_Konan_Niederhäuser",
+          "name": "Yanic Konan Niederhäuser",
+          "team": "LAC",
+          "jersey": "14",
+          "twoWay": false
+        },
+        {
+          "id": "Jalen_Pickett",
+          "name": "Jalen Pickett",
+          "team": "LAC",
+          "jersey": "21",
+          "twoWay": true
+        },
+        {
+          "id": "Kobe_Sanders",
+          "name": "Kobe Sanders",
+          "team": "LAC",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Max_Strus",
+          "name": "Max Strus",
+          "team": "LAC",
+          "jersey": "31",
+          "twoWay": false
+        },
+        {
+          "id": "Keaton_Wagler",
+          "name": "Keaton Wagler",
+          "team": "LAC",
+          "jersey": "1",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "LAL",
+      "name": "Los Angeles Lakers",
+      "source": "https://en.wikipedia.org/wiki/Template:Los_Angeles_Lakers_roster",
+      "sourceUpdated": "November 10, 2026",
+      "players": [
+        {
+          "id": "Cameron_Carr_(basketball)",
+          "name": "Cameron Carr",
+          "team": "LAL",
+          "jersey": "43",
+          "twoWay": false
+        },
+        {
+          "id": "Carson_Cooper_(basketball)",
+          "name": "Carson Cooper",
+          "team": "LAL",
+          "jersey": "20",
+          "twoWay": true
+        },
+        {
+          "id": "Luka_Dončić",
+          "name": "Luka Dončić",
+          "team": "LAL",
+          "jersey": "77",
+          "twoWay": false
+        },
+        {
+          "id": "Quentin_Grimes",
+          "name": "Quentin Grimes",
+          "team": "LAL",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Jaden_Hardy",
+          "name": "Jaden Hardy",
+          "team": "LAL",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Bronny_James",
+          "name": "Bronny James",
+          "team": "LAL",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Arthur_Kaluma",
+          "name": "Arthur Kaluma",
+          "team": "LAL",
+          "jersey": "47",
+          "twoWay": true
+        },
+        {
+          "id": "Walker_Kessler",
+          "name": "Walker Kessler",
+          "team": "LAL",
+          "jersey": "14",
+          "twoWay": false
+        },
+        {
+          "id": "Jake_LaRavia",
+          "name": "Jake LaRavia",
+          "team": "LAL",
+          "jersey": "12",
+          "twoWay": false
+        },
+        {
+          "id": "Kevon_Looney",
+          "name": "Kevon Looney",
+          "team": "LAL",
+          "jersey": "55",
+          "twoWay": false
+        },
+        {
+          "id": "Sandro_Mamukelashvili",
+          "name": "Sandro Mamukelashvili",
+          "team": "LAL",
+          "jersey": "54",
+          "twoWay": false
+        },
+        {
+          "id": "Chris_Mañon",
+          "name": "Chris Mañon",
+          "team": "LAL",
+          "jersey": "30",
+          "twoWay": true
+        },
+        {
+          "id": "Austin_Reaves",
+          "name": "Austin Reaves",
+          "team": "LAL",
+          "jersey": "15",
+          "twoWay": false
+        },
+        {
+          "id": "Collin_Sexton",
+          "name": "Collin Sexton",
+          "team": "LAL",
+          "jersey": "10",
+          "twoWay": false
+        },
+        {
+          "id": "Adou_Thiero",
+          "name": "Adou Thiero",
+          "team": "LAL",
+          "jersey": "1",
+          "twoWay": false
+        },
+        {
+          "id": "Matisse_Thybulle",
+          "name": "Matisse Thybulle",
+          "team": "LAL",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Jarred_Vanderbilt",
+          "name": "Jarred Vanderbilt",
+          "team": "LAL",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Ziaire_Williams",
+          "name": "Ziaire Williams",
+          "team": "LAL",
+          "jersey": "11",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "PHX",
+      "name": "Phoenix Suns",
+      "source": "https://en.wikipedia.org/wiki/Template:Phoenix_Suns_roster",
+      "sourceUpdated": "December 13, 2026",
+      "players": [
+        {
+          "id": "Devin_Booker",
+          "name": "Devin Booker",
+          "team": "PHX",
+          "jersey": "15",
+          "twoWay": false
+        },
+        {
+          "id": "Jamaree_Bouyea",
+          "name": "Jamaree Bouyea",
+          "team": "PHX",
+          "jersey": "17",
+          "twoWay": false
+        },
+        {
+          "id": "Miles_Bridges",
+          "name": "Miles Bridges",
+          "team": "PHX",
+          "jersey": "22",
+          "twoWay": false
+        },
+        {
+          "id": "Dillon_Brooks",
+          "name": "Dillon Brooks",
+          "team": "PHX",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Ryan_Dunn_(basketball)",
+          "name": "Ryan Dunn",
+          "team": "PHX",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Rasheer_Fleming",
+          "name": "Rasheer Fleming",
+          "team": "PHX",
+          "jersey": "20",
+          "twoWay": false
+        },
+        {
+          "id": "Collin_Gillespie",
+          "name": "Collin Gillespie",
+          "team": "PHX",
+          "jersey": "12",
+          "twoWay": false
+        },
+        {
+          "id": "Jordan_Goodwin",
+          "name": "Jordan Goodwin",
+          "team": "PHX",
+          "jersey": "23",
+          "twoWay": false
+        },
+        {
+          "id": "Oso_Ighodaro",
+          "name": "Oso Ighodaro",
+          "team": "PHX",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Luke_Kennard",
+          "name": "Luke Kennard",
+          "team": "PHX",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Khaman_Maluach",
+          "name": "Khaman Maluach",
+          "team": "PHX",
+          "jersey": "10",
+          "twoWay": false
+        },
+        {
+          "id": "Dejounte_Murray",
+          "name": "Dejounte Murray",
+          "team": "PHX",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Koa_Peat",
+          "name": "Koa Peat",
+          "team": "PHX",
+          "jersey": "18",
+          "twoWay": false
+        },
+        {
+          "id": "Duop_Reath",
+          "name": "Duop Reath",
+          "team": "PHX",
+          "jersey": "26",
+          "twoWay": true
+        },
+        {
+          "id": "Pat_Spencer",
+          "name": "Pat Spencer",
+          "team": "PHX",
+          "jersey": "61",
+          "twoWay": true
+        },
+        {
+          "id": "Drew_Timme",
+          "name": "Drew Timme",
+          "team": "PHX",
+          "jersey": "2",
+          "twoWay": true
+        },
+        {
+          "id": "Mark_Williams_(basketball)",
+          "name": "Mark Williams",
+          "team": "PHX",
+          "jersey": "25",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "SAC",
+      "name": "Sacramento Kings",
+      "source": "https://en.wikipedia.org/wiki/Template:Sacramento_Kings_roster",
+      "sourceUpdated": "December 13, 2026",
+      "players": [
+        {
+          "id": "Precious_Achiuwa",
+          "name": "Precious Achiuwa",
+          "team": "SAC",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Darius_Acuff_Jr.",
+          "name": "Darius Acuff Jr.",
+          "team": "SAC",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Leaky_Black",
+          "name": "Leaky Black",
+          "team": "SAC",
+          "jersey": "19",
+          "twoWay": true
+        },
+        {
+          "id": "Dylan_Cardwell",
+          "name": "Dylan Cardwell",
+          "team": "SAC",
+          "jersey": "32",
+          "twoWay": false
+        },
+        {
+          "id": "De'Andre_Hunter",
+          "name": "De'Andre Hunter",
+          "team": "SAC",
+          "jersey": "15",
+          "twoWay": false
+        },
+        {
+          "id": "Alex_Karaban",
+          "name": "Alex Karaban",
+          "team": "SAC",
+          "jersey": "33",
+          "twoWay": false
+        },
+        {
+          "id": "Zach_LaVine",
+          "name": "Zach LaVine",
+          "team": "SAC",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Jonathan_Mogbo",
+          "name": "Jonathan Mogbo",
+          "team": "SAC",
+          "jersey": "22",
+          "twoWay": true
+        },
+        {
+          "id": "Malik_Monk",
+          "name": "Malik Monk",
+          "team": "SAC",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Keegan_Murray",
+          "name": "Keegan Murray",
+          "team": "SAC",
+          "jersey": "13",
+          "twoWay": false
+        },
+        {
+          "id": "Sean_Pedulla",
+          "name": "Sean Pedulla",
+          "team": "SAC",
+          "jersey": "3",
+          "twoWay": true
+        },
+        {
+          "id": "Daeqwon_Plowden",
+          "name": "Daeqwon Plowden",
+          "team": "SAC",
+          "jersey": "29",
+          "twoWay": false
+        },
+        {
+          "id": "Maxime_Raynaud",
+          "name": "Maxime Raynaud",
+          "team": "SAC",
+          "jersey": "42",
+          "twoWay": false
+        },
+        {
+          "id": "Domantas_Sabonis",
+          "name": "Domantas Sabonis",
+          "team": "SAC",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Emanuel_Sharp",
+          "name": "Emanuel Sharp",
+          "team": "SAC",
+          "jersey": "34",
+          "twoWay": false
+        },
+        {
+          "id": "Ben_Simmons",
+          "name": "Ben Simmons",
+          "team": "SAC",
+          "jersey": "25",
+          "twoWay": false
+        },
+        {
+          "id": "Gabe_Vincent",
+          "name": "Gabe Vincent",
+          "team": "SAC",
+          "jersey": "10",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "DAL",
+      "name": "Dallas Mavericks",
+      "source": "https://en.wikipedia.org/wiki/Template:Dallas_Mavericks_roster",
+      "sourceUpdated": "December 11, 2026",
+      "players": [
+        {
+          "id": "Santi_Aldama",
+          "name": "Santi Aldama",
+          "team": "DAL",
+          "jersey": "34",
+          "twoWay": false
+        },
+        {
+          "id": "Tarik_Biberović",
+          "name": "Tarik Biberović",
+          "team": "DAL",
+          "jersey": "13",
+          "twoWay": false
+        },
+        {
+          "id": "Max_Christie",
+          "name": "Max Christie",
+          "team": "DAL",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Moussa_Cissé_(basketball)",
+          "name": "Moussa Cissé",
+          "team": "DAL",
+          "jersey": "30",
+          "twoWay": false
+        },
+        {
+          "id": "Walter_Clayton_Jr.",
+          "name": "Walter Clayton Jr.",
+          "team": "DAL",
+          "jersey": "1",
+          "twoWay": true
+        },
+        {
+          "id": "Sergio_de_Larrea",
+          "name": "Sergio de Larrea",
+          "team": "DAL",
+          "jersey": "55",
+          "twoWay": false
+        },
+        {
+          "id": "Cooper_Flagg",
+          "name": "Cooper Flagg",
+          "team": "DAL",
+          "jersey": "32",
+          "twoWay": false
+        },
+        {
+          "id": "Daniel_Gafford",
+          "name": "Daniel Gafford",
+          "team": "DAL",
+          "jersey": "21",
+          "twoWay": false
+        },
+        {
+          "id": "Jett_Howard",
+          "name": "Jett Howard",
+          "team": "DAL",
+          "jersey": "9",
+          "twoWay": true
+        },
+        {
+          "id": "Kyrie_Irving",
+          "name": "Kyrie Irving",
+          "team": "DAL",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Morez_Johnson_Jr.",
+          "name": "Morez Johnson Jr.",
+          "team": "DAL",
+          "jersey": "14",
+          "twoWay": false
+        },
+        {
+          "id": "Tobi_Lawal",
+          "name": "Tobi Lawal",
+          "team": "DAL",
+          "jersey": "33",
+          "twoWay": true
+        },
+        {
+          "id": "Dereck_Lively_II",
+          "name": "Dereck Lively II",
+          "team": "DAL",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Naji_Marshall",
+          "name": "Naji Marshall",
+          "team": "DAL",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Caleb_Martin_(basketball)",
+          "name": "Caleb Martin",
+          "team": "DAL",
+          "jersey": "16",
+          "twoWay": false
+        },
+        {
+          "id": "Zaccharie_Risacher",
+          "name": "Zaccharie Risacher",
+          "team": "DAL",
+          "jersey": "10",
+          "twoWay": false
+        },
+        {
+          "id": "Marcus_Sasser",
+          "name": "Marcus Sasser",
+          "team": "DAL",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "P._J._Washington",
+          "name": "P. J. Washington",
+          "team": "DAL",
+          "jersey": "25",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "HOU",
+      "name": "Houston Rockets",
+      "source": "https://en.wikipedia.org/wiki/Template:Houston_Rockets_roster",
+      "sourceUpdated": "November 23, 2026",
+      "players": [
+        {
+          "id": "Steven_Adams",
+          "name": "Steven Adams",
+          "team": "HOU",
+          "jersey": "12",
+          "twoWay": false
+        },
+        {
+          "id": "Bogdan_Bogdanović_(basketball)",
+          "name": "Bogdan Bogdanović",
+          "team": "HOU",
+          "jersey": "31",
+          "twoWay": false
+        },
+        {
+          "id": "Clint_Capela",
+          "name": "Clint Capela",
+          "team": "HOU",
+          "jersey": "30",
+          "twoWay": false
+        },
+        {
+          "id": "Quadir_Copeland",
+          "name": "Quadir Copeland",
+          "team": "HOU",
+          "jersey": "25",
+          "twoWay": true
+        },
+        {
+          "id": "Isaiah_Crawford",
+          "name": "Isaiah Crawford",
+          "team": "HOU",
+          "jersey": "27",
+          "twoWay": false
+        },
+        {
+          "id": "Kevin_Durant",
+          "name": "Kevin Durant",
+          "team": "HOU",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Tari_Eason",
+          "name": "Tari Eason",
+          "team": "HOU",
+          "jersey": "17",
+          "twoWay": false
+        },
+        {
+          "id": "Julian_Phillips_(basketball)",
+          "name": "Julian Phillips",
+          "team": "HOU",
+          "jersey": "3",
+          "twoWay": true
+        },
+        {
+          "id": "Alperen_Şengün",
+          "name": "Alperen Şengün",
+          "team": "HOU",
+          "jersey": "28",
+          "twoWay": false
+        },
+        {
+          "id": "Reed_Sheppard",
+          "name": "Reed Sheppard",
+          "team": "HOU",
+          "jersey": "15",
+          "twoWay": false
+        },
+        {
+          "id": "Marcus_Smart",
+          "name": "Marcus Smart",
+          "team": "HOU",
+          "jersey": "36",
+          "twoWay": false
+        },
+        {
+          "id": "Jabari_Smith_Jr.",
+          "name": "Jabari Smith Jr.",
+          "team": "HOU",
+          "jersey": "10",
+          "twoWay": false
+        },
+        {
+          "id": "Jae'Sean_Tate",
+          "name": "Jae'Sean Tate",
+          "team": "HOU",
+          "jersey": "8",
+          "twoWay": false
+        },
+        {
+          "id": "Amen_Thompson",
+          "name": "Amen Thompson",
+          "team": "HOU",
+          "jersey": "1",
+          "twoWay": false
+        },
+        {
+          "id": "Bruce_Thornton_(basketball)",
+          "name": "Bruce Thornton",
+          "team": "HOU",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Oscar_Tshiebwe",
+          "name": "Oscar Tshiebwe",
+          "team": "HOU",
+          "jersey": "9",
+          "twoWay": true
+        },
+        {
+          "id": "Fred_VanVleet",
+          "name": "Fred VanVleet",
+          "team": "HOU",
+          "jersey": "5",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "MEM",
+      "name": "Memphis Grizzlies",
+      "source": "https://en.wikipedia.org/wiki/Template:Memphis_Grizzlies_roster",
+      "sourceUpdated": "December 11, 2026",
+      "players": [
+        {
+          "id": "Cameron_Boozer",
+          "name": "Cameron Boozer",
+          "team": "MEM",
+          "jersey": "27",
+          "twoWay": false
+        },
+        {
+          "id": "Cedric_Coward",
+          "name": "Cedric Coward",
+          "team": "MEM",
+          "jersey": "23",
+          "twoWay": false
+        },
+        {
+          "id": "Zach_Edey",
+          "name": "Zach Edey",
+          "team": "MEM",
+          "jersey": "14",
+          "twoWay": false
+        },
+        {
+          "id": "Jerami_Grant",
+          "name": "Jerami Grant",
+          "team": "MEM",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Taylor_Hendricks",
+          "name": "Taylor Hendricks",
+          "team": "MEM",
+          "jersey": "22",
+          "twoWay": false
+        },
+        {
+          "id": "GG_Jackson",
+          "name": "GG Jackson",
+          "team": "MEM",
+          "jersey": "45",
+          "twoWay": false
+        },
+        {
+          "id": "Ty_Jerome",
+          "name": "Ty Jerome",
+          "team": "MEM",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Karim_López",
+          "name": "Karim López",
+          "team": "MEM",
+          "jersey": "35",
+          "twoWay": false
+        },
+        {
+          "id": "Jahmai_Mashack",
+          "name": "Jahmai Mashack",
+          "team": "MEM",
+          "jersey": "21",
+          "twoWay": true
+        },
+        {
+          "id": "Kris_Murray",
+          "name": "Kris Murray",
+          "team": "MEM",
+          "jersey": "17",
+          "twoWay": false
+        },
+        {
+          "id": "Scotty_Pippen_Jr.",
+          "name": "Scotty Pippen Jr.",
+          "team": "MEM",
+          "jersey": "1",
+          "twoWay": false
+        },
+        {
+          "id": "Quinten_Post",
+          "name": "Quinten Post",
+          "team": "MEM",
+          "jersey": "41",
+          "twoWay": false
+        },
+        {
+          "id": "Olivier-Maxence_Prosper",
+          "name": "Olivier-Maxence Prosper",
+          "team": "MEM",
+          "jersey": "18",
+          "twoWay": false
+        },
+        {
+          "id": "Richie_Saunders_(basketball)",
+          "name": "Richie Saunders",
+          "team": "MEM",
+          "jersey": "5",
+          "twoWay": true
+        },
+        {
+          "id": "Javon_Small",
+          "name": "Javon Small",
+          "team": "MEM",
+          "jersey": "10",
+          "twoWay": true
+        },
+        {
+          "id": "Cam_Spencer",
+          "name": "Cam Spencer",
+          "team": "MEM",
+          "jersey": "24",
+          "twoWay": false
+        },
+        {
+          "id": "Isaiah_Stewart",
+          "name": "Isaiah Stewart",
+          "team": "MEM",
+          "jersey": "28",
+          "twoWay": false
+        },
+        {
+          "id": "Jaylen_Wells",
+          "name": "Jaylen Wells",
+          "team": "MEM",
+          "jersey": "0",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "NOP",
+      "name": "New Orleans Pelicans",
+      "source": "https://en.wikipedia.org/wiki/Template:New_Orleans_Pelicans_roster",
+      "sourceUpdated": "December 12, 2026",
+      "players": [
+        {
+          "id": "Saddiq_Bey",
+          "name": "Saddiq Bey",
+          "team": "NOP",
+          "jersey": "41",
+          "twoWay": false
+        },
+        {
+          "id": "Malik_Dia",
+          "name": "Malik Dia",
+          "team": "NOP",
+          "jersey": "8",
+          "twoWay": true
+        },
+        {
+          "id": "Jalen_Green",
+          "name": "Jalen Green",
+          "team": "NOP",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Jeremiah_Fears",
+          "name": "Jeremiah Fears",
+          "team": "NOP",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "AJ_Johnson_(basketball)",
+          "name": "AJ Johnson",
+          "team": "NOP",
+          "jersey": "14",
+          "twoWay": false
+        },
+        {
+          "id": "Herbert_Jones_(basketball)",
+          "name": "Herbert Jones",
+          "team": "NOP",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "DeAndre_Jordan",
+          "name": "DeAndre Jordan",
+          "team": "NOP",
+          "jersey": "6",
+          "twoWay": false
+        },
+        {
+          "id": "Terance_Mann",
+          "name": "Terance Mann",
+          "team": "NOP",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "Bennedict_Mathurin",
+          "name": "Bennedict Mathurin",
+          "team": "NOP",
+          "jersey": "24",
+          "twoWay": false
+        },
+        {
+          "id": "Karlo_Matković",
+          "name": "Karlo Matković",
+          "team": "NOP",
+          "jersey": "17",
+          "twoWay": false
+        },
+        {
+          "id": "Bryce_McGowens",
+          "name": "Bryce McGowens",
+          "team": "NOP",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Yves_Missi",
+          "name": "Yves Missi",
+          "team": "NOP",
+          "jersey": "21",
+          "twoWay": false
+        },
+        {
+          "id": "Jaron_Pierre_Jr.",
+          "name": "Jaron Pierre Jr.",
+          "team": "NOP",
+          "jersey": "10",
+          "twoWay": true
+        },
+        {
+          "id": "Michael_Porter_Jr.",
+          "name": "Michael Porter Jr.",
+          "team": "NOP",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Derik_Queen",
+          "name": "Derik Queen",
+          "team": "NOP",
+          "jersey": "22",
+          "twoWay": false
+        },
+        {
+          "id": "Julian_Reese",
+          "name": "Julian Reese",
+          "team": "NOP",
+          "jersey": "13",
+          "twoWay": true
+        },
+        {
+          "id": "Trendon_Watford",
+          "name": "Trendon Watford",
+          "team": "NOP",
+          "jersey": "9",
+          "twoWay": false
+        },
+        {
+          "id": "Zion_Williamson",
+          "name": "Zion Williamson",
+          "team": "NOP",
+          "jersey": "1",
+          "twoWay": false
+        }
+      ]
+    },
+    {
+      "id": "SAS",
+      "name": "San Antonio Spurs",
+      "source": "https://en.wikipedia.org/wiki/Template:San_Antonio_Spurs_roster",
+      "sourceUpdated": "December 13, 2026",
+      "players": [
+        {
+          "id": "Harrison_Barnes",
+          "name": "Harrison Barnes",
+          "team": "SAS",
+          "jersey": "40",
+          "twoWay": false
+        },
+        {
+          "id": "Maliq_Brown",
+          "name": "Maliq Brown",
+          "team": "SAS",
+          "jersey": "15",
+          "twoWay": true
+        },
+        {
+          "id": "Carter_Bryant_(basketball)",
+          "name": "Carter Bryant",
+          "team": "SAS",
+          "jersey": "11",
+          "twoWay": false
+        },
+        {
+          "id": "Stephon_Castle",
+          "name": "Stephon Castle",
+          "team": "SAS",
+          "jersey": "5",
+          "twoWay": false
+        },
+        {
+          "id": "Julian_Champagnie",
+          "name": "Julian Champagnie",
+          "team": "SAS",
+          "jersey": "30",
+          "twoWay": false
+        },
+        {
+          "id": "De'Aaron_Fox",
+          "name": "De'Aaron Fox",
+          "team": "SAS",
+          "jersey": "4",
+          "twoWay": false
+        },
+        {
+          "id": "Ja'Kobi_Gillespie",
+          "name": "Ja'Kobi Gillespie",
+          "team": "SAS",
+          "jersey": "17",
+          "twoWay": true
+        },
+        {
+          "id": "Dylan_Harper",
+          "name": "Dylan Harper",
+          "team": "SAS",
+          "jersey": "2",
+          "twoWay": false
+        },
+        {
+          "id": "Tobias_Harris",
+          "name": "Tobias Harris",
+          "team": "SAS",
+          "jersey": "23",
+          "twoWay": false
+        },
+        {
+          "id": "Keldon_Johnson",
+          "name": "Keldon Johnson",
+          "team": "SAS",
+          "jersey": "3",
+          "twoWay": false
+        },
+        {
+          "id": "David_Jones_García",
+          "name": "David Jones García",
+          "team": "SAS",
+          "jersey": "25",
+          "twoWay": true
+        },
+        {
+          "id": "Luke_Kornet",
+          "name": "Luke Kornet",
+          "team": "SAS",
+          "jersey": "7",
+          "twoWay": false
+        },
+        {
+          "id": "Jordan_McLaughlin",
+          "name": "Jordan McLaughlin",
+          "team": "SAS",
+          "jersey": "0",
+          "twoWay": false
+        },
+        {
+          "id": "Jayden_Quaintance",
+          "name": "Jayden Quaintance",
+          "team": "SAS",
+          "jersey": "22",
+          "twoWay": false
+        },
+        {
+          "id": "Tarris_Reed_Jr.",
+          "name": "Tarris Reed Jr.",
+          "team": "SAS",
+          "jersey": "10",
+          "twoWay": false
+        },
+        {
+          "id": "Devin_Vassell",
+          "name": "Devin Vassell",
+          "team": "SAS",
+          "jersey": "24",
+          "twoWay": false
+        },
+        {
+          "id": "Victor_Wembanyama",
+          "name": "Victor Wembanyama",
+          "team": "SAS",
+          "jersey": "1",
+          "twoWay": false
+        }
+      ]
+    }
+  ]
+}

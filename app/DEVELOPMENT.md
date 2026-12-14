@@ -1,4 +1,4 @@
-# AURUM Desktop v0.1.0-beta.6
+# AURUM Desktop v0.1.0-beta.7
 
 Windows x64, pure-Go WebView2 bindings, offline embedded HTML. No server/account.
 The UI uses Segoe/system fonts, 14 accents, German/English and reduced motion.
@@ -10,17 +10,20 @@ HTML after frontend edits and resources after manifest/icon changes:
 
 ```text
 python build_ui.py
-rsrc -arch amd64 -ico AURUM.ico -manifest AURUM.manifest -o resource_windows_amd64.syso
+python resource.py
 go build -buildvcs=false -mod=vendor -trimpath -ldflags "-H=windowsgui -s -w" -o AURUM.exe .
 ```
 
-Resource generator: github.com/akavel/rsrc@v0.10.2. Linux cross-builds set
+The included resource.py rebuilds the amd64 COFF icon/manifest resource without external dependencies. Linux cross-builds set
 GOOS=windows GOARCH=amd64 CGO_ENABLED=0. Runtime: WebView2 Evergreen.
 
 ## Verification
 
 ```text
 npm install --no-save jsdom@26.1.0
+node roster_core_test.cjs
+node live_core_test.cjs
+node ladder_core_test.cjs --fixtures
 node core_test.cjs
 node player_markets_test.cjs
 node ui_test.cjs
@@ -51,6 +54,10 @@ Go tests use real files, including schema-1 migration and dedicated snapshots.
 core_test.cjs --fixtures regenerates testdata/combos.json from the JS engine;
 Go validates those exact financial states and rejects inconsistent parent data.
 No test emulates native Windows COM, system dialogs or visual rendering.
+
+## Independent ladder planner
+
+See [the Ladder guide](../docs/LEITER.md). The new `internal/ladder` and `ui/ladder-core.js` modules use their own AURUM.Leiter/version-2 document (version 1 is readable) and separate revision token. Native journal storage and financial code are unchanged. Ladder payouts floor to cents to match the supplied 1.50 plan, independently of journal profit rounding.
 
 ## Data schema and compatibility
 
@@ -1233,3 +1240,23 @@ The root README replaces the retired website. Post-publication README files in
 Nach-Release/ target the exact Beta 6 asset. Do not enable Pages or deploy an
 index.html. No journal migration, cloud service or automatic social posting has
 been introduced. This is a prepared build, not a claim of publication.
+
+## Manual Live counters
+
+See [Live guide](../docs/LIVE.md). `internal/live` persists counters and manual jerseys separately. `ui/live-core.js` derives visible open props without mutating journal bets; `ui/live.js` coalesces rapid edits and rolls back unacknowledged values on a failed write. `ui/player-art.js` contains original vector artwork only. No headshots or external API keys are bundled. Roster suggestions use a separate, read-only CC-BY-SA-4.0 Wikipedia-derived dataset; typing makes no network requests.
+
+## NBA roster catalogue
+
+`ui/data/nba-roster.json` is a separately licensed CC-BY-SA-4.0 dataset, mirrored in `../Lizenzen/NBA-Roster.json`. Original search/UI code remains MIT. Sources, changes and snapshot checks are documented in `../docs/ROSTER-SOURCES.md`. Do not replace this with an NBA database dump.
+
+After installing the existing jsdom development dependency, refresh the current Wikipedia roster templates with:
+
+```text
+node update_roster.cjs --as-of YYYY-MM-DD
+```
+
+For a reproducible local parse/check, use `--east FILE --west FILE --check-only` with the two current conference HTML pages. The script validates every team, player identity and jersey format before writing either catalogue copy. Review signings/waivers and conflicting secondary numbers before releasing a refresh; do not mark a newly retrieved catalogue as independently checked without doing that review. The date/rosters are shown in the UI. Rebuild ui.html and AURUM.exe after a catalogue change. Runtime lookup is fully offline and never rewrites existing saved names/numbers.
+
+## Embedded startup size budget
+
+`build_ui.py` checks the escaped startup page including the native bridge and a reserve. `ui_payload_test.py` protects this budget. WebView2 NavigateToString limits HTML navigation size; assets must not be embedded repeatedly. See https://learn.microsoft.com/microsoft-edge/webview2/concepts/working-with-local-content .

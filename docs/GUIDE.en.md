@@ -7,7 +7,7 @@ Every bet. Every result.
 
 Windows 10/11 · 64-bit · Deutsch / English · Free · Open source (MIT)
 
-**Version v0.1.0-beta.5** · [Release notes](../RELEASE_NOTES.md)
+**Version v0.1.0-beta.7** · [Release notes](../RELEASE_NOTES.md)
 
 AURUM is a local journal for singles and accumulators. Record your selections, review your results and use the calendar to see how individual days, months and the year have developed.
 
@@ -57,7 +57,7 @@ modify your bets. Save the PNG and upload it yourself to your channel or feed.
 
 ## Get started
 
-1. Open **[Releases](https://github.com/RhypeDE/AURUM-Bet-Tracker/releases)**, select a version and download **AURUM.exe**. If supplied as a ZIP, extract it first.
+1. Open **[Releases](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases)**, select a version and download **AURUM.exe**. If supplied as a ZIP, extract it first.
 2. Run **AURUM.exe**; no installer is needed.
 3. Choose your language, accent and currency, then start your journal.
 
@@ -76,7 +76,7 @@ These are example screens from the app interface, not Windows security dialogs.
 
 ### Windows messages and checksums
 
-The beta is currently unsigned. Review any Windows or antivirus warning before continuing and report the exact message through [Issues](https://github.com/RhypeDE/AURUM-Bet-Tracker/issues) if you need help. Do not treat either a warning or a clean scan as conclusive proof about a file. When a release provides a checksum, matching it confirms that your file has the published bytes; it does not certify safety.
+The beta is currently unsigned. Review any Windows or antivirus warning before continuing and report the exact message through [Issues](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/issues) if you need help. Do not treat either a warning or a clean scan as conclusive proof about a file. When a release provides a checksum, matching it confirms that your file has the published bytes; it does not certify safety.
 
 ## Data and updates
 
@@ -94,7 +94,7 @@ The local file is not encrypted. Automatic local backups and JSON export/import 
 
 ## Development and license
 
-The full source and included dependencies are available under [app/](../app). See [DEVELOPMENT.md](../app/DEVELOPMENT.md) and [TESTBERICHT.txt](../app/TESTBERICHT.txt) for build and verification details. Windows x64 builds and automated checks do not replace practical acceptance on your Windows/WebView2 system.
+The full source and included dependencies are available under [app/](../app). See [DEVELOPMENT.md](../app/DEVELOPMENT.md) for build and verification details. Windows x64 builds and automated checks do not replace practical acceptance on your Windows/WebView2 system.
 
 Original AURUM code: [MIT license](../LICENSE). Third-party components and local changes: [Lizenzen](../Lizenzen) and [vendor](../app/vendor). Research websites are operated by independent providers.
 
@@ -102,3 +102,7 @@ Original AURUM code: [MIT license](../LICENSE). Third-party components and local
 
 The updated documentation images show the Beta 5 interface with historical December 2024 fixtures and illustrative picks and stakes. [Details and sources](EXAMPLE_DATA.md). They were captured in a browser preview with an isolated in-memory bridge, not by running the Windows executable. No personal journal was read.
 
+
+## Player Props and Ladder
+
+The Player Props tab contains manually updated basketball counters; see [the guide](LIVE.md). The Ladder tab is a separate bankroll/checkpoint planner; see [the guide](LEITER.md). Each area has its own backup/import controls. Journal backup does not include these separate files. Neither area changes the journal record or profit statistics.

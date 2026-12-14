@@ -1,7 +1,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');const {JSDOM}=require(process.env.AURUM_JSDOM_PATH||'jsdom');
 async function main(){
  const d=new JSDOM('',{runScripts:'outside-only'}),w=d.window,calls=[];let rejectAck=false;
- w.aurumRPC=async(token,operation,payload,revision,recover)=>{calls.push({token,operation,payload,revision,recover});if(operation==='load')return {revision:'one'};if(operation==='save')return {revision:'two'};if(operation==='analysis-catalog-load')return {revision:'sites-one',sites:[]};if(operation==='analysis-open'){if(rejectAck)throw Error('Auftrag abgelehnt');return true;}return true;};
+ w.aurumRPC=async(token,operation,payload,revision,recover)=>{calls.push({token,operation,payload,revision,recover});if(operation==='live-load')return {revision:'live-one'};if(operation==='live-save')return {revision:'live-two'};if(operation==='ladder-load')return {revision:'ladder-one'};if(operation==='ladder-save')return {revision:'ladder-two'};if(operation==='load')return {revision:'one'};if(operation==='save')return {revision:'two'};if(operation==='analysis-catalog-load')return {revision:'sites-one',sites:[]};if(operation==='analysis-open'){if(rejectAck)throw Error('Auftrag abgelehnt');return true;}return true;};
  w.eval(fs.readFileSync(__dirname+'/native_bridge.js','utf8').replace('/*__SESSION_TOKEN__*/""','"test-token"'));
  assert.equal(w.token,undefined);assert.ok(Object.isFrozen(w.aurumDesktop));await w.aurumDesktop.load();
  const first=w.aurumDesktop.analysisOpen('outlier',{x:10,y:180,width:800,height:500});const request=JSON.parse(calls.at(-1).payload);
@@ -27,6 +27,7 @@ async function main(){
  w.dispatchEvent(new w.CustomEvent('aurum-analysis-catalog-result',{detail:{requestId:catalogRequest.requestId,result:{sites:[],revision:'sites-two'}}}));await catalog;
  const failedCatalog=w.aurumDesktop.analysisCatalogSave([]);const failedCatalogRequest=JSON.parse(calls.at(-1).payload);assert.equal(failedCatalogRequest.expected,'sites-two');assert.equal(calls.at(-1).revision,'one');
  w.dispatchEvent(new w.CustomEvent('aurum-analysis-catalog-result',{detail:{requestId:failedCatalogRequest.requestId,error:'Save rejected'}}));await assert.rejects(failedCatalog,/Save rejected/);
+ await w.aurumDesktop.liveLoad();await w.aurumDesktop.ladderLoad();await w.aurumDesktop.liveSave('{}',false);assert.equal(JSON.parse(calls.at(-1).payload).expected,'live-one');assert.equal(calls.at(-1).revision,'one');await w.aurumDesktop.ladderSave('{}',false);assert.equal(JSON.parse(calls.at(-1).payload).expected,'ladder-one');await w.aurumDesktop.liveSave('{}',true);assert.equal(JSON.parse(calls.at(-1).payload).expected,'live-two');assert.equal(calls.at(-1).revision,'one');
  await w.aurumDesktop.analysisHide();assert.equal(calls.at(-1).revision,'one');await w.aurumDesktop.save('{}',false);await w.aurumDesktop.analysisExternal('flashscore');assert.equal(calls.at(-1).revision,'two');assert.ok(calls.every(c=>c.token==='test-token'));
  w.close();console.log('PASS: asynchronous native opening, request correlation, failure propagation, token closure and journal revision isolation.');
 }

@@ -69,7 +69,7 @@ async function main(){
  // New application instance, unchanged data file: all bets and overrides survive.
  app=boot(disk);await until(()=>app.$('#global-stats').children.length===5);assert.equal(app.saved().bets.length,2);assert.equal(app.saved().bets.find(b=>b.id===rich.id).profitOverrideCents,-1000);assert.match(app.$('#native-data-path').textContent,/journal.json/);
  // Native recovery reads the filesystem recovery snapshot.
- app.click('[data-action="settings"]');app.click('[data-action="recovery"]');app.click('#confirm-ok');await delay(60);assert.equal(app.saved().bets.find(b=>b.id===rich.id).profitOverrideCents,null);
+ app.click('[data-action="settings"]');app.click('[data-action="recovery"]');app.click('#confirm-ok');await until(()=>app.saved().bets.find(b=>b.id===rich.id).profitOverrideCents===null);await until(()=>!app.d.body.classList.contains('is-saving'));assert.equal(app.saved().bets.find(b=>b.id===rich.id).profitOverrideCents,null);
  assert.equal(app.reads(),0);assert.equal(app.errors.length,0,app.errors.join('\n'));app.dom.window.close();
  // First-time migration imports a normal JSON backup from the HTML version.
  const fresh={data:'',recovery:'',revision:'',backupAt:''};app=boot(fresh);await until(()=>app.$('#global-stats').children.length===5);

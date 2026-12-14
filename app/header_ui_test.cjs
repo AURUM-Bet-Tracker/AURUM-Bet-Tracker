@@ -10,7 +10,7 @@ async function main(){
   assert.equal(app.w.getComputedStyle(app.$('.top-actions')).display,'grid');
   assert.equal(app.w.getComputedStyle(app.$('.top-actions')).gridTemplateColumns,'74px 40px 180px');
   assert.equal(app.w.getComputedStyle(app.$('#save-badge')).width,'180px');
-  for(const node of app.d.querySelectorAll('.navigation a')){assert.equal(app.w.getComputedStyle(node).width,'104px');assert.equal(app.w.getComputedStyle(node).height,'36px');}
+  for(const node of app.d.querySelectorAll('.navigation a')){assert.equal(app.w.getComputedStyle(node).width,node.dataset.action==='view-live'?'122px':'82px');assert.equal(app.w.getComputedStyle(node).height,'36px');}
   for(const language of ['en','de','en','de']){
     app.click('#language-'+language);await until(()=>!app.d.body.classList.contains('is-saving'));await delay(5);
     assert.equal(app.d.documentElement.lang,language);assert.deepEqual(snapshot(),initial);
