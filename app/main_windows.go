@@ -31,7 +31,7 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-const Version = "0.1.0-beta.7"
+const Version = "0.1.0-beta.8"
 const runtimeDownload = "https://developer.microsoft.com/microsoft-edge/webview2/"
 
 //go:embed ui.html

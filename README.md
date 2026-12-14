@@ -6,8 +6,8 @@
 
 <p align="center"><strong>No AURUM account &nbsp;·&nbsp; No subscription &nbsp;·&nbsp; Stored locally</strong></p>
 
-<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.7/AURUM.exe"><img src="docs/assets/download-windows-en.svg" width="300" height="57" alt="Download AURUM.exe for Windows"></a></p>
-<p align="center"><sub>v0.1.0-beta.7 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64-bit &nbsp;·&nbsp; No installer</sub></p>
+<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.8/AURUM.exe"><img src="docs/assets/download-windows-en.svg" width="300" height="57" alt="Download AURUM.exe for Windows"></a></p>
+<p align="center"><sub>v0.1.0-beta.8 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64-bit &nbsp;·&nbsp; No installer</sub></p>
 <p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases">All releases</a> &nbsp;·&nbsp; <a href="docs/GUIDE.en.md">Getting started</a> &nbsp;·&nbsp; <a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/issues">Feedback &amp; issues</a></p>
 
 [![AURUM Bet Tracker: individual bets, daily records and filtered totals](docs/assets/aurum-overview.png)](docs/assets/aurum-overview.png)
@@ -38,17 +38,19 @@
 
 **Also included:** filters, research tabs with your own links, stake favorites, accent themes, English/German, currency selection, calendar PNG/PDF, bet CSV and JSON backups.
 
-## New in Beta 7
+## New in Beta 8
 
-| Player Props | Ladder |
-| :--- | :--- |
-| Follow open basketball player bets with manual counters. Offline NBA name/number suggestions and team-coloured jerseys also appear on your shared player picks. [How it works](docs/LIVE.md) | Plan a 1.30 or 1.50 ladder with checkpoints and editable stage odds. Keep progress separate from your journal statistics. [How it works](docs/LEITER.md) |
+**Follow a player without adding a journal bet.** Add a custom Player Prop with a player, date, market, Over/Under and line. No odds or stake required. NBA name/number suggestions are available here too.
 
-<sub>Player Props uses manual values. NBA roster snapshot: 14 December 2026. Ladders and counters have separate local files and backups.</sub>
+- **Tracker only:** custom props and their counters stay separate from your record, calendar and profit curve. Remove a custom card when you no longer need it.
+- **A cleaner toolbar:** pending journal bets and accumulator legs still appear automatically. Redundant backup and general add-bet buttons have been removed from Player Props.
+- **PRA, consistently:** Points + Rebounds + Assists, with counters in that order. Existing counter files and files from the recent test build remain readable.
+
+[Player Prop Tracker guide](docs/LIVE.md) · [Separate 1.30 / 1.50 ladder planner](docs/LEITER.md)
 
 ## Open the app. Make your first entry.
 
-1. **[Download AURUM.exe](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.7/AURUM.exe)** and save it on your PC.
+1. **[Download AURUM.exe](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.8/AURUM.exe)** and save it on your PC.
 2. Open it, then choose your language, currency and accent. No AURUM setup or account is required.
 3. Add a bet and enter its result when settled. A separate demo in Settings lets you explore with sample data.
 
@@ -82,7 +84,7 @@ The journal works offline and is not uploaded to an AURUM cloud. External resear
 
 Automatic local backups and manual JSON export/restore are available. Keep a separate backup outside this folder if you want protection against device loss.
 
-To update, export your journal JSON backup (plus the separate Ladder and Player Props backups if used), fully close AURUM and replace the executable. Your journal stays in its data folder. [Data and update guide](docs/GUIDE.en.md#data-and-updates).
+To update, export your journal JSON backup and fully close AURUM. If you use Player Props, keep a copy of the `Live` folder inside `%LOCALAPPDATA%\AURUM . Wettjournal`; the Ladder tab has its own backup export. Then replace the executable. Your journal stays in its data folder. [Data and update guide](docs/GUIDE.en.md#data-and-updates).
 
 </details>
 

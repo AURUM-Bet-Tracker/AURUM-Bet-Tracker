@@ -80,3 +80,25 @@ func TestValidation(t *testing.T) {
 		}
 	}
 }
+
+func TestManualPropsAndMigration(t *testing.T) {
+	s := New(filepath.Join(t.TempDir(), "Live"))
+	old, err := s.Save(fixture, "", false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	upgraded := `{"app":"AURUM.Live","version":2,"entries":[{"betId":"manual_one","itemId":"standalone","jersey":"0","values":{"points":12}}],"props":[{"id":"one","date":"2026-12-14","player":"Jayson Tatum #0","market":"PRA","side":"over","line":"35.5"}]}`
+	got, err := s.Save(upgraded, old.Revision, false)
+	if err != nil || got.Recovery != fixture {
+		t.Fatal(got, err)
+	}
+	loaded, err := New(s.dir).Load()
+	if err != nil || loaded.Data != upgraded {
+		t.Fatal(loaded, err)
+	}
+	for _, bad := range []string{strings.Replace(upgraded, `"PRA"`, `"1x2"`, 1), strings.Replace(upgraded, `"35.5"`, `"-1"`, 1), strings.Replace(upgraded, `"35.5"`, `"NaN"`, 1), strings.Replace(upgraded, `"35.5"`, `"10000"`, 1), strings.Replace(upgraded, `"2026-12-14"`, `"2026-02-31"`, 1), strings.Replace(upgraded, `"over"`, `"none"`, 1), `{"app":"AURUM.Live","version":2,"entries":[],"props":null}`} {
+		if Validate([]byte(bad)) == nil {
+			t.Fatal("bad manual prop accepted", bad)
+		}
+	}
+}

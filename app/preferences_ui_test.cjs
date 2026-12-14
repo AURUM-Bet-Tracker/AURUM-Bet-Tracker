@@ -3,7 +3,7 @@ const {boot,until,delay,legacy}=require('./ui_test.cjs');
 const Core=require('./ui/core.js');
 const disk={data:JSON.stringify({app:'AURUM',version:3,accent:'gold',bets:[
   {...legacy,id:'name',event:'Deine Wetten',market:'Sieger',selection:'Gewonnen',status:'won'},
-  {...legacy,id:'prop',event:'Prop player',sport:'NBA',market:'PRA',selection:'Unter 25,5 PAR',side:'under',line:'25.5',status:'lost'}
+  {...legacy,id:'prop',event:'Prop player',sport:'NBA',market:'PRA',selection:'Unter 25,5 PRA',side:'under',line:'25.5',status:'lost'}
 ]}),revision:'1'};
 async function main(){
   const captions=[],canvasText=[];
@@ -26,7 +26,7 @@ async function main(){
   assert.equal(app.$('#profit-chart-title').textContent,'Profit chart');assert.equal(app.$('#profit-chart-dialog').open,false);app.click('#profit-chart-toggle');
   app.$('#profit-chart-svg').focus();await delay(5);assert.match(app.$('#profit-chart-svg').getAttribute('aria-valuetext'),/cumulative profit/);app.$('#profit-chart-svg').dispatchEvent(new app.w.KeyboardEvent('keydown',{key:'Home',bubbles:true}));await delay(5);assert.match(app.$('#profit-chart-svg').getAttribute('aria-valuetext'),/Starting balance.*cumulative profit/);assert.doesNotMatch(app.$('#profit-chart-svg').getAttribute('aria-valuetext'),/kumulierter/);app.$('#profit-chart-svg').blur();app.click('[data-action="profit-close"]');
   assert.equal(app.$('.bet-row[data-id="name"] .bet-title').textContent,'Deine Wetten');assert.equal(app.$('.bet-row[data-id="name"] .bet-pick span').textContent,'Gewonnen');
-  assert.equal(app.$('.bet-row[data-id="prop"] .bet-pick span').textContent,'Under 25.5');assert.equal(app.$('.bet-row[data-id="prop"] .bet-desc').textContent,'PAR');
+  assert.equal(app.$('.bet-row[data-id="prop"] .bet-pick span').textContent,'Under 25.5');assert.equal(app.$('.bet-row[data-id="prop"] .bet-desc').textContent,'PRA');
   assert.deepEqual(app.saved().bets,normalized,'Preferences must not alter stored bets');
   app.click('.tracker-actions [data-action="add"]');await delay(5);app.fill('#bet-event','Gewonnen');app.fill('#bet-pick','Schließen');app.fill('#bet-odds','1.35');app.fill('#bet-stake','25.00');
   assert.equal(app.$('#bet-sport').value,'Fußball');assert.equal(app.$('#bet-sport').selectedOptions[0].textContent,'Football');
@@ -40,7 +40,7 @@ async function main(){
   app.fail(true);app.click('#theme-purple');await until(()=>!app.d.body.classList.contains('is-saving'));assert.equal(app.saved().accent,'white');assert.match(app.$('#storage-error').textContent,/could not be saved/);app.fail(false);
   app.click('#theme-purple');await until(()=>!app.d.body.classList.contains('is-saving'));
   app.click('#settings-dialog [data-action="backup"]');await until(()=>app.exports.length===1);const backup=JSON.parse(app.exports[0].data.toString());assert.equal(backup.language,'en');assert.equal(backup.accent,'purple');
-  app.click('#settings-dialog [data-close="settings-dialog"]');app.click('[data-action="export-all-csv"]');await until(()=>app.exports.length===2);const csv=app.exports[1].data.toString();assert.match(csv,/Date;Sport;Event;Selection/);assert.match(csv,/Football/);assert.match(csv,/Under 25.5 PAR/);assert.match(csv,/25.00;1.35;Won/);assert.match(csv,/Deine Wetten/);
+  app.click('#settings-dialog [data-close="settings-dialog"]');app.click('[data-action="export-all-csv"]');await until(()=>app.exports.length===2);const csv=app.exports[1].data.toString();assert.match(csv,/Date;Sport;Event;Selection/);assert.match(csv,/Football/);assert.match(csv,/Under 25.5 PRA/);assert.match(csv,/25.00;1.35;Won/);assert.match(csv,/Deine Wetten/);
   app.click('#calendar-toggle');await delay(5);assert.equal(app.$('#page-title').textContent,'Calendar');assert.equal(app.d.querySelector('.weekdays').textContent,'MonTueWedThuFriSatSun');
   app.click('[data-action="export-png"]');await until(()=>app.exports.length===3);assert.ok(canvasText.includes('YOUR BETTING JOURNAL'));assert.ok(canvasText.includes('MONTHLY PROFIT'));assert.ok(canvasText.includes('MONDAY'));assert.ok(canvasText.some(text=>text.startsWith('YEAR OVERVIEW ')));
   app.click('.navigation [data-action="view-tracker"]');await delay(5);assert.equal(app.$('#profit-chart-dialog').open,false);app.click('#profit-chart-toggle');assert.equal(app.$('#profit-chart-dialog').open,true);app.click('[data-action="profit-close"]');assert.equal(app.$('#profit-chart-dialog').open,false);

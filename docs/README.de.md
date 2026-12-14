@@ -6,8 +6,8 @@
 
 <p align="center"><strong>Kein AURUM-Konto &nbsp;·&nbsp; Kein Abo &nbsp;·&nbsp; Lokal gespeichert</strong></p>
 
-<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.7/AURUM.exe"><img src="assets/download-windows-de.svg" width="342" height="57" alt="AURUM.exe für Windows herunterladen"></a></p>
-<p align="center"><sub>v0.1.0-beta.7 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64 Bit &nbsp;·&nbsp; Ohne Setup</sub></p>
+<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.8/AURUM.exe"><img src="assets/download-windows-de.svg" width="342" height="57" alt="AURUM.exe für Windows herunterladen"></a></p>
+<p align="center"><sub>v0.1.0-beta.8 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64 Bit &nbsp;·&nbsp; Ohne Setup</sub></p>
 <p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases">Alle Versionen</a> &nbsp;·&nbsp; <a href="GUIDE.de.md">Erste Schritte</a> &nbsp;·&nbsp; <a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/issues">Feedback &amp; Fehler</a></p>
 
 [![AURUM Bet Tracker: einzelne Wetten, Tagesbilanzen und gefilterte Kennzahlen](assets/aurum-overview.png)](assets/aurum-overview.png)
@@ -38,17 +38,19 @@
 
 **Außerdem dabei:** Filter, Analyse-Tabs mit eigenen Links, Einsatzfavoriten, Akzentfarben, Deutsch/Englisch, Währungsauswahl, Kalender-PNG/PDF, Wett-CSV und JSON-Sicherungen.
 
-## Neu in Beta 7
+## Neu in Beta 8
 
-| Player Props | Leiter |
-| :--- | :--- |
-| Offene Basketball-Spielerwetten mit manuellen Zählern verfolgen. Offline-NBA-Spielervorschläge mit Nummer und Team-Jerseys erscheinen auch auf geteilten Spieler-Tipps. [So funktioniert es](LIVE.md) | Eine Leiter mit Quote 1,30 oder 1,50 planen, Checkpoints nutzen und einzelne Stufenquoten anpassen. Fortschritt getrennt von der Journalstatistik speichern. [So funktioniert es](LEITER.md) |
+**Einen Spieler verfolgen, ohne eine Journalwette anzulegen.** Einen eigenen Player Prop mit Spieler, Datum, Wettmarkt, Über/Unter und Linie hinzufügen. Quote und Einsatz brauchst du dafür nicht. Auch hier stehen die NBA-Spielervorschläge mit Nummer zur Verfügung.
 
-<sub>Player Props verwendet manuelle Werte. NBA-Kaderstand: 14.12.2026. Leiter und Zähler haben eigene lokale Dateien und Sicherungen.</sub>
+- **Nur im Prop Tracker:** Eigene Props und ihre Zähler bleiben von Bilanz, Kalender und Profitverlauf getrennt. Entferne eine eigene Karte, wenn du sie nicht mehr brauchst.
+- **Aufgeräumte Bedienung:** Laufende Journalwetten und offene Kombi-Tipps erscheinen weiterhin automatisch. Zusätzliche Backup-Buttons und der allgemeine Wettbutton entfallen im Prop Tracker.
+- **PRA, einheitlich:** Punkte + Rebounds + Assists, mit Zählern in dieser Reihenfolge. Vorhandene Zählerdateien und Dateien aus der letzten Testversion bleiben lesbar.
+
+[Anleitung zum Player Prop Tracker](LIVE.md) · [Getrennte Leiter für 1,30 / 1,50](LEITER.md)
 
 ## Öffnen. Einrichten. Erste Wette erfassen.
 
-1. **[AURUM.exe herunterladen](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.7/AURUM.exe)** und auf deinem PC speichern.
+1. **[AURUM.exe herunterladen](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.8/AURUM.exe)** und auf deinem PC speichern.
 2. Öffnen und Sprache, Währung sowie Akzent wählen. Ein AURUM-Setup oder Konto brauchst du nicht.
 3. Eine Wette erfassen und später das Ergebnis eintragen. Zum Ausprobieren gibt es in den Einstellungen eine getrennte Demo mit Beispieldaten.
 
@@ -82,7 +84,7 @@ Das Journal funktioniert offline und wird nicht in eine AURUM-Cloud hochgeladen.
 
 Automatische lokale Sicherungen und manueller JSON-Export/-Import sind vorhanden. Eine zusätzliche Sicherung außerhalb dieses Ordners schützt auch beim Verlust des Geräts.
 
-Für ein Update ein JSON-Backup exportieren, AURUM vollständig schließen und die Programmdatei ersetzen. Dein Journal bleibt im Datenordner. [Daten- und Updatehilfe](GUIDE.de.md#daten-und-updates).
+Für ein Update ein Journal-JSON-Backup exportieren und AURUM vollständig schließen. Für Player Props eine Kopie des Ordners `Live` unter `%LOCALAPPDATA%\AURUM . Wettjournal` aufbewahren; die Leiter hat einen eigenen Backup-Export. Anschließend die Programmdatei ersetzen. Dein Journal bleibt im Datenordner. [Daten- und Updatehilfe](GUIDE.de.md#daten-und-updates).
 
 </details>
 
@@ -92,4 +94,4 @@ Entwickelt von [RhypeDE](https://github.com/RhypeDE) · [Änderungen](../RELEASE
 
 AURUM dokumentiert deine Wetten; es platziert sie nicht und sagt keine Gewinne voraus. Die bisherige Trefferquote beschreibt vergangene Ergebnisse.
 
-The separately identified NBA roster dataset is adapted from Wikipedia contributors under CC BY-SA 4.0. Original AURUM code remains MIT. See [Quellen und Datensatzlizenz](ROSTER-SOURCES.md).
+Der separat gekennzeichnete NBA-Kaderdatensatz basiert auf Beiträgen von Wikipedia-Mitwirkenden und steht unter CC BY-SA 4.0. Der ursprüngliche AURUM-Code bleibt unter MIT lizenziert. Siehe [Quellen und Datensatzlizenz](ROSTER-SOURCES.md).

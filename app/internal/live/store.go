@@ -13,6 +13,8 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
+	"strings"
 	"sync"
 	"time"
 )
@@ -25,10 +27,19 @@ type Entry struct {
 	Jersey string         `json:"jersey"`
 	Values map[string]int `json:"values"`
 }
+type Prop struct {
+	ID     string `json:"id"`
+	Date   string `json:"date"`
+	Player string `json:"player"`
+	Market string `json:"market"`
+	Side   string `json:"side"`
+	Line   string `json:"line"`
+}
 type Document struct {
 	App     string  `json:"app"`
 	Version int     `json:"version"`
 	Entries []Entry `json:"entries"`
+	Props   []Prop  `json:"props"`
 }
 type Snapshot struct {
 	Data     string `json:"data"`
@@ -55,7 +66,7 @@ func Validate(data []byte) error {
 	if err := json.Unmarshal(data, &d); err != nil {
 		return fmt.Errorf("Ungültige Live-Datei: %w", err)
 	}
-	if d.App != "AURUM.Live" || d.Version != 1 || d.Entries == nil || len(d.Entries) > 10000 {
+	if d.App != "AURUM.Live" || (d.Version != 1 && d.Version != 2) || d.Entries == nil || len(d.Entries) > 10000 || d.Version == 2 && d.Props == nil || d.Version == 1 && d.Props != nil || len(d.Props) > 200 {
 		return errors.New("Dies ist keine unterstützte Live-Sicherung.")
 	}
 	allowed := map[string]bool{"points": true, "rebounds": true, "assists": true, "threes": true, "steals": true, "blocks": true, "turnovers": true, "custom": true}
@@ -71,6 +82,16 @@ func Validate(data []byte) error {
 				return errors.New("Live-Werte müssen ganze Zahlen von 0 bis 9999 sein.")
 			}
 		}
+	}
+	markets := map[string]bool{"Punkte": true, "Rebounds": true, "Assists": true, "PRA": true, "Assists + Rebounds": true, "Dreier": true, "Steals": true, "Blocks": true, "Ballverluste": true}
+	props := map[string]bool{}
+	for _, p := range d.Props {
+		date, err := time.Parse("2006-01-02", p.Date)
+		line, parseErr := strconv.ParseFloat(strings.ReplaceAll(p.Line, ",", "."), 64)
+		if !idPattern.MatchString(p.ID) || len(p.ID) > 80 || props[p.ID] || err != nil || date.Format("2006-01-02") != p.Date || date.Year() < 1900 || date.Year() > 2200 || strings.TrimSpace(p.Player) == "" || len([]rune(p.Player)) > 150 || regexp.MustCompile(`[\x00-\x1f]`).MatchString(p.Player) || !markets[p.Market] || (p.Side != "over" && p.Side != "under") || !regexp.MustCompile(`^\d{1,4}(?:[.,]\d{1,3})?$`).MatchString(p.Line) || parseErr != nil || line < 0 || line > 9999 {
+			return errors.New("Ungültiger eigener Player Prop.")
+		}
+		props[p.ID] = true
 	}
 	return nil
 }

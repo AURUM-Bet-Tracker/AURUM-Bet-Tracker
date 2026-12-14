@@ -18,11 +18,11 @@ const Core = (() => {
   const sportLabel = sport => sport === 'NBA' ? 'Basketball' : sport;
   const isBasketball = sport => sportLabel(sport) === 'Basketball';
   // Keep the stored keys compatible with existing journals and combo legs.
-  const marketLabel = market => market === 'Sieger' ? '1x2' : market === 'PRA' ? 'PAR' : market;
+  const marketLabel = market => market === 'Sieger' ? '1x2' : market === 'PAR' ? 'PRA' : market;
   function selectionLabel(bet) {
     const selection = String(bet.selection ?? '');
-    return bet.market === 'PRA' || (!bet.market && /^(über|over|unter|under)\s+[+−-]?\d.*\bPRA$/i.test(selection))
-      ? selection.replace(/\bPRA\b/g, 'PAR') : selection;
+    return ['PAR','PRA'].includes(bet.market) || (!bet.market && /^(über|over|unter|under)\s+[+−-]?\d.*\bPAR$/i.test(selection))
+      ? selection.replace(/\bPAR\b/g, 'PRA') : selection;
   }
   // Curated statistical player markets; see PLAYER_MARKETS.md for primary sources.
   const playerMarkets = Object.freeze({

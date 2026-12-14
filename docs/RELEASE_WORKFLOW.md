@@ -1,6 +1,6 @@
 # AURUM · Repository and release workflow
 
-Owner's current preferences · updated 11 December 2026 · [path metadata](release-layout.json)
+Owner's current preferences · updated 14 December 2026 · [path metadata](release-layout.json)
 
 ## Public entry: the repository README
 
@@ -132,3 +132,8 @@ of Google indexing or verification. The website remains discontinued.
 This file and release-layout.json are durable project instructions. Keep them
 with the repository and refer to them during future work; they are not a promise
 of permanent chat memory. app/NEXT_RELEASE.md points future work to this workflow.
+
+
+## Prepared Beta 8 package
+
+Verified public baseline remains v0.1.0-beta.7. Beta 8 is prepared locally; publishing is performed by the owner. Commit and push the updated app source and release notes first. Create tag v0.1.0-beta.8 from that source commit, upload Release/AURUM.exe (and the optional portable ZIP), and publish the prerelease. Then commit the two final README files and docs/release-layout.json so the download links resolve immediately. Both phases use the same GitHub/ folder; no extra README variants are needed. The prepared files already contain the Beta-8 links. Keep only the GitHub/ and Release/ folders in the handover; instructions and copyable bilingual patchnotes belong in chat, not extra text files. Player Props reads formats 1 and 2, writes format 2, and never writes journal accounting through its own controls. Back up the Live folder directly; redundant Player-Prop backup buttons have been removed. The rejected Studio/X linkage experiment is not included.

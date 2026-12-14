@@ -1219,7 +1219,7 @@
   const onboarding=Onboarding.create({Core,I18n,getState:active,save:options=>commit({...active(),...options}),restore:render,onStart:openBet,onDemo:demoEnter});
   analysisUI=Analysis.create({native,icon,toast});
   studio=AurumStudio.create({getState:active,download,toast,today,prefix,isDemo:()=>isDemo});
-  rosterUI=AurumRoster.create({eligible:node=>{if(node.id==='bet-event')return $('bet-type').value!=='combo'&&eventDraft?.kind==='player'&&Core.isBasketball($('bet-sport').value);if(node.dataset.legField!=='event')return false;const leg=editorLegs.find(x=>x.id===node.closest('[data-leg-id]')?.dataset.legId);return !!leg&&leg.eventDraft.kind==='player'&&Core.isBasketball(leg.sport);}});
+  rosterUI=AurumRoster.create({eligible:node=>{if(node.id==='live-prop-player')return true;if(node.id==='bet-event')return $('bet-type').value!=='combo'&&eventDraft?.kind==='player'&&Core.isBasketball($('bet-sport').value);if(node.dataset.legField!=='event')return false;const leg=editorLegs.find(x=>x.id===node.closest('[data-leg-id]')?.dataset.legId);return !!leg&&leg.eventDraft.kind==='player'&&Core.isBasketball(leg.sport);}});
   liveUI=AurumLive.create({native,getBets:()=>bets(),getPrefs:()=>active(),isDemo:()=>isDemo,download,toast,confirm:confirmAction});
   ladderUI=AurumLadder.create({native,download,toast,confirm:confirmAction,getPrefs:()=>active(),isDemo:()=>isDemo});
   UIChrome.configure({toast});hydrateIcons();render();showView('tracker');

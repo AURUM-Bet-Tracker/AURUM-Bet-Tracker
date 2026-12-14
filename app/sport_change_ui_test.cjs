@@ -31,7 +31,7 @@ async function main(){
 
   // Changed measurement/market: clear only pick-specific data, keep the match.
   edit('single');app.change('#bet-sport','Basketball');assert.equal(app.$('#bet-market').value,'Punkte');assert.equal(app.$('#bet-line').value,'');assert.equal(app.$('#bet-pick').value,'');assert.equal(app.$('#bet-side').value,'over');assert.equal(app.$('#bet-event').value,'Hertha - Schalke');close();assert.equal(read('single').sport,'Handball');
-  edit('oldNBA');app.change('#bet-sport','Basketball');assert.equal(app.$('#bet-market').selectedOptions[0].textContent,'PAR');assert.equal(app.$('#bet-side').value,'under');assert.equal(app.$('#bet-line').value,'25,5');await save();assert.equal(read('oldNBA').selection,'Unter 25,5 PRA');
+  edit('oldNBA');app.change('#bet-sport','Basketball');assert.equal(app.$('#bet-market').selectedOptions[0].textContent,'PRA');assert.equal(app.$('#bet-side').value,'under');assert.equal(app.$('#bet-line').value,'25,5');await save();assert.equal(read('oldNBA').selection,'Unter 25,5 PRA');
   edit('oldNBA');app.change('#bet-sport','Fußball');assert.equal(app.$('#bet-market').value,'Sieger');assert.equal(app.$('#bet-side').value,'none');assert.equal(app.$('#bet-line').value,'');assert.equal(app.$('#bet-pick').value,'');app.click('#bet-form button[type=submit]');assert.match(app.$('#form-error').textContent,/konkrete Auswahl/);app.fill('#bet-pick','Heimteam');await save();assert.equal(read('oldNBA').selection,'Heimteam');assert.equal(read('oldNBA').market,'Sieger');
 
   // Combo legs use the same compatible-market rule, in both edit and add.

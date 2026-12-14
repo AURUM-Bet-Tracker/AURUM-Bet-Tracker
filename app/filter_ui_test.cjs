@@ -38,9 +38,9 @@ async function main(){
   assert.equal(app.$('#global-stats .stat'),firstCard,'Cards remain in place');
   assert.ok(app.d.querySelectorAll('[data-stat-counter]').length>0);
   for(const node of app.d.querySelectorAll('.stat-value-previous'))assert.equal(node.getAttribute('aria-hidden'),'true');
-  assert.equal(app.$('.bet-row[data-id="NBA-Spieler"] .bet-desc').textContent,'PAR');
+  assert.equal(app.$('.bet-row[data-id="NBA-Spieler"] .bet-desc').textContent,'PRA');
   app.click('[data-action="combo-toggle"][data-id="Mixed-Kombi"]');
-  assert.equal(app.$('.combo-leg-main span').textContent,'PAR');
+  assert.equal(app.$('.combo-leg-main span').textContent,'PRA');
   // Rapid changes cancel outgoing animations and retain only one old layer/card.
   const oldLayers=Array.from(app.d.querySelectorAll('[data-stat-counter]'));app.change('#filter-status','pending');
   expect(app,['1','0 – 0','—','0,00 €','1']);
@@ -49,7 +49,7 @@ async function main(){
   app.fill('#search','kein Treffer');expect(app,['0','0 – 0','—','0,00 €','0']);
   await until(()=>app.d.querySelectorAll('.stat-value-previous').length===0);
   const reset=app.$('[data-action="reset-filters"]');reset.click();expect(app,['6','3 – 1','75 %','+3,00 €','1']);
-  app.fill('#search','PAR');expect(app,['2','1 – 0','100 %','+8,00 €','1']);
+  app.fill('#search','PRA');expect(app,['2','1 – 0','100 %','+8,00 €','1']);
   app.fill('#search','');app.change('#filter-status','lost');expect(app,['1','0 – 1','0 %','-20,00 €','0']);
   app.change('#filter-status','void');expect(app,['1','0 – 0','—','0,00 €','0']);
   app.change('#filter-status','all');app.change('#filter-sport','Fußball');expect(app,['4','3 – 1','75 %','+3,00 €','0']);
@@ -72,9 +72,9 @@ async function main(){
   expect(app,['0','0 – 0','—','0,00 €','0']);
   app.click('[data-action="toast-undo"]');await until(()=>!app.d.body.classList.contains('is-saving'));
   expect(app,['1','0 – 0','—','0,00 €','1']);
-  // Editing existing PRA records shows PAR without rewriting the journal's keys.
+  // Editing existing PRA records shows PRA without rewriting the journal's keys.
   app.click('.bet-actions [data-action="edit"][data-id="NBA-Spieler"]');
-  assert.equal(app.$('#bet-market').selectedOptions[0].textContent,'PAR');
+  assert.equal(app.$('#bet-market').selectedOptions[0].textContent,'PRA');
   app.click('#bet-editor [data-action="editor-close"]');
   assert.equal(app.saved().bets.find(b=>b.id==='NBA-Spieler').market,'PRA');
   assert.equal(app.saved().bets.find(b=>b.id==='NBA-Spieler').selection,'Über 25,5 PRA');
@@ -89,7 +89,7 @@ async function main(){
   large.click('[data-action="remove-filter"][data-filter="search"]');assert.equal(large.d.querySelectorAll('.bet-row').length,100);assert.equal(values(large)[0],'105');
   assert.equal(large.errors.length,0,large.errors.join('\n'));large.dom.window.close();
   await checkFilterChips();
-  console.log('PASS: shared filtered statistics, intersections, combos, empty/pagination, settle/undo, PAR, motion; active chips independently remove search/sport/status/date/day, focus, invalid ranges, literal DE/EN search, escaping, no filter writes and independent chart.');
+  console.log('PASS: shared filtered statistics, intersections, combos, empty/pagination, settle/undo, PRA, motion; active chips independently remove search/sport/status/date/day, focus, invalid ranges, literal DE/EN search, escaping, no filter writes and independent chart.');
 }
 async function checkFilterChips(){
  const data=disk(records),app=boot(data,{beforeParse(w){const Base=w.Date;w.Date=class extends Base{constructor(...args){super(...(args.length?args:['2026-12-08T12:00:00Z']));}};}});

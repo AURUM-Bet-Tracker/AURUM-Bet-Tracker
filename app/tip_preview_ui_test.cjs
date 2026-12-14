@@ -2,7 +2,7 @@
 const A=require('node:assert/strict'),Core=require('./ui/core.js');
 const {boot,until,delay}=require('./ui_test.cjs');
 const single=(id,status='pending')=>Core.validateBet({id,date:'2026-12-10',sport:'Fußball',event:'Hertha BSC - Bayern München',eventType:'match',homeTeam:'Hertha BSC',awayTeam:'Bayern München',market:'Sieger',selection:'Hertha BSC',side:'none',line:'',odds:'1.4',stakeCents:2500,status});
-const player=Core.validateBet({...single('player'),sport:'Basketball',event:'Tatum',eventType:'player',homeTeam:undefined,awayTeam:undefined,market:'PRA',selection:'Über 35,5 PAR',side:'over',line:'35.5'});
+const player=Core.validateBet({...single('player'),sport:'Basketball',event:'Tatum',eventType:'player',homeTeam:undefined,awayTeam:undefined,market:'PRA',selection:'Über 35,5 PRA',side:'over',line:'35.5'});
 const combo=Core.validateBet({id:'combo',date:'2026-12-10',type:'combo',stakeCents:5000,oddsPrecision:2,legs:Array.from({length:20},(_,i)=>({...player,id:'leg'+i,event:'Player '+i}))});
 (async()=>{
  let fontRelease,delayFont=false,failFont=false,mode='ok',release,calls=0,nullBlob=false;

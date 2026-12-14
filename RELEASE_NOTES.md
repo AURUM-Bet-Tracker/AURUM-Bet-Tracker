@@ -1,34 +1,34 @@
-Player Props, team jerseys and a separate ladder planner.
+A cleaner Player Prop Tracker, with custom props kept separate from your betting journal.
 
-## What’s new
+## New and improved
 
-- **Player Props:** manually track open basketball player bets with +/− counters, including accumulator legs. Supports points, rebounds, assists and combinations such as PAR. No automatic live data or settlement.
-- **NBA suggestions:** 525 roster players from all 30 teams, with team and jersey number, when adding or editing basketball player bets. Offline catalogue, dated 14 December 2026.
-- **Team jerseys:** original team-coloured graphics in suggestions, the Player Prop Tracker and shared player pick/result images. Supports 0 and 00 and manual number overrides.
-- **Ladder:** plan the 1.30 and 1.50 variants with a starting amount, checkpoints, progress and an editable quote for each stage.
-- **Clearer navigation:** the tab is named Player Props; the page title is Player Prop Tracker. Spacing stays stable across languages and smaller windows.
+- **Custom Player Props:** follow a player without adding a journal bet. Enter the player, date, market, Over/Under and line. NBA name/number suggestions are available; odds and stake are not required.
+- **Tracker only:** custom props and their +/− counters are saved locally, survive restarts and can be removed separately. They do not affect your journal, W–L record, calendar, profit curve or ladder.
+- **Cleaner controls:** removed the additional backup buttons and the general add-bet action from Player Props. Pending journal bets and open accumulator legs still appear automatically.
+- **PRA corrected:** consistent Points + Rebounds + Assists labels, with counters ordered points → rebounds → assists.
+- **File compatibility:** reads original Beta-7 counter files and files from the recent Player Prop test build, retaining values and jersey overrides without a reset.
 
-Your existing journal folder, format and financial calculations stay unchanged. Ladders and player-prop counters use separate files and backups and do not affect journal statistics. The NBA catalogue is a dated snapshot, not an automatic transfer feed.
+Your existing journal folder, journal format and financial calculations remain unchanged. The Player Prop Tracker uses manual values, with no automatic live feed or settlement.
 
-**Update:** export your journal backup (and the separate Ladder/Player Props backups if used), close AURUM completely and replace AURUM.exe.
+**Updating:** export a journal backup, fully close AURUM and replace AURUM.exe. For an extra Player Props backup, copy `%LOCALAPPDATA%\AURUM . Wettjournal\Live` while AURUM is closed. Ladders keep their separate backup export. Beta 7 cannot read the newer Player Prop file format; continue using Beta 8 after updating.
 
-Windows 10/11 · 64-bit · Microsoft Edge WebView2 Runtime · No installer · v0.1.0-beta.7
+Windows 10/11 · 64-bit · Microsoft Edge WebView2 Runtime · No installer · v0.1.0-beta.8
 
 <details>
 <summary>Deutsch</summary>
 
-### Neu und verbessert
+## Neu und verbessert
 
-- **Player Props:** offene Basketball-Spielerwetten mit manuellen +/−-Zählern verfolgen, auch Tipps aus Kombiwetten. Punkte, Rebounds, Assists und Kombinationen wie PAR werden unterstützt. Keine automatischen Live-Daten und keine automatische Wettabrechnung.
-- **NBA-Spielervorschläge:** 525 Kaderspieler aus allen 30 Teams mit Team und Trikotnummer beim Hinzufügen und Bearbeiten von Basketball-Spielerwetten. Offline-Kaderstand: 14.12.2026.
-- **Team-Jerseys:** eigene Grafiken in Teamfarben in Vorschlägen, im Player Prop Tracker und auf geteilten Tipp-/Ergebnisbildern für Spielerwetten. Unterstützt 0 und 00 sowie eigene Nummern.
-- **Leiter:** Varianten 1,30 und 1,50 mit Startbetrag, Checkpoints, Fortschritt und anpassbarer Quote je Stufe planen.
-- **Klarere Navigation:** Reiter Player Props, Seitenüberschrift Player Prop Tracker. Stabile Abstände beim Sprachwechsel und in kleineren Fenstern.
+- **Eigene Player Props:** einen Spieler verfolgen, ohne eine Journalwette anzulegen. Spieler, Datum, Wettmarkt, Über/Unter und Linie eingeben. NBA-Spielervorschläge mit Nummer stehen zur Verfügung; Quote und Einsatz sind nicht erforderlich.
+- **Nur im Prop Tracker:** eigene Props und ihre +/−-Zähler werden lokal gespeichert, bleiben nach einem Neustart erhalten und lassen sich separat entfernen. Sie beeinflussen weder Journal, W–L-Bilanz, Kalender, Profitverlauf noch Leiter.
+- **Aufgeräumte Bedienung:** zusätzliche Backup-Buttons und der allgemeine Wettbutton entfallen im Player Prop Tracker. Laufende Journalwetten und offene Kombi-Tipps erscheinen weiterhin automatisch.
+- **PRA korrigiert:** einheitlich Punkte + Rebounds + Assists, mit Zählern in der Reihenfolge Punkte → Rebounds → Assists.
+- **Dateikompatibilität:** ursprüngliche Beta-7-Zählerdateien und Dateien der letzten Player-Prop-Testversion werden ohne Zurücksetzen übernommen. Werte und eigene Trikotnummern bleiben erhalten.
 
-Bestehender Journalordner, Dateiformat und Berechnungen bleiben erhalten. Leiter und Player-Prop-Zähler haben eigene Dateien und Sicherungen und beeinflussen keine Wettstatistik. Der NBA-Kader ist ein datierter Stand und wird nicht automatisch bei Transfers aktualisiert.
+Bestehender Journalordner, Journalformat und Berechnungen bleiben unverändert. Der Player Prop Tracker verwendet manuelle Werte, ohne automatischen Live-Datenabruf oder automatische Wettabrechnung.
 
-**Update:** Journal-Backup exportieren (bei Nutzung zusätzlich die getrennten Leiter-/Player-Props-Sicherungen), AURUM vollständig schließen und AURUM.exe ersetzen.
+**Update:** Journal-Backup exportieren, AURUM vollständig schließen und AURUM.exe ersetzen. Für eine zusätzliche Player-Props-Sicherung den Ordner `%LOCALAPPDATA%\AURUM . Wettjournal\Live` bei geschlossenem AURUM kopieren. Die Leiter behält ihren eigenen Backup-Export. Beta 7 kann das neuere Player-Prop-Dateiformat nicht lesen; nach dem Update Beta 8 verwenden.
 
-Windows 10/11 · 64 Bit · Microsoft Edge WebView2 Runtime · Ohne Setup · v0.1.0-beta.7
+Windows 10/11 · 64 Bit · Microsoft Edge WebView2 Runtime · Ohne Setup · v0.1.0-beta.8
 
 </details>

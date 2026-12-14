@@ -7,7 +7,7 @@ Jede Wette. Jedes Ergebnis.
 
 Windows 10/11 · 64 Bit · Deutsch / English · Kostenlos · Open Source (MIT)
 
-**Version v0.1.0-beta.7** · [Versionshinweise](../RELEASE_NOTES.md)
+**Version v0.1.0-beta.8** · [Versionshinweise](../RELEASE_NOTES.md)
 
 AURUM ist ein lokales Wettjournal für Einzel- und Kombiwetten. Erfasse deine Tipps, behalte die Bilanz im Blick und sieh im Kalender, wie sich Tage, Monate und dein Jahr entwickelt haben.
 
@@ -87,7 +87,7 @@ Das normale Journal liegt getrennt von der EXE unter:
 %LOCALAPPDATA%\AURUM . Wettjournal\Daten\journal.json
 ```
 
-Vor dem Austausch der EXE ein JSON-Backup exportieren und AURUM schließen. **Beta 6 verwendet den bisherigen Datenordner und das Journalformat 5 weiter.** Bestehende Einträge bleiben lesbar; uneindeutige alte Beschreibungen werden nicht blind aufgeteilt. Studio-Vorschau und PNG-Export schreiben keine Wetten. Exporte aus dem Demo-Modus werden als Beispieldaten gekennzeichnet.
+Vor dem Austausch der EXE ein JSON-Backup exportieren und AURUM schließen. **Beta 8 verwendet den bisherigen Datenordner und das Journalformat 5 weiter.** Bestehende Einträge bleiben lesbar; uneindeutige alte Beschreibungen werden nicht blind aufgeteilt. Studio-Vorschau und PNG-Export schreiben keine Wetten. Exporte aus dem Demo-Modus werden als Beispieldaten gekennzeichnet.
 
 Bisherige Testlabor-Daten unter `%LOCALAPPDATA%\AURUM Testlabor` bleiben getrennt. Diese Fassung übernimmt sie nicht automatisch. Bei Bedarf dort eine JSON-Sicherung exportieren und bewusst in das normale Journal einlesen.
 
@@ -106,4 +106,4 @@ Die aktualisierten Dokumentationsbilder zeigen die Oberfläche der Beta 5 mit hi
 
 ## Player Props und Leiter
 
-Der Reiter Player Props enthält manuell gepflegte Basketball-Zähler; siehe [Anleitung](LIVE.md). Die Leiter ist ein getrennter Stufen-/Checkpoint-Planer; siehe [Anleitung](LEITER.md). Beide Bereiche haben eigene Sicherungs- und Importfunktionen. Sie sind nicht in der Journal-Sicherung enthalten und verändern keine Wettstatistik.
+Der Reiter Player Props enthält manuell gepflegte Basketball-Zähler; siehe [Anleitung](LIVE.md). Die Leiter ist ein getrennter Stufen-/Checkpoint-Planer; siehe [Anleitung](LEITER.md). Die Leiter hat eigene Sicherungs- und Importfunktionen. Im Player Prop Tracker kannst du eigene Einträge mit NBA-Spielervorschlägen nur dort ergänzen; sie werden automatisch lokal gespeichert. Für eine zusätzliche Kopie AURUM schließen und `%LOCALAPPDATA%\AURUM . Wettjournal\Live` kopieren. Beide Bereiche sind nicht in der Journal-Sicherung enthalten und verändern keine Wettstatistik.
