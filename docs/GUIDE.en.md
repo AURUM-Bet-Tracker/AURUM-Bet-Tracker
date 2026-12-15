@@ -7,7 +7,7 @@ Every bet. Every result.
 
 Windows 10/11 · 64-bit · Deutsch / English · Free · Open source (MIT)
 
-**Version v0.1.0-beta.10** · [Release notes](../RELEASE_NOTES.md)
+**Version v0.1.0-beta.11** · [Release notes](../RELEASE_NOTES.md)
 
 AURUM is a local journal for singles and accumulators. Record your selections, review your results and use the calendar to see how individual days, months and the year have developed.
 
@@ -57,7 +57,7 @@ modify your bets. Save the PNG and upload it yourself to your channel or feed.
 
 ## Get started
 
-1. Open **[Releases](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases)**, select a version and download **AURUM.exe**. If supplied as a ZIP, extract it first.
+1. Open **[Releases](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases)**, select a version and download **AURUM.exe**. If supplied as a ZIP, extract it first.
 2. Run **AURUM.exe**; no installer is needed.
 3. Choose your language, accent and currency, then start your journal.
 
@@ -76,7 +76,27 @@ These are example screens from the app interface, not Windows security dialogs.
 
 ### Windows messages and checksums
 
-The beta is currently unsigned. Review any Windows or antivirus warning before continuing and report the exact message through [Issues](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/issues) if you need help. Do not treat either a warning or a clean scan as conclusive proof about a file. When a release provides a checksum, matching it confirms that your file has the published bytes; it does not certify safety.
+AURUM Beta 11 is **unsigned**. SmartScreen can warn when an app has little download or publisher reputation. That warning alone does not determine whether a file is safe. [Microsoft’s explanation](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).
+
+1. Download **AURUM.exe** from the [official Beta 11 release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.11). Check the repository and version before opening it.
+2. If Windows shows an unrecognised-app warning, choose **More info** to inspect the file details. If you have checked where the download came from, trust it and choose to proceed, **Run anyway** may be available. Do not disable your security software.
+3. If antivirus software names a specific threat, stop and [report the exact detection](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues) rather than assuming it is a reputation warning.
+
+#### Verify your download
+
+The release includes **SHA256SUMS.txt**. In the folder containing your download, open PowerShell and run:
+
+```powershell
+Get-FileHash .\AURUM.exe -Algorithm SHA256
+```
+
+Compare the entire hash with the release checksum. For **v0.1.0-beta.11 / AURUM.exe**, it is:
+
+```text
+ec338b0fccbb3105fdb4fda24b09a5d1ec2c191c2e076f7171bd53e8c171dbf2
+```
+
+A matching hash confirms that your file has the published bytes. It is not a digital signature or a malware-free certificate. If the hash differs, do not run that file; download it again from the official release.
 
 ## Data and updates
 
@@ -86,7 +106,7 @@ The normal journal is stored separately from the executable:
 %LOCALAPPDATA%\AURUM . Wettjournal\Daten\journal.json
 ```
 
-Export a JSON backup and close AURUM before replacing the executable. **Beta 9 retains the existing data folder and version-5 journal format.** Existing entries remain readable; ambiguous legacy descriptions are not blindly split. Studio previews and PNG exports do not write bets. Exports from demo mode are labeled as example data.
+Export a JSON backup and close AURUM before replacing the executable. **Beta 11 retains the existing data folder and version-5 journal format.** Existing entries remain readable; ambiguous legacy descriptions are not blindly split. Studio previews and PNG exports do not write bets. Exports from demo mode are labeled as example data.
 
 Previous test-lab data under `%LOCALAPPDATA%\AURUM Testlabor` remains separate. This build does not automatically adopt it. If needed, export a JSON backup there and deliberately import it into the normal journal.
 
@@ -96,7 +116,7 @@ The local file is not encrypted. Automatic local backups and JSON export/import 
 
 The full source and included dependencies are available under [app/](../app). See [DEVELOPMENT.md](../app/DEVELOPMENT.md) for build and verification details. Windows x64 builds and automated checks do not replace practical acceptance on your Windows/WebView2 system.
 
-Original AURUM code: [MIT license](../LICENSE). Third-party components and local changes: [Lizenzen](../Lizenzen) and [vendor](../app/vendor). Research websites are operated by independent providers.
+Original AURUM code: [MIT license](../LICENSE). Third-party components and local changes: [Licenses](../licenses) and [vendor](../app/vendor). Research websites are operated by independent providers.
 
 ## Screenshots
 
@@ -125,3 +145,17 @@ notes can be read in AURUM; downloading opens the official GitHub file in your
 browser. Close AURUM before replacing the EXE. This is not an automatic installer.
 The check sends no journal records. Beta 9 and earlier must be updated manually
 once before they can show future update notices.
+
+
+## Update checks after the account rename
+
+Beta 11 uses the current GitHub repository directly. On the first run, update
+metadata, ETag and retry timestamps from the previous address are discarded;
+your automatic-check preference and skipped version are retained. Successful
+metadata is cached for subsequent checks. No journal/Player Props/ladder file
+is changed by this migration.
+
+**Beta 10 users must install Beta 11 manually once.** The old app cannot learn
+the new address through its broken check. Download the official release, close
+AURUM and replace AURUM.exe. Future checks can offer newer releases from the
+corrected repository. Downloading opens your browser; installation remains manual.

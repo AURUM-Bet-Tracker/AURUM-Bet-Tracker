@@ -1247,7 +1247,7 @@ See [Live guide](../docs/LIVE.md). `internal/live` persists counters and manual 
 
 ## NBA roster catalogue
 
-`ui/data/nba-roster.json` is a separately licensed CC-BY-SA-4.0 dataset, mirrored in `../Lizenzen/NBA-Roster.json`. Original search/UI code remains MIT. Sources, changes and snapshot checks are documented in `../docs/ROSTER-SOURCES.md`. Do not replace this with an NBA database dump.
+`ui/data/nba-roster.json` is a separately licensed CC-BY-SA-4.0 dataset, mirrored in `../licenses/NBA-Roster.json`. Original search/UI code remains MIT. Sources, changes and snapshot checks are documented in `../docs/ROSTER-SOURCES.md`. Do not replace this with an NBA database dump.
 
 After installing the existing jsdom development dependency, refresh the current Wikipedia roster templates with:
 

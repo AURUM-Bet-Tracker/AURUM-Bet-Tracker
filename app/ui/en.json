@@ -1062,5 +1062,8 @@
   "PAR": "PTS+REB+AST",
   "Classic und Court mit fließendem Themewechsel.": "Classic and Court with smooth theme switching.",
   "Fenster per Klick außerhalb schließen und saubere Scrollbereiche.": "Click outside to close dialogs, with contained scrolling.",
-  "PTS+REB+AST als einheitliche Bezeichnung.": "Consistent PTS+REB+AST labels."
+  "PTS+REB+AST als einheitliche Bezeichnung.": "Consistent PTS+REB+AST labels.",
+  "Updateprüfung für die aktuelle GitHub-Adresse repariert.": "Update checks fixed for the current GitHub address.",
+  "Alte Update-Caches erneuern, Einstellungen beibehalten.": "Refresh old update caches while keeping your preferences.",
+  "Klarere Dokumentation und SHA-256-Prüfsummen.": "Clearer documentation and SHA-256 checksums."
 }

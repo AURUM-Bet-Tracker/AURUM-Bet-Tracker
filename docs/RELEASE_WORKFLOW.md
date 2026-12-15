@@ -25,7 +25,7 @@ separate task. Do not promise that using GitHub alone resolves legal duties.
 | app/ | Unpacked source, build inputs, tests and vendored dependencies |
 | docs/ | Guides, screenshots, example evidence and workflow |
 | RELEASE_NOTES.md | English-first patchnotes, German in an expandable section |
-| LICENSE and Lizenzen/ | Project and dependency licensing |
+| LICENSE and licenses/ | Project and dependency licensing |
 
 Keep EXEs and source ZIPs out of the repository root. No third public README or
 README.en.md redirect is needed. Retain dependency licences and vendor READMEs.
@@ -35,7 +35,7 @@ Keep developer documentation distinct from the two public introductions.
 
 Verified public baseline: **v0.1.0-beta.8**. The download asset is:
 
-https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.8/AURUM.exe
+https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.8/AURUM.exe
 
 The root README and German README have both a linked button image and a normal
 text download link. Both link to the same public asset. Keep the separate release
@@ -134,17 +134,25 @@ with the repository and refer to them during future work; they are not a promise
 of permanent chat memory. app/NEXT_RELEASE.md points future work to this workflow.
 
 
-## Prepared Beta 10 package
+## Prepared Beta 11 patch
 
-Last verified public release: v0.1.0-beta.9. Beta 10 is prepared locally and is
-published by the owner. Keep public Beta 9 assets/tags unchanged.
+Canonical repository: LowkeyPicks/AURUM-Bet-Tracker. The owner publishes manually.
+This package combines the README refresh and the repaired update checker in one
+new release. Public Beta 10 binaries and tags remain unchanged. Set tag
+v0.1.0-beta.11 on the matching source commit, upload AURUM.exe, the portable ZIP
+and SHA256SUMS.txt, then publish as prerelease. Apply the final README files and
+release-layout.json from the same GitHub/ folder after the assets exist.
 
-Commit/push the matching app source and RELEASE_NOTES.md first. Create prerelease
-tag v0.1.0-beta.10 from that source commit, upload Release/AURUM.exe and the portable
-ZIP, and publish. Then commit the final README.md, docs/README.de.md and
-release-layout.json from the same GitHub/ folder. No alternative README files,
-website, extra instructions files or analytics are included.
+Rename the repository folder Lizenzen to licenses before applying the package.
+Source helpers and links use licenses/. Portable archives retain Lizenzen/ beside
+the executable, matching the runtime UI. Retain all notices and dataset bytes.
 
-Scope and limitations: RELEASE_STATUS.md, DESIGNS.md and UPDATES.md. The other
-products are outside this AURUM release. PTS+REB+AST is a display change here;
-legacy PAR/PRA records remain readable without destructive journal migration.
+Generate SHA256SUMS.txt from the exact final executable and portable ZIP after
+building. Embed the executable hash in the guides and release notes; documentation
+is not embedded in the EXE, so this does not require rebuilding. Never reuse an
+older build's checksum. A checksum confirms bytes, not security.
+
+Beta 10's checker cannot discover the corrective patch because it uses the old
+address and rejects redirects. Tell those users to install Beta 11 manually once.
+The new checker uses the canonical endpoint with repository-scoped cache and
+continues to reject unexpected download addresses and redirects.

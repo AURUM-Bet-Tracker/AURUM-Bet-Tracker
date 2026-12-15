@@ -37,7 +37,7 @@ Die Liste enthält **525 Kaderspieler aller 30 Teams**, einschließlich Two-Way-
 
 Der Katalog wurde aus den frei lizenzierten Wikipedia-Kaderlisten erstellt und mit weiteren Quellen abgeglichen. Es wurde keine NBA-Datenbank oder NBA-API zur Erstellung benutzt. Die Suche läuft vollständig offline; Eingaben werden nicht an Wikipedia oder einen anderen Anbieter gesendet. Es werden keine Spielerfotos oder Teamlogos mitgeliefert.
 
-Der separat gekennzeichnete Datensatz steht unter **CC BY-SA 4.0**, die ursprüngliche AURUM-Software weiterhin unter MIT. [Quellen, Autorenangaben und Abgleich](ROSTER-SOURCES.md) · [Lizenz](../Lizenzen/NBA-Roster-CC-BY-SA-4.0.txt). Der Katalog wird mit künftigen Programmversionen aktualisiert; AURUM besitzt keinen automatischen Kader-Update-Dienst.
+Der separat gekennzeichnete Datensatz steht unter **CC BY-SA 4.0**, die ursprüngliche AURUM-Software weiterhin unter MIT. [Quellen, Autorenangaben und Abgleich](ROSTER-SOURCES.md) · [Lizenz](../licenses/NBA-Roster-CC-BY-SA-4.0.txt). Der Katalog wird mit künftigen Programmversionen aktualisiert; AURUM besitzt keinen automatischen Kader-Update-Dienst.
 
 ## English
 

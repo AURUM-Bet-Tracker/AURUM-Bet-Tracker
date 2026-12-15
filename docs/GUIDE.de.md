@@ -7,7 +7,7 @@ Jede Wette. Jedes Ergebnis.
 
 Windows 10/11 · 64 Bit · Deutsch / English · Kostenlos · Open Source (MIT)
 
-**Version v0.1.0-beta.10** · [Versionshinweise](../RELEASE_NOTES.md)
+**Version v0.1.0-beta.11** · [Versionshinweise](../RELEASE_NOTES.md)
 
 AURUM ist ein lokales Wettjournal für Einzel- und Kombiwetten. Erfasse deine Tipps, behalte die Bilanz im Blick und sieh im Kalender, wie sich Tage, Monate und dein Jahr entwickelt haben.
 
@@ -58,7 +58,7 @@ Das gespeicherte PNG kannst du selbst in deinem Kanal oder Feed hochladen.
 
 ## Starten
 
-1. Unter **[Releases](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases)** eine Version auswählen und **AURUM.exe** herunterladen. Ein gegebenenfalls angebotenes ZIP zuerst entpacken.
+1. Unter **[Releases](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases)** eine Version auswählen und **AURUM.exe** herunterladen. Ein gegebenenfalls angebotenes ZIP zuerst entpacken.
 2. **AURUM.exe** starten; ein Setup ist nicht erforderlich.
 3. Sprache, Akzent und Währung wählen und dein Journal beginnen.
 
@@ -77,7 +77,27 @@ Die Beispiele zeigen die englische Programmoberfläche, keine Windows-Sicherheit
 
 ### Windows-Meldungen und Prüfsummen
 
-Die Beta ist derzeit nicht signiert. Prüfe Windows- oder Virenschutzmeldungen vor dem Fortfahren und melde die genaue Nachricht bei Bedarf unter [Issues](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/issues). Weder eine Warnung noch ein unauffälliger Scan beweist allein die Sicherheit oder Gefährlichkeit einer Datei. Falls eine Version eine Prüfsumme bereitstellt, bestätigt ein übereinstimmender Wert lediglich die Dateigleichheit; er ist kein Sicherheitszertifikat.
+AURUM Beta 11 ist **nicht digital signiert**. SmartScreen kann bei wenig verbreiteten Dateien oder noch unbekannten Herausgebern warnen. Eine solche Warnung allein entscheidet nicht, ob eine Datei sicher ist. [Erklärung von Microsoft](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).
+
+1. **AURUM.exe** aus dem [offiziellen Beta-11-Release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.11) herunterladen. Repository und Version vor dem Öffnen prüfen.
+2. Zeigt Windows eine Warnung wegen einer unbekannten App, öffnet **Weitere Informationen** die Dateidetails. Wenn du die Quelle geprüft hast und fortfahren möchtest, ist gegebenenfalls **Trotzdem ausführen** verfügbar. Sicherheitssoftware nicht deaktivieren.
+3. Nennt ein Virenscanner eine konkrete Bedrohung, zunächst stoppen und [die genaue Erkennung melden](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues), statt einen reinen Bekanntheits-Hinweis anzunehmen.
+
+#### Download prüfen
+
+Im Release liegt **SHA256SUMS.txt**. Im Ordner mit der heruntergeladenen Datei PowerShell öffnen und ausführen:
+
+```powershell
+Get-FileHash .\AURUM.exe -Algorithm SHA256
+```
+
+Den vollständigen Hash mit der Release-Prüfsumme vergleichen. Für **v0.1.0-beta.11 / AURUM.exe** lautet er:
+
+```text
+ec338b0fccbb3105fdb4fda24b09a5d1ec2c191c2e076f7171bd53e8c171dbf2
+```
+
+Ein passender Hash bestätigt, dass die Datei den veröffentlichten Bytes entspricht. Er ist keine digitale Signatur und kein Nachweis von Schadsoftwarefreiheit. Bei einer Abweichung die Datei nicht starten, sondern erneut aus dem offiziellen Release herunterladen.
 
 ## Daten und Updates
 
@@ -97,7 +117,7 @@ Die Datei ist lokal und nicht verschlüsselt. Automatische lokale Sicherungen so
 
 Der vollständige Quellcode mit verwendeten Abhängigkeiten liegt unter [app/](../app). Bau- und Prüfhinweise stehen in [DEVELOPMENT.md](../app/DEVELOPMENT.md). Der Windows-x64-Build und automatisierte Prüfungen ersetzen keine praktische Abnahme auf deinem Windows-/WebView2-System.
 
-AURUM-Code: [MIT-Lizenz](../LICENSE). Fremdkomponenten und lokale Anpassungen: [Lizenzen](../Lizenzen) und [vendor](../app/vendor). Externe Analyseseiten werden von unabhängigen Anbietern betrieben.
+AURUM-Code: [MIT-Lizenz](../LICENSE). Fremdkomponenten und lokale Anpassungen: [Lizenzen](../licenses) und [vendor](../app/vendor). Externe Analyseseiten werden von unabhängigen Anbietern betrieben.
 
 ## Abbildungen
 
@@ -127,3 +147,18 @@ die offizielle GitHub-Datei im Browser; vor dem Austausch der EXE AURUM schließ
 Es gibt keine automatische Installation. Die Prüfung überträgt keine Wetten.
 Beta 9 und ältere Versionen müssen einmal manuell aktualisiert werden, damit
 künftige Updatehinweise erscheinen können.
+
+
+## Updateprüfung nach der Kontoumbenennung
+
+Beta 11 verwendet direkt das aktuelle GitHub-Repository. Beim ersten Start
+werden Update-Metadaten, ETag und Wartezeiten der früheren Adresse verworfen;
+die Einstellung zur automatischen Prüfung und übersprungene Versionen bleiben
+erhalten. Erfolgreich geladene Metadaten werden anschließend wieder gespeichert.
+Journal-, Player-Prop- und Leiterdateien werden dadurch nicht verändert.
+
+**Beta-10-Nutzer müssen Beta 11 einmal manuell installieren.** Die alte Prüfung
+kann die neue Adresse nicht selbst übernehmen. Offizielles Release herunterladen,
+AURUM schließen und AURUM.exe ersetzen. Künftige Prüfungen können neuere Versionen
+im korrigierten Repository anbieten. Downloads öffnen den Browser; die Installation
+bleibt manuell.

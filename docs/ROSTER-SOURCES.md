@@ -1,8 +1,8 @@
 # NBA roster catalogue · attribution
 
-Dataset: `app/ui/data/nba-roster.json` / `Lizenzen/NBA-Roster.json`.
+Dataset: `app/ui/data/nba-roster.json` / `licenses/NBA-Roster.json`.
 
-Copyright: Wikipedia contributors. Adapted from the current roster templates listed below. Licensed under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). A licence notice and the full legal-code link are included in ../Lizenzen/NBA-Roster-CC-BY-SA-4.0.txt.
+Copyright: Wikipedia contributors. Adapted from the current roster templates listed below. Licensed under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). A licence notice and the full legal-code link are included in ../licenses/NBA-Roster-CC-BY-SA-4.0.txt.
 
 Changes: extracted player names, current teams, jersey numbers and two-way markers; removed unrelated fields and unsigned/free-agent rows; normalized team abbreviations and storage format. This licence applies to this separately identified dataset and adaptations of it; AURUM’s original application code remains under its existing MIT licence.
 

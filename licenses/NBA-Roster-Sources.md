@@ -1,6 +1,6 @@
 # NBA roster catalogue · attribution
 
-Dataset: `app/ui/data/nba-roster.json` / `Lizenzen/NBA-Roster.json`.
+Dataset: `app/ui/data/nba-roster.json` / `licenses/NBA-Roster.json`.
 
 Copyright: Wikipedia contributors. Adapted from the current roster templates listed below. Licensed under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). A licence notice and the full legal-code link are included in NBA-Roster-CC-BY-SA-4.0.txt.
 

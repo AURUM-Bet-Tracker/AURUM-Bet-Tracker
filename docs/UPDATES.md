@@ -1,6 +1,6 @@
-# AURUM update checks · Beta 10
+# AURUM update checks · Beta 11
 
-Prepared for v0.1.0-beta.10 on 15 December 2026. Publication is performed by the owner.
+Prepared for v0.1.0-beta.11 on 15 December 2026. Publication is performed by the owner.
 
 ## Behaviour
 
@@ -49,7 +49,7 @@ The browser-only HTML does not perform native update checks.
 ## Publishing later
 
 Old EXEs cannot receive this new behaviour retroactively: users must install a
-build containing it once. The prepared package contains the final Beta 10 version, matching executable,
+build containing it once. The prepared package contains the final Beta 11 version, matching executable,
 source, README links and release notes. Follow the existing release workflow. The exact release asset
 must be called AURUM.exe. A draft, a tag with no release, a different product's
 EXE, or an unfinished upload is not an update notification.
@@ -73,3 +73,19 @@ response produces a green checkmark and an up-to-date confirmation. Network
 errors and rate limits keep their own messages. The button width stays stable,
 repeated clicks are disabled while checking, and reduced-motion preferences are
 respected. Automatic checks have no artificial delay. Both languages are supported.
+
+
+## Beta 11 repository correction
+
+The fixed metadata endpoint is
+https://api.github.com/repos/LowkeyPicks/AURUM-Bet-Tracker/releases?per_page=30.
+Official offers must use the exact corresponding GitHub release asset path.
+The client continues to reject redirects; it no longer needs the old account's
+redirect. The previous address is not accepted as a download source.
+
+The update-preference file now records its repository scope. On loading an
+unscoped Beta 10 file or a different scope, only cached metadata, ETag and request
+timestamps are cleared. Enabled/disabled and a valid skipped version remain.
+No startup write is forced. The next check/preference save records the scope;
+subsequent restarts reuse only matching cache. Journal, Live and ladder files
+are never read or changed by this migration. Beta 10 needs one manual update.

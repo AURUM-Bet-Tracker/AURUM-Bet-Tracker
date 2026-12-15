@@ -13,6 +13,6 @@ for(const t of teams)t.source='https://en.wikipedia.org/wiki/Template:'+t.name.r
 require('./ui/roster-core.js').validate(catalog);
 if(excluded.length)console.log('Excluded unsigned/free-agent rows:',excluded);
 if(args.includes('--check-only')){console.log('Validated only; review trades/waivers and numbers before publishing.',players.length,'players',teams.length,'teams');return;}
-const text=JSON.stringify(catalog,null,2)+'\n',dest=path.join(root,'ui/data/nba-roster.json');fs.writeFileSync(dest+'.tmp',text);fs.renameSync(dest+'.tmp',dest);fs.copyFileSync(dest,path.join(root,'../Lizenzen/NBA-Roster.json'));
+const text=JSON.stringify(catalog,null,2)+'\n',dest=path.join(root,'ui/data/nba-roster.json');fs.writeFileSync(dest+'.tmp',text);fs.renameSync(dest+'.tmp',dest);fs.copyFileSync(dest,path.join(root,'../licenses/NBA-Roster.json'));
 console.log('Updated catalogue:',players.length,'players /',teams.length,'teams. Review secondary-source discrepancies, update source notes, then rebuild the embedded UI.');
 })().catch(error=>{console.error(error);process.exit(1);});

@@ -1,38 +1,54 @@
-Update notifications, two complete designs and smoother everyday controls.
+Update checks repaired after the GitHub account rename, with clearer documentation and verified downloads.
 
-## New and improved
+## Fixed and improved
 
-- **Update notifications:** optional startup checks with release notes, Later and Skip. Downloads open the official GitHub asset in your browser; installation remains manual.
-- **Clear manual checks:** a brief loading state followed by a green up-to-date confirmation, or a specific network/error message.
-- **Classic and Court:** switch between the original AURUM design and the navy/cyan presentation using the circles beside the logo. Your design and its accent are remembered.
-- **Smooth theme switching:** a short snapshot crossfade on supported WebView2 runtimes, with reduced-motion support.
-- **Contained scrolling:** dialog scrollbars stay inside their content area, clear of headers, footers and rounded edges.
-- **Click outside to close:** Settings, Profit chart and Studio now dismiss with a backdrop click. Inside clicks, drags and open selection menus are guarded.
-- **PTS+REB+AST:** consistent combined-stat labels in entry/edit forms, the journal, Player Props, previews and exports. Existing PAR/PRA records remain readable.
+- **Update checks:** use the current LowkeyPicks/AURUM-Bet-Tracker repository directly. Only the exact official AURUM.exe asset is offered; unexpected redirects and other download addresses remain blocked.
+- **Old cache handling:** refresh metadata, ETag and retry timestamps from the former address. Automatic-check preferences and skipped versions are kept.
+- **README:** highlight Player Props, Ladder Planner and sharing tools. Add startup guidance beside the download and correct the author link to LowkeyPicks in both languages.
+- **Consistent structure:** repository notices now live in licenses/. The portable app retains its existing Lizenzen/ folder.
+- **Download verification:** SHA256SUMS.txt accompanies the executable and portable ZIP. A matching checksum confirms file identity, not proof of safety.
 
-Your journal folder, accounting and Player Prop/ladder data remain unchanged. Bets and results are still entered manually.
+Classic/Court designs, the smooth theme transition, Player Props, ladders, exports and all betting functions are retained. Your journal folder, data formats and financial calculations remain unchanged.
 
-**Updating:** export a journal backup, fully close AURUM and replace AURUM.exe. Beta 9 and earlier need this update installed manually once to receive future update notifications.
+**Important for Beta 10 users:** install Beta 11 manually once. Export a backup, fully close AURUM and replace AURUM.exe. The old checker cannot discover this fix after the account rename. Future checks use the corrected repository; installation remains manual.
 
-Windows 10/11 · 64-bit · Microsoft Edge WebView2 Runtime · No installer · v0.1.0-beta.10
+Windows 10/11 · 64-bit · Microsoft Edge WebView2 Runtime · No installer · v0.1.0-beta.11
+
+## Download verification
+
+AURUM.exe · SHA-256:
+
+```text
+ec338b0fccbb3105fdb4fda24b09a5d1ec2c191c2e076f7171bd53e8c171dbf2
+```
+
+In PowerShell: `Get-FileHash .\AURUM.exe -Algorithm SHA256`. The attached SHA256SUMS.txt also covers the portable ZIP.
 
 <details>
 <summary>Deutsch</summary>
 
-## Neu und verbessert
+## Behoben und verbessert
 
-- **Updatehinweise:** optionale Prüfung beim Start mit Patchnotes, Später und Überspringen. Downloads öffnen die offizielle GitHub-Datei im Browser; die Installation bleibt manuell.
-- **Klare manuelle Prüfung:** kurze Ladeanzeige und anschließend eine grüne Bestätigung bei aktuellem Stand oder eine passende Netzwerk-/Fehlermeldung.
-- **Classic und Court:** über die Kreise neben dem Logo zwischen dem bisherigen AURUM-Design und Navy/Cyan wechseln. Design und jeweilige Akzentfarbe werden gespeichert.
-- **Fließender Themewechsel:** kurze Überblendung der Ansichten auf unterstützten WebView2-Versionen; reduzierte Bewegung wird berücksichtigt.
-- **Saubere Scrollbereiche:** Dialog-Scrollleisten bleiben innerhalb des Inhaltsbereichs, frei von Kopf-/Fußzeilen und abgerundeten Fensterrändern.
-- **Außerhalb klicken zum Schließen:** Einstellungen, Profitverlauf und Studio lassen sich über den Hintergrund schließen. Klicks im Fenster, Ziehen und offene Auswahllisten sind geschützt.
-- **PTS+REB+AST:** einheitliche Bezeichnung in Wettformularen, Übersicht, Player Props, Vorschauen und Exporten. Vorhandene PAR-/PRA-Einträge bleiben lesbar.
+- **Updateprüfung:** verwendet direkt das aktuelle Repository LowkeyPicks/AURUM-Bet-Tracker. Angeboten wird nur die exakte offizielle AURUM.exe; unerwartete Weiterleitungen und andere Downloadadressen bleiben gesperrt.
+- **Alte Cache-Daten:** Metadaten, ETag und Wartezeiten der früheren Adresse werden erneuert. Einstellung zur Startprüfung und übersprungene Versionen bleiben erhalten.
+- **README:** Player Props, Leiter und Teilen-Funktion stehen im Vordergrund. Starthilfe direkt beim Download und korrekter Autorenlink zu LowkeyPicks in beiden Sprachen.
+- **Einheitliche Struktur:** Lizenzhinweise liegen im Repository unter licenses/. Die portable App behält ihren bisherigen Ordner Lizenzen/.
+- **Downloadprüfung:** SHA256SUMS.txt begleitet EXE und portable ZIP. Eine passende Prüfsumme bestätigt die Dateigleichheit, nicht die Sicherheit.
 
-Journalordner, Berechnungen und Player-Prop-/Leiterdaten bleiben erhalten. Wetten und Ergebnisse werden weiterhin manuell eingetragen.
+Classic/Court, der fließende Themewechsel, Player Props, Leiter, Exporte und Wettfunktionen bleiben erhalten. Journalordner, Datenformate und Berechnungen ändern sich nicht.
 
-**Update:** Journal-Backup exportieren, AURUM vollständig schließen und AURUM.exe ersetzen. Beta 9 und ältere Versionen benötigen dieses Update einmal manuell, um künftig Updatehinweise zu erhalten.
+**Wichtig für Beta-10-Nutzer:** Beta 11 einmal manuell installieren. Backup exportieren, AURUM vollständig schließen und AURUM.exe ersetzen. Die alte Prüfung kann diese Korrektur nach der Kontoumbenennung nicht finden. Künftige Prüfungen verwenden das korrigierte Repository; die Installation bleibt manuell.
 
-Windows 10/11 · 64 Bit · Microsoft Edge WebView2 Runtime · Ohne Setup · v0.1.0-beta.10
+Windows 10/11 · 64 Bit · Microsoft Edge WebView2 Runtime · Ohne Setup · v0.1.0-beta.11
+
+## Download prüfen
+
+AURUM.exe · SHA-256:
+
+```text
+ec338b0fccbb3105fdb4fda24b09a5d1ec2c191c2e076f7171bd53e8c171dbf2
+```
+
+In PowerShell: `Get-FileHash .\AURUM.exe -Algorithm SHA256`. SHA256SUMS.txt enthält auch die Prüfsumme der portablen ZIP.
 
 </details>

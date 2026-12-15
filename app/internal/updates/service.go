@@ -20,7 +20,7 @@ import (
 	"time"
 )
 
-const repository = "AURUM-Bet-Tracker/AURUM-Bet-Tracker"
+const repository = "LowkeyPicks/AURUM-Bet-Tracker"
 const releasesAPI = "https://api.github.com/repos/" + repository + "/releases?per_page=30"
 const releaseRoot = "https://github.com/" + repository + "/releases/"
 const AssetName = "AURUM.exe"
@@ -143,6 +143,7 @@ type Result struct {
 	Warning   string `json:"warning,omitempty"`
 }
 type state struct {
+	Repository  string          `json:"repository,omitempty"`
 	Enabled     *bool           `json:"enabled,omitempty"`
 	Skipped     string          `json:"skipped,omitempty"`
 	LastAttempt int64           `json:"lastAttempt"`
@@ -202,6 +203,16 @@ func New(root, current string) *Service {
 	}
 	if _, ok := parseVersion(s.state.Skipped); s.state.Skipped != "" && !ok {
 		s.state.Skipped = ""
+	}
+	if s.state.Repository != repository {
+		// Beta 10 did not scope its cache to a repository. Its old API now
+		// redirects, and old ETags/throttle timestamps must not delay the
+		// first check at the canonical endpoint. Keep user choices intact.
+		s.state.Repository = repository
+		s.state.Releases = nil
+		s.state.ETag = ""
+		s.state.LastAttempt = 0
+		s.state.LastSuccess = 0
 	}
 	return s
 }
