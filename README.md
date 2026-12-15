@@ -2,13 +2,26 @@
 
 <p align="center"><img src="docs/assets/aurum-readme-hero-en.svg" width="100%" alt="AURUM — Your betting record. Without spreadsheets."></p>
 
-<p align="center"><strong>AURUM is a free bet tracker for Windows.</strong><br>Log singles and accumulators. Get your net profit, a daily results calendar<br>and post-ready bet images for Telegram, X or Instagram.</p>
+<p align="center"><strong>AURUM is a free bet tracker for Windows.</strong><br>Track singles and accumulators, follow player props manually<br>and create ready-to-share pick and result graphics.</p>
 
 <p align="center"><strong>No AURUM account &nbsp;·&nbsp; No subscription &nbsp;·&nbsp; Stored locally</strong></p>
 
-<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.10/AURUM.exe"><img src="docs/assets/download-windows-en.svg" width="300" height="57" alt="Download AURUM.exe for Windows"></a></p>
-<p align="center"><sub>v0.1.0-beta.10 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64-bit &nbsp;·&nbsp; No installer</sub></p>
-<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases">All releases</a> &nbsp;·&nbsp; <a href="docs/GUIDE.en.md">Getting started</a> &nbsp;·&nbsp; <a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/issues">Feedback &amp; issues</a></p>
+<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.11/AURUM.exe"><img src="docs/assets/download-windows-en.svg" width="300" height="57" alt="Download AURUM.exe for Windows"></a></p>
+<p align="center"><sub>v0.1.0-beta.11 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64-bit &nbsp;·&nbsp; No installer</sub></p>
+<p align="center"><sub>Unsigned beta · Windows may show a SmartScreen warning. <a href="docs/GUIDE.en.md#windows-messages-and-checksums">Read the startup guidance</a> before continuing.</sub></p>
+<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.11/AURUM.exe">Download AURUM.exe</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.11">Release &amp; SHA-256</a> &nbsp;·&nbsp; <a href="docs/GUIDE.en.md">Getting started</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues">Feedback</a></p>
+
+## Record. Review. Share.
+
+| Tool | What it does for you |
+| :--- | :--- |
+| **Bet journal** | Log singles and accumulators with 2–20 legs. Set results and see net profit, your daily calendar and an interactive profit curve. |
+| **[Player Prop Tracker](docs/LIVE.md)** | Follow open basketball props with manual +/− counters, NBA name/number suggestions and team-coloured jerseys. Add tracker-only props without changing your journal. |
+| **[Ladder Planner](docs/LEITER.md)** | Plan 1.30/1.50 ladders with starting capital, editable stage odds and withdrawal checkpoints. Progress stays separate from journal statistics. |
+| **Share cards & Studio** | Export a pick before settlement or a result card with net profit/loss. Create square posts and 9:16 recaps for your channel. |
+| **Research workspace** | Keep your analysis sites in reorderable tabs and add personal links with descriptions. Provider accounts remain separate. |
+
+**Also included:** filters, stake favourites, Classic/Court designs, English/German, currencies, calendar PNG/PDF, CSV and local JSON backups. Player counters and bet results are entered manually.
 
 [![AURUM Bet Tracker: individual bets, daily records and filtered totals](docs/assets/aurum-overview.png)](docs/assets/aurum-overview.png)
 
@@ -30,31 +43,24 @@
 
 **Your journal’s accent, currency and language carry through.** AURUM branding is included. For daily, weekly or monthly recaps, Studio also creates square posts and 9:16 stories.
 
-## Record. Review. Share.
-
-| Enter your bets | Understand your results | Create your graphics |
-| :--- | :--- | :--- |
-| Match or player bets, your pick, odds and stake. Combine 2–20 legs with automatic total odds. | Set a win, loss or void. Your W–L record, net profit, calendar and interactive profit curve update automatically. | Export a pick card before settlement or a result card with net profit/loss. Use Studio for square posts and 9:16 stories. |
-
-**Also included:** filters, research tabs with your own links, stake favorites, Classic/Court designs, accent colors, English/German, currency selection, calendar PNG/PDF, bet CSV and JSON backups.
-
-## New in Beta 10
-
-**Choose your look. Stay up to date.** Switch between Classic and navy/cyan Court with a smooth transition. AURUM remembers your design and accent.
-
-- **Update notices:** optional startup checks show new releases and their patchnotes. Manual checks give clear loading and success feedback. Downloads open in your browser; you replace the EXE yourself.
-- **Cleaner dialogs:** scrollbars remain inside the window. Click outside Settings, Profit chart or Studio to close.
-- **Clear combined stats:** Points + Rebounds + Assists now appears as **PTS+REB+AST**, including existing PAR/PRA picks.
-
-Football and darts markets, prospective net profit, [Player Props](docs/LIVE.md) and the [separate ladder planner](docs/LEITER.md) remain available. [Market catalogue](app/PLAYER_MARKETS.md).
-
 ## Open the app. Make your first entry.
 
-1. **[Download AURUM.exe](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.10/AURUM.exe)** and save it on your PC.
+1. **[Download AURUM.exe](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.11/AURUM.exe)** and save it on your PC.
 2. Open it, then choose your language, currency and accent. No AURUM setup or account is required.
 3. Add a bet and enter its result when settled. A separate demo in Settings lets you explore with sample data.
 
 **Requirements:** Windows 10/11, 64-bit, and Microsoft Edge WebView2 Runtime, the Microsoft component that displays the interface. **Public beta · Currently unsigned.** [Startup help and Windows messages](docs/GUIDE.en.md#get-started).
+
+<details>
+<summary><strong>What’s new in Beta 11</strong></summary>
+
+- **Update checks fixed:** AURUM now checks the current LowkeyPicks/AURUM-Bet-Tracker repository directly and validates its official AURUM.exe download.
+- **Clean cache migration:** old update metadata is refreshed while your automatic-check preference and skipped versions are retained. Your journal, props and ladders stay untouched.
+- **Clearer documentation:** Player Props and Ladder Planner are highlighted, startup guidance sits beside the download and SHA-256 checksums accompany the release.
+
+**Updating from Beta 10:** download this release manually once. The old version’s checker cannot discover the fix after the account rename. Subsequent checks use the corrected address; installation still consists of replacing the closed app’s EXE.
+
+</details>
 
 <details>
 <summary><strong>See the calendar and AURUM Studio</strong></summary>
@@ -90,7 +96,7 @@ To update, export your journal JSON backup and fully close AURUM. If you use Pla
 
 ---
 
-Built by [RhypeDE](https://github.com/RhypeDE) · [Release notes](RELEASE_NOTES.md) · [Source code](app) · [MIT license](LICENSE) · [Third-party notices](Lizenzen)
+Built by [LowkeyPicks](https://github.com/LowkeyPicks) · [Release notes](RELEASE_NOTES.md) · [Source code](app) · [MIT license](LICENSE) · [Third-party notices](licenses)
 
 AURUM records your bets; it does not place them or predict future wins. Historical win rate describes past results.
 

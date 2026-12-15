@@ -2,13 +2,26 @@
 
 <p align="center"><img src="assets/aurum-readme-hero-de.svg" width="100%" alt="AURUM — Deine Wettbilanz. Ohne Tabellenpflege."></p>
 
-<p align="center"><strong>AURUM ist ein kostenloser Bet Tracker für Windows.</strong><br>Erfasse Einzelwetten und Kombis. Sieh deinen Nettoprofit, deine Tagesbilanzen<br>und erstelle fertige Tippbilder für Telegram, X oder Instagram.</p>
+<p align="center"><strong>AURUM ist ein kostenloser Bet Tracker für Windows.</strong><br>Erfasse Einzelwetten und Kombis, verfolge Player Props manuell<br>und erstelle fertige Tipp- und Ergebnisbilder zum Teilen.</p>
 
 <p align="center"><strong>Kein AURUM-Konto &nbsp;·&nbsp; Kein Abo &nbsp;·&nbsp; Lokal gespeichert</strong></p>
 
-<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.10/AURUM.exe"><img src="assets/download-windows-de.svg" width="342" height="57" alt="AURUM.exe für Windows herunterladen"></a></p>
-<p align="center"><sub>v0.1.0-beta.10 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64 Bit &nbsp;·&nbsp; Ohne Setup</sub></p>
-<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases">Alle Versionen</a> &nbsp;·&nbsp; <a href="GUIDE.de.md">Erste Schritte</a> &nbsp;·&nbsp; <a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/issues">Feedback &amp; Fehler</a></p>
+<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.11/AURUM.exe"><img src="assets/download-windows-de.svg" width="342" height="57" alt="AURUM.exe für Windows herunterladen"></a></p>
+<p align="center"><sub>v0.1.0-beta.11 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64 Bit &nbsp;·&nbsp; Ohne Setup</sub></p>
+<p align="center"><sub>Unsignierte Beta · Windows kann eine SmartScreen-Warnung anzeigen. Lies vor dem Start die <a href="GUIDE.de.md#windows-meldungen-und-prüfsummen">Starthilfe</a>.</sub></p>
+<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.11/AURUM.exe">AURUM.exe herunterladen</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.11">Release &amp; SHA-256</a> &nbsp;·&nbsp; <a href="GUIDE.de.md">Erste Schritte</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues">Feedback</a></p>
+
+## Erfassen. Auswerten. Teilen.
+
+| Werkzeug | Was es dir abnimmt |
+| :--- | :--- |
+| **Wettjournal** | Einzelwetten und Kombis mit 2–20 Tipps erfassen. Ergebnisse setzen und Nettoprofit, Tageskalender und interaktiven Profitverlauf sehen. |
+| **[Player Prop Tracker](LIVE.md)** | Offene Basketball-Props mit manuellen +/−-Zählern, NBA-Namens-/Nummernvorschlägen und Jerseys in Teamfarben verfolgen. Eigene Props ergänzen, ohne das Journal zu verändern. |
+| **[Leiter-Planer](LEITER.md)** | 1,30-/1,50-Leitern mit Startkapital, anpassbaren Stufenquoten und Auszahlungs-Checkpoints planen. Der Fortschritt bleibt von der Journalstatistik getrennt. |
+| **Tippbilder & Studio** | Vor dem Ergebnis einen Tippschein oder danach ein Ergebnisbild mit Nettoprofit/-verlust exportieren. Quadratische Beiträge und 9:16-Rückblicke für deinen Kanal erstellen. |
+| **Analysebereich** | Analyseseiten in umsortierbaren Tabs behalten und eigene Links mit Beschreibung ergänzen. Anbieter-Konten bleiben getrennt. |
+
+**Außerdem dabei:** Filter, Einsatzfavoriten, Classic-/Court-Designs, Deutsch/Englisch, Währungen, Kalender-PNG/PDF, CSV und lokale JSON-Sicherungen. Spielerwerte und Wettergebnisse werden manuell eingetragen.
 
 [![AURUM Bet Tracker: einzelne Wetten, Tagesbilanzen und gefilterte Kennzahlen](assets/aurum-overview.png)](assets/aurum-overview.png)
 
@@ -30,31 +43,24 @@
 
 **Akzentfarbe, Währung und Sprache deines Journals werden übernommen.** Das AURUM-Branding bleibt enthalten. Für Tages-, Wochen- oder Monatsrückblicke gestaltet Studio zusätzlich quadratische Beiträge und 9:16-Storys.
 
-## Erfassen. Auswerten. Teilen.
-
-| Deine Wetten eintragen | Deine Ergebnisse verstehen | Deine Grafiken erstellen |
-| :--- | :--- | :--- |
-| Spiel- oder Spielerwette, Tipp, Quote und Einsatz. Bei Bedarf 2–20 Tipps mit automatisch berechneter Gesamtquote kombinieren. | Gewinn, Verlust oder Storno setzen. W–L-Bilanz, Nettoprofit, Kalender und interaktiver Profitverlauf aktualisieren sich automatisch. | Einen Tippschein vor dem Ergebnis oder ein Ergebnisbild mit Nettoprofit/-verlust exportieren. Studio gestaltet Beiträge und 9:16-Storys. |
-
-**Außerdem dabei:** Filter, Analyse-Tabs mit eigenen Links, Einsatzfavoriten, Classic-/Court-Designs, Akzentfarben, Deutsch/Englisch, Währungsauswahl, Kalender-PNG/PDF, Wett-CSV und JSON-Sicherungen.
-
-## Neu in Beta 10
-
-**Dein Design. Deine Updates.** Zwischen Classic und Navy/Cyan Court mit fließendem Übergang wechseln. AURUM merkt sich Design und Akzentfarbe.
-
-- **Updatehinweise:** optionale Startprüfung mit neuen Versionen und Patchnotes. Die manuelle Prüfung zeigt Laden und Ergebnis deutlich an. Downloads öffnen im Browser; die EXE tauschst du selbst aus.
-- **Aufgeräumte Fenster:** Scrollleisten bleiben im Fenster. Ein Klick außerhalb schließt Einstellungen, Profitverlauf und Studio.
-- **Klare kombinierte Werte:** Punkte + Rebounds + Assists heißt nun **PTS+REB+AST**, auch bei vorhandenen PAR-/PRA-Tipps.
-
-Fußball- und Dartsmärkte, möglicher Nettogewinn, [Player Props](LIVE.md) und die [getrennte Leiter](LEITER.md) bleiben dabei. [Wettmarktkatalog](../app/PLAYER_MARKETS.md).
-
 ## Öffnen. Einrichten. Erste Wette erfassen.
 
-1. **[AURUM.exe herunterladen](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.10/AURUM.exe)** und auf deinem PC speichern.
+1. **[AURUM.exe herunterladen](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.11/AURUM.exe)** und auf deinem PC speichern.
 2. Öffnen und Sprache, Währung sowie Akzent wählen. Ein AURUM-Setup oder Konto brauchst du nicht.
 3. Eine Wette erfassen und später das Ergebnis eintragen. Zum Ausprobieren gibt es in den Einstellungen eine getrennte Demo mit Beispieldaten.
 
 **Voraussetzungen:** Windows 10/11 mit 64 Bit und Microsoft Edge WebView2 Runtime, die Microsoft-Komponente zur Darstellung der Oberfläche. **Öffentliche Beta · Derzeit unsigniert.** [Starthilfe und Windows-Meldungen](GUIDE.de.md#starten).
+
+<details>
+<summary><strong>Neu in Beta 11</strong></summary>
+
+- **Updateprüfung repariert:** AURUM prüft direkt das aktuelle Repository LowkeyPicks/AURUM-Bet-Tracker und validiert dessen offiziellen AURUM.exe-Download.
+- **Saubere Cache-Übernahme:** alte Update-Metadaten werden erneuert; Einstellung zur Startprüfung und übersprungene Versionen bleiben erhalten. Journal, Props und Leitern bleiben unberührt.
+- **Klarere Dokumentation:** Player Props und Leiter-Planer stehen im Vordergrund, die Starthilfe liegt direkt beim Download und SHA-256-Prüfsummen begleiten das Release.
+
+**Update von Beta 10:** diese Version einmal manuell herunterladen. Die alte Prüfung kann die Korrektur nach der Kontoumbenennung nicht finden. Künftige Prüfungen verwenden die korrigierte Adresse; die Installation bleibt der Austausch der geschlossenen App-EXE.
+
+</details>
 
 <details>
 <summary><strong>Kalender und AURUM Studio ansehen</strong></summary>
@@ -92,7 +98,7 @@ Für ein Update ein Journal-JSON-Backup exportieren und AURUM vollständig schli
 
 ---
 
-Entwickelt von [RhypeDE](https://github.com/RhypeDE) · [Änderungen](../RELEASE_NOTES.md) · [Quellcode](../app) · [MIT-Lizenz](../LICENSE) · [Drittanbieter-Lizenzen](../Lizenzen)
+Entwickelt von [LowkeyPicks](https://github.com/LowkeyPicks) · [Änderungen](../RELEASE_NOTES.md) · [Quellcode](../app) · [MIT-Lizenz](../LICENSE) · [Drittanbieter-Lizenzen](../licenses)
 
 AURUM dokumentiert deine Wetten; es platziert sie nicht und sagt keine Gewinne voraus. Die bisherige Trefferquote beschreibt vergangene Ergebnisse.
 

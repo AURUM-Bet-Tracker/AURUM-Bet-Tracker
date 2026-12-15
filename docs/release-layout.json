@@ -1,8 +1,8 @@
 {
   "project": "AURUM",
-  "repository": "AURUM-Bet-Tracker/AURUM-Bet-Tracker",
+  "repository": "LowkeyPicks/AURUM-Bet-Tracker",
   "recordedOn": "2026-12-15",
-  "lastVerifiedRelease": "v0.1.0-beta.9",
+  "lastVerifiedRelease": "v0.1.0-beta.10",
   "repositoryPaths": {
     "appSource": "app",
     "readmeEnglish": "README.md",
@@ -13,7 +13,7 @@
     "websiteEntry": null,
     "licenses": [
       "LICENSE",
-      "Lizenzen"
+      "licenses"
     ]
   },
   "deliveryFolders": {
@@ -23,7 +23,7 @@
   "releaseAssets": {
     "exe": "AURUM.exe",
     "portableZip": "AURUM-v{version}-Windows-x64.zip",
-    "checksums": null
+    "checksums": "SHA256SUMS.txt"
   },
   "defaultLanguage": "en",
   "releaseNotesGermanInDetails": true,
@@ -74,10 +74,11 @@
     "downloadButton": {
       "assetEN": "docs/assets/download-windows-en.svg",
       "assetDE": "docs/assets/download-windows-de.svg",
-      "directExeUrl": "https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.10/AURUM.exe",
-      "release": "v0.1.0-beta.10",
+      "directExeUrl": "https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.11/AURUM.exe",
+      "release": "v0.1.0-beta.11",
       "pinPrereleaseAsset": true,
-      "updateBothLanguagesAfterReleaseAssetExists": true
+      "updateBothLanguagesAfterReleaseAssetExists": true,
+      "visibleTextFallback": true
     },
     "unreleasedAppFeaturesMustNotBeAdvertised": true,
     "sharingFeature": {
@@ -101,9 +102,9 @@
       "titlePreviewPreparedIn": "v0.1.0-beta.6"
     }
   },
-  "preparedRelease": "v0.1.0-beta.10",
+  "preparedRelease": "v0.1.0-beta.11",
   "preparedReleasePublished": false,
-  "publicationStatus": "beta10-prepared-owner-publishes",
+  "publicationStatus": "beta11-prepared-owner-publishes",
   "deliveryPolicy": {
     "minimalUploadOnly": true,
     "folderDepthBeforeActualUploadPaths": 1,
@@ -122,9 +123,34 @@
     "doNotDeleteTrackedFilesRemotelyWithoutScope": "Do not mutate GitHub as part of packaging."
   },
   "preparedChanges": [
-    "Optional GitHub update notices and manual check feedback",
-    "Classic/Court with compositor snapshot crossfade",
-    "Contained dialog scroll and guarded settings/chart/Studio backdrop close",
-    "PTS+REB+AST labels with PAR/PRA storage compatibility"
-  ]
+    "Repair canonical GitHub update endpoint and exact download validation",
+    "Refresh legacy metadata/cache while preserving preferences",
+    "Complete bilingual README refresh, LowkeyPicks credit and licenses/ source structure",
+    "Publish checksums for final EXE and portable ZIP"
+  ],
+  "runtimeLicenseFolder": "Lizenzen",
+  "sourceLicenseFolder": "licenses",
+  "checksums": {
+    "algorithm": "SHA-256",
+    "asset": "AURUM.exe",
+    "version": "v0.1.0-beta.11",
+    "sha256": "ec338b0fccbb3105fdb4fda24b09a5d1ec2c191c2e076f7171bd53e8c171dbf2",
+    "verifiedAgainstPublishedGitHubDigest": false,
+    "meaning": "Computed from final release assets; file identity, not proof of safety",
+    "publishWithEachRelease": true
+  },
+  "documentationRefresh": {
+    "source": "current public README and guides",
+    "appBinaryUnchanged": false,
+    "ownerPublishesManually": true,
+    "knownAppIssue": null
+  },
+  "updater": {
+    "repository": "LowkeyPicks/AURUM-Bet-Tracker",
+    "cacheScopedToRepository": true,
+    "legacyCacheMetadataReset": true,
+    "preferencesAndSkipPreserved": true,
+    "unexpectedRedirectsRejected": true,
+    "beta10NeedsOneManualUpdate": true
+  }
 }
