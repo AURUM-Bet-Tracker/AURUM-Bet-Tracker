@@ -7,7 +7,7 @@ Jede Wette. Jedes Ergebnis.
 
 Windows 10/11 · 64 Bit · Deutsch / English · Kostenlos · Open Source (MIT)
 
-**Version v0.1.0-beta.9** · [Versionshinweise](../RELEASE_NOTES.md)
+**Version v0.1.0-beta.10** · [Versionshinweise](../RELEASE_NOTES.md)
 
 AURUM ist ein lokales Wettjournal für Einzel- und Kombiwetten. Erfasse deine Tipps, behalte die Bilanz im Blick und sieh im Kalender, wie sich Tage, Monate und dein Jahr entwickelt haben.
 
@@ -112,3 +112,18 @@ Der Reiter Player Props enthält manuell gepflegte Basketball-Zähler; siehe [An
 ## Wettmärkte in Beta 9
 
 Fußball- und Dartsmärkte sind nach Bereichen gruppiert. Zuerst den Markt wählen, dann die passenden Ja/Nein-, Doppelte-Chance-, Ergebnis-, Handicap- oder Über/Unter-Felder nutzen. Mannschaftstore beziehen sich auf das Heim- oder Auswärtsteam, nicht auf einen einzelnen Spieler. Unter „Eigener Wettmarkt“ den vollständigen Spezialmarkt und Tipp einschließlich Zeitraum eintragen. Ergebnisse werden manuell erfasst; bei abweichender Abrechnung den vorhandenen Profit Override verwenden. Offene Scheine zeigen den möglichen Nettogewinn getrennt von der erzielten Bilanz. Siehe [Wettmarktkatalog](../app/PLAYER_MARKETS.md). Ältere Versionen unterstützen neu gespeicherte Wettmärkte möglicherweise nicht.
+
+
+## Beta 10: Updates und Design
+
+Classic und Court wählst du neben dem AURUM-Logo. Jedes Design merkt sich seine
+Akzentfarbe. Reduzierte Bewegung wird berücksichtigt. Einstellungen,
+Profitverlauf und Studio schließen auch per Klick außerhalb; eine offene
+Auswahlliste wird zuerst geschlossen. Die bisherigen Berechnungen bleiben erhalten.
+
+Die Einstellungen bieten eine optionale Startprüfung und eine manuelle Prüfung
+auf neue Versionen. Patchnotes erscheinen direkt in AURUM. Der Download öffnet
+die offizielle GitHub-Datei im Browser; vor dem Austausch der EXE AURUM schließen.
+Es gibt keine automatische Installation. Die Prüfung überträgt keine Wetten.
+Beta 9 und ältere Versionen müssen einmal manuell aktualisiert werden, damit
+künftige Updatehinweise erscheinen können.

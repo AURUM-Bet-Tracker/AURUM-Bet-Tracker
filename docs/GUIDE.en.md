@@ -7,7 +7,7 @@ Every bet. Every result.
 
 Windows 10/11 · 64-bit · Deutsch / English · Free · Open source (MIT)
 
-**Version v0.1.0-beta.9** · [Release notes](../RELEASE_NOTES.md)
+**Version v0.1.0-beta.10** · [Release notes](../RELEASE_NOTES.md)
 
 AURUM is a local journal for singles and accumulators. Record your selections, review your results and use the calendar to see how individual days, months and the year have developed.
 
@@ -111,3 +111,17 @@ The Player Props tab contains manually updated basketball counters; see [the gui
 ## Beta 9 markets
 
 Football and darts markets are grouped by category. Pick a market first, then use its Yes/No, double-chance, score, handicap or Over/Under fields. Team goal totals describe the home or away team, not an individual player. For specialist markets, Custom market accepts the complete market and pick, including the period. Results remain manual; use the existing net-profit override when the actual settlement differs. Pending tickets show potential net profit separately from realised statistics. See [market coverage](../app/PLAYER_MARKETS.md). Older versions may not support newly saved market types.
+
+
+## Beta 10 updates and appearance
+
+Classic and Court are selected beside the AURUM logo. Each remembers its accent.
+Theme transitions respect reduced-motion preferences. Settings, Profit chart
+and Studio also close with a click outside; an open selection menu is dismissed
+first. The journal and exports retain their existing accounting.
+
+Settings offers an optional startup update check and a manual check. New-version
+notes can be read in AURUM; downloading opens the official GitHub file in your
+browser. Close AURUM before replacing the EXE. This is not an automatic installer.
+The check sends no journal records. Beta 9 and earlier must be updated manually
+once before they can show future update notices.

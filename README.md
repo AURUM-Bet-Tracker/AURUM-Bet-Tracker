@@ -6,8 +6,8 @@
 
 <p align="center"><strong>No AURUM account &nbsp;·&nbsp; No subscription &nbsp;·&nbsp; Stored locally</strong></p>
 
-<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.9/AURUM.exe"><img src="docs/assets/download-windows-en.svg" width="300" height="57" alt="Download AURUM.exe for Windows"></a></p>
-<p align="center"><sub>v0.1.0-beta.9 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64-bit &nbsp;·&nbsp; No installer</sub></p>
+<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.10/AURUM.exe"><img src="docs/assets/download-windows-en.svg" width="300" height="57" alt="Download AURUM.exe for Windows"></a></p>
+<p align="center"><sub>v0.1.0-beta.10 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64-bit &nbsp;·&nbsp; No installer</sub></p>
 <p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases">All releases</a> &nbsp;·&nbsp; <a href="docs/GUIDE.en.md">Getting started</a> &nbsp;·&nbsp; <a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/issues">Feedback &amp; issues</a></p>
 
 [![AURUM Bet Tracker: individual bets, daily records and filtered totals](docs/assets/aurum-overview.png)](docs/assets/aurum-overview.png)
@@ -36,21 +36,21 @@
 | :--- | :--- | :--- |
 | Match or player bets, your pick, odds and stake. Combine 2–20 legs with automatic total odds. | Set a win, loss or void. Your W–L record, net profit, calendar and interactive profit curve update automatically. | Export a pick card before settlement or a result card with net profit/loss. Use Studio for square posts and 9:16 stories. |
 
-**Also included:** filters, research tabs with your own links, stake favorites, accent themes, English/German, currency selection, calendar PNG/PDF, bet CSV and JSON backups.
+**Also included:** filters, research tabs with your own links, stake favorites, Classic/Court designs, accent colors, English/German, currency selection, calendar PNG/PDF, bet CSV and JSON backups.
 
-## New in Beta 9
+## New in Beta 10
 
-**More markets. The right inputs.** Record football picks such as both teams to score, double chance, home/away team goals, half-time markets, corners and cards. Darts now has its own match, set, leg, 180s, checkout and player categories.
+**Choose your look. Stay up to date.** Switch between Classic and navy/cyan Court with a smooth transition. AURUM remembers your design and accent.
 
-- **Pick what fits:** Yes/No, 1X/X2/12, score, handicap or Over/Under inputs follow the selected market. Markets are grouped to keep long lists easy to browse, in singles and accumulators.
-- **Custom market:** write the full market and selection when your bookmaker offers a specialist option. Availability and settlement rules depend on the bookmaker; results are still recorded manually.
-- **Potential net profit:** pending tickets show what a win would earn after the stake is deducted. It stays separate from realised results until settlement.
+- **Update notices:** optional startup checks show new releases and their patchnotes. Manual checks give clear loading and success feedback. Downloads open in your browser; you replace the EXE yourself.
+- **Cleaner dialogs:** scrollbars remain inside the window. Click outside Settings, Profit chart or Studio to close.
+- **Clear combined stats:** Points + Rebounds + Assists now appears as **PTS+REB+AST**, including existing PAR/PRA picks.
 
-[Market catalogue](app/PLAYER_MARKETS.md) · [Player Prop Tracker](docs/LIVE.md) · [Separate ladder planner](docs/LEITER.md)
+Football and darts markets, prospective net profit, [Player Props](docs/LIVE.md) and the [separate ladder planner](docs/LEITER.md) remain available. [Market catalogue](app/PLAYER_MARKETS.md).
 
 ## Open the app. Make your first entry.
 
-1. **[Download AURUM.exe](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.9/AURUM.exe)** and save it on your PC.
+1. **[Download AURUM.exe](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.10/AURUM.exe)** and save it on your PC.
 2. Open it, then choose your language, currency and accent. No AURUM setup or account is required.
 3. Add a bet and enter its result when settled. A separate demo in Settings lets you explore with sample data.
 
@@ -80,7 +80,7 @@ Your journal is stored separately from AURUM.exe:
 %LOCALAPPDATA%\AURUM . Wettjournal\Daten\journal.json
 ```
 
-The journal works offline and is not uploaded to an AURUM cloud. External research sites need internet access and use their own accounts and privacy policies. The local journal file is **not encrypted**: anyone who can access that file can read it.
+The journal works offline and is not uploaded to an AURUM cloud. Optional update checks request public release information from GitHub without sending your bets. Disable startup checks in Settings if preferred. External research sites need internet access and use their own accounts and privacy policies. The local journal file is **not encrypted**: anyone who can access that file can read it.
 
 Automatic local backups and manual JSON export/restore are available. Keep a separate backup outside this folder if you want protection against device loss.
 

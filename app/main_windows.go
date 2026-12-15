@@ -31,7 +31,7 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-const Version = "0.1.0-beta.9"
+const Version = "0.1.0-beta.10"
 const runtimeDownload = "https://developer.microsoft.com/microsoft-edge/webview2/"
 
 //go:embed ui.html
@@ -121,6 +121,8 @@ func main() {
 		return
 	}
 	defer w.Destroy()
+	updater := newUpdateHost(root, w.Dispatch, w.Eval)
+	defer updater.Close()
 	w.SetSize(760, 640, webview.HintMin)
 	applyWindowIcons(uintptr(w.Window()))
 	applyWindowAppearance(uintptr(w.Window()))
@@ -138,6 +140,8 @@ func main() {
 			return nil, errors.New("Nicht erlaubter Anwendungszugriff")
 		}
 		switch operation {
+		case "updates-status", "updates-check", "updates-preferences", "updates-download":
+			return updater.Handle(operation, payload)
 		case "live-load":
 			return liveStore.Load()
 		case "live-save":
@@ -302,6 +306,14 @@ func main() {
 				title = "AURUM - Your private betting journal"
 			}
 			w.SetTitle(title)
+			return true, nil
+		case "appearance":
+			switch payload {
+			case "classic", "court":
+			default:
+				return nil, errors.New("Ungültiges Design")
+			}
+			w.Dispatch(func() { applyWindowDesign(uintptr(w.Window()), payload) })
 			return true, nil
 		case "clipboard-read":
 			return readClipboard(uintptr(w.Window()))

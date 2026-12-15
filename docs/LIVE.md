@@ -7,7 +7,7 @@
 Der Reiter **Player Props** zeigt offene Basketball-Spielerwetten aus dem Journal, einschließlich offener Tipps aus Kombiwetten. Es gibt keinen automatischen Datenfeed und keine automatische Abrechnung. Die Zähler sind manuelle Zwischenstände, keine bestätigten Ergebnisse.
 
 - **+ / −** verändert einen Wert um eins. Die Zahl lässt sich auch direkt eintippen und mit Enter oder beim Verlassen des Felds übernehmen.
-- Punkte, Rebounds, Assists, Dreier, Steals, Blocks und Ballverluste haben passende Zähler. **PRA** addiert Punkte, Rebounds und Assists; **Assists + Rebounds** addiert diese beiden Werte.
+- Punkte, Rebounds, Assists, Dreier, Steals, Blocks und Ballverluste haben passende Zähler. **PTS+REB+AST** addiert Punkte, Rebounds und Assists; **Assists + Rebounds** addiert diese beiden Werte.
 - Der Fortschrittsbalken zeigt den Abstand zur Linie. „Linie erreicht“ bedeutet nicht, dass die Wette bereits endgültig gewonnen ist. Korrekturen und weitere Spielzeit sind möglich.
 - Jeder Tipp hat eigene Zähler. Bei demselben Spieler in mehreren Tipps führst du diese getrennt. Es wird kein gemeinsames Spiel oder Match anhand des Namens geraten.
 - **Alle offenen Tipps / Heute** filtert nur diese Ansicht. Die Trackerfilter und Statistiken bleiben unabhängig.
@@ -41,7 +41,7 @@ Der separat gekennzeichnete Datensatz steht unter **CC BY-SA 4.0**, die ursprün
 
 ## English
 
-**Player Props** displays open basketball player props from the journal, including open accumulator legs. Counters are **manual**, with no live feed or automatic settlement. Use +/− or enter a whole number directly. PRA sums points, rebounds and assists; assists + rebounds sums those two stats. Other supported markets have their own counters. Reaching a line is an in-progress indicator, not a confirmed betting result.
+**Player Props** displays open basketball player props from the journal, including open accumulator legs. Counters are **manual**, with no live feed or automatic settlement. Use +/− or enter a whole number directly. PTS+REB+AST sums points, rebounds and assists; assists + rebounds sums those two stats. Other supported markets have their own counters. Reaching a line is an in-progress indicator, not a confirmed betting result.
 
 Each pick keeps independent counters, even when the same player appears in several picks. No game identity is inferred from a name. The All open picks / Today filter is independent of tracker filters. Set a jersey number on a card, or append ` #0` to a basketball player name when entering the bet. Both `0` and `00` are preserved. The original, team-coloured jersey artwork appears on the live card and player pick/result PNGs. No team marks or player photographs are included. Live counter values never become official settlement results on exported slips.
 

@@ -1,0 +1,27 @@
+/* Scroll the content pane, never the rounded outer modal shell. */
+html body dialog{padding:0;overflow:hidden;max-height:calc(100dvh - 32px);scrollbar-gutter:auto;isolation:isolate}
+html body dialog[open]{display:flex;flex-direction:column}
+html body dialog>.modal-head,html body dialog>.modal-foot{flex:0 0 auto;min-width:0}
+html body dialog>.modal-body{flex:1 1 auto;min-height:0;min-width:0;max-height:none;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+/* Form-backed modals have one extra layout boundary. */
+html body #live-prop-dialog>form{display:flex;flex-direction:column;min-height:0;min-width:0;max-height:calc(100dvh - 34px)}
+html body #live-prop-form>.modal-head,html body #live-prop-form>.modal-foot{flex:0 0 auto}
+html body #live-prop-form>.modal-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+html body #bet-edit-dialog>#bet-edit-host,html body #bet-edit-host>.entry-panel{display:flex;flex-direction:column;min-height:0;min-width:0;max-height:inherit}
+html body #bet-edit-host #bet-form{min-height:0;max-height:calc(100dvh - 34px)}
+html body #bet-edit-host .entry-body{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-gutter:stable}
+/* Keep the plot heading visible while its filter/plot content can scroll. */
+html body #profit-chart-dialog>.profit-chart-panel{display:flex;flex-direction:column;min-height:0;max-height:inherit;overflow:hidden;padding:0}
+html body #profit-chart-dialog .profit-chart-head{flex:0 0 auto;padding:22px 24px 12px;margin:0}
+html body #profit-chart-dialog .profit-chart-content{flex:1 1 auto;min-height:0;overflow:auto;padding:0 24px 18px;overscroll-behavior:contain;scrollbar-gutter:stable}
+html body #tip-preview-dialog>.tip-preview-body{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-gutter:stable}
+/* Nested previews and notes keep their own bounded, rounded scroll surface. */
+html body dialog :is(.studio-preview,.update-notes,.export-font-license pre){overscroll-behavior:contain}
+html body dialog :is(.modal-body,.entry-body,.tip-preview-body,.profit-chart-content,.studio-preview,.update-notes,pre,textarea)::-webkit-scrollbar{width:8px;height:8px}
+html body dialog :is(.modal-body,.entry-body,.tip-preview-body,.profit-chart-content,.studio-preview,.update-notes,pre,textarea)::-webkit-scrollbar-track{background:transparent;margin-block:8px;margin-inline:8px}
+html body dialog :is(.modal-body,.entry-body,.tip-preview-body,.profit-chart-content,.studio-preview,.update-notes,pre,textarea)::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 55%,transparent);background-clip:padding-box;border:2px solid transparent;border-radius:20px}
+html body dialog :is(.modal-body,.entry-body,.tip-preview-body,.profit-chart-content,.studio-preview,.update-notes,pre,textarea)::-webkit-scrollbar-thumb:hover{background-color:var(--muted)}
+html body dialog :is(.modal-body,.entry-body,.tip-preview-body,.profit-chart-content,.studio-preview,.update-notes,pre,textarea)::-webkit-scrollbar-corner{background:transparent}
+html body dialog :is(.modal-head,.modal-foot,.entry-head,.entry-foot){position:relative;z-index:1}
+@media(max-width:570px){html body dialog{max-height:calc(100dvh - 20px)}html body #live-prop-dialog>form,html body #bet-edit-host #bet-form{max-height:calc(100dvh - 22px)}html body #profit-chart-dialog .profit-chart-head{padding:18px 18px 12px}html body #profit-chart-dialog .profit-chart-content{padding:0 18px 16px}}
+@media(forced-colors:active){html body dialog :is(.modal-body,.entry-body,.tip-preview-body,.profit-chart-content,.studio-preview,.update-notes,pre,textarea)::-webkit-scrollbar-thumb{background-color:ButtonText}}

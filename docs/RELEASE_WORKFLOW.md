@@ -106,7 +106,7 @@ Put concise numbered upload instructions and copyable bilingual patchnotes in
 the chat response. Root RELEASE_NOTES.md remains a repository file. Explain any
 necessary publishing order in chat; do not make a second upload package. Do
 not publish GitHub changes automatically. Check live releases before selecting
-a version; the observed published version is v0.1.0-beta.8.
+a version; the observed published version is v0.1.0-beta.9.
 
 Before handover, build from the matching source, run appropriate checks, confirm
 versions/assets/source match and preserve the existing journal. State actual
@@ -134,8 +134,17 @@ with the repository and refer to them during future work; they are not a promise
 of permanent chat memory. app/NEXT_RELEASE.md points future work to this workflow.
 
 
-## Prepared Beta 9 package
+## Prepared Beta 10 package
 
-Verified public baseline is v0.1.0-beta.8, with its AURUM.exe asset. Beta 9 is prepared locally; publishing is performed by the owner. Commit and push the matching app source and release notes first. Create tag v0.1.0-beta.9 from that source commit, upload Release/AURUM.exe (and the optional portable ZIP), and publish the prerelease. Then commit the two final README files and docs/release-layout.json so the download links resolve immediately. Both phases use the same GitHub/ folder; no extra README variants are needed.
+Last verified public release: v0.1.0-beta.9. Beta 10 is prepared locally and is
+published by the owner. Keep public Beta 9 assets/tags unchanged.
 
-Beta 9 includes the expanded football and darts catalogue, grouped market inputs and prospective net profit for pending journal bets. The existing journal format and data folder are retained. Results and any special bookmaker settlement remain manual. Existing Player Props, ladders, NBA roster data and analysis-tab behaviour are retained. The website remains discontinued, and the rejected Studio/X linkage experiment is excluded. Source remains unpacked in app/. Do not include an EXE or source ZIP at the repository root.
+Commit/push the matching app source and RELEASE_NOTES.md first. Create prerelease
+tag v0.1.0-beta.10 from that source commit, upload Release/AURUM.exe and the portable
+ZIP, and publish. Then commit the final README.md, docs/README.de.md and
+release-layout.json from the same GitHub/ folder. No alternative README files,
+website, extra instructions files or analytics are included.
+
+Scope and limitations: RELEASE_STATUS.md, DESIGNS.md and UPDATES.md. The other
+products are outside this AURUM release. PTS+REB+AST is a display change here;
+legacy PAR/PRA records remain readable without destructive journal migration.

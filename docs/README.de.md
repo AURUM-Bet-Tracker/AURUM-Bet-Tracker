@@ -6,8 +6,8 @@
 
 <p align="center"><strong>Kein AURUM-Konto &nbsp;·&nbsp; Kein Abo &nbsp;·&nbsp; Lokal gespeichert</strong></p>
 
-<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.9/AURUM.exe"><img src="assets/download-windows-de.svg" width="342" height="57" alt="AURUM.exe für Windows herunterladen"></a></p>
-<p align="center"><sub>v0.1.0-beta.9 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64 Bit &nbsp;·&nbsp; Ohne Setup</sub></p>
+<p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.10/AURUM.exe"><img src="assets/download-windows-de.svg" width="342" height="57" alt="AURUM.exe für Windows herunterladen"></a></p>
+<p align="center"><sub>v0.1.0-beta.10 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64 Bit &nbsp;·&nbsp; Ohne Setup</sub></p>
 <p align="center"><a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases">Alle Versionen</a> &nbsp;·&nbsp; <a href="GUIDE.de.md">Erste Schritte</a> &nbsp;·&nbsp; <a href="https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/issues">Feedback &amp; Fehler</a></p>
 
 [![AURUM Bet Tracker: einzelne Wetten, Tagesbilanzen und gefilterte Kennzahlen](assets/aurum-overview.png)](assets/aurum-overview.png)
@@ -36,21 +36,21 @@
 | :--- | :--- | :--- |
 | Spiel- oder Spielerwette, Tipp, Quote und Einsatz. Bei Bedarf 2–20 Tipps mit automatisch berechneter Gesamtquote kombinieren. | Gewinn, Verlust oder Storno setzen. W–L-Bilanz, Nettoprofit, Kalender und interaktiver Profitverlauf aktualisieren sich automatisch. | Einen Tippschein vor dem Ergebnis oder ein Ergebnisbild mit Nettoprofit/-verlust exportieren. Studio gestaltet Beiträge und 9:16-Storys. |
 
-**Außerdem dabei:** Filter, Analyse-Tabs mit eigenen Links, Einsatzfavoriten, Akzentfarben, Deutsch/Englisch, Währungsauswahl, Kalender-PNG/PDF, Wett-CSV und JSON-Sicherungen.
+**Außerdem dabei:** Filter, Analyse-Tabs mit eigenen Links, Einsatzfavoriten, Classic-/Court-Designs, Akzentfarben, Deutsch/Englisch, Währungsauswahl, Kalender-PNG/PDF, Wett-CSV und JSON-Sicherungen.
 
-## Neu in Beta 9
+## Neu in Beta 10
 
-**Mehr Wettmärkte. Passende Eingaben.** Fußballtipps wie Beide Teams treffen, Doppelte Chance, Tore der Heim-/Auswärtsmannschaft, Halbzeitmärkte, Ecken und Karten erfassen. Darts besitzt jetzt eigene Match-, Set-, Leg-, 180er-, Checkout- und Spielermärkte.
+**Dein Design. Deine Updates.** Zwischen Classic und Navy/Cyan Court mit fließendem Übergang wechseln. AURUM merkt sich Design und Akzentfarbe.
 
-- **Die passende Auswahl:** je nach Wettmarkt Ja/Nein, 1X/X2/12, Ergebnis, Handicap oder Über/Unter. Die Märkte sind nach Bereichen gruppiert – bei Einzelwetten und Kombis.
-- **Eigener Wettmarkt:** bei Spezialangeboten den vollständigen Markt und Tipp frei eintragen. Verfügbarkeit und Abrechnungsregeln hängen vom Buchmacher ab; Ergebnisse werden weiterhin manuell erfasst.
-- **Möglicher Nettogewinn:** offene Scheine zeigen, was bei einem Gewinn nach Abzug des Einsatzes übrig bliebe. Dieser Betrag fließt erst nach der Abrechnung in die erzielte Bilanz ein.
+- **Updatehinweise:** optionale Startprüfung mit neuen Versionen und Patchnotes. Die manuelle Prüfung zeigt Laden und Ergebnis deutlich an. Downloads öffnen im Browser; die EXE tauschst du selbst aus.
+- **Aufgeräumte Fenster:** Scrollleisten bleiben im Fenster. Ein Klick außerhalb schließt Einstellungen, Profitverlauf und Studio.
+- **Klare kombinierte Werte:** Punkte + Rebounds + Assists heißt nun **PTS+REB+AST**, auch bei vorhandenen PAR-/PRA-Tipps.
 
-[Wettmarktkatalog](../app/PLAYER_MARKETS.md) · [Player Prop Tracker](LIVE.md) · [Getrennte Leiter](LEITER.md)
+Fußball- und Dartsmärkte, möglicher Nettogewinn, [Player Props](LIVE.md) und die [getrennte Leiter](LEITER.md) bleiben dabei. [Wettmarktkatalog](../app/PLAYER_MARKETS.md).
 
 ## Öffnen. Einrichten. Erste Wette erfassen.
 
-1. **[AURUM.exe herunterladen](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.9/AURUM.exe)** und auf deinem PC speichern.
+1. **[AURUM.exe herunterladen](https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.10/AURUM.exe)** und auf deinem PC speichern.
 2. Öffnen und Sprache, Währung sowie Akzent wählen. Ein AURUM-Setup oder Konto brauchst du nicht.
 3. Eine Wette erfassen und später das Ergebnis eintragen. Zum Ausprobieren gibt es in den Einstellungen eine getrennte Demo mit Beispieldaten.
 
@@ -81,6 +81,8 @@ Dein Journal liegt getrennt von AURUM.exe:
 ```
 
 Das Journal funktioniert offline und wird nicht in eine AURUM-Cloud hochgeladen. Externe Analyseseiten benötigen Internet und haben eigene Konten und Datenschutzregeln. Die lokale Journaldatei ist **nicht verschlüsselt**: Wer auf die Datei zugreifen kann, kann sie lesen.
+
+Die optionale Updateprüfung ruft öffentliche Versionsinformationen von GitHub ab, ohne deine Wetten zu übertragen. Die Startprüfung lässt sich in den Einstellungen deaktivieren.
 
 Automatische lokale Sicherungen und manueller JSON-Export/-Import sind vorhanden. Eine zusätzliche Sicherung außerhalb dieses Ordners schützt auch beim Verlust des Geräts.
 

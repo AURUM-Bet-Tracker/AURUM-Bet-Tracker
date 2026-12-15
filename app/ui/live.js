@@ -25,7 +25,7 @@ const AurumLive=(()=>{
   root.addEventListener('submit',async e=>{if(!e.target.matches('[data-jersey-form]'))return;e.preventDefault();const row=rowFor(e.target),number=e.target.querySelector('[data-jersey-input]').value.trim();if(!row)return;if(!/^\d{0,2}$/.test(number)){error('Bitte eine Trikotnummer von 0 bis 99 eingeben.');return;}change(row,{},number);if(task)await task;if(!problem)render();});
   async function replace(next){if(saving)return;saving=true;try{if(isDemo())demo=C.document(next);else{await persist(next,true);working=saved;}error();render();}catch(e){error(e.message);}finally{saving=false;paintCounters();}}
   const propDialog=$('live-prop-dialog'),propForm=$('live-prop-form');let submitting=false;
-  $('live-prop-market').innerHTML=C.manualMarkets.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
+  $('live-prop-market').innerHTML=C.manualMarkets.map(m=>`<option value="${esc(m)}">${esc(Core.marketLabel(m))}</option>`).join('');
   function propError(message=''){$('live-prop-error').textContent=t(message);$('live-prop-error').classList.toggle('hidden',!message);}
   function openProp(){if(saving||(!ready&&!isDemo()))return;propForm.reset();DateFields.refresh();propError();$('live-prop-date').value=today();DateFields.refresh();SelectMenus.refresh();UIChrome.refresh();I18n.localize(propDialog);propDialog.showModal();$('live-prop-player').focus({preventScroll:true});}
   function closeProp(){if(submitting)return;propDialog.close();}

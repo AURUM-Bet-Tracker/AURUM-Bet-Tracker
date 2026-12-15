@@ -53,7 +53,7 @@ async function main(){
  click('.tracker-actions [data-action="add"]');click('[data-event-kind=player]');change('#bet-sport','Basketball');change('#bet-market','PRA');fill('#bet-event','Nikola Jokić');fill('#bet-date','2026-12-08');fill('#bet-line','35,5');click('[data-stake="50"]');fill('#bet-odds','1,35');
  click('#bet-form button[type=submit]');assert.equal($('#bet-editor').classList.contains('hidden'),false);
  await until(()=>!app.d.body.classList.contains('is-saving'));assert.equal($('#bet-editor').classList.contains('hidden'),true);
- let rich=app.saved().bets.find(b=>b.event==='Nikola Jokić');assert.equal(rich.line,'35.5');assert.equal(rich.selection,'Über 35,5 PRA');
+ let rich=app.saved().bets.find(b=>b.event==='Nikola Jokić');assert.equal(rich.line,'35.5');assert.equal(rich.selection,'Über 35,5 PTS+REB+AST');
  // Failed filesystem write is rejected, not applied or marked as saved.
  app.fail(true);const previous=disk.data;click('[data-action="settle-lost"][data-id="'+rich.id+'"]');await until(()=>!app.d.body.classList.contains('is-saving'));
  assert.equal(disk.data,previous);assert.equal($('#storage-error').classList.contains('hidden'),false);assert.match($('#save-badge').textContent,/Speicherung prüfen/);
@@ -61,7 +61,7 @@ async function main(){
  click('.bet-actions [data-action="edit"][data-id="'+rich.id+'"]');fill('#bet-profit-override','−10,00');click('#bet-form button[type=submit]');await until(()=>!app.d.body.classList.contains('is-saving'));assert.equal(app.saved().bets.find(b=>b.id===rich.id).profitOverrideCents,-1000);
  click('[data-action="settings"]');click('#settings-dialog [data-action="backup"]');await until(()=>app.exports.length===1);await delay(10);assert.equal(JSON.parse(app.exports[0].data.toString()).bets.length,2);assert.ok(disk.backupAt);
  const count=app.exports.length;app.cancel(true);click('#settings-dialog [data-action="backup"]');await delay(20);assert.equal(app.exports.length,count);app.cancel(false);click('#settings-dialog [data-close="settings-dialog"]');
- click('#calendar-toggle');click('[data-action="export-csv"]');await until(()=>app.exports.length===2);assert.match(app.exports[1].data.toString(),/PRA/);
+ click('#calendar-toggle');click('[data-action="export-csv"]');await until(()=>app.exports.length===2);assert.match(app.exports[1].data.toString(),/PTS\+REB\+AST/);
  assert.ok(app.$('#calendar-section')&&!app.$('#calendar-section').classList.contains('hidden'));click('.navigation [data-action="view-tracker"]');
  // Demo edits never call the native save API or change the journal file.
  const before=disk.data,writes=app.writes();click('[data-action="settings"]');click('#settings-dialog [data-action="demo"]');click('[data-action="settle-won"]');await delay(10);click('#demo-banner [data-action="demo-exit"]');assert.equal(disk.data,before);assert.equal(app.writes(),writes);
@@ -87,7 +87,7 @@ async function main(){
  const rowsDisk={data:JSON.stringify({app:'AURUM',version:1,bets:records,accent:'blue'}),revision:'1'};
  app=boot(rowsDisk);await until(()=>app.$('#global-stats').children.length===5);
  const row=id=>app.$('.bet-row[data-id="'+id+'"]');
- assert.equal(row('over').querySelector('.bet-desc').textContent,'PRA');
+ assert.equal(row('over').querySelector('.bet-desc').textContent,'PTS+REB+AST');
  assert.equal(row('over').querySelector('.bet-pick').textContent,'Über 35,5');
  assert.ok(row('over').querySelector('.pick-marker.over'));
  assert.ok(row('under').querySelector('.pick-marker.under'));

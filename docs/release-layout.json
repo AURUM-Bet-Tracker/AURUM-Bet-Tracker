@@ -1,8 +1,8 @@
 {
   "project": "AURUM",
   "repository": "AURUM-Bet-Tracker/AURUM-Bet-Tracker",
-  "recordedOn": "2026-12-14",
-  "lastVerifiedRelease": "v0.1.0-beta.8",
+  "recordedOn": "2026-12-15",
+  "lastVerifiedRelease": "v0.1.0-beta.9",
   "repositoryPaths": {
     "appSource": "app",
     "readmeEnglish": "README.md",
@@ -74,8 +74,8 @@
     "downloadButton": {
       "assetEN": "docs/assets/download-windows-en.svg",
       "assetDE": "docs/assets/download-windows-de.svg",
-      "directExeUrl": "https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.9/AURUM.exe",
-      "release": "v0.1.0-beta.9",
+      "directExeUrl": "https://github.com/AURUM-Bet-Tracker/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.10/AURUM.exe",
+      "release": "v0.1.0-beta.10",
       "pinPrereleaseAsset": true,
       "updateBothLanguagesAfterReleaseAssetExists": true
     },
@@ -101,9 +101,9 @@
       "titlePreviewPreparedIn": "v0.1.0-beta.6"
     }
   },
-  "preparedRelease": "v0.1.0-beta.9",
+  "preparedRelease": "v0.1.0-beta.10",
   "preparedReleasePublished": false,
-  "publicationStatus": "beta9-prepared-pending-release-assets",
+  "publicationStatus": "beta10-prepared-owner-publishes",
   "deliveryPolicy": {
     "minimalUploadOnly": true,
     "folderDepthBeforeActualUploadPaths": 1,
@@ -121,18 +121,10 @@
     "keepTestEvidenceLocal": true,
     "doNotDeleteTrackedFilesRemotelyWithoutScope": "Do not mutate GitHub as part of packaging."
   },
-  "developmentBuild": {
-    "version": "0.1.0-beta.9",
-    "published": false,
-    "status": "release-candidate",
-    "changes": [
-      "Football home-team and away-team goal totals in singles and accumulators",
-      "Display prospective net profit for pending tickets, independently of realised stats",
-      "Expanded grouped football match and player catalogue, including both teams to score, double chance, halves, corners and cards",
-      "Darts sport with match, set, leg, 180s, checkout, handicap and player markets",
-      "Market-specific Yes/No and fixed choices, text picks and custom markets in singles and accumulators"
-    ],
-    "journalFileSchemaUnchanged": true,
-    "publicReadmeAndDownloadLinksUnchanged": false
-  }
+  "preparedChanges": [
+    "Optional GitHub update notices and manual check feedback",
+    "Classic/Court with compositor snapshot crossfade",
+    "Contained dialog scroll and guarded settings/chart/Studio backdrop close",
+    "PTS+REB+AST labels with PAR/PRA storage compatibility"
+  ]
 }

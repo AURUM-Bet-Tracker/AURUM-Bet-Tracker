@@ -40,14 +40,14 @@ assert.equal(Core.chosenTip({market:'Handicap',selection:'1860 München −1,25'
 assert.equal(Core.pickSelection('Handicap','none','1.5','Schalke'),'Schalke +1,5');
 assert.equal(Core.pickSelection('Handicap','none','-1.5','Schalke'),'Schalke -1,5');
 assert.equal(Core.pickSelection('Sieger','none','','Schalke'),'Schalke');
-assert.equal(Core.marketLabel('PRA'),'PRA');
-assert.equal(Core.pickSelection('PRA','over','35,5'),'Über 35,5 PRA');
+assert.equal(Core.marketLabel('PRA'),'PTS+REB+AST');
+assert.equal(Core.pickSelection('PRA','over','35,5'),'Über 35,5 PTS+REB+AST');
 const oldProp=Core.validateBet({...single,sport:'NBA',market:'PRA',side:'over',line:'35.5',selection:'Über 35,5 PRA'});
-assert.equal(Core.selectionLabel(oldProp),'Über 35,5 PRA');
+assert.equal(Core.selectionLabel(oldProp),'Über 35,5 PTS+REB+AST');
 assert.equal(oldProp.market,'PRA');assert.equal(oldProp.selection,'Über 35,5 PRA');
 assert.equal(Core.selectionLabel({market:'Sieger',selection:'PRA United'}),'PRA United');
-assert.ok(Core.csv([oldProp]).includes('"Über 35,5 PRA"'));
-assert.ok(Core.csv([oldProp]).includes('"PRA";"over"'));
+assert.ok(Core.csv([oldProp]).includes('"Über 35,5 PTS+REB+AST"'));
+assert.ok(Core.csv([oldProp]).includes('"PTS+REB+AST";"over"'));
 const csv=Core.csv([states[1]]);assert.equal(csv.split('\r\n').length,2);assert.ok(csv.includes('Kombi_Tipps_JSON'));assert.ok(csv.includes('""a""'));assert.ok(csv.includes(';10,00;3;Gewonnen;20,00;'));
 if(process.argv.includes('--fixtures')){const fs=require('node:fs');fs.mkdirSync(__dirname+'/internal/storage/testdata',{recursive:true});fs.writeFileSync(__dirname+'/internal/storage/testdata/combos.json',JSON.stringify(document,null,2)+'\n');}
 console.log('PASS: combo accounting, single-stake statistics, void/refund, one-round quote precision, manual quotes, cashout, validation, CSV and schema migration.');

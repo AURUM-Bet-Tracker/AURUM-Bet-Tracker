@@ -5,6 +5,7 @@ source=root/'ui'
 import re, base64
 version=re.search(r'const Version = "([^"]+)"',(root/'main_windows.go').read_text()).group(1)
 html=(source/'shell.html').read_text(encoding='utf-8').replace('<!--__APP_VERSION__-->',version)
+html=html.replace('<!--__UPDATES__-->',(source/'updates.html').read_text(encoding='utf-8'))
 html=html.replace('<!--__ONBOARDING__-->',(source/'onboarding.html').read_text(encoding='utf-8'))
 html=html.replace('<!--__BET_FORM__-->',(source/'entry-form.html').read_text(encoding='utf-8'))
 html=html.replace('<!--__ANALYSIS_SECTION__-->',(source/'analysis.html').read_text(encoding='utf-8'))
@@ -19,12 +20,14 @@ for marker,name in [('/*__CSS__*/','style.css'),('/*__CORE__*/','core.js'),('/*_
         content+='\n'+(source/'ladder-core.js').read_text(encoding='utf-8')+'\n'+(source/'live-core.js').read_text(encoding='utf-8')+'\n'+(source/'player-art.js').read_text(encoding='utf-8')+'\n'+(source/'roster-core.js').read_text(encoding='utf-8').replace('/*__NBA_ROSTER__*/null',(source/'data/nba-roster.json').read_text(encoding='utf-8').replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026'))
     if name == 'style.css':
         font_data=base64.b64encode((source/'fonts'/'Manrope.ttf').read_bytes()).decode('ascii')
+        content+='\n'+(source/'updates.css').read_text(encoding='utf-8')
         content+='\n@font-face{font-family:"AURUM Card";font-style:normal;font-weight:200 800;font-display:block;src:url(data:font/ttf;base64,'+font_data+') format("truetype");}'
         content += '\n' + (source/'appearance.css').read_text(encoding='utf-8')+'\n'+(source/'beta.css').read_text(encoding='utf-8')+'\n'+(source/'select-menus.css').read_text(encoding='utf-8')+'\n'+(source/'ui-chrome.css').read_text(encoding='utf-8')+'\n'+(source/'studio.css').read_text(encoding='utf-8')+'\n'+(source/'tip-cards.css').read_text(encoding='utf-8')+'\n'+(source/'ladder.css').read_text(encoding='utf-8')+'\n'+(source/'live.css').read_text(encoding='utf-8')+'\n'+(source/'roster.css').read_text(encoding='utf-8')
+        content+='\n'+(source/'design-themes.css').read_text(encoding='utf-8')+'\n'+(source/'dialog-layout.css').read_text(encoding='utf-8')
     if name == 'i18n.js':
         content=content.replace('/*__ENGLISH_CATALOG__*/{}',(source/'en.json').read_text(encoding='utf-8')).replace('/*__ENGLISH_PATTERNS__*/[]',(source/'en-patterns.json').read_text(encoding='utf-8'))
     if name == 'app.js':
-        content=(source/'roster.js').read_text(encoding='utf-8')+'\n'+(source/'live.js').read_text(encoding='utf-8')+'\n'+(source/'ladder.js').read_text(encoding='utf-8')+'\n'+(source/'tip-cards.js').read_text(encoding='utf-8')+'\n'+(source/'studio.js').read_text(encoding='utf-8')+'\n'+(source/'ui-surfaces.js').read_text(encoding='utf-8')+'\n'+(source/'date-fields.js').read_text(encoding='utf-8')+'\n'+(source/'ui-chrome.js').read_text(encoding='utf-8')+'\n'+(source/'select-menus.js').read_text(encoding='utf-8')+'\n'+(source/'theme-carousel.js').read_text(encoding='utf-8')+'\n'+(source/'onboarding.js').read_text(encoding='utf-8')+'\n'+(source/'polish.js').read_text(encoding='utf-8')+'\n'+content
+        content=(source/'design-themes.js').read_text(encoding='utf-8')+'\n'+(source/'dialog-layout.js').read_text(encoding='utf-8')+'\n'+(source/'updates.js').read_text(encoding='utf-8')+'\n'+(source/'roster.js').read_text(encoding='utf-8')+'\n'+(source/'live.js').read_text(encoding='utf-8')+'\n'+(source/'ladder.js').read_text(encoding='utf-8')+'\n'+(source/'tip-cards.js').read_text(encoding='utf-8')+'\n'+(source/'studio.js').read_text(encoding='utf-8')+'\n'+(source/'ui-surfaces.js').read_text(encoding='utf-8')+'\n'+(source/'date-fields.js').read_text(encoding='utf-8')+'\n'+(source/'ui-chrome.js').read_text(encoding='utf-8')+'\n'+(source/'select-menus.js').read_text(encoding='utf-8')+'\n'+(source/'theme-carousel.js').read_text(encoding='utf-8')+'\n'+(source/'onboarding.js').read_text(encoding='utf-8')+'\n'+(source/'polish.js').read_text(encoding='utf-8')+'\n'+content
     if name == 'analysis.js':
         content=(source/'tab-motion.js').read_text(encoding='utf-8')+'\n'+(source/'analysis-manager.js').read_text(encoding='utf-8')+'\n'+content
         content=content.replace('/*__ANALYSIS_SITES__*/[]',(root/'internal'/'analysis'/'sites.json').read_text(encoding='utf-8'))

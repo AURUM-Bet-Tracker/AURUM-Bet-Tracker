@@ -15,14 +15,15 @@ const Core = (() => {
     ['green','Grün','#95d4ad'],['lime','Limette','#c3d987'],['brown','Braun','#cba885'],
     ['gray','Grau','#b9c1cf'],['white','Weiß','#f0f2f6']
   ].map(([id,label,color])=>({id,label,color}));
+  const designThemes=[{id:'classic',label:'Classic',accent:'gold'},{id:'court',label:'Court',accent:'cyan'}];
   const sportLabel = sport => sport === 'NBA' ? 'Basketball' : sport;
   const isBasketball = sport => sportLabel(sport) === 'Basketball';
   // Keep the stored keys compatible with existing journals and combo legs.
-  const marketLabel = market => market === 'Sieger' ? '1x2' : market === 'PAR' ? 'PRA' : market;
+  const marketLabel = market => market === 'Sieger' ? '1x2' : ['PAR','PRA'].includes(market) ? 'PTS+REB+AST' : market;
   function selectionLabel(bet) {
     const selection = String(bet.selection ?? '');
-    return ['PAR','PRA'].includes(bet.market) || (!bet.market && /^(über|over|unter|under)\s+[+−-]?\d.*\bPAR$/i.test(selection))
-      ? selection.replace(/\bPAR\b/g, 'PRA') : selection;
+    return ['PAR','PRA'].includes(bet.market) || (!bet.market && /^(über|over|unter|under)\s+[+−-]?\d.*\b(?:PAR|PRA)$/i.test(selection))
+      ? selection.replace(/\b(?:PAR|PRA)\b/gi, 'PTS+REB+AST') : selection;
   }
   const expandedMarkets=/*__EXPANDED_MARKETS__*/null || require('../internal/storage/market-catalog.json');
   const marketRules=new Map(Object.values(expandedMarkets).flatMap(s=>[...s.match,...s.player]).map(r=>[r.key,r]));
@@ -296,7 +297,8 @@ const Core = (() => {
     const bets = input.bets.map(validateBet);
     const ids = new Set(bets.map(bet => bet.id));
     if (ids.size !== bets.length) throw new Error('Die Sicherung enthält doppelte Wett-IDs.');
-    return { app: 'AURUM', version: schemaVersion, currency, bets, ...(input.stakePresetsCents!==undefined?{stakePresetsCents:[...input.stakePresetsCents]}:{}), ...(Number.isSafeInteger(input.defaultStakeCents)&&input.defaultStakeCents>=1&&input.defaultStakeCents<=100000000?{defaultStakeCents:input.defaultStakeCents}:{}), accent: themes.some(theme=>theme.id===input.accent)?input.accent:'gold', language:input.language==='en'?'en':'de', updatedAt: new Date().toISOString() };
+    const designPrefs={};if(input.designTheme!==undefined)designPrefs.designTheme=designThemes.some(t=>t.id===input.designTheme)?input.designTheme:'classic';if(input.designAccents&&typeof input.designAccents==='object'&&!Array.isArray(input.designAccents))designPrefs.designAccents=Object.fromEntries(designThemes.filter(t=>themes.some(a=>a.id===input.designAccents[t.id])).map(t=>[t.id,input.designAccents[t.id]]));
+    return { app: 'AURUM', version: schemaVersion, currency, bets, ...designPrefs, ...(input.stakePresetsCents!==undefined?{stakePresetsCents:[...input.stakePresetsCents]}:{}), ...(Number.isSafeInteger(input.defaultStakeCents)&&input.defaultStakeCents>=1&&input.defaultStakeCents<=100000000?{defaultStakeCents:input.defaultStakeCents}:{}), accent: themes.some(theme=>theme.id===input.accent)?input.accent:'gold', language:input.language==='en'?'en':'de', updatedAt: new Date().toISOString() };
   }
   function csv(bets, options={}) {
     const currency=options.currency??'EUR';
@@ -321,6 +323,6 @@ const Core = (() => {
     currencyHeaders.push(english?'Currency':'Währung');rows.forEach(row=>row.push(currency));
     return '\uFEFF' + [currencyHeaders, ...rows].map(row => row.join(';')).join('\r\n');
   }
-  return { marketRule, validMarketChoice, playerMarkets, eventMetadata, eventParts, defaultStakePresetsCents, validStakePresets, themes, currencies, isCurrency, sportOptions, sportLabel, isBasketball, marketLabel, selectionLabel, marketsFor, marketForSport, schemaVersion, maxLegs, chosenTip, handicapLine, pickSelection, comboOdds, comboStatus, validateLeg, statuses, sports, decimal, signedDecimal, validDate, validateBet, validateBackup, profit, potentialProfit, stats, days, monthStats, rangeBounds, profitSeries, csv };
+  return { designThemes, marketRule, validMarketChoice, playerMarkets, eventMetadata, eventParts, defaultStakePresetsCents, validStakePresets, themes, currencies, isCurrency, sportOptions, sportLabel, isBasketball, marketLabel, selectionLabel, marketsFor, marketForSport, schemaVersion, maxLegs, chosenTip, handicapLine, pickSelection, comboOdds, comboStatus, validateLeg, statuses, sports, decimal, signedDecimal, validDate, validateBet, validateBackup, profit, potentialProfit, stats, days, monthStats, rangeBounds, profitSeries, csv };
 })();
 if (typeof module !== 'undefined') module.exports = Core;

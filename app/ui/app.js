@@ -240,16 +240,16 @@
     if(value){disabledControls=Array.from(document.querySelectorAll('button,input,select,textarea')).map(element=>[element,element.disabled]);for(const [element] of disabledControls)element.disabled=true;$('save-badge').innerHTML='<span class="gold">Wird gespeichert …</span>';}
     else{for(const [element,disabled] of disabledControls)element.disabled=disabled;disabledControls=[];if(!isDemo&&!corrupt&&$('storage-error').classList.contains('hidden'))$('save-badge').innerHTML='<i class="save-dot"></i><span>In Datendatei gespeichert</span>';}
   }
-  async function commit(next, {recover = false} = {}) {
+  async function commit(next, {recover = false, present = update => update()} = {}) {
     if(saving){toast('Bitte den laufenden Speichervorgang abwarten.');return false;}
     next={...next,app:'AURUM',version:Core.schemaVersion,updatedAt:new Date().toISOString()};
-    if(isDemo){demoState=next;render();return true;}
+    if(isDemo){await present(()=>{demoState=next;render();});return true;}
     if(corrupt&&!recover){toast('Speicherung blockiert. Bitte zuerst die Datensicherung prüfen.');return false;}
     setSaving(true);
     try {
       if(native){nativeSnapshot=await native.save(JSON.stringify(next),recover);}
       else{const current=localStorage.getItem(STORE);if(current&&!corrupt)localStorage.setItem(RECOVERY,current);localStorage.setItem(STORE,JSON.stringify(next));}
-      state=next;corrupt=false;$('storage-error').classList.add('hidden');render();return true;
+      await present(()=>{state=next;corrupt=false;$('storage-error').classList.add('hidden');render();});return true;
     } catch(error) {
       showStorageError('Die Änderung konnte nicht gespeichert werden und wurde nicht übernommen. Deine bisherigen Wetten bleiben erhalten. '+String(error?.message||error));
       toast('Nicht gespeichert. Bitte den Speicherhinweis beachten.');return false;
@@ -269,6 +269,7 @@
     if(!$('theme-palette').children.length)$('theme-palette').innerHTML=Core.themes.map(item=>`<button class="theme-choice" data-action="theme-${item.id}" id="theme-${item.id}" style="--swatch:${item.color}" aria-pressed="false"><i></i>${item.label}</button>`).join('');
     Core.themes.forEach(item=>$('theme-'+item.id).setAttribute('aria-pressed',String(item.id===theme.id)));
     themeCarousel.refresh();
+    DesignThemes.apply(active(),native);
     for(const lang of ['de','en'])$('language-'+lang).setAttribute('aria-pressed',String(I18n.language===lang));
   }
   function statCard(label, symbol, extra = '') {
@@ -917,7 +918,7 @@
       {id:'demo_combo_a',sport:'Fußball',event:'Hertha BSC - Bayern München',market:'Sieger',selection:'Hertha BSC',side:'none',line:'',odds:'1.35',status:'won'},
       {id:'demo_combo_b',sport:'NBA',event:'Tatum',market:'Punkte',selection:'Über 15,5 Punkte',side:'over',line:'15.5',odds:'1.65',status:'pending'}
     ]}));
-    return {...blank(),bets:items,accent:state.accent,language:state.language,currency:state.currency||'EUR',...(state.stakePresetsCents!==undefined?{stakePresetsCents:[...state.stakePresetsCents]}:{})};
+    return {...blank(),bets:items,accent:state.accent,...(state.designTheme?{designTheme:state.designTheme}:{}),...(state.designAccents?{designAccents:state.designAccents}:{}),language:state.language,currency:state.currency||'EUR',...(state.stakePresetsCents!==undefined?{stakePresetsCents:[...state.stakePresetsCents]}:{})};
   }
   function demoEnter() {
     if(isDemo)return;
@@ -1233,5 +1234,7 @@
   ladderUI=AurumLadder.create({native,download,toast,confirm:confirmAction,getPrefs:()=>active(),isDemo:()=>isDemo});
   UIChrome.configure({toast});hydrateIcons();render();showView('tracker');
   if(firstLaunch&&!corrupt)onboarding.open();
+  DesignThemes.create({getState:active,save:next=>commit(next,{present:DesignThemes.transition})});
+  AurumUpdates.create({native});
   if(native&&nativeSnapshot){const element=$('native-data-path');if(element)element.textContent=nativeSnapshot.file;}
 })();

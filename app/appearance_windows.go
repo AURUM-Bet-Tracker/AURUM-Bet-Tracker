@@ -52,7 +52,9 @@ func applyWindowIcons(hwnd uintptr) {
 
 // Keep the native frame: dragging, resizing, Snap and system buttons continue
 // to work. Unsupported DWM attributes are cosmetic and never block startup.
-func applyWindowAppearance(hwnd uintptr) {
+func applyWindowAppearance(hwnd uintptr) { applyWindowDesign(hwnd, "classic") }
+
+func applyWindowDesign(hwnd uintptr, design string) {
 	user32 := windows.NewLazySystemDLL("user32.dll")
 	spi := user32.NewProc("SystemParametersInfoW")
 	var contrast struct {
@@ -73,11 +75,19 @@ func applyWindowAppearance(hwnd uintptr) {
 		return
 	}
 	color := func(r, g, b uint32) uint32 { return r | g<<8 | b<<16 }
+	dark := uint32(1)
+	caption := color(0x10, 0x12, 0x16)
+	text := color(0xed, 0xef, 0xf3)
+	switch design {
+	case "court":
+		caption = color(0x0a, 0x21, 0x32)
+		text = color(0xf3, 0xeb, 0xdf)
+	}
 	attributes := []struct{ name, value uint32 }{
-		{20, 1},                       // DWMWA_USE_IMMERSIVE_DARK_MODE
-		{33, 2},                       // DWMWA_WINDOW_CORNER_PREFERENCE: ROUND
-		{35, color(0x10, 0x12, 0x16)}, // DWMWA_CAPTION_COLOR
-		{36, color(0xed, 0xef, 0xf3)}, // DWMWA_TEXT_COLOR
+		{20, dark},    // DWMWA_USE_IMMERSIVE_DARK_MODE
+		{33, 2},       // DWMWA_WINDOW_CORNER_PREFERENCE: ROUND
+		{35, caption}, // DWMWA_CAPTION_COLOR
+		{36, text},    // DWMWA_TEXT_COLOR
 	}
 	for _, attribute := range attributes {
 		value := attribute.value

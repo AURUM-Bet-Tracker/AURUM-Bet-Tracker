@@ -38,9 +38,9 @@ async function main(){
   assert.equal(app.$('#global-stats .stat'),firstCard,'Cards remain in place');
   assert.ok(app.d.querySelectorAll('[data-stat-counter]').length>0);
   for(const node of app.d.querySelectorAll('.stat-value-previous'))assert.equal(node.getAttribute('aria-hidden'),'true');
-  assert.equal(app.$('.bet-row[data-id="NBA-Spieler"] .bet-desc').textContent,'PRA');
+  assert.equal(app.$('.bet-row[data-id="NBA-Spieler"] .bet-desc').textContent,'PTS+REB+AST');
   app.click('[data-action="combo-toggle"][data-id="Mixed-Kombi"]');
-  assert.equal(app.$('.combo-leg-main span').textContent,'PRA');
+  assert.equal(app.$('.combo-leg-main span').textContent,'PTS+REB+AST');
   // Rapid changes cancel outgoing animations and retain only one old layer/card.
   const oldLayers=Array.from(app.d.querySelectorAll('[data-stat-counter]'));app.change('#filter-status','pending');
   expect(app,['1','0 – 0','—','0,00 €','1']);
@@ -74,7 +74,7 @@ async function main(){
   expect(app,['1','0 – 0','—','0,00 €','1']);
   // Editing existing PRA records shows PRA without rewriting the journal's keys.
   app.click('.bet-actions [data-action="edit"][data-id="NBA-Spieler"]');
-  assert.equal(app.$('#bet-market').selectedOptions[0].textContent,'PRA');
+  assert.equal(app.$('#bet-market').selectedOptions[0].textContent,'PTS+REB+AST');
   app.click('#bet-editor [data-action="editor-close"]');
   assert.equal(app.saved().bets.find(b=>b.id==='NBA-Spieler').market,'PRA');
   assert.equal(app.saved().bets.find(b=>b.id==='NBA-Spieler').selection,'Über 25,5 PRA');

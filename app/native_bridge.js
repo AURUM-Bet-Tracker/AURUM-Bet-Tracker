@@ -7,6 +7,17 @@
     if(operation==='load'||operation==='save')revision=result.revision;
     return result;
   };
+  let updateSequence=0;
+  function updatesCheck(manual=false){
+    const requestId='updates_'+(++updateSequence);
+    return new Promise((resolve,reject)=>{
+      const finish=()=>{clearTimeout(timer);window.removeEventListener('aurum-updates-result',listener);};
+      const listener=event=>{if(event.detail?.requestId!==requestId)return;finish();resolve(event.detail.result);};
+      const timer=setTimeout(()=>{finish();reject(new Error('Updateprüfung hat zu lange gedauert.'));},20000);
+      window.addEventListener('aurum-updates-result',listener);
+      call('updates-check',JSON.stringify({requestId,manual:!!manual})).catch(error=>{finish();reject(error);});
+    });
+  }
   const analysisResult=event=>{
     const detail=event.detail||{},pending=requests.get(detail.requestId);if(!pending)return;
     const channel=pending.operation==='analysis-close'?'close':pending.operation==='analysis-catalog-save'?'catalog':'open';
@@ -27,13 +38,14 @@
   }
   const analysisOpen=(site,rect,fresh=false)=>analysisRequest('analysis-open',{site,rect,fresh:!!fresh});
   window.aurumDesktop=Object.freeze({
+    updatesCheck,updatesStatus:()=>call('updates-status'),updatesPreferences:value=>call('updates-preferences',JSON.stringify(value)),updatesDownload:()=>call('updates-download'),
     liveLoad:async()=>{const result=await call('live-load');liveRevision=result.revision;return result;},
     liveSave:async(data,recover=false)=>{const result=await call('live-save',JSON.stringify({data,expected:liveRevision,recover}));liveRevision=result.revision;return result;},
     ladderLoad:async()=>{const result=await call('ladder-load');ladderRevision=result.revision;return result;},
     ladderSave:async(data,recover=false)=>{const result=await call('ladder-save',JSON.stringify({data,expected:ladderRevision,recover}));ladderRevision=result.revision;return result;},
     clipboardRead:()=>call('clipboard-read'),clipboardWrite:text=>call('clipboard-write',text),
     load:()=>call('load'),save:(data,recover)=>call('save',data,recover),noteBackup:()=>call('noteBackup'),openFolder:()=>call('folder'),
-    setLanguage:language=>call('language',language),
+    setLanguage:language=>call('language',language),setAppearance:design=>call('appearance',design),
     analysisOpen,analysisLayout:rect=>call('analysis-layout',JSON.stringify(rect)),analysisHide:()=>call('analysis-hide'),
     analysisClose:site=>analysisRequest('analysis-close',{site}),
     analysisCatalogLoad:async()=>{const snapshot=await call('analysis-catalog-load');catalogRevision=snapshot.revision;return snapshot;},

@@ -7,7 +7,7 @@ promise that a particular bookmaker offers a market for every fixture.
 | Sport | Statistical player categories in AURUM |
 | --- | --- |
 | Football | Goals, assists, shots, shots on target, passes, tackles, fouls committed/won, anytime/first/last scorer, score or assist, player card, sending off |
-| Basketball (including legacy NBA entries) | Points, rebounds, assists, PRA (points + rebounds + assists), assists + rebounds, three-pointers made, steals, blocks, turnovers |
+| Basketball (including legacy NBA entries) | Points, rebounds, assists, PTS+REB+AST (points + rebounds + assists), assists + rebounds, three-pointers made, steals, blocks, turnovers |
 | Handball | Player goals |
 | Ice hockey | Goals, assists, points (goals + assists), shots on goal, goalie saves, power-play points, blocked shots |
 | Darts | 180s, legs/sets won, highest checkout, 100+ checkouts, bullseyes, three-dart average, nine-dart/170 finish, 180 in every set |
