@@ -6,10 +6,10 @@
 
 <p align="center"><strong>Kein AURUM-Konto &nbsp;·&nbsp; Kein Abo &nbsp;·&nbsp; Lokal gespeichert</strong></p>
 
-<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.11/AURUM.exe"><img src="assets/download-windows-de.svg" width="342" height="57" alt="AURUM.exe für Windows herunterladen"></a></p>
-<p align="center"><sub>v0.1.0-beta.11 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64 Bit &nbsp;·&nbsp; Ohne Setup</sub></p>
+<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.12/AURUM.exe"><img src="assets/download-windows-de.svg" width="342" height="57" alt="AURUM.exe für Windows herunterladen"></a></p>
+<p align="center"><sub>v0.1.0-beta.12 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64 Bit &nbsp;·&nbsp; Ohne Setup</sub></p>
 <p align="center"><sub>Unsignierte Beta · Windows kann eine SmartScreen-Warnung anzeigen. Lies vor dem Start die <a href="GUIDE.de.md#windows-meldungen-und-prüfsummen">Starthilfe</a>.</sub></p>
-<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.11/AURUM.exe">AURUM.exe herunterladen</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.11">Release &amp; SHA-256</a> &nbsp;·&nbsp; <a href="GUIDE.de.md">Erste Schritte</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues">Feedback</a></p>
+<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.12/AURUM.exe">AURUM.exe herunterladen</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.12">Release &amp; SHA-256</a> &nbsp;·&nbsp; <a href="GUIDE.de.md">Erste Schritte</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues">Feedback</a></p>
 
 ## Erfassen. Auswerten. Teilen.
 
@@ -17,11 +17,11 @@
 | :--- | :--- |
 | **Wettjournal** | Einzelwetten und Kombis mit 2–20 Tipps erfassen. Ergebnisse setzen und Nettoprofit, Tageskalender und interaktiven Profitverlauf sehen. |
 | **[Player Prop Tracker](LIVE.md)** | Offene Basketball-Props mit manuellen +/−-Zählern, NBA-Namens-/Nummernvorschlägen und Jerseys in Teamfarben verfolgen. Eigene Props ergänzen, ohne das Journal zu verändern. |
-| **[Leiter-Planer](LEITER.md)** | 1,30-/1,50-Leitern mit Startkapital, anpassbaren Stufenquoten und Auszahlungs-Checkpoints planen. Der Fortschritt bleibt von der Journalstatistik getrennt. |
+| **[Leiter-Planer](LEITER.md)** | Mit eigener Quote, anpassbaren Einzelquoten und Entnahme-Checkpoints planen. 1,30/1,50 sind optionale Startvorlagen. Der Fortschritt bleibt getrennt von der Wettstatistik. |
 | **Tippbilder & Studio** | Vor dem Ergebnis einen Tippschein oder danach ein Ergebnisbild mit Nettoprofit/-verlust exportieren. Quadratische Beiträge und 9:16-Rückblicke für deinen Kanal erstellen. |
 | **Analysebereich** | Analyseseiten in umsortierbaren Tabs behalten und eigene Links mit Beschreibung ergänzen. Anbieter-Konten bleiben getrennt. |
 
-**Außerdem dabei:** Filter, Einsatzfavoriten, Classic-/Court-Designs, Deutsch/Englisch, Währungen, Kalender-PNG/PDF, CSV und lokale JSON-Sicherungen. Spielerwerte und Wettergebnisse werden manuell eingetragen.
+**Außerdem dabei:** durchsuchbare Wettmärkte, Filter, Einsatzfavoriten, Classic-/Court-Designs, Deutsch/Englisch, Währungen, Kalender-PNG/PDF, CSV und lokale JSON-Sicherungen. Spielerwerte und Wettergebnisse werden manuell eingetragen.
 
 [![AURUM Bet Tracker: einzelne Wetten, Tagesbilanzen und gefilterte Kennzahlen](assets/aurum-overview.png)](assets/aurum-overview.png)
 
@@ -45,20 +45,20 @@
 
 ## Öffnen. Einrichten. Erste Wette erfassen.
 
-1. **[AURUM.exe herunterladen](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.11/AURUM.exe)** und auf deinem PC speichern.
+1. **[AURUM.exe herunterladen](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.12/AURUM.exe)** und auf deinem PC speichern.
 2. Öffnen und Sprache, Währung sowie Akzent wählen. Ein AURUM-Setup oder Konto brauchst du nicht.
 3. Eine Wette erfassen und später das Ergebnis eintragen. Zum Ausprobieren gibt es in den Einstellungen eine getrennte Demo mit Beispieldaten.
 
 **Voraussetzungen:** Windows 10/11 mit 64 Bit und Microsoft Edge WebView2 Runtime, die Microsoft-Komponente zur Darstellung der Oberfläche. **Öffentliche Beta · Derzeit unsigniert.** [Starthilfe und Windows-Meldungen](GUIDE.de.md#starten).
 
 <details>
-<summary><strong>Neu in Beta 11</strong></summary>
+<summary><strong>Neu in Beta 12</strong></summary>
 
-- **Updateprüfung repariert:** AURUM prüft direkt das aktuelle Repository LowkeyPicks/AURUM-Bet-Tracker und validiert dessen offiziellen AURUM.exe-Download.
-- **Saubere Cache-Übernahme:** alte Update-Metadaten werden erneuert; Einstellung zur Startprüfung und übersprungene Versionen bleiben erhalten. Journal, Props und Leitern bleiben unberührt.
-- **Klarere Dokumentation:** Player Props und Leiter-Planer stehen im Vordergrund, die Starthilfe liegt direkt beim Download und SHA-256-Prüfsummen begleiten das Release.
+- **Wettmarkt schneller finden:** erweiterte Spiel-/Spielermärkte für jede Sportart, direkte Suche bei Einzelwetten und Kombi-Tipps sowie eigene Einträge für Spezialwetten.
+- **Übersichtlichere Leiter:** eigene Startquote oder Vorlage 1,30/1,50 wählen. Nächsten Einsatz, Auszahlung nach Gewinn und Entnahme getrennt sehen; den vollständigen Plan bei Bedarf aufklappen.
+- **Passende Eingabebeispiele:** sport- und marktgerechte Hinweise auf Deutsch und Englisch, auch für Spielerwetten, Mannschaftstore und Handicaps.
 
-**Update von Beta 10:** diese Version einmal manuell herunterladen. Die alte Prüfung kann die Korrektur nach der Kontoumbenennung nicht finden. Künftige Prüfungen verwenden die korrigierte Adresse; die Installation bleibt der Austausch der geschlossenen App-EXE.
+Bestehende Einträge bleiben lesbar. Ergebnisse und Player-Prop-Zähler werden weiterhin manuell gepflegt. Neue Wettmärkte benötigen Beta 12; vor einer Rückkehr zu älteren Versionen einen Stand vor dem Update aufbewahren.
 
 </details>
 
@@ -92,7 +92,7 @@ Die optionale Updateprüfung ruft öffentliche Versionsinformationen von GitHub 
 
 Automatische lokale Sicherungen und manueller JSON-Export/-Import sind vorhanden. Eine zusätzliche Sicherung außerhalb dieses Ordners schützt auch beim Verlust des Geräts.
 
-Für ein Update ein Journal-JSON-Backup exportieren und AURUM vollständig schließen. Für Player Props eine Kopie des Ordners `Live` unter `%LOCALAPPDATA%\AURUM . Wettjournal` aufbewahren; die Leiter hat einen eigenen Backup-Export. Anschließend die Programmdatei ersetzen. Dein Journal bleibt im Datenordner. [Daten- und Updatehilfe](GUIDE.de.md#daten-und-updates).
+Für ein Update ein Journal-JSON-Backup exportieren und AURUM vollständig schließen. Für Player Props und die Leiter auch die separaten Ordner `Live` und `Leiter` unter `%LOCALAPPDATA%\AURUM . Wettjournal` kopieren. Ihre automatischen lokalen Sicherungen sind nicht Teil des Journal-JSON. Anschließend die Programmdatei ersetzen. Dein Journal bleibt im Datenordner. [Daten- und Updatehilfe](GUIDE.de.md#daten-und-updates).
 
 </details>
 

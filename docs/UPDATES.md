@@ -1,6 +1,6 @@
-# AURUM update checks · Beta 11
+# AURUM update checks · Beta 12
 
-Prepared for v0.1.0-beta.11 on 15 December 2026. Publication is performed by the owner.
+Prepared for v0.1.0-beta.12 on 15 December 2026. Publication is performed by the owner.
 
 ## Behaviour
 
@@ -49,7 +49,7 @@ The browser-only HTML does not perform native update checks.
 ## Publishing later
 
 Old EXEs cannot receive this new behaviour retroactively: users must install a
-build containing it once. The prepared package contains the final Beta 11 version, matching executable,
+build containing it once. The prepared package contains the final Beta 12 version, matching executable,
 source, README links and release notes. Follow the existing release workflow. The exact release asset
 must be called AURUM.exe. A draft, a tag with no release, a different product's
 EXE, or an unfinished upload is not an update notification.

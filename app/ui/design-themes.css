@@ -69,6 +69,7 @@ html[data-design-theme]:not([data-design-theme="classic"]) :is(.analysis-address
 html[data-design-theme]:not([data-design-theme="classic"]) .analysis-tab.is-selected{background:var(--design-accent-soft);border-color:var(--design-accent)}
 html[data-design-theme]:not([data-design-theme="classic"]) :is(.tip-preview-body,.studio-preview){background:var(--design-input);border-color:var(--line)}
 html[data-design-theme]:not([data-design-theme="classic"]) :is(.live-progress,.ladder-track){background:var(--line)}
+html[data-design-theme]:not([data-design-theme="classic"]) .ladder-quote-templates [aria-pressed=true]{background:var(--design-accent-soft);color:var(--design-accent);border-color:var(--design-accent)}
 html[data-design-theme]:not([data-design-theme="classic"]) :is(.live-progress i,.ladder-track i){background:var(--design-accent)}
 html[data-design-theme]:not([data-design-theme="classic"]) .live-card[data-state=reached] .live-progress i{background:var(--green)}
 html[data-design-theme]:not([data-design-theme="classic"]) .live-card[data-state=above] .live-progress i{background:var(--red)}

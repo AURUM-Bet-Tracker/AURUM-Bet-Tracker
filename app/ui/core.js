@@ -26,31 +26,21 @@ const Core = (() => {
       ? selection.replace(/\b(?:PAR|PRA)\b/gi, 'PTS+REB+AST') : selection;
   }
   const expandedMarkets=/*__EXPANDED_MARKETS__*/null || require('../internal/storage/market-catalog.json');
-  const marketRules=new Map(Object.values(expandedMarkets).flatMap(s=>[...s.match,...s.player]).map(r=>[r.key,r]));
+  const marketRules=new Map();
+  for(const rule of Object.values(expandedMarkets).flatMap(s=>[...s.match,...s.player])){
+    const previous=marketRules.get(rule.key);
+    marketRules.set(rule.key,{...rule,aliases:[...new Set([...(previous?.aliases||[]),...(rule.aliases||[])])]});
+  }
   function marketRule(market){const r=marketRules.get(market);return r?{...r,line:r.mode!=='choice',choice:r.mode!=='total',choices:r.choices||[]}: {key:market,mode:market==='Sieger'?'choice':market==='Handicap'?'handicap':'total',line:market!=='Sieger',choice:['Sieger','Handicap'].includes(market),choices:[],group:'Weitere Märkte'};}
   const validMarketChoice=(market,choice)=>{const r=marketRule(market),s=String(choice||'').trim();return !!s&&s!==market&&s!==marketLabel(market)&&(!r.choices.length||r.choices.includes(s));};
   // Curated statistical player markets; see PLAYER_MARKETS.md for primary sources.
-  const playerMarkets = Object.freeze({
-    'Fußball': expandedMarkets.Fußball.player.map(r=>r.key),
-    'Basketball': ['Punkte','Rebounds','Assists','PRA','Assists + Rebounds','Dreier','Steals','Blocks','Ballverluste'],
-    'Darts': expandedMarkets.Darts.player.map(r=>r.key),
-    'Handball': ['Tore'],
-    'Eishockey': ['Tore','Assists','Scorerpunkte','Schüsse aufs Tor','Torwartparaden','Powerplay-Punkte','Geblockte Schüsse'],
-    'Tennis': ['Asse','Doppelfehler'],
-    'E-Sport': ['Kills','Headshots'],
-    'Sonstiges': []
-  });
+  const playerMarkets = Object.freeze(Object.fromEntries(Object.entries(expandedMarkets).map(([sport,rules])=>[sport,Object.freeze(rules.player.map(r=>r.key))])));
   function marketsFor(sport, eventType) {
-    const player = playerMarkets[sportLabel(sport)] || [];
-    if(eventType==='player') return [...player];
-    const match = expandedMarkets[sport]?.match.map(r=>r.key) || (isBasketball(sport) ? ['Sieger','Handicap','Gesamtpunkte']
-
-      : sport==='Tennis' ? ['Sieger','Handicap','Gesamtspiele']
-      : sport==='E-Sport' ? ['Sieger','Handicap','Gesamtrunden']
-      : sport==='Sonstiges' ? ['Sieger','Handicap','Gesamtpunkte','Gesamttore']
-      : ['Sieger','Handicap','Gesamttore']);
+    const catalogue=expandedMarkets[sportLabel(sport)];
+    if(!catalogue)return [];
+    if(eventType==='player'||eventType==='match')return catalogue[eventType].filter(r=>!r.legacy).map(r=>r.key);
     // Undefined context is used only for loading/validating historical journals.
-    return eventType==='match' ? match : [...new Set([...match,...player])];
+    return [...new Set([...catalogue.match,...catalogue.player].map(r=>r.key))];
   }
   function marketForSport(sport, preferred = '', eventType) {
     const options=marketsFor(sport,eventType);

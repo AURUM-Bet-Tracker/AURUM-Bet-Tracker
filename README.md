@@ -6,10 +6,10 @@
 
 <p align="center"><strong>No AURUM account &nbsp;·&nbsp; No subscription &nbsp;·&nbsp; Stored locally</strong></p>
 
-<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.11/AURUM.exe"><img src="docs/assets/download-windows-en.svg" width="300" height="57" alt="Download AURUM.exe for Windows"></a></p>
-<p align="center"><sub>v0.1.0-beta.11 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64-bit &nbsp;·&nbsp; No installer</sub></p>
+<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.12/AURUM.exe"><img src="docs/assets/download-windows-en.svg" width="300" height="57" alt="Download AURUM.exe for Windows"></a></p>
+<p align="center"><sub>v0.1.0-beta.12 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64-bit &nbsp;·&nbsp; No installer</sub></p>
 <p align="center"><sub>Unsigned beta · Windows may show a SmartScreen warning. <a href="docs/GUIDE.en.md#windows-messages-and-checksums">Read the startup guidance</a> before continuing.</sub></p>
-<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.11/AURUM.exe">Download AURUM.exe</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.11">Release &amp; SHA-256</a> &nbsp;·&nbsp; <a href="docs/GUIDE.en.md">Getting started</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues">Feedback</a></p>
+<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.12/AURUM.exe">Download AURUM.exe</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.12">Release &amp; SHA-256</a> &nbsp;·&nbsp; <a href="docs/GUIDE.en.md">Getting started</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues">Feedback</a></p>
 
 ## Record. Review. Share.
 
@@ -17,11 +17,11 @@
 | :--- | :--- |
 | **Bet journal** | Log singles and accumulators with 2–20 legs. Set results and see net profit, your daily calendar and an interactive profit curve. |
 | **[Player Prop Tracker](docs/LIVE.md)** | Follow open basketball props with manual +/− counters, NBA name/number suggestions and team-coloured jerseys. Add tracker-only props without changing your journal. |
-| **[Ladder Planner](docs/LEITER.md)** | Plan 1.30/1.50 ladders with starting capital, editable stage odds and withdrawal checkpoints. Progress stays separate from journal statistics. |
+| **[Ladder Planner](docs/LEITER.md)** | Plan with your own odds, editable stage odds and set-aside checkpoints. 1.30/1.50 templates are optional starting points. Progress stays separate from journal statistics. |
 | **Share cards & Studio** | Export a pick before settlement or a result card with net profit/loss. Create square posts and 9:16 recaps for your channel. |
 | **Research workspace** | Keep your analysis sites in reorderable tabs and add personal links with descriptions. Provider accounts remain separate. |
 
-**Also included:** filters, stake favourites, Classic/Court designs, English/German, currencies, calendar PNG/PDF, CSV and local JSON backups. Player counters and bet results are entered manually.
+**Also included:** searchable sport-specific markets, filters, stake favourites, Classic/Court designs, English/German, currencies, calendar PNG/PDF, CSV and local JSON backups. Player counters and bet results are entered manually.
 
 [![AURUM Bet Tracker: individual bets, daily records and filtered totals](docs/assets/aurum-overview.png)](docs/assets/aurum-overview.png)
 
@@ -45,20 +45,20 @@
 
 ## Open the app. Make your first entry.
 
-1. **[Download AURUM.exe](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.11/AURUM.exe)** and save it on your PC.
+1. **[Download AURUM.exe](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.12/AURUM.exe)** and save it on your PC.
 2. Open it, then choose your language, currency and accent. No AURUM setup or account is required.
 3. Add a bet and enter its result when settled. A separate demo in Settings lets you explore with sample data.
 
 **Requirements:** Windows 10/11, 64-bit, and Microsoft Edge WebView2 Runtime, the Microsoft component that displays the interface. **Public beta · Currently unsigned.** [Startup help and Windows messages](docs/GUIDE.en.md#get-started).
 
 <details>
-<summary><strong>What’s new in Beta 11</strong></summary>
+<summary><strong>What’s new in Beta 12</strong></summary>
 
-- **Update checks fixed:** AURUM now checks the current LowkeyPicks/AURUM-Bet-Tracker repository directly and validates its official AURUM.exe download.
-- **Clean cache migration:** old update metadata is refreshed while your automatic-check preference and skipped versions are retained. Your journal, props and ladders stay untouched.
-- **Clearer documentation:** Player Props and Ladder Planner are highlighted, startup guidance sits beside the download and SHA-256 checksums accompany the release.
+- **Find the right market faster:** expanded match/player markets for every sport, direct search in single bets and accumulator legs, and custom entries for specialist picks.
+- **A clearer Ladder Planner:** start with your own odds or a 1.30/1.50 shortcut. See the next stake, return after a win and set-aside separately; expand the full plan when needed.
+- **Better input examples:** sport- and market-specific hints in English and German, including player props, team goals and handicaps.
 
-**Updating from Beta 10:** download this release manually once. The old version’s checker cannot discover the fix after the account rename. Subsequent checks use the corrected address; installation still consists of replacing the closed app’s EXE.
+Existing records remain readable. Results and Player Prop counters are still entered manually. New market types require Beta 12; keep a pre-update copy before moving back to an older version.
 
 </details>
 
@@ -90,7 +90,7 @@ The journal works offline and is not uploaded to an AURUM cloud. Optional update
 
 Automatic local backups and manual JSON export/restore are available. Keep a separate backup outside this folder if you want protection against device loss.
 
-To update, export your journal JSON backup and fully close AURUM. If you use Player Props, keep a copy of the `Live` folder inside `%LOCALAPPDATA%\AURUM . Wettjournal`; the Ladder tab has its own backup export. Then replace the executable. Your journal stays in its data folder. [Data and update guide](docs/GUIDE.en.md#data-and-updates).
+To update, export your journal JSON backup and fully close AURUM. If you use Player Props or Ladder Planner, also copy the separate `Live` and `Leiter` folders inside `%LOCALAPPDATA%\AURUM . Wettjournal` while AURUM is closed. Their automatic local snapshots are separate from a journal JSON export. Then replace the executable. Your journal stays in its data folder. [Data and update guide](docs/GUIDE.en.md#data-and-updates).
 
 </details>
 

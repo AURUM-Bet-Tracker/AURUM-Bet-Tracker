@@ -2,7 +2,7 @@
   "project": "AURUM",
   "repository": "LowkeyPicks/AURUM-Bet-Tracker",
   "recordedOn": "2026-12-15",
-  "lastVerifiedRelease": "v0.1.0-beta.10",
+  "lastVerifiedRelease": "v0.1.0-beta.11",
   "repositoryPaths": {
     "appSource": "app",
     "readmeEnglish": "README.md",
@@ -74,8 +74,8 @@
     "downloadButton": {
       "assetEN": "docs/assets/download-windows-en.svg",
       "assetDE": "docs/assets/download-windows-de.svg",
-      "directExeUrl": "https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.11/AURUM.exe",
-      "release": "v0.1.0-beta.11",
+      "directExeUrl": "https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.12/AURUM.exe",
+      "release": "v0.1.0-beta.12",
       "pinPrereleaseAsset": true,
       "updateBothLanguagesAfterReleaseAssetExists": true,
       "visibleTextFallback": true
@@ -102,9 +102,9 @@
       "titlePreviewPreparedIn": "v0.1.0-beta.6"
     }
   },
-  "preparedRelease": "v0.1.0-beta.11",
+  "preparedRelease": "v0.1.0-beta.12",
   "preparedReleasePublished": false,
-  "publicationStatus": "beta11-prepared-owner-publishes",
+  "publicationStatus": "beta12-prepared-owner-publishes",
   "deliveryPolicy": {
     "minimalUploadOnly": true,
     "folderDepthBeforeActualUploadPaths": 1,
@@ -123,18 +123,19 @@
     "doNotDeleteTrackedFilesRemotelyWithoutScope": "Do not mutate GitHub as part of packaging."
   },
   "preparedChanges": [
-    "Repair canonical GitHub update endpoint and exact download validation",
-    "Refresh legacy metadata/cache while preserving preferences",
-    "Complete bilingual README refresh, LowkeyPicks credit and licenses/ source structure",
-    "Publish checksums for final EXE and portable ZIP"
+    "Expanded match/player market catalogue for all sports",
+    "Direct market search with aliases and explicit custom picks",
+    "Contextual bilingual input examples without value prefill",
+    "Clear Ladder setup, custom odds and collapsed full plan",
+    "Remove manual ladder import/export; retain automatic storage and recovery"
   ],
   "runtimeLicenseFolder": "Lizenzen",
   "sourceLicenseFolder": "licenses",
   "checksums": {
     "algorithm": "SHA-256",
     "asset": "AURUM.exe",
-    "version": "v0.1.0-beta.11",
-    "sha256": "ec338b0fccbb3105fdb4fda24b09a5d1ec2c191c2e076f7171bd53e8c171dbf2",
+    "version": "v0.1.0-beta.12",
+    "sha256": "8f0a3ef86ffcf6eff0e072eafd657c3bdb608f133e0b54ab3c5cd34276251fe0",
     "verifiedAgainstPublishedGitHubDigest": false,
     "meaning": "Computed from final release assets; file identity, not proof of safety",
     "publishWithEachRelease": true
@@ -152,5 +153,10 @@
     "preferencesAndSkipPreserved": true,
     "unexpectedRedirectsRejected": true,
     "beta10NeedsOneManualUpdate": true
-  }
+  },
+  "queuedPreparationsIncluded": [
+    "Input examples",
+    "Sport/role market catalogue and search",
+    "Ladder clarity"
+  ]
 }

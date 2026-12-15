@@ -1,6 +1,6 @@
 /* Local planning UI. Its store, backups and progress never touch journal bets. */
 const AurumLadder=(()=>{
- function create({native,download,toast,confirm,getPrefs,isDemo=()=>false}){
+ function create({native,toast,confirm,getPrefs,isDemo=()=>false}){
   const C=AurumLadderCore,$=id=>document.getElementById(id),root=$('ladder-section'),empty=()=>({app:'AURUM.Leiter',version:2,ladders:[]});
   const capable=typeof native?.ladderLoad==='function'&&typeof native?.ladderSave==='function';
   const STORE='aurum.ladders.v1',PREVIOUS='aurum.ladders.previous.v1';
@@ -14,34 +14,37 @@ const AurumLadder=(()=>{
   function formError(s=''){$('ladder-form-error').textContent=t(s);}
   function points(values){$('ladder-checkpoint-inputs').innerHTML=values.map((p,i)=>`<div class="ladder-point" data-point="${i}"><input aria-label="${esc(t('Ab Auszahlung'))}" data-point-at inputmode="decimal" maxlength="20" value="${esc(input(p.atCents))}"><input aria-label="${esc(t('Beiseitelegen'))}" data-point-take inputmode="decimal" maxlength="20" value="${esc(input(p.takeCents))}"><button class="icon-btn" type="button" data-ladder="point-remove" aria-label="${esc(t('Checkpoint entfernen'))}">×</button></div>`).join('');}
   function getDraft(){return {id:editing||id(),name:$('ladder-name').value.trim(),variant:$('ladder-variant').value,odds:$('ladder-odds').value.replace(',','.'),startCents:C.cents($('ladder-start').value),goalCents:C.cents($('ladder-goal').value),completed:0,stageOdds:editing?(state().ladders.find(x=>x.id===editing)?.stageOdds||[]):[],checkpoints:Array.from($('ladder-checkpoint-inputs').children,n=>({atCents:C.cents(n.querySelector('[data-point-at]').value),takeCents:C.cents(n.querySelector('[data-point-take]').value)}))};}
-  function draftPreview(){try{const draft=C.rebuild(getDraft()),p=draft.plan,r=C.project(p);$('ladder-draft-summary').textContent=t('Geplanter Verlauf')+': '+r.length+' '+t('Stufen')+' · '+t('Sicherungen')+': '+money(r.at(-1).bankCents)+' · '+t('Leiterbetrag am Ziel')+': '+money(r.at(-1).nextCents)+(draft.removed?' · '+t('Spätere Einzelquoten entfallen')+': '+draft.removed:'');formError();}catch(e){$('ladder-draft-summary').textContent='';formError(e.message);}}
+  function quotePresets(){const q=C.decimal($('ladder-odds').value);for(const button of root.querySelectorAll('[data-ladder="set-quote"]')){button.textContent=I18n.number(Number(button.dataset.variant),{minimumFractionDigits:2});button.setAttribute('aria-pressed',String(!!q&&q.numerator===C.decimal(button.dataset.variant).numerator));}for(const button of root.querySelectorAll('[data-ladder="preset"]'))button.querySelector('strong').textContent=I18n.number(Number(button.dataset.variant),{minimumFractionDigits:2});}
+  function draftPreview(){quotePresets();try{const draft=C.rebuild(getDraft()),p=draft.plan,r=C.project(p);$('ladder-draft-summary').innerHTML=[['Geplante Stufen',String(r.length)],['Geplant beiseitegelegt',money(r.at(-1).bankCents)],['Restbetrag am Ziel',money(r.at(-1).nextCents)]].map(([label,value])=>`<div><span>${esc(t(label))}</span><strong data-user-text>${esc(value)}</strong></div>`).join('')+(draft.removed?`<p>${esc(t('Spätere Einzelquoten entfallen'))}: ${draft.removed}</p>`:'');formError();}catch(e){$('ladder-draft-summary').replaceChildren();formError(e.message);}}
   function applyDefaults(){const start=C.cents($('ladder-start').value);if(!start||start>100000000)return;const p=C.preset(start,$('ladder-variant').value);$('ladder-goal').value=input(p.goalCents);points(p.checkpoints);custom=false;draftPreview();}
-  function open(variant='1.30',p=null){
+  function open(variant='1.30',p=null,ownOdds=null){
    if(busy||(!isDemo()&&!ready))return;
    if(!p&&state().ladders.length>=C.MAX_PLANS){toast('Maximal 20 Leitern sind möglich.');return;}
    if(p?.completed){toast('Bitte den Fortschritt zurücksetzen, bevor du den Plan änderst.');return;}
-   stageEdit=null;editing=p?.id||null;const data=p||{...C.preset(500,variant),name:t('Leiter')+' '+I18n.number(Number(variant),{minimumFractionDigits:2})};custom=!!p;
+   stageEdit=null;editing=p?.id||null;const data=p||{...C.preset(500,variant),odds:ownOdds||variant,name:t('Leiter')+' '+(state().ladders.length+1)};custom=!!p;
    $('ladder-editor-title').textContent=t(p?'Leiter bearbeiten':'Neue Leiter');$('ladder-name').value=data.name;$('ladder-variant').value=data.variant;$('ladder-start').value=input(data.startCents);$('ladder-odds').value=data.odds.replace('.',I18n.language==='de'?',':'.');$('ladder-goal').value=input(data.goalCents);points(data.checkpoints);$('ladder-editor').classList.remove('hidden');$('ladder-editor').querySelector('details').open=false;draftPreview();SelectMenus.refresh();UIChrome.refresh();$('ladder-start').focus({preventScroll:true});
-   $('ladder-editor').scrollIntoView?.({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});
+   render();$('ladder-editor').scrollIntoView?.({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?'instant':'smooth',block:'nearest'});
   }
   function render(){
    const data=state(),p=current(),available=isDemo()||ready;
    if(p)selected=p.id;if(!p||p.id!==stagePlan)stageEdit=null;
-   $('ladder-empty').classList.toggle('hidden',!available||!!p);$('ladder-content').classList.toggle('hidden',!available||!p);
+   const editorOpen=!$('ladder-editor').classList.contains('hidden');
+   $('ladder-empty').classList.toggle('hidden',!available||!!p||editorOpen);$('ladder-content').classList.toggle('hidden',!available||!p||editorOpen);
    $('ladder-recovery').classList.toggle('hidden',isDemo()||!problem);$('ladder-recover').disabled=busy||!snapshot?.recovery;
    root.querySelector('[data-ladder="new"]').disabled=busy||!available;
-   root.querySelector('[data-ladder="export"]').disabled=busy||!available;
-   root.querySelector('[data-ladder="import"]').disabled=busy;
-   for(const el of root.querySelectorAll('#ladder-editor input,#ladder-editor select,#ladder-editor button,#ladder-content button,#ladder-content input,.ladder-variants button'))el.disabled=busy;
+   root.querySelector('[data-ladder="new"]').classList.toggle('hidden',editorOpen);
+   for(const el of root.querySelectorAll('#ladder-editor input,#ladder-editor select,#ladder-editor button,#ladder-content button,#ladder-content input,#ladder-empty input,#ladder-empty button'))el.disabled=busy;
+   quotePresets();
    if(!p){I18n.localize(root);return;}
    const s=C.progress(p);$('ladder-plan-name').textContent=p.name;
    $('ladder-plan-description').textContent=t('Startbetrag')+' '+money(p.startCents)+' · '+t('Geplante Quote')+' '+I18n.number(Number(p.odds),{minimumFractionDigits:2,maximumFractionDigits:4})+' · '+s.rows.length+' '+t('Stufen');
    $('ladder-tabs').innerHTML=data.ladders.map(x=>`<button class="${x.id===p.id?'is-active':''}" data-ladder="select" data-plan="${esc(x.id)}" aria-pressed="${x.id===p.id}" ${busy?'disabled':''}><span data-user-text>${esc(x.name)}</span><small data-user-text>${x.completed} / ${C.project(x).length}</small></button>`).join('');
    const metric=(label,value)=>`<article><span>${esc(t(label))}</span><strong data-user-text>${esc(value)}</strong></article>`;
-   $('ladder-summary').innerHTML=metric('Fortschritt',s.completed+' / '+s.rows.length)+metric('In der Leiter',money(s.activeCents))+metric('Als gesichert markiert',money(s.bankCents));
+   $('ladder-summary').innerHTML=metric('Gewonnene Stufen',s.completed+' / '+s.rows.length)+metric('Aktueller Leiterbetrag',money(s.activeCents))+metric('Als beiseitegelegt markiert',money(s.bankCents));
    $('ladder-next').classList.toggle('is-checkpoint',!!s.next?.takeCents);
-   $('ladder-next').innerHTML=s.finished?`<strong>${esc(t('Alle Stufen abgehakt.'))}</strong><span>${esc(t('Der Plan ist abgeschlossen.'))}</span>`:`<div><span>${esc(t('Nächste Stufe'))} ${s.next.stage}</span><strong data-user-text>${esc(money(s.next.stakeCents))} → ${esc(money(s.next.payoutCents))}</strong></div><div><span>${esc(t(s.next.takeCents?'An diesem Checkpoint beiseitelegen':'Nächster Checkpoint'))}</span><strong data-user-text>${s.next.takeCents?esc(money(s.next.takeCents)):s.upcoming?esc(t('Stufe')+' '+s.upcoming.stage+' · '+money(s.upcoming.takeCents)):'—'}</strong></div>`;
-   $('ladder-advance').textContent=t(s.next?.takeCents?'Stufe und Checkpoint abhaken':'Stufe abhaken');$('ladder-advance').disabled=busy||s.finished||stageEdit!==null;root.querySelector('[data-ladder="undo"]').disabled=busy||!s.completed||stageEdit!==null;
+   $('ladder-next').innerHTML=s.finished?`<strong>${esc(t('Alle Stufen abgehakt.'))}</strong><span>${esc(t('Der Plan ist abgeschlossen.'))}</span>`:`<div><span>${esc(t('Stufe')+' '+s.next.stage+' · '+t('Nächster Einsatz'))}</span><strong data-user-text>${esc(money(s.next.stakeCents))}</strong></div><div><span>${esc(t('Nach Gewinn · inkl. Einsatz'))}</span><strong data-user-text>${esc(money(s.next.payoutCents))}</strong></div><div><span>${esc(t('Davon beiseitelegen'))}</span><strong data-user-text>${esc(money(s.next.takeCents))}</strong>${!s.next.takeCents&&s.upcoming?`<small>${esc(t('Nächste Entnahme')+': '+t('Stufe')+' '+s.upcoming.stage+' · '+money(s.upcoming.takeCents))}</small>`:''}</div>`;
+   $('ladder-step-count').textContent=s.rows.length+' '+t('Stufen');
+   $('ladder-advance').textContent=t(s.next?.takeCents?'Gewinn und Entnahme abhaken':'Gewonnene Stufe abhaken');$('ladder-advance').disabled=busy||s.finished||stageEdit!==null;root.querySelector('[data-ladder="undo"]').disabled=busy||!s.completed||stageEdit!==null;
    root.querySelector('[data-ladder="edit"]').disabled=busy||!!s.completed;root.querySelector('[data-ladder="edit"]').title=s.completed?t('Bitte den Fortschritt zurücksetzen, bevor du den Plan änderst.'):'';
    $('ladder-steps').innerHTML=s.rows.map((r,i)=>`<li class="ladder-step ${i<s.completed?'is-done':i===s.completed?'is-current':''} ${r.takeCents?'has-checkpoint':''}"><span class="ladder-stage" aria-label="${esc(t(i<s.completed?'Erledigt':i===s.completed?'Aktuelle Stufe':'Geplant'))}">${i<s.completed?'✓':r.stage}</span><button type="button" class="ladder-quote ${r.customOdds?'is-custom':''}" data-ladder="stage-edit" data-stage="${r.stage}" aria-label="${esc(t('Quote anpassen')+' · '+t('Stufe')+' '+r.stage)}" ${busy?'disabled':''}><span data-user-text>${esc(I18n.number(Number(r.odds),{minimumFractionDigits:2,maximumFractionDigits:4}))}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10.5 2.5 3 3-7.5 7.5-3.5.5.5-3.5zM9 4l3 3"/></svg></button><span data-user-text>${esc(money(r.stakeCents))}</span><span data-user-text>${esc(money(r.payoutCents))}</span><span class="ladder-reserve" data-user-text>${r.takeCents?esc(money(r.takeCents)):'—'}</span><strong data-user-text>${esc(money(r.nextCents))}</strong>${r.takeCents?`<div class="ladder-bank-line">${esc(t(i<s.completed?'Als gesichert markiert':'Geplant gesichert'))}: <b data-user-text>${esc(money(r.bankCents))}</b></div>`:''}${stageEdit===r.stage?stageEditor(p,r):''}</li>`).join('');
    I18n.localize(root);SelectMenus.refresh();UIChrome.refresh();if(stageEdit!==null)stagePreview();if(busy)for(const el of root.querySelectorAll('input,button,select'))el.disabled=true;
@@ -75,11 +78,13 @@ const AurumLadder=(()=>{
   async function editProgress(delta){const p=current();if(!p)return;const next=state().ladders.map(x=>x.id===p.id?{...x,completed:x.completed+delta}:x);await save({...state(),ladders:next});}
   $('ladder-form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;try{const p=C.rebuild(getDraft()).plan,ladders=editing?state().ladders.map(x=>x.id===editing?p:x):[...state().ladders,p];if(await save({...state(),ladders})){selected=p.id;$('ladder-editor').classList.add('hidden');render();}}catch(e){formError(e.message);}});
   $('ladder-form').addEventListener('input',e=>{if(e.target.matches('[data-point-at],[data-point-take],#ladder-goal'))custom=true;if(e.target.id==='ladder-start'&&!custom)applyDefaults();else draftPreview();});
-  $('ladder-variant').addEventListener('change',()=>{$('ladder-odds').value=$('ladder-variant').value.replace('.',I18n.language==='de'?',':'.');draftPreview();});
+  $('ladder-custom-form').addEventListener('submit',e=>{e.preventDefault();if(busy||document.body.classList.contains('is-saving'))return;try{const q=C.config({...C.preset(500,'1.30'),odds:$('ladder-custom-odds').value.trim().replace(',','.')}).odds;$('ladder-custom-error').textContent='';$('ladder-custom-odds').removeAttribute('aria-invalid');open('1.30',null,q);}catch(error){$('ladder-custom-error').textContent=t(error.message);$('ladder-custom-odds').setAttribute('aria-invalid','true');$('ladder-custom-odds').focus({preventScroll:true});}});
+  $('ladder-custom-odds').addEventListener('input',()=>{$('ladder-custom-error').textContent='';$('ladder-custom-odds').removeAttribute('aria-invalid');});
   root.addEventListener('click',async e=>{
    const b=e.target.closest('[data-ladder]');if(!b||b.disabled||busy||document.body.classList.contains('is-saving'))return;const p=current();
    switch(b.dataset.ladder){
-    case 'new':open();break;case 'preset':open(b.dataset.variant);break;case 'edit':if(p)open(p.variant,p);break;case 'cancel':$('ladder-editor').classList.add('hidden');break;
+    case 'new':open();break;case 'preset':open(b.dataset.variant);break;case 'edit':if(p)open(p.variant,p);break;case 'cancel':$('ladder-editor').classList.add('hidden');render();break;
+    case 'set-quote':$('ladder-variant').value=b.dataset.variant;$('ladder-odds').value=b.dataset.variant.replace('.',I18n.language==='de'?',':'.');draftPreview();break;
     case 'select':stageEdit=null;selected=b.dataset.plan;render();break;
     case 'defaults':applyDefaults();break;
     case 'point-remove':b.closest('.ladder-point').remove();custom=true;draftPreview();break;
@@ -91,13 +96,10 @@ const AurumLadder=(()=>{
     case 'undo':if(stageEdit===null&&p?.completed)await editProgress(-1);break;
     case 'reset':if(p&&await confirm('Leiterfortschritt zurücksetzen?','Nur die abgehakten Leiterstufen werden zurückgesetzt. Deine Wetten bleiben unverändert.'))await save({...state(),ladders:state().ladders.map(x=>x.id===p.id?{...x,completed:0}:x)});break;
     case 'delete':if(p&&await confirm('Leiter löschen?',p.name))await save({...state(),ladders:state().ladders.filter(x=>x.id!==p.id)});break;
-    case 'export':try{const ok=await download(new Blob([JSON.stringify(state(),null,2)],{type:'application/json'}),'AURUM_Leiter'+(isDemo()?'_DEMO':'')+'_Backup.json');toast(ok?'Leiter-Backup gespeichert.':'Export abgebrochen.');}catch(e){error(e.message);}break;
-    case 'import':$('ladder-import-file').click();break;
     case 'reload':await load();break;
     case 'recover':if(snapshot?.recovery&&await confirm('Vorigen Leiterstand wiederherstellen?','Nur die Leiterpläne werden ersetzt. Deine Wetten bleiben unverändert.')){try{await save(C.document(JSON.parse(snapshot.recovery)),true);}catch(e){error(e.message);}}break;
    }
   });
-  $('ladder-import-file').addEventListener('change',async()=>{const file=$('ladder-import-file').files?.[0];if(!file)return;try{if(file.size>2*1024*1024)throw Error('Leiterdatei ist zu groß');const next=C.document(JSON.parse(await file.text()));if(await confirm('Leiter-Backup wiederherstellen?','Alle bisherigen Leiterpläne werden durch diese Sicherung ersetzt. Deine Wetten bleiben unverändert.')){if(await save(next,true)){$('ladder-editor').classList.add('hidden');render();}}}catch(e){error(e.message);}finally{$('ladder-import-file').value='';}});
   window.addEventListener('beforeunload',event=>{if(busy){event.preventDefault();event.returnValue='';}});
   load();return {refresh:render};
  }

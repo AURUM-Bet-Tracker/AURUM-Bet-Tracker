@@ -803,6 +803,14 @@ select.select-native{position:absolute!important;inset:auto!important;left:0!imp
 @media(prefers-reduced-motion:reduce){.select-trigger,.select-trigger-arrow,.select-option{transition:none}}
 
 .select-group{padding:13px 12px 5px;color:var(--muted);font-size:9px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;pointer-events:none}.select-group:not(:first-child){border-top:1px solid var(--line);margin-top:5px}
+.select-search-field .select-trigger{display:block;padding-right:40px;cursor:text;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.entry-grid .select-search-field .select-trigger,.leg-grid .select-search-field .select-trigger{padding-right:40px}
+.select-search-toggle{position:absolute;right:3px;top:3px;bottom:3px;display:grid;place-items:center;width:34px;min-width:0;padding:0;border:0;border-radius:7px;background:transparent;color:var(--muted)}
+.select-search-toggle:hover{background:var(--accentSoft);color:var(--accent)}
+.select-trigger[aria-expanded="true"]~.select-search-toggle .select-trigger-arrow{transform:rotate(180deg);color:var(--accent)}
+.select-empty{padding:13px 12px;color:var(--muted);font-size:12px}
+.select-custom{margin-top:5px;border-top:1px solid var(--line);color:var(--accent)}
+.select-custom small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:3px;overflow-wrap:anywhere}
 
 /* The remaining journal controls share the AURUM surface language. */
 .ui-surface{position:fixed;inset:auto;margin:0;padding:12px;border:1px solid #ffffff24;border-radius:14px;background:#20242df2;color:var(--text);box-shadow:0 16px 48px #0006,0 3px 12px #0003,inset 0 1px 0 #ffffff06;backdrop-filter:blur(20px);z-index:100001;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
@@ -901,6 +909,39 @@ body:has(#tip-preview-dialog[open]){overflow:hidden;overflow-anchor:none}
 @media(max-width:570px){.ladder-quote{font-size:10px;padding:6px 3px;gap:3px}.ladder-quote svg{width:9px;height:9px}.ladder-stage-preview{gap:7px}.ladder-stage-preview>div{padding:10px 7px}.ladder-stage-preview strong{font-size:12px}.ladder-stage-preview span{font-size:8px;line-height:1.5}.ladder-stage-editor>p,.ladder-quote-hint{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.ladder-stage-editor{animation:none}.ladder-quote{transition:none}}
 
+/* Guided setup: templates are shortcuts, never fixed odds variants. */
+.ladder-intro{max-width:870px;margin:0 0 15px;color:var(--muted);font-size:13px;line-height:1.8}
+.ladder-explainer{margin:0 0 24px;padding:15px 19px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.ladder-explainer summary,.ladder-full-plan>summary{cursor:pointer;color:var(--text);font-size:12px;font-weight:600;line-height:1.6}
+.ladder-explainer>summary,.ladder-full-plan>summary,.ladder-points>summary{display:flex;align-items:center;gap:12px;list-style:none}
+.ladder-explainer>summary::-webkit-details-marker,.ladder-full-plan>summary::-webkit-details-marker,.ladder-points>summary::-webkit-details-marker{display:none}
+.ladder-explainer>summary::marker,.ladder-full-plan>summary::marker,.ladder-points>summary::marker{content:""}
+.ladder-explainer>summary::after,.ladder-full-plan>summary::after,.ladder-points>summary::after{content:"";flex:0 0 6px;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-left:auto;margin-right:3px;transition:transform .18s ease}
+.ladder-explainer[open]>summary::after,.ladder-full-plan[open]>summary::after,.ladder-points[open]>summary::after{transform:rotate(225deg)}
+.ladder-explainer>p{max-width:870px;color:var(--muted);font-size:12px;line-height:1.8;margin:13px 0 0}
+.ladder-explainer ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style-position:inside;margin:17px 0 0;padding:0;color:var(--accent);font-size:12px}
+.ladder-explainer li{min-width:0}.ladder-explainer li strong{font-weight:600}.ladder-explainer li span{display:block;color:var(--muted);font-size:11px;line-height:1.6;margin-top:6px}
+.ladder-empty{padding-top:9px}.ladder-empty-heading p{max-width:650px;margin:9px auto 0;line-height:1.8}
+.ladder-variants>button{padding:21px 25px}.ladder-variants strong{font-size:38px;margin:7px 0}.ladder-variants span{letter-spacing:.1em}
+.ladder-custom-start{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px 20px;max-width:820px;margin:14px auto 0;padding:21px 25px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.ladder-custom-start label{margin:0;color:var(--text);font-size:13px;font-weight:600}.ladder-custom-start p:not(.form-error){color:var(--muted);font-size:11px;line-height:1.6;margin:6px 0 0}.ladder-custom-controls{display:flex;gap:10px;align-items:center;min-width:0}.ladder-custom-controls input{width:128px;min-width:0;font-variant-numeric:tabular-nums}.ladder-custom-controls .btn{font-size:11px;white-space:nowrap}.ladder-custom-start .form-error{flex-basis:100%;margin:0;font-size:11px}.ladder-custom-start .form-error:empty{display:none}
+.ladder-config{grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+.ladder-config>div:first-child,.ladder-config>div:last-child{grid-column:auto}
+.ladder-config .ladder-odds-config{grid-column:1/-1;padding-top:18px;border-top:1px solid var(--line)}
+.ladder-field-help{display:block;color:var(--muted);font-size:11px;line-height:1.7;margin-top:7px}
+.ladder-quote-templates{display:flex;align-items:center;gap:14px;margin-bottom:16px}.ladder-quote-templates>span{font-size:11px;color:var(--muted)}.ladder-quote-templates>div{display:flex;gap:7px}.ladder-quote-templates .btn{padding:8px 14px;font-variant-numeric:tabular-nums;min-width:63px}.ladder-quote-templates [aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--accentSoft)}
+.ladder-odds-config input{font-size:16px;font-weight:600;min-height:44px}
+.ladder-draft-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.ladder-draft-summary:empty{display:none}.ladder-draft-summary span{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.ladder-draft-summary strong{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text);overflow-wrap:anywhere}.ladder-draft-summary>p{grid-column:1/-1;margin:0;font-size:11px}
+.ladder-next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;padding:23px}
+.ladder-next>div:last-child{text-align:left}.ladder-next strong{font-size:26px;font-variant-numeric:tabular-nums}.ladder-next small{display:block;font-size:10px;line-height:1.6;margin-top:9px;color:var(--muted)}
+.ladder-progress-actions{margin-bottom:10px}.ladder-progress-hint{margin:0 0 24px;color:var(--muted);font-size:11px;line-height:1.7;text-align:right}
+.ladder-full-plan{margin:0 0 20px;border:1px solid var(--line);border-radius:13px;background:var(--panel);overflow:hidden}.ladder-full-plan>summary{padding:16px 19px}.ladder-full-plan>summary span{float:right;color:var(--muted);font-size:11px;font-weight:400}.ladder-full-plan>.ladder-quote-hint{padding:0 19px;margin-top:2px}.ladder-full-plan>.ladder-board{border:0;border-top:1px solid var(--line);border-radius:0}
+.ladder-full-plan>summary span{float:none;margin-left:auto;white-space:nowrap}.ladder-full-plan>summary::after{margin-left:3px}
+@media(prefers-reduced-motion:reduce){.ladder-explainer>summary::after,.ladder-full-plan>summary::after,.ladder-points>summary::after{transition:none}}
+@media(max-width:850px){.ladder-next{gap:16px;padding:19px}.ladder-next strong{font-size:23px}.ladder-custom-start{align-items:flex-start}.ladder-custom-controls{flex:1;justify-content:flex-end}.ladder-config{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:570px){.ladder-explainer{padding:13px 15px}.ladder-explainer ol{grid-template-columns:1fr;gap:15px}.ladder-empty-heading h2{font-size:19px;line-height:1.5}.ladder-custom-start{padding:18px 17px;border-radius:12px}.ladder-custom-controls{flex-basis:100%;display:grid;grid-template-columns:100px minmax(0,1fr);justify-content:stretch;gap:8px}.ladder-custom-controls input{width:100%;padding:10px}.ladder-custom-controls .btn{padding:11px 9px;white-space:normal;line-height:1.5}.ladder-config{grid-template-columns:1fr 1fr;gap:15px}.ladder-config>div:first-child{grid-column:1/-1}.ladder-config .ladder-odds-config{padding-top:16px}.ladder-quote-templates{justify-content:space-between;gap:9px}.ladder-quote-templates .btn{min-width:53px;padding:8px 10px}.ladder-draft-summary{gap:10px;padding:14px 12px}.ladder-draft-summary span{font-size:9px;line-height:1.6}.ladder-draft-summary strong{font-size:15px}.ladder-next{grid-template-columns:1fr 1fr;gap:19px;padding:17px}.ladder-next>div:last-child{grid-column:1/-1;padding-top:13px;border-top:1px solid var(--line)}.ladder-next strong{font-size:23px}.ladder-next small{margin-top:5px}.ladder-progress-actions{align-items:stretch}.ladder-progress-actions .btn{max-width:60%;white-space:normal;line-height:1.6}.ladder-progress-hint{text-align:left;font-size:10px}.ladder-full-plan>summary{padding:14px;font-size:11px}.ladder-full-plan>summary span{font-size:10px}.ladder-field-help{font-size:10px}}
+
 .navigation{grid-template-columns:82px 82px 82px 122px 82px}.navigation a{width:82px}.navigation a[data-action="view-live"]{width:122px}
 @media(max-width:1260px){.topbar-inner{grid-template-columns:1fr auto}.navigation{grid-row:2;grid-column:1/-1;justify-self:center}.top-actions{grid-row:1;grid-column:2}}
 .live-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px}.live-toolbar p{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.7}.live-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}.live-tools .select-field{min-width:170px}.live-tools select{width:170px}.live-manual-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:10px;color:var(--accent);background:var(--accentSoft)}.live-manual-badge i{width:5px;height:5px;border-radius:50%;background:var(--accent)}.live-summary{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;margin-bottom:14px}.live-summary>span:first-child{color:var(--text);font-weight:600}.live-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.live-card{position:relative;overflow:hidden;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.live-card:before{content:'';position:absolute;top:-60px;right:-60px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,var(--accentSoft),transparent 70%);pointer-events:none}.live-card-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.live-card-context{font-size:10px;line-height:1.6;color:var(--muted);max-width:70%;overflow-wrap:anywhere}.live-card-context strong{color:var(--text);display:block;font-weight:600}.live-card-context .live-combo{color:var(--accent)}.live-card-odds{font-size:11px;text-align:right;color:var(--muted)}.live-card-odds strong{font-size:18px;color:var(--text);display:block;font-weight:600;font-variant-numeric:tabular-nums}.live-player-heading{display:flex;align-items:center;gap:20px;min-height:110px}.live-jersey{width:90px;height:106px;flex-shrink:0;filter:drop-shadow(0 6px 12px #0003)}.live-player-heading h2{font-size:24px;line-height:1.18;font-weight:650;letter-spacing:-.03em;overflow-wrap:anywhere;margin:0 0 8px}.live-player-heading p{font-size:12px;color:var(--muted);margin:0}.live-direction{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font-weight:600;font-size:14px;margin-top:12px}.live-arrow{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid var(--green)}.live-arrow.under{transform:rotate(180deg);border-bottom-color:var(--red)}.live-main-value{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:26px 0 15px}.live-main-value strong{font-size:62px;letter-spacing:-.06em;line-height:1;font-weight:650;font-variant-numeric:tabular-nums}.live-main-value small{font-size:10px;color:var(--muted);display:block;margin:9px 0 0}.live-state{font-size:11px;color:var(--muted);text-align:right;padding-bottom:3px;max-width:55%}.live-card[data-state=reached] .live-state{color:var(--green)}.live-card[data-state=above] .live-state{color:var(--red)}.live-progress{height:5px;overflow:hidden;border-radius:8px;background:#ffffff0b;margin-bottom:22px}.live-progress i{height:100%;display:block;background:var(--accent);border-radius:8px;transition:width .2s ease}.live-card[data-state=reached] .live-progress i{background:var(--green)}.live-card[data-state=above] .live-progress i{background:var(--red)}.live-counters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.live-counters.single{grid-template-columns:minmax(0,1fr)}.live-counter{border:1px solid var(--line);border-radius:11px;padding:12px;background:#ffffff02}.live-counter label{display:block;color:var(--muted);font-size:10px;text-align:center;margin:0 0 10px}.live-counter-controls{display:flex;align-items:center;justify-content:center;gap:7px}.live-counter-controls button{width:28px;height:30px;border-radius:7px;background:#ffffff04;border:1px solid var(--line);font-size:18px;color:var(--text);flex-shrink:0}.live-counter-controls button:hover{border-color:var(--accent);color:var(--accent);background:var(--accentSoft)}.live-counter-controls input{border:0!important;background:transparent!important;box-shadow:none!important;text-align:center;width:40px;padding:4px 0!important;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;min-width:0}.live-counter-controls input:focus{outline:1px solid var(--accent);outline-offset:2px}.live-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:15px;margin-top:20px}.live-card-foot>span{font-size:10px;color:var(--muted)}.live-jersey-options summary{font-size:10px;color:var(--muted);cursor:pointer;list-style:none;padding:6px;border-radius:5px}.live-jersey-options summary:hover{color:var(--accent)}.live-jersey-options form{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px}.live-jersey-options label{font-size:10px;margin:0}.live-jersey-options input{width:56px;padding:7px;font-size:12px}.live-jersey-options button{padding:7px;font-size:10px}.live-recovery{display:flex;gap:8px;margin:12px 0}.live-empty{text-align:center;border:1px dashed var(--line);border-radius:18px;padding:55px 25px;margin:15px 0}.live-empty-mark{display:grid;place-items:center;margin:auto auto 17px;width:48px;height:48px;border-radius:13px;border:1px solid var(--line);color:var(--accent);background:var(--accentSoft);font-size:28px}.live-empty h2{font-size:20px;margin:0 0 12px}.live-empty p{max-width:440px;margin:0 auto 20px;font-size:12px;line-height:1.8;color:var(--muted)}.live-footnote{font-size:10px;line-height:1.8;color:var(--muted);max-width:850px;margin:25px 0 30px}.live-save-note{color:var(--accent)!important}
@@ -985,6 +1026,7 @@ html[data-design-theme]:not([data-design-theme="classic"]) :is(.analysis-address
 html[data-design-theme]:not([data-design-theme="classic"]) .analysis-tab.is-selected{background:var(--design-accent-soft);border-color:var(--design-accent)}
 html[data-design-theme]:not([data-design-theme="classic"]) :is(.tip-preview-body,.studio-preview){background:var(--design-input);border-color:var(--line)}
 html[data-design-theme]:not([data-design-theme="classic"]) :is(.live-progress,.ladder-track){background:var(--line)}
+html[data-design-theme]:not([data-design-theme="classic"]) .ladder-quote-templates [aria-pressed=true]{background:var(--design-accent-soft);color:var(--design-accent);border-color:var(--design-accent)}
 html[data-design-theme]:not([data-design-theme="classic"]) :is(.live-progress i,.ladder-track i){background:var(--design-accent)}
 html[data-design-theme]:not([data-design-theme="classic"]) .live-card[data-state=reached] .live-progress i{background:var(--green)}
 html[data-design-theme]:not([data-design-theme="classic"]) .live-card[data-state=above] .live-progress i{background:var(--red)}
@@ -1088,11 +1130,11 @@ html body dialog :is(.modal-head,.modal-foot,.entry-head,.entry-foot){position:r
         <div class="entry-sport single-only"><label for="bet-sport" id="bet-sport-label">Sportart</label><select id="bet-sport"><option value="Fußball">Fußball</option><option value="Basketball">Basketball</option><option value="Handball">Handball</option><option value="Eishockey">Eishockey</option><option value="Tennis">Tennis</option><option value="Darts">Darts</option><option value="E-Sport">E-Sport</option><option value="Sonstiges">Sonstiges</option></select></div>
         <div class="entry-event-kind single-only"><label id="event-kind-label">Wettbezug</label><div class="segmented event-kind-options" role="group" aria-labelledby="event-kind-label"><button type="button" data-event-kind="match" aria-pressed="true">Spielwette</button><button type="button" data-event-kind="player" aria-pressed="false">Spielerwette</button></div></div>
         <div class="entry-teams single-only" role="group" aria-label="Begegnung"><div><label for="bet-home-team">Heimmannschaft</label><input id="bet-home-team" maxlength="176" autocomplete="off" placeholder="z. B. Hertha BSC"></div><span class="teams-dash" aria-hidden="true">-</span><div><label for="bet-away-team">Auswärtsmannschaft</label><input id="bet-away-team" maxlength="176" autocomplete="off" placeholder="z. B. Bayern München"></div></div>
-        <div class="entry-match"><label for="bet-event" id="bet-event-label">Spieler / Match</label><input id="bet-event" placeholder="z. B. Tatum oder Hertha BSC - Bayern München" maxlength="180" required autocomplete="off"></div>
-        <div class="entry-market single-only"><label for="bet-market">Wettmarkt</label><select id="bet-market"></select><div id="player-market-hint" class="field-help hidden">Wähle für Spielerwetten eine konkrete Sportart.</div></div>
+        <div class="entry-match"><label for="bet-event" id="bet-event-label">Spieler / Match</label><input id="bet-event" placeholder="Spielername" maxlength="180" required autocomplete="off"></div>
+        <div class="entry-market single-only"><label for="bet-market">Wettmarkt</label><select id="bet-market" data-searchable></select><div id="player-market-hint" class="field-help hidden">Wähle für Spielerwetten eine konkrete Sportart.</div></div>
         <div class="entry-side single-only"><label id="side-label">Richtung</label><div class="segmented side-options" role="group" aria-labelledby="side-label"><button type="button" data-form-side="over" aria-pressed="false">↑ Über</button><button type="button" data-form-side="under" aria-pressed="false">↓ Unter</button><button type="button" data-form-side="none" aria-pressed="true">Keine</button></div></div>
         <div class="entry-pick single-only hidden"><label for="bet-pick">Dein Tipp</label><div id="bet-choice-controls" class="segmented hidden" role="group" aria-label="Dein Tipp"></div><input id="bet-pick" type="text" placeholder="z. B. Hertha BSC oder Unentschieden" maxlength="180" autocomplete="off"></div>
-        <div class="entry-line single-only"><label for="bet-line">Linie</label><input id="bet-line" type="text" inputmode="decimal" placeholder="24,5" maxlength="14"></div>
+        <div class="entry-line single-only"><label for="bet-line">Linie</label><input id="bet-line" type="text" inputmode="decimal" placeholder="z. B. 2,5" maxlength="14"></div>
         <div class="entry-combo hidden" id="combo-editor"><div class="combo-editor-head"><div><h3>Deine Tipps</h3><p>2–20 Tipps · ein gemeinsamer Einsatz</p></div><button type="button" class="btn small ghost" data-action="leg-add">+ Tipp hinzufügen</button></div><div id="combo-legs"></div></div>
         <div class="entry-quote-mode combo-only hidden"><label for="combo-odds-mode">Gesamtquote</label><select id="combo-odds-mode"><option value="auto">Automatisch berechnen</option><option value="manual">Buchmacherquote eintragen</option></select></div>
         <div class="entry-settlement combo-only hidden"><label for="combo-settlement">Abrechnung</label><select id="combo-settlement"><option value="auto">Automatisch aus Tipps</option><option value="cashout">Cashout / manueller Profit</option></select></div>
@@ -1100,7 +1142,7 @@ html body dialog :is(.modal-head,.modal-foot,.entry-head,.entry-foot){position:r
         <div class="entry-odds"><label for="bet-odds" id="bet-odds-label">Quote</label><input id="bet-odds" type="text" inputmode="decimal" placeholder="1,35" maxlength="10" required></div>
         <div class="entry-stake"><label for="bet-stake">Einsatz</label><input id="bet-stake" type="text" inputmode="decimal" placeholder="25,00" maxlength="12" required><div class="stake-presets" id="stake-presets" role="group" aria-label="Einsatz-Schnellbeträge"><button type="button" data-stake="5">5</button><button type="button" data-stake="10">10</button><button type="button" data-stake="15">15</button><button type="button" data-stake="20">20</button><button type="button" data-stake="25">25</button><button type="button" data-stake="50">50</button><button type="button" data-stake="100">100</button><button type="button" data-stake="250">250</button><button type="button" data-stake="500">500</button></div></div>
         <div class="entry-result"><label id="result-label">Ergebnis</label><select id="bet-status" class="hidden" aria-label="Ergebnis"><option value="pending">Ausstehend</option><option value="won">Gewonnen</option><option value="lost">Verloren</option><option value="void">Storniert · Einsatz zurück</option></select><div class="segmented result-options" role="group" aria-labelledby="result-label"><button type="button" data-form-status="pending" aria-pressed="true">Offen</button><button type="button" data-form-status="won" aria-pressed="false">W · Gewonnen</button><button type="button" data-form-status="lost" aria-pressed="false">L · Verloren</button><button type="button" data-form-status="void" aria-pressed="false">Push</button></div></div>
-        <div class="entry-override"><label for="bet-profit-override">Profit Override</label><input id="bet-profit-override" type="text" inputmode="decimal" placeholder="Nettoprofit, z. B. −10,00" maxlength="16"><div class="field-help">Für Cashouts: Nettoprofit nach Einsatz, keine Auszahlung.</div></div>
+        <div class="entry-override"><label for="bet-profit-override">Profit Override</label><input id="bet-profit-override" type="text" inputmode="decimal" placeholder="Nettoprofit nach Einsatz" maxlength="16"><div class="field-help">Für Cashouts: Nettoprofit nach Einsatz, keine Auszahlung.</div></div>
       </div>
       <div id="form-error" class="form-error" role="alert"></div>
     </div>
@@ -1135,22 +1177,23 @@ html body dialog :is(.modal-head,.modal-foot,.entry-head,.entry-foot){position:r
 </dialog>
 
 <section id="ladder-section" class="hidden" aria-labelledby="page-title">
- <div class="ladder-toolbar"><p>Eigenständiger Planer · ohne Einfluss auf deine Wettbilanz</p><div><button class="btn ghost small" data-ladder="export">Leiter-Backup</button><button class="btn ghost small" data-ladder="import">Backup einlesen</button><button class="btn primary" data-ladder="new">Neue Leiter</button></div></div>
+ <div class="ladder-toolbar"><p>Eigenständiger Planer · ohne Einfluss auf deine Wettbilanz</p><div><button class="btn primary" data-ladder="new">Neue Leiter</button></div></div>
+ <p class="ladder-intro">Plane deinen Einsatz Schritt für Schritt. Nach einem Gewinn zeigt dir AURUM den nächsten Einsatz und wann du etwas beiseitelegen kannst.</p>
+ <details class="ladder-explainer"><summary>Was ist eine Leiter?</summary><p>Du startest mit einem Betrag und setzt nach einem Gewinn den verbleibenden Betrag in der nächsten Stufe ein. An festgelegten Checkpoints legst du einen Teil beiseite.</p><ol><li><strong>Start festlegen</strong><span>Betrag und eigene Quote eingeben.</span></li><li><strong>Stufen verfolgen</strong><span>Nach jedem Gewinn die Stufe abhaken.</span></li><li><strong>Beträge beiseitelegen</strong><span>Der Plan zeigt dir, wann und wie viel.</span></li></ol><p>Die nächsten Stufen setzen jeweils einen Gewinn voraus. Ein verlorener Einsatz steht für die nächste Stufe nicht mehr zur Verfügung.</p></details>
  <p id="ladder-error" class="ladder-error hidden" role="alert"></p><div class="ladder-recovery hidden" id="ladder-recovery"><button class="btn ghost small" data-ladder="reload">Neu laden</button><button class="btn ghost small" data-ladder="recover" id="ladder-recover">Vorigen Leiterstand retten</button></div>
  <div id="ladder-editor" class="entry-panel hidden"><div class="entry-head"><div><div class="modal-kicker">Dein Leiterplan</div><h2 id="ladder-editor-title">Neue Leiter</h2></div><button class="icon-btn" type="button" data-ladder="cancel" aria-label="Schließen">×</button></div>
-  <form id="ladder-form" novalidate><div class="ladder-config">
-   <div><label for="ladder-name">Name</label><input id="ladder-name" maxlength="60" autocomplete="off"></div><div><label for="ladder-variant">Variante</label><select id="ladder-variant"><option value="1.30">Quote um 1,30</option><option value="1.50">Quote um 1,50</option></select></div>
-   <div><label for="ladder-start">Startbetrag</label><input id="ladder-start" inputmode="decimal" autocomplete="off" placeholder="5,00"></div><div><label for="ladder-odds">Geplante Quote</label><input id="ladder-odds" inputmode="decimal" autocomplete="off" placeholder="1,30"></div><div><label for="ladder-goal">Ziel-Leiterbetrag</label><input id="ladder-goal" inputmode="decimal" autocomplete="off"></div>
-  </div><details class="ladder-points"><summary>Checkpoints anpassen</summary><p>Ab der angezeigten Auszahlung wird der Sicherungsbetrag aus der Leiter genommen. Der Rest ist der nächste Einsatz.</p><div class="ladder-checkpoint-head"><span>Ab Auszahlung</span><span>Beiseitelegen</span></div><div id="ladder-checkpoint-inputs"></div><div class="settings-actions"><button class="btn ghost small" type="button" data-ladder="point-add">Checkpoint hinzufügen</button><button class="btn ghost small" type="button" data-ladder="defaults">Vorlage anwenden</button></div></details>
-  <p id="ladder-draft-summary" class="ladder-draft-summary" aria-live="polite"></p><p id="ladder-form-error" class="form-error" role="alert"></p><div class="entry-foot"><span>Planbeträge werden auf volle Cent abgerundet.</span><button class="btn ghost" type="button" data-ladder="cancel">Abbrechen</button><button class="btn primary" type="submit">Leiter speichern</button></div>
+  <form id="ladder-form" novalidate><input id="ladder-variant" type="hidden" value="1.30"><div class="ladder-config">
+   <div><label for="ladder-name">Name</label><input id="ladder-name" maxlength="60" autocomplete="off"></div><div><label for="ladder-start">Startbetrag</label><input id="ladder-start" inputmode="decimal" autocomplete="off" placeholder="5,00"></div><div><label for="ladder-goal">Zielbetrag nach Entnahmen</label><input id="ladder-goal" inputmode="decimal" autocomplete="off" aria-describedby="ladder-goal-help"><small class="ladder-field-help" id="ladder-goal-help">Was am Ende für die Leiter übrig bleiben soll.</small></div>
+   <div class="ladder-odds-config"><div class="ladder-quote-templates"><span>Startquote aus Vorlage</span><div><button type="button" class="btn ghost small" data-ladder="set-quote" data-variant="1.30" aria-pressed="false" data-user-text>1,30</button><button type="button" class="btn ghost small" data-ladder="set-quote" data-variant="1.50" aria-pressed="false" data-user-text>1,50</button></div></div><label for="ladder-odds">Deine Quote pro Stufe</label><input id="ladder-odds" inputmode="decimal" maxlength="20" autocomplete="off" aria-describedby="ladder-odds-help"><small class="ladder-field-help" id="ladder-odds-help">Frei wählbar. Einzelne Stufen kannst du später mit ihrer tatsächlichen Quote anpassen.</small></div>
+  </div><details class="ladder-points"><summary>Wann etwas beiseitelegen? Checkpoints anpassen</summary><p>Ein Checkpoint ist eine geplante Entnahme. Erreicht die Auszahlung den Schwellenbetrag, wird der angegebene Teil beiseitegelegt. Der Rest ist der nächste Einsatz.</p><p>Die vorbelegten Beträge sind ein veränderbares Planungsbeispiel.</p><div class="ladder-checkpoint-head"><span>Ab Auszahlung</span><span>Beiseitelegen</span></div><div id="ladder-checkpoint-inputs"></div><div class="settings-actions"><button class="btn ghost small" type="button" data-ladder="point-add">Checkpoint hinzufügen</button><button class="btn ghost small" type="button" data-ladder="defaults">Entnahme-Vorlage zurücksetzen</button></div></details>
+  <div id="ladder-draft-summary" class="ladder-draft-summary" aria-live="polite"></div><p id="ladder-form-error" class="form-error" role="alert"></p><div class="entry-foot"><span>Planbeträge werden auf volle Cent abgerundet.</span><button class="btn ghost" type="button" data-ladder="cancel">Abbrechen</button><button class="btn primary" type="submit">Plan speichern</button></div>
   </form></div>
- <div id="ladder-empty" class="ladder-empty hidden"><div class="ladder-empty-heading"><h2>Deine erste Leiter</h2><p>Startbetrag und Quote eingeben. AURUM berechnet die Stufen und Checkpoints.</p></div><div class="ladder-variants"><button data-ladder="preset" data-variant="1.30"><span>VARIANTE</span><strong>1,30</strong><small>Mehr Stufen bis zu denselben Kapital-Checkpoints.</small></button><button data-ladder="preset" data-variant="1.50"><span>VARIANTE</span><strong>1,50</strong><small>Sicherungen nach der bereitgestellten Vorlage.</small></button></div></div>
+ <div id="ladder-empty" class="ladder-empty hidden"><div class="ladder-empty-heading"><h2>Mit welcher Quote möchtest du planen?</h2><p>Wähle eine Startvorlage oder gib direkt deine eigene Quote ein. Danach legst du Startbetrag und Ziel fest.</p></div><div class="ladder-variants"><button data-ladder="preset" data-variant="1.30"><span>STARTVORLAGE</span><strong data-user-text>1,30</strong><small>Zum Starten übernehmen – jederzeit frei ändern.</small></button><button data-ladder="preset" data-variant="1.50"><span>STARTVORLAGE</span><strong data-user-text>1,50</strong><small>Zum Starten übernehmen – jederzeit frei ändern.</small></button></div><form id="ladder-custom-form" class="ladder-custom-start" novalidate><div><label for="ladder-custom-odds">Oder deine eigene Quote</label><p>Du bist nicht an 1,30 oder 1,50 gebunden.</p></div><div class="ladder-custom-controls"><input id="ladder-custom-odds" inputmode="decimal" maxlength="20" autocomplete="off" placeholder="z. B. 1,42" aria-describedby="ladder-custom-error" required><button class="btn primary" type="submit">Mit eigener Quote starten</button></div><p id="ladder-custom-error" class="form-error" role="alert"></p></form></div>
  <div id="ladder-content" class="hidden"><div id="ladder-tabs" class="ladder-tabs" role="group" aria-label="Deine Leitern"></div><div class="ladder-plan-head"><div><h2 id="ladder-plan-name" data-user-text></h2><p id="ladder-plan-description" data-user-text></p></div><div><button class="btn ghost small" data-ladder="edit">Plan bearbeiten</button><button class="btn ghost small" data-ladder="reset">Fortschritt zurücksetzen</button><button class="icon-btn" data-ladder="delete" aria-label="Leiter löschen">×</button></div></div>
-  <div id="ladder-summary" class="ladder-summary"></div><div id="ladder-next" class="ladder-next"></div><div class="ladder-progress-actions"><button class="btn ghost" data-ladder="undo">Letzte Stufe zurück</button><button class="btn primary" id="ladder-advance" data-ladder="advance">Stufe abhaken</button></div>
-  <p class="ladder-quote-hint">Klicke auf eine Quote, um die jeweilige Stufe anzupassen.</p><div class="ladder-board"><div class="ladder-board-head"><span>Stufe</span><span>Quote</span><span>Einsatz</span><span>Auszahlung</span><span>Sichern</span><span>Danach in der Leiter</span></div><ol id="ladder-steps"></ol></div>
+  <div id="ladder-summary" class="ladder-summary"></div><div id="ladder-next" class="ladder-next"></div><div class="ladder-progress-actions"><button class="btn ghost" data-ladder="undo">Letzte Stufe zurück</button><button class="btn primary" id="ladder-advance" data-ladder="advance">Gewonnene Stufe abhaken</button></div><p class="ladder-progress-hint">Erst nach einem Gewinn abhaken. Das verschiebt kein Geld bei deinem Buchmacher.</p>
+  <details id="ladder-full-plan" class="ladder-full-plan"><summary>Alle Stufen und Checkpoints ansehen <span id="ladder-step-count" data-user-text></span></summary><p class="ladder-quote-hint">Klicke auf eine Quote, um die jeweilige Stufe anzupassen.</p><div class="ladder-board"><div class="ladder-board-head"><span>Stufe</span><span>Quote</span><span>Einsatz</span><span>Nach Gewinn</span><span>Beiseitelegen</span><span>Nächster Einsatz</span></div><ol id="ladder-steps"></ol></div></details>
  </div>
- <p class="ladder-footnote">Reine Planung und manuell markierter Fortschritt. Keine Matches, keine Buchmacher-Auszahlungen und kein Einfluss auf die Wettstatistik. Beide Varianten verwenden dieselben Kapital-Checkpoints; die Quote bestimmt die benötigten Stufen.</p>
- <input id="ladder-import-file" type="file" accept=".json,application/json" class="hidden">
+ <p class="ladder-footnote">Dein Plan wird lokal gespeichert. Die Leiter dient nur der Planung und hat keinen Einfluss auf deine Wettstatistik. Auszahlungen und Entnahmen führst du selbst beim Buchmacher aus.</p>
 </section>
 
 <section id="live-section" class="hidden" aria-labelledby="page-title">
@@ -1171,7 +1214,7 @@ html body dialog :is(.modal-head,.modal-foot,.entry-head,.entry-foot){position:r
  </form>
 </dialog>
 
-  <footer class="footer"><span><strong>AURUM</strong> &nbsp;·&nbsp; Dein privates Wettjournal</span><span>Datendatei auf deinem Gerät. <button data-action="help">Berechnung & Hilfe</button> &nbsp;·&nbsp; v0.1.0-beta.11</span></footer>
+  <footer class="footer"><span><strong>AURUM</strong> &nbsp;·&nbsp; Dein privates Wettjournal</span><span>Datendatei auf deinem Gerät. <button data-action="help">Berechnung & Hilfe</button> &nbsp;·&nbsp; v0.1.0-beta.12</span></footer>
 </main>
 <dialog id="update-dialog" class="update-dialog" aria-labelledby="update-title" aria-describedby="update-intro"><div class="modal-head"><div><div class="modal-kicker">AURUM UPDATE</div><h2 id="update-title">Eine neue Version ist da</h2></div><button type="button" class="icon-btn" data-update-action="later" aria-label="Schließen">×</button></div><div class="modal-body"><p id="update-intro">Entdecke die Neuerungen und lade die aktuelle Version von GitHub herunter.</p><div class="update-versions"><div><span>Installiert</span><strong id="update-current" data-user-text></strong></div><span class="update-arrow" aria-hidden="true">→</span><div class="update-version-new"><span>Verfügbar</span><strong id="update-new" data-user-text></strong></div></div><div class="update-notes-heading"><h3>Das ist neu</h3><span id="update-published" data-user-text></span></div><div id="update-notes" class="update-notes" data-user-text tabindex="0" aria-label="Patchnotes"></div><p class="update-install-note">Vor dem Ersetzen der EXE ein Journal-Backup exportieren und AURUM vollständig schließen. Der Download wird im Browser geöffnet.</p><p id="update-error" class="negative hidden" role="alert" data-user-text></p></div><div class="modal-foot update-actions"><button type="button" class="btn primary" data-update-action="download">Herunterladen</button><button type="button" class="btn ghost" data-update-action="later">Später</button><button type="button" class="update-skip" data-update-action="skip">Diese Version überspringen</button></div></dialog>
 
@@ -1232,7 +1275,7 @@ html body dialog :is(.modal-head,.modal-foot,.entry-head,.entry-foot){position:r
 </dialog>
 
 <dialog id="bet-edit-dialog" class="bet-edit-dialog" aria-labelledby="bet-editor-title"><div id="bet-edit-host"></div></dialog>
-<dialog id="settings-dialog" aria-labelledby="settings-title"><div class="modal-head"><div><div class="modal-kicker">Ganz dein Journal</div><h2 id="settings-title">Einstellungen & Daten</h2></div><button class="icon-btn" data-close="settings-dialog" aria-label="Schließen"><span data-icon="close"></span></button></div><div class="modal-body"><section class="settings-section"><div class="settings-section-heading"><h3>Dein Akzent</h3><div class="theme-carousel-controls"><button type="button" class="icon-btn" id="theme-previous" aria-label="Vorherige Farben" aria-controls="theme-palette"><span data-icon="chevronLeft"></span></button><button type="button" class="icon-btn" id="theme-next" aria-label="Weitere Farben" aria-controls="theme-palette"><span data-icon="chevronRight"></span></button></div></div><p>Gewinne bleiben grün, Verluste rot.</p><div class="theme-carousel"><div class="theme-palette" id="theme-palette" tabindex="0" role="group" aria-label="Akzentfarben" aria-describedby="theme-carousel-hint"></div></div><p class="field-help" id="theme-carousel-hint">Scrollen oder die Pfeile verwenden, um weitere Farben zu sehen.</p></section><section class="settings-section"><h3>Deine Währung</h3><label for="settings-currency">Währung</label><select id="settings-currency" aria-describedby="settings-currency-hint"></select><p id="settings-currency-hint" class="field-help">Eine gemeinsame Währung für dein Journal. Beträge bleiben unverändert; es findet keine Umrechnung statt.</p></section><section class="settings-section"><div class="settings-section-heading"><h3>Deine Einsatzfavoriten</h3><button type="button" class="btn small ghost favorites-edit" data-action="stake-favorites-toggle" id="stake-favorites-toggle" aria-expanded="false" aria-controls="stake-favorites-editor"><span id="stake-favorites-toggle-label">Bearbeiten</span><span data-icon="chevronDown"></span></button></div><div id="stake-favorites-summary" class="stake-favorites-summary" aria-label="Gespeicherte Einsatzfavoriten"></div><div id="stake-favorites-editor" class="hidden"><p>Gestalte die Schnellbeträge im Wettformular selbst. Reihenfolge und Beträge bestimmst du.</p><div id="stake-favorites-list" class="stake-favorites-list"></div><p id="stake-favorites-empty" class="field-help hidden">Keine Schnellbeträge. Du kannst den Einsatz weiterhin direkt eingeben.</p><p class="field-help">Bis zu 12 verschiedene Beträge, jeweils 0,01 bis 1.000.000 in deiner Journalwährung.</p><div class="settings-actions"><button class="btn small ghost" data-action="stake-favorite-add">Betrag hinzufügen</button><button class="btn small ghost" data-action="stake-favorites-defaults">Vorlage verwenden</button><button class="btn small primary" data-action="stake-favorites-save">Favoriten speichern</button></div><p id="stake-favorites-error" class="negative hidden" role="alert"></p><p class="field-help">Änderungen werden erst mit „Favoriten speichern“ übernommen.</p></div></section><section class="settings-section"><h3>Deine Datensicherung</h3><p>Leitern haben eigene Sicherungen. Player Props und ihre Zähler werden separat und automatisch lokal gesichert.</p><div class="storage-assurance"><span data-icon="shield"></span><div><strong>Automatische lokale Speicherung</strong><span>Jede gespeicherte Wette und jeder W-/L-Klick bleibt nach dem Schließen erhalten.</span></div></div><p>Deine Wetten liegen in einer eigenen Datendatei außerhalb der Programmdatei. Neue Versionen verwenden denselben Speicherort. Vor Änderungen werden automatische Sicherungen angelegt. Eine zusätzliche JSON-Sicherung lässt sich auf ein anderes Gerät übertragen.</p><div class="data-location"><span>Datendatei</span><code id="native-data-path">Wird geladen …</code><button class="btn small ghost" data-action="data-folder">Datenordner öffnen</button></div><div class="settings-actions"><button class="btn" data-action="backup"><span data-icon="download"></span>Backup exportieren</button><button class="btn ghost" data-action="import"><span data-icon="upload"></span>Backup hochladen</button><button class="btn ghost" data-action="recovery">Vorigen Stand retten</button></div><div id="backup-note" class="backup-note"></div><p style="margin-top:12px">Zusätzlich zu den automatischen Sicherungen regelmäßig eine JSON-Datei an einem anderen Ort aufbewahren. Automatische Sicherungen auf derselben Festplatte schützen nicht vor einem Geräte- oder Festplattenverlust.</p></section><section class="settings-section"><h3>In Ruhe ausprobieren</h3><p>Die Demo verwendet eigene Beispieldaten. Deine tatsächlichen Wetten werden dabei weder ersetzt noch ergänzt.</p><button class="btn ghost" data-action="demo">Demo ansehen</button></section><section class="settings-section roster-info"><h3>NBA-Spielervorschläge</h3><p id="roster-info-status" data-user-text></p><p>Beim Eingeben eines Basketball-Spielers erscheinen passende Namen und Trikotnummern. Die Auswahl ist freiwillig; andere Spieler kannst du weiterhin frei eintragen.</p><details class="about-changelog"><summary>Datenquelle & Lizenz</summary><p class="roster-credit">Wikipedia-Mitwirkende · CC BY-SA 4.0. Namen, Teams und Trikotnummern wurden extrahiert und geprüft. Ein datierter Kaderstand, keine Echtzeit-Spielerliste.</p><code>https://en.wikipedia.org/wiki/List_of_current_NBA_team_rosters</code><code>https://creativecommons.org/licenses/by-sa/4.0/</code><p>Quellen und Datensatz liegen zusätzlich im Ordner Lizenzen.</p></details></section><section class="settings-section update-settings"><h3>Updates</h3><div class="update-settings-row"><label><input id="updates-auto" type="checkbox" checked>Beim Start nach Updates suchen</label><button type="button" id="updates-check" class="btn small ghost">Nach Updates suchen</button></div><p id="updates-status" role="status" data-user-text></p><p class="field-help">Die Prüfung ruft öffentliche Versionsinformationen von GitHub ab. Deine Wetten werden dabei nicht übertragen.</p></section><section class="settings-section about-section"><h3>Über AURUM</h3><div class="about-identity"><strong>AURUM</strong><span>Dein privates Wettjournal</span></div><dl class="about-meta"><div><dt>Version</dt><dd><code>v0.1.0-beta.11</code></dd></div><div><dt>Status</dt><dd>Öffentliche Beta</dd></div><div><dt>Lizenz</dt><dd>MIT · Open Source</dd></div></dl><details class="about-changelog"><summary>Neu in dieser Version</summary><ul><li>Updateprüfung für die aktuelle GitHub-Adresse repariert.</li><li>Alte Update-Caches erneuern, Einstellungen beibehalten.</li><li>Klarere Dokumentation und SHA-256-Prüfsummen.</li></ul></details><details class="about-changelog export-font-license"><summary>Export-Schrift: Manrope · Open Font License</summary><pre data-user-text>Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+<dialog id="settings-dialog" aria-labelledby="settings-title"><div class="modal-head"><div><div class="modal-kicker">Ganz dein Journal</div><h2 id="settings-title">Einstellungen & Daten</h2></div><button class="icon-btn" data-close="settings-dialog" aria-label="Schließen"><span data-icon="close"></span></button></div><div class="modal-body"><section class="settings-section"><div class="settings-section-heading"><h3>Dein Akzent</h3><div class="theme-carousel-controls"><button type="button" class="icon-btn" id="theme-previous" aria-label="Vorherige Farben" aria-controls="theme-palette"><span data-icon="chevronLeft"></span></button><button type="button" class="icon-btn" id="theme-next" aria-label="Weitere Farben" aria-controls="theme-palette"><span data-icon="chevronRight"></span></button></div></div><p>Gewinne bleiben grün, Verluste rot.</p><div class="theme-carousel"><div class="theme-palette" id="theme-palette" tabindex="0" role="group" aria-label="Akzentfarben" aria-describedby="theme-carousel-hint"></div></div><p class="field-help" id="theme-carousel-hint">Scrollen oder die Pfeile verwenden, um weitere Farben zu sehen.</p></section><section class="settings-section"><h3>Deine Währung</h3><label for="settings-currency">Währung</label><select id="settings-currency" aria-describedby="settings-currency-hint"></select><p id="settings-currency-hint" class="field-help">Eine gemeinsame Währung für dein Journal. Beträge bleiben unverändert; es findet keine Umrechnung statt.</p></section><section class="settings-section"><div class="settings-section-heading"><h3>Deine Einsatzfavoriten</h3><button type="button" class="btn small ghost favorites-edit" data-action="stake-favorites-toggle" id="stake-favorites-toggle" aria-expanded="false" aria-controls="stake-favorites-editor"><span id="stake-favorites-toggle-label">Bearbeiten</span><span data-icon="chevronDown"></span></button></div><div id="stake-favorites-summary" class="stake-favorites-summary" aria-label="Gespeicherte Einsatzfavoriten"></div><div id="stake-favorites-editor" class="hidden"><p>Gestalte die Schnellbeträge im Wettformular selbst. Reihenfolge und Beträge bestimmst du.</p><div id="stake-favorites-list" class="stake-favorites-list"></div><p id="stake-favorites-empty" class="field-help hidden">Keine Schnellbeträge. Du kannst den Einsatz weiterhin direkt eingeben.</p><p class="field-help">Bis zu 12 verschiedene Beträge, jeweils 0,01 bis 1.000.000 in deiner Journalwährung.</p><div class="settings-actions"><button class="btn small ghost" data-action="stake-favorite-add">Betrag hinzufügen</button><button class="btn small ghost" data-action="stake-favorites-defaults">Vorlage verwenden</button><button class="btn small primary" data-action="stake-favorites-save">Favoriten speichern</button></div><p id="stake-favorites-error" class="negative hidden" role="alert"></p><p class="field-help">Änderungen werden erst mit „Favoriten speichern“ übernommen.</p></div></section><section class="settings-section"><h3>Deine Datensicherung</h3><p>Leitern, Player Props und ihre Zähler werden separat und automatisch lokal gesichert.</p><div class="storage-assurance"><span data-icon="shield"></span><div><strong>Automatische lokale Speicherung</strong><span>Jede gespeicherte Wette und jeder W-/L-Klick bleibt nach dem Schließen erhalten.</span></div></div><p>Deine Wetten liegen in einer eigenen Datendatei außerhalb der Programmdatei. Neue Versionen verwenden denselben Speicherort. Vor Änderungen werden automatische Sicherungen angelegt. Eine zusätzliche JSON-Sicherung lässt sich auf ein anderes Gerät übertragen.</p><div class="data-location"><span>Datendatei</span><code id="native-data-path">Wird geladen …</code><button class="btn small ghost" data-action="data-folder">Datenordner öffnen</button></div><div class="settings-actions"><button class="btn" data-action="backup"><span data-icon="download"></span>Backup exportieren</button><button class="btn ghost" data-action="import"><span data-icon="upload"></span>Backup hochladen</button><button class="btn ghost" data-action="recovery">Vorigen Stand retten</button></div><div id="backup-note" class="backup-note"></div><p style="margin-top:12px">Zusätzlich zu den automatischen Sicherungen regelmäßig eine JSON-Datei an einem anderen Ort aufbewahren. Automatische Sicherungen auf derselben Festplatte schützen nicht vor einem Geräte- oder Festplattenverlust.</p></section><section class="settings-section"><h3>In Ruhe ausprobieren</h3><p>Die Demo verwendet eigene Beispieldaten. Deine tatsächlichen Wetten werden dabei weder ersetzt noch ergänzt.</p><button class="btn ghost" data-action="demo">Demo ansehen</button></section><section class="settings-section roster-info"><h3>NBA-Spielervorschläge</h3><p id="roster-info-status" data-user-text></p><p>Beim Eingeben eines Basketball-Spielers erscheinen passende Namen und Trikotnummern. Die Auswahl ist freiwillig; andere Spieler kannst du weiterhin frei eintragen.</p><details class="about-changelog"><summary>Datenquelle & Lizenz</summary><p class="roster-credit">Wikipedia-Mitwirkende · CC BY-SA 4.0. Namen, Teams und Trikotnummern wurden extrahiert und geprüft. Ein datierter Kaderstand, keine Echtzeit-Spielerliste.</p><code>https://en.wikipedia.org/wiki/List_of_current_NBA_team_rosters</code><code>https://creativecommons.org/licenses/by-sa/4.0/</code><p>Quellen und Datensatz liegen zusätzlich im Ordner Lizenzen.</p></details></section><section class="settings-section update-settings"><h3>Updates</h3><div class="update-settings-row"><label><input id="updates-auto" type="checkbox" checked>Beim Start nach Updates suchen</label><button type="button" id="updates-check" class="btn small ghost">Nach Updates suchen</button></div><p id="updates-status" role="status" data-user-text></p><p class="field-help">Die Prüfung ruft öffentliche Versionsinformationen von GitHub ab. Deine Wetten werden dabei nicht übertragen.</p></section><section class="settings-section about-section"><h3>Über AURUM</h3><div class="about-identity"><strong>AURUM</strong><span>Dein privates Wettjournal</span></div><dl class="about-meta"><div><dt>Version</dt><dd><code>v0.1.0-beta.12</code></dd></div><div><dt>Status</dt><dd>Öffentliche Beta</dd></div><div><dt>Lizenz</dt><dd>MIT · Open Source</dd></div></dl><details class="about-changelog"><summary>Neu in dieser Version</summary><ul><li>Erweiterte Wettmärkte mit direkter Suche und eigener Eingabe.</li><li>Übersichtlichere Leiter mit frei wählbarer Startquote.</li><li>Passende Eingabebeispiele für Sportart und Wettmarkt.</li></ul></details><details class="about-changelog export-font-license"><summary>Export-Schrift: Manrope · Open Font License</summary><pre data-user-text>Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -1368,7 +1411,13 @@ const Core = (() => {
       {
         "key": "Sieger",
         "mode": "choice",
-        "group": "Ergebnis"
+        "group": "Ergebnis",
+        "aliases": [
+          "1x2",
+          "1X2",
+          "winner",
+          "Sieger"
+        ]
       },
       {
         "key": "Doppelte Chance",
@@ -1383,7 +1432,11 @@ const Core = (() => {
       {
         "key": "Unentschieden keine Wette",
         "mode": "choice",
-        "group": "Ergebnis"
+        "group": "Ergebnis",
+        "aliases": [
+          "DNB",
+          "draw no bet"
+        ]
       },
       {
         "key": "Handicap",
@@ -1447,6 +1500,11 @@ const Core = (() => {
         "choices": [
           "Ja",
           "Nein"
+        ],
+        "aliases": [
+          "BTTS",
+          "both teams to score",
+          "BTS"
         ]
       },
       {
@@ -2096,34 +2154,1352 @@ const Core = (() => {
         "hint": "Markt und Auswahl vom Wettschein übernehmen"
       }
     ]
+  },
+  "Basketball": {
+    "match": [
+      {
+        "key": "Matchsieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "aliases": [
+          "moneyline",
+          "ML",
+          "winner"
+        ]
+      },
+      {
+        "key": "1x2 reguläre Spielzeit",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Handicap",
+        "mode": "handicap",
+        "group": "Ergebnis",
+        "aliases": [
+          "spread"
+        ]
+      },
+      {
+        "key": "Gesamtpunkte",
+        "mode": "total",
+        "group": "Punkte",
+        "aliases": [
+          "total",
+          "OU"
+        ]
+      },
+      {
+        "key": "Punkte Heimmannschaft",
+        "mode": "total",
+        "group": "Punkte",
+        "aliases": [
+          "home team total"
+        ]
+      },
+      {
+        "key": "Punkte Auswärtsmannschaft",
+        "mode": "total",
+        "group": "Punkte",
+        "aliases": [
+          "away team total"
+        ]
+      },
+      {
+        "key": "Siegmarge",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Halbzeit / Endstand",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Punkte gerade / ungerade",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "choices": [
+          "Gerade",
+          "Ungerade"
+        ]
+      },
+      {
+        "key": "Verlängerung",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Rennen zu Punkten",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "hint": "z. B. Boston Celtics zuerst 20 Punkte"
+      },
+      {
+        "key": "Sieger 1. Halbzeit",
+        "mode": "choice",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Handicap 1. Halbzeit",
+        "mode": "handicap",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Gesamtpunkte 1. Halbzeit",
+        "mode": "total",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Sieger 2. Halbzeit",
+        "mode": "choice",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Handicap 2. Halbzeit",
+        "mode": "handicap",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Gesamtpunkte 2. Halbzeit",
+        "mode": "total",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Sieger 1. Viertel",
+        "mode": "choice",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Handicap 1. Viertel",
+        "mode": "handicap",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Gesamtpunkte 1. Viertel",
+        "mode": "total",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Sieger 2. Viertel",
+        "mode": "choice",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Handicap 2. Viertel",
+        "mode": "handicap",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Gesamtpunkte 2. Viertel",
+        "mode": "total",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Sieger 3. Viertel",
+        "mode": "choice",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Handicap 3. Viertel",
+        "mode": "handicap",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Gesamtpunkte 3. Viertel",
+        "mode": "total",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Sieger 4. Viertel",
+        "mode": "choice",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Handicap 4. Viertel",
+        "mode": "handicap",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Gesamtpunkte 4. Viertel",
+        "mode": "total",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Sieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "legacy": true,
+        "aliases": [
+          "1x2",
+          "1X2",
+          "winner",
+          "Sieger"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ],
+    "player": [
+      {
+        "key": "Punkte",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "pts"
+        ]
+      },
+      {
+        "key": "Rebounds",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "reb"
+        ]
+      },
+      {
+        "key": "Assists",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "ast"
+        ]
+      },
+      {
+        "key": "PRA",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "PAR",
+          "PRA",
+          "points rebounds assists",
+          "Punkte Rebounds Assists"
+        ]
+      },
+      {
+        "key": "Punkte + Rebounds",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "PR",
+          "PTS REB"
+        ]
+      },
+      {
+        "key": "Punkte + Assists",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "PA",
+          "PTS AST"
+        ]
+      },
+      {
+        "key": "Assists + Rebounds",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "RA",
+          "REB AST"
+        ]
+      },
+      {
+        "key": "Dreier",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "3PM",
+          "3pt",
+          "threes"
+        ]
+      },
+      {
+        "key": "Steals",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "stl"
+        ]
+      },
+      {
+        "key": "Blocks",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "blk"
+        ]
+      },
+      {
+        "key": "Steals + Blocks",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "stocks"
+        ]
+      },
+      {
+        "key": "Ballverluste",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "TO",
+          "TOV"
+        ]
+      },
+      {
+        "key": "Freiwürfe getroffen",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "FTM"
+        ]
+      },
+      {
+        "key": "Feldwürfe getroffen",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "FGM"
+        ]
+      },
+      {
+        "key": "Double-Double",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Triple-Double",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Erster Korb",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Punkte 1. Halbzeit",
+        "mode": "total",
+        "group": "Spieler nach Zeitraum"
+      },
+      {
+        "key": "Rebounds 1. Halbzeit",
+        "mode": "total",
+        "group": "Spieler nach Zeitraum"
+      },
+      {
+        "key": "Assists 1. Halbzeit",
+        "mode": "total",
+        "group": "Spieler nach Zeitraum"
+      },
+      {
+        "key": "Punkte 1. Viertel",
+        "mode": "total",
+        "group": "Spieler nach Zeitraum"
+      },
+      {
+        "key": "Rebounds 1. Viertel",
+        "mode": "total",
+        "group": "Spieler nach Zeitraum"
+      },
+      {
+        "key": "Assists 1. Viertel",
+        "mode": "total",
+        "group": "Spieler nach Zeitraum"
+      },
+      {
+        "key": "PAR",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "legacy": true
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ]
+  },
+  "Handball": {
+    "match": [
+      {
+        "key": "Sieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "aliases": [
+          "1x2",
+          "1X2",
+          "winner",
+          "Sieger"
+        ]
+      },
+      {
+        "key": "Doppelte Chance",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "choices": [
+          "1X",
+          "X2",
+          "12"
+        ]
+      },
+      {
+        "key": "Unentschieden keine Wette",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "aliases": [
+          "DNB",
+          "draw no bet"
+        ]
+      },
+      {
+        "key": "Handicap",
+        "mode": "handicap",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Gesamttore",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Tore Heimmannschaft",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Tore Auswärtsmannschaft",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Qualifikation",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Siegmarge",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Halbzeit / Endstand",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Tore gerade / ungerade",
+        "mode": "choice",
+        "group": "Tore",
+        "choices": [
+          "Gerade",
+          "Ungerade"
+        ]
+      },
+      {
+        "key": "Torreichste Halbzeit",
+        "mode": "choice",
+        "group": "Halbzeiten",
+        "choices": [
+          "1. Halbzeit",
+          "2. Halbzeit",
+          "Gleich viele"
+        ]
+      },
+      {
+        "key": "Rennen zu Toren",
+        "mode": "choice",
+        "group": "Tore",
+        "hint": "z. B. Heimteam zuerst 10 Tore"
+      },
+      {
+        "key": "Siebenmeter Heimmannschaft getroffen",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Siebenmeter Auswärtsmannschaft getroffen",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Sieger 1. Halbzeit",
+        "mode": "choice",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Handicap 1. Halbzeit",
+        "mode": "handicap",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Gesamttore 1. Halbzeit",
+        "mode": "total",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Sieger 2. Halbzeit",
+        "mode": "choice",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Handicap 2. Halbzeit",
+        "mode": "handicap",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Gesamttore 2. Halbzeit",
+        "mode": "total",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ],
+    "player": [
+      {
+        "key": "Tore",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Erster Torschütze",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Letzter Torschütze",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Bester Torschütze im Spiel",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ]
+  },
+  "Eishockey": {
+    "match": [
+      {
+        "key": "Sieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "aliases": [
+          "1x2",
+          "1X2",
+          "winner",
+          "Sieger"
+        ]
+      },
+      {
+        "key": "Matchsieger inkl. Verlängerung / Shootout",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "aliases": [
+          "moneyline",
+          "ML"
+        ]
+      },
+      {
+        "key": "Handicap",
+        "mode": "handicap",
+        "group": "Ergebnis",
+        "aliases": [
+          "puck line"
+        ]
+      },
+      {
+        "key": "Gesamttore",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Tore Heimmannschaft",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Tore Auswärtsmannschaft",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Doppelte Chance",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "choices": [
+          "1X",
+          "X2",
+          "12"
+        ]
+      },
+      {
+        "key": "Genaues Ergebnis",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Verlängerung",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Shootout-Sieger",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Qualifikation",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Erstes Teamtor",
+        "mode": "choice",
+        "group": "Tore"
+      },
+      {
+        "key": "Letztes Teamtor",
+        "mode": "choice",
+        "group": "Tore"
+      },
+      {
+        "key": "Tore gerade / ungerade",
+        "mode": "choice",
+        "group": "Tore",
+        "choices": [
+          "Gerade",
+          "Ungerade"
+        ]
+      },
+      {
+        "key": "Torreichstes Drittel",
+        "mode": "choice",
+        "group": "Drittel",
+        "hint": "z. B. 1. Drittel"
+      },
+      {
+        "key": "Sieger 1. Drittel",
+        "mode": "choice",
+        "group": "Drittel"
+      },
+      {
+        "key": "Handicap 1. Drittel",
+        "mode": "handicap",
+        "group": "Drittel"
+      },
+      {
+        "key": "Gesamttore 1. Drittel",
+        "mode": "total",
+        "group": "Drittel"
+      },
+      {
+        "key": "Sieger 2. Drittel",
+        "mode": "choice",
+        "group": "Drittel"
+      },
+      {
+        "key": "Handicap 2. Drittel",
+        "mode": "handicap",
+        "group": "Drittel"
+      },
+      {
+        "key": "Gesamttore 2. Drittel",
+        "mode": "total",
+        "group": "Drittel"
+      },
+      {
+        "key": "Sieger 3. Drittel",
+        "mode": "choice",
+        "group": "Drittel"
+      },
+      {
+        "key": "Handicap 3. Drittel",
+        "mode": "handicap",
+        "group": "Drittel"
+      },
+      {
+        "key": "Gesamttore 3. Drittel",
+        "mode": "total",
+        "group": "Drittel"
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ],
+    "player": [
+      {
+        "key": "Tore",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Assists",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Scorerpunkte",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "points"
+        ]
+      },
+      {
+        "key": "Schüsse aufs Tor",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "SOG",
+          "shots on target"
+        ]
+      },
+      {
+        "key": "Torwartparaden",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "saves"
+        ]
+      },
+      {
+        "key": "Powerplay-Punkte",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Geblockte Schüsse",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Gegentore Torwart",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Torschütze jederzeit",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Erster Torschütze",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Letzter Torschütze",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Tor in Verlängerung",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Torwart ohne Gegentor",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Torwart gewinnt",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ]
+  },
+  "Tennis": {
+    "match": [
+      {
+        "key": "Matchsieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "aliases": [
+          "moneyline",
+          "ML"
+        ]
+      },
+      {
+        "key": "Handicap",
+        "mode": "handicap",
+        "group": "Ergebnis",
+        "aliases": [
+          "game handicap"
+        ]
+      },
+      {
+        "key": "Gesamtspiele",
+        "mode": "total",
+        "group": "Spiele / Sätze"
+      },
+      {
+        "key": "Sätze gesamt",
+        "mode": "total",
+        "group": "Spiele / Sätze"
+      },
+      {
+        "key": "Satz-Handicap",
+        "mode": "handicap",
+        "group": "Spiele / Sätze"
+      },
+      {
+        "key": "Genaues Satzergebnis",
+        "mode": "choice",
+        "group": "Spiele / Sätze",
+        "hint": "z. B. 2:1"
+      },
+      {
+        "key": "Tie-Break im Match",
+        "mode": "choice",
+        "group": "Spiele / Sätze",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Spiele gerade / ungerade",
+        "mode": "choice",
+        "group": "Spiele / Sätze",
+        "choices": [
+          "Gerade",
+          "Ungerade"
+        ]
+      },
+      {
+        "key": "Satz- und Matchsieger",
+        "mode": "choice",
+        "group": "Spiele / Sätze",
+        "hint": "z. B. Carlos Alcaraz: 1. Satz und Match"
+      },
+      {
+        "key": "Sieger 1. Satz",
+        "mode": "choice",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Spiele 1. Satz",
+        "mode": "total",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Handicap 1. Satz",
+        "mode": "handicap",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Sieger 2. Satz",
+        "mode": "choice",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Spiele 2. Satz",
+        "mode": "total",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Handicap 2. Satz",
+        "mode": "handicap",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Sieger 3. Satz",
+        "mode": "choice",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Spiele 3. Satz",
+        "mode": "total",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Handicap 3. Satz",
+        "mode": "handicap",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Sieger 4. Satz",
+        "mode": "choice",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Spiele 4. Satz",
+        "mode": "total",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Handicap 4. Satz",
+        "mode": "handicap",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Sieger 5. Satz",
+        "mode": "choice",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Spiele 5. Satz",
+        "mode": "total",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Handicap 5. Satz",
+        "mode": "handicap",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Sieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "legacy": true,
+        "aliases": [
+          "1x2",
+          "1X2",
+          "winner",
+          "Sieger"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ],
+    "player": [
+      {
+        "key": "Asse",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Doppelfehler",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Spiele gewonnen (Spieler)",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Gewinnt mindestens einen Satz",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Sieg ohne Satzverlust",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Sieg nach Satzrückstand",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ]
+  },
+  "E-Sport": {
+    "match": [
+      {
+        "key": "Matchsieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "aliases": [
+          "moneyline",
+          "ML"
+        ]
+      },
+      {
+        "key": "Handicap",
+        "mode": "handicap",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Maps gesamt",
+        "mode": "total",
+        "group": "Maps / Runden"
+      },
+      {
+        "key": "Map-Handicap",
+        "mode": "handicap",
+        "group": "Maps / Runden"
+      },
+      {
+        "key": "Genaues Map-Ergebnis",
+        "mode": "choice",
+        "group": "Maps / Runden",
+        "hint": "z. B. 2:1"
+      },
+      {
+        "key": "Map-Sieger",
+        "mode": "choice",
+        "group": "Maps / Runden",
+        "hint": "z. B. Heimteam gewinnt Map 1"
+      },
+      {
+        "key": "Gesamtrunden",
+        "mode": "total",
+        "group": "CS2 / FPS"
+      },
+      {
+        "key": "Runden-Handicap",
+        "mode": "handicap",
+        "group": "CS2 / FPS"
+      },
+      {
+        "key": "Rundensieger",
+        "mode": "choice",
+        "group": "CS2 / FPS",
+        "hint": "z. B. Heimteam gewinnt Runde 1"
+      },
+      {
+        "key": "Pistolenrunde Sieger",
+        "mode": "choice",
+        "group": "CS2 / FPS",
+        "hint": "z. B. Heimteam gewinnt erste Pistolenrunde"
+      },
+      {
+        "key": "Rennen zu Runden",
+        "mode": "choice",
+        "group": "CS2 / FPS",
+        "hint": "z. B. Heimteam zuerst 5 Runden"
+      },
+      {
+        "key": "Overtime auf Map",
+        "mode": "choice",
+        "group": "CS2 / FPS",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Kills gesamt (Map)",
+        "mode": "total",
+        "group": "LoL / Dota 2"
+      },
+      {
+        "key": "Kills Heimteam (Map)",
+        "mode": "total",
+        "group": "LoL / Dota 2"
+      },
+      {
+        "key": "Kills Auswärtsteam (Map)",
+        "mode": "total",
+        "group": "LoL / Dota 2"
+      },
+      {
+        "key": "Kill-Handicap (Map)",
+        "mode": "handicap",
+        "group": "LoL / Dota 2"
+      },
+      {
+        "key": "First Blood Team",
+        "mode": "choice",
+        "group": "LoL / Dota 2"
+      },
+      {
+        "key": "Türme gesamt (Map)",
+        "mode": "total",
+        "group": "LoL / Dota 2"
+      },
+      {
+        "key": "Spieldauer (Map, Minuten)",
+        "mode": "total",
+        "group": "LoL / Dota 2"
+      },
+      {
+        "key": "Erster Drache Team",
+        "mode": "choice",
+        "group": "LoL"
+      },
+      {
+        "key": "Erster Baron Team",
+        "mode": "choice",
+        "group": "LoL"
+      },
+      {
+        "key": "Erster Roshan Team",
+        "mode": "choice",
+        "group": "Dota 2"
+      },
+      {
+        "key": "Sieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "legacy": true,
+        "aliases": [
+          "1x2",
+          "1X2",
+          "winner",
+          "Sieger"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ],
+    "player": [
+      {
+        "key": "Kills",
+        "mode": "total",
+        "group": "CS2 / FPS",
+        "hint": "Über/Unter X · Map oder Match ergänzen"
+      },
+      {
+        "key": "Headshots",
+        "mode": "total",
+        "group": "CS2 / FPS",
+        "aliases": [
+          "HS"
+        ],
+        "hint": "Über/Unter X · Map oder Match ergänzen"
+      },
+      {
+        "key": "Kills (LoL / Dota 2)",
+        "mode": "total",
+        "group": "LoL / Dota 2",
+        "hint": "Über/Unter X · Map ergänzen"
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ]
+  },
+  "Sonstiges": {
+    "match": [
+      {
+        "key": "Matchsieger",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Handicap",
+        "mode": "handicap",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Gesamtpunkte",
+        "mode": "total",
+        "group": "Punkte"
+      },
+      {
+        "key": "Gesamttore",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Sieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "legacy": true,
+        "aliases": [
+          "1x2",
+          "1X2",
+          "winner",
+          "Sieger"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ],
+    "player": [
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ]
   }
 }
  || require('../internal/storage/market-catalog.json');
-  const marketRules=new Map(Object.values(expandedMarkets).flatMap(s=>[...s.match,...s.player]).map(r=>[r.key,r]));
+  const marketRules=new Map();
+  for(const rule of Object.values(expandedMarkets).flatMap(s=>[...s.match,...s.player])){
+    const previous=marketRules.get(rule.key);
+    marketRules.set(rule.key,{...rule,aliases:[...new Set([...(previous?.aliases||[]),...(rule.aliases||[])])]});
+  }
   function marketRule(market){const r=marketRules.get(market);return r?{...r,line:r.mode!=='choice',choice:r.mode!=='total',choices:r.choices||[]}: {key:market,mode:market==='Sieger'?'choice':market==='Handicap'?'handicap':'total',line:market!=='Sieger',choice:['Sieger','Handicap'].includes(market),choices:[],group:'Weitere Märkte'};}
   const validMarketChoice=(market,choice)=>{const r=marketRule(market),s=String(choice||'').trim();return !!s&&s!==market&&s!==marketLabel(market)&&(!r.choices.length||r.choices.includes(s));};
   // Curated statistical player markets; see PLAYER_MARKETS.md for primary sources.
-  const playerMarkets = Object.freeze({
-    'Fußball': expandedMarkets.Fußball.player.map(r=>r.key),
-    'Basketball': ['Punkte','Rebounds','Assists','PRA','Assists + Rebounds','Dreier','Steals','Blocks','Ballverluste'],
-    'Darts': expandedMarkets.Darts.player.map(r=>r.key),
-    'Handball': ['Tore'],
-    'Eishockey': ['Tore','Assists','Scorerpunkte','Schüsse aufs Tor','Torwartparaden','Powerplay-Punkte','Geblockte Schüsse'],
-    'Tennis': ['Asse','Doppelfehler'],
-    'E-Sport': ['Kills','Headshots'],
-    'Sonstiges': []
-  });
+  const playerMarkets = Object.freeze(Object.fromEntries(Object.entries(expandedMarkets).map(([sport,rules])=>[sport,Object.freeze(rules.player.map(r=>r.key))])));
   function marketsFor(sport, eventType) {
-    const player = playerMarkets[sportLabel(sport)] || [];
-    if(eventType==='player') return [...player];
-    const match = expandedMarkets[sport]?.match.map(r=>r.key) || (isBasketball(sport) ? ['Sieger','Handicap','Gesamtpunkte']
-
-      : sport==='Tennis' ? ['Sieger','Handicap','Gesamtspiele']
-      : sport==='E-Sport' ? ['Sieger','Handicap','Gesamtrunden']
-      : sport==='Sonstiges' ? ['Sieger','Handicap','Gesamtpunkte','Gesamttore']
-      : ['Sieger','Handicap','Gesamttore']);
+    const catalogue=expandedMarkets[sportLabel(sport)];
+    if(!catalogue)return [];
+    if(eventType==='player'||eventType==='match')return catalogue[eventType].filter(r=>!r.legacy).map(r=>r.key);
     // Undefined context is used only for loading/validating historical journals.
-    return eventType==='match' ? match : [...new Set([...match,...player])];
+    return [...new Set([...catalogue.match,...catalogue.player].map(r=>r.key))];
   }
   function marketForSport(sport, preferred = '', eventType) {
     const options=marketsFor(sport,eventType);
@@ -2476,7 +3852,10 @@ const AurumLiveCore=(()=>{
  const player=event=>{const s=String(event||'').trim(),m=s.match(/\s+#(\d{1,2})$/);return {name:m?s.slice(0,m.index).trim():s,jersey:m?m[1]:''};};
  function entry(raw){if(!raw||!validId(raw.betId)||!validId(raw.itemId)||typeof raw.jersey!=='string'||!/^\d{0,2}$/.test(raw.jersey)||!raw.values||typeof raw.values!=='object'||Array.isArray(raw.values))throw Error('Ungültiger Live-Zähler.');const values={};for(const k of Object.keys(raw.values)){if(!keys.includes(k)||!Number.isInteger(raw.values[k])||raw.values[k]<0||raw.values[k]>9999)throw Error('Live-Werte müssen ganze Zahlen von 0 bis 9999 sein.');values[k]=raw.values[k];}return {betId:raw.betId,itemId:raw.itemId,jersey:raw.jersey,values};}
  const key=x=>x.betId+'/'+x.itemId;
- const manualMarkets=Object.keys(markets).filter(k=>k!=='PAR');
+ // New journal categories can use existing counters without changing the saved
+ // counter schema or expanding the separate manual-prop format.
+ Object.assign(markets,{'Punkte + Rebounds':['points','rebounds'],'Punkte + Assists':['points','assists'],'Steals + Blocks':['steals','blocks']});
+ const manualMarkets=['Punkte','Rebounds','Assists','PRA','Assists + Rebounds','Dreier','Steals','Blocks','Ballverluste'];
  function prop(raw){if(!raw||!validId(raw.id)||raw.id.length>80||!CoreRef().validDate(raw.date)||typeof raw.player!=='string'||!raw.player.trim()||raw.player.length>150||/[\u0000-\u001f]/.test(raw.player)||!manualMarkets.includes(raw.market)||!['over','under'].includes(raw.side)||typeof raw.line!=='string'||!/^\d{1,4}(?:[.,]\d{1,3})?$/.test(raw.line)||Number(raw.line.replace(',','.'))>9999)throw Error('Bitte Spieler, Datum, Wettmarkt und eine gültige Linie von 0 bis 9999 eingeben.');return {id:raw.id,date:raw.date,player:raw.player.trim(),market:raw.market,side:raw.side,line:raw.line.replace(',','.')};}
  function document(raw){if(!raw||raw.app!=='AURUM.Live'||![1,2].includes(raw.version)||!Array.isArray(raw.entries)||raw.entries.length>10000||raw.version===2&&!Array.isArray(raw.props)||raw.version===1&&raw.props!==undefined)throw Error('Dies ist keine unterstützte Live-Sicherung.');const entries=raw.entries.map(entry),props=(raw.props||[]).map(prop);if(props.length>200||new Set(props.map(x=>x.id)).size!==props.length)throw Error('Maximal 200 eindeutige eigene Player Props.');if(new Set(entries.map(key)).size!==entries.length)throw Error('Doppelte Live-Zähler.');return {app:'AURUM.Live',version:2,entries,props};}
  function addProp(doc,raw){const p=prop(raw);if(doc.props.some(x=>x.id===p.id))throw Error('Dieser eigene Player Prop ist bereits vorhanden.');return document({...doc,props:[...doc.props,p]});}
@@ -2485,7 +3864,7 @@ const AurumLiveCore=(()=>{
 
  const get=(doc,betId,itemId)=>doc.entries.find(x=>x.betId===betId&&x.itemId===itemId)||{betId,itemId,values:{},jersey:''};
  function update(doc,betId,itemId,values,jersey){const old=get(doc,betId,itemId),next=entry({...old,values:{...old.values,...values},jersey:jersey===undefined?old.jersey:jersey});return document({...doc,entries:[...doc.entries.filter(x=>key(x)!==key(next)),next]});}
- function candidates(bets){const C=CoreRef(),rows=[];for(const b of bets){if(b.status!=='pending')continue;for(const p of b.type==='combo'?b.legs:[b]){const selection=C.selectionLabel(p),guess=/\b(?:PAR|PRA)\b|PTS\s*\+\s*REB\s*\+\s*AST/i.test(selection)?'PRA':/rebounds/i.test(selection)&&/assists/i.test(selection)?'Assists + Rebounds':/punkte|points/i.test(selection)?'Punkte':/rebounds/i.test(selection)?'Rebounds':/assists/i.test(selection)?'Assists':/dreier|threes/i.test(selection)?'Dreier':'';if(p.status!=='pending'||!C.isBasketball(p.sport)||C.eventParts(p).kind!=='player'||(!p.eventType&&!C.playerMarkets.Basketball.includes(p.market)&&!guess))continue;const market=p.market||guess||'Wert',fields=markets[market]||['custom'],parsed=player(p.event);let side=p.side,line=p.line;if(!['over','under'].includes(side)){const m=C.selectionLabel(p).match(/^(über|over|unter|under)\s+(\d+(?:[.,]\d+)?)/i);if(m){side=/über|over/i.test(m[1])?'over':'under';line=m[2];}}rows.push({betId:b.id,itemId:b.type==='combo'?p.id:'single',date:b.date,name:parsed.name,jersey:parsed.jersey,market:C.marketLabel(market),fields,side,line:String(line||''),selection:C.selectionLabel(p),odds:p.odds,combo:b.type==='combo',group:b.event,stakeCents:b.stakeCents});}}return rows;}
+ function candidates(bets){const C=CoreRef(),rows=[];for(const b of bets){if(b.status!=='pending')continue;for(const p of b.type==='combo'?b.legs:[b]){const selection=C.selectionLabel(p),guess=/\b(?:PAR|PRA)\b|PTS\s*\+\s*REB\s*\+\s*AST/i.test(selection)?'PRA':/rebounds/i.test(selection)&&/assists/i.test(selection)?'Assists + Rebounds':/punkte|points/i.test(selection)?'Punkte':/rebounds/i.test(selection)?'Rebounds':/assists/i.test(selection)?'Assists':/dreier|threes/i.test(selection)?'Dreier':'';if(p.status!=='pending'||!C.isBasketball(p.sport)||C.eventParts(p).kind!=='player'||(!p.eventType&&!C.playerMarkets.Basketball.includes(p.market)&&!guess))continue;const market=p.market||guess||'Wert';if(C.marketRule(market).mode==='choice'&&market!=='Wert')continue;const fields=markets[market]||['custom'],parsed=player(p.event);let side=p.side,line=p.line;if(!['over','under'].includes(side)){const m=C.selectionLabel(p).match(/^(über|over|unter|under)\s+(\d+(?:[.,]\d+)?)/i);if(m){side=/über|over/i.test(m[1])?'over':'under';line=m[2];}}rows.push({betId:b.id,itemId:b.type==='combo'?p.id:'single',date:b.date,name:parsed.name,jersey:parsed.jersey,market:C.marketLabel(market),fields,side,line:String(line||''),selection:C.selectionLabel(p),odds:p.odds,combo:b.type==='combo',group:b.event,stakeCents:b.stakeCents});}}return rows;}
  function score(row,stored){const value=row.fields.reduce((sum,k)=>sum+(stored.values[k]||0),0),limit=CoreRef().decimal(row.line,3),known=limit!==null&&limit>=0&&['over','under'].includes(row.side);let state='tracking',remaining=null;if(known){if(value*1000===limit)state='level';else if(row.side==='over'&&value*1000>limit)state='reached';else if(row.side==='under'&&value*1000>limit)state='above';remaining=row.side==='over'?Math.max(0,Math.floor(limit/1000)+1-value):null;}return {value,state,remaining,ratio:known?Math.min(1,value/Math.max(.5,limit/1000)):0,known};}
  return {keys,labels,empty,player,entry,document,key,get,update,candidates,score,manualMarkets,prop,addProp,removeProp,ownCandidates};
 })();
@@ -6635,7 +8014,7 @@ const I18n=(()=>{
   "Nettoprofit, z. B. −10,00": "Net profit, e.g. −10.00",
   "z. B. Tatum oder Hertha BSC - Bayern München": "e.g. Tatum or Hertha BSC - Bayern München",
   "z. B. Hertha BSC oder Unentschieden": "e.g. Hertha BSC or Draw",
-  "z. B. Hertha BSC (Linie separat)": "e.g. Hertha BSC (enter line separately)",
+  "z. B. Hertha BSC (Linie separat)": "e.g. Hertha BSC (line separately)",
   "z. B. −3,5": "e.g. −3.5",
   "z. B. 24,5": "e.g. 24.5",
   "z. B. 2,5": "e.g. 2.5",
@@ -7124,7 +8503,7 @@ const I18n=(()=>{
   "Auswärtsmannschaft": "Away team",
   "Spieler": "Player",
   "z. B. Tatum": "e.g. Tatum",
-  "z. B. Bayern München": "e.g. Bayern München",
+  "z. B. Bayern München": "e.g. Bayern Munich",
   "Bitte Spielwette oder Spielerwette auswählen.": "Please choose a match bet or player bet.",
   "Eine Spielerwette enthält keine Heim-/Auswärtsmannschaft.": "A player bet does not contain home or away teams.",
   "Bitte Heim- und Auswärtsmannschaft eintragen.": "Please enter both home and away teams.",
@@ -7381,7 +8760,7 @@ const I18n=(()=>{
   "Erstes Tor": "First goal",
   "Nächstes Tor": "Next goal",
   "Letztes Tor": "Last goal",
-  "Tore gerade / ungerade": "Goals odd / even",
+  "Tore gerade / ungerade": "Total goals odd/even",
   "1x2 – 1. Halbzeit": "1x2 – 1st half",
   "Gesamttore – 1. Halbzeit": "Total goals – 1st half",
   "Tore Heimmannschaft – 1. Halbzeit": "Home team goals – 1st half",
@@ -7410,7 +8789,7 @@ const I18n=(()=>{
   "Rote Karte im Spiel": "Red card in match",
   "Beide Teams erhalten eine Karte": "Both teams to receive a card",
   "Elfmeter im Spiel": "Penalty awarded",
-  "Verlängerung": "Extra time",
+  "Verlängerung": "Overtime",
   "Elfmeterschießen": "Penalty shootout",
   "Schüsse gesamt": "Total shots",
   "Schüsse aufs Tor gesamt": "Total shots on target",
@@ -7536,7 +8915,257 @@ const I18n=(()=>{
   "PTS+REB+AST als einheitliche Bezeichnung.": "Consistent PTS+REB+AST labels.",
   "Updateprüfung für die aktuelle GitHub-Adresse repariert.": "Update checks fixed for the current GitHub address.",
   "Alte Update-Caches erneuern, Einstellungen beibehalten.": "Refresh old update caches while keeping your preferences.",
-  "Klarere Dokumentation und SHA-256-Prüfsummen.": "Clearer documentation and SHA-256 checksums."
+  "Klarere Dokumentation und SHA-256-Prüfsummen.": "Clearer documentation and SHA-256 checksums.",
+  "z. B. Spielername": "e.g. Player name",
+  "z. B. −1": "e.g. −1",
+  "z. B. −0,25": "e.g. −0.25",
+  "z. B. 2:1": "e.g. 2:1",
+  "z. B. 1 / 1": "e.g. 1 / 1",
+  "z. B. 1 & Ja": "e.g. 1 & Yes",
+  "z. B. 1 & Über 2,5": "e.g. 1 & Over 2.5",
+  "z. B. 0,5": "e.g. 0.5",
+  "z. B. 2,25": "e.g. 2.25",
+  "z. B. 1,5": "e.g. 1.5",
+  "z. B. 8,5": "e.g. 8.5",
+  "z. B. 4,5": "e.g. 4.5",
+  "z. B. 3,5": "e.g. 3.5",
+  "z. B. −1,5": "e.g. −1.5",
+  "z. B. 21,5": "e.g. 21.5",
+  "z. B. 7,5": "e.g. 7.5",
+  "z. B. 23,5": "e.g. 23.5",
+  "z. B. 39,5": "e.g. 39.5",
+  "z. B. 13,5": "e.g. 13.5",
+  "z. B. Boston Celtics": "e.g. Boston Celtics",
+  "z. B. Los Angeles Lakers": "e.g. Los Angeles Lakers",
+  "z. B. Boston Celtics (Linie separat)": "e.g. Boston Celtics (line separately)",
+  "z. B. 215,5": "e.g. 215.5",
+  "z. B. 20,5": "e.g. 20.5",
+  "z. B. 6,5": "e.g. 6.5",
+  "z. B. 5,5": "e.g. 5.5",
+  "z. B. 35,5": "e.g. 35.5",
+  "z. B. 10,5": "e.g. 10.5",
+  "z. B. Heimteam": "e.g. Home team",
+  "z. B. Auswärtsteam": "e.g. Away team",
+  "Heimteam": "Home team",
+  "z. B. Heimteam (Linie separat)": "e.g. Home team (line separately)",
+  "z. B. −2,5": "e.g. −2.5",
+  "z. B. 55,5": "e.g. 55.5",
+  "z. B. 25,5": "e.g. 25.5",
+  "z. B. Carlos Alcaraz": "e.g. Carlos Alcaraz",
+  "z. B. Jannik Sinner": "e.g. Jannik Sinner",
+  "z. B. Carlos Alcaraz (Linie separat)": "e.g. Carlos Alcaraz (line separately)",
+  "z. B. 22,5": "e.g. 22.5",
+  "z. B. 6:4": "e.g. 6:4",
+  "z. B. 3:1": "e.g. 3:1",
+  "z. B. Luke Littler nach 4 Legs": "e.g. Luke Littler after 4 legs",
+  "z. B. Luke Littler (Linie separat)": "e.g. Luke Littler (line separately)",
+  "z. B. 9,5": "e.g. 9.5",
+  "z. B. 99,5": "e.g. 99.5",
+  "z. B. Luke Littler: Match und 1. Set": "e.g. Luke Littler: match and set 1",
+  "z. B. Luke Littler: Match und erste 2 Sets": "e.g. Luke Littler: match and first 2 sets",
+  "z. B. 20": "e.g. 20",
+  "z. B. Rot": "e.g. Red",
+  "z. B. D20": "e.g. D20",
+  "z. B. 3:1 Sets / 10:6 Legs": "e.g. 3:1 sets / 10:6 legs",
+  "z. B. Top 4": "e.g. Top 4",
+  "z. B. 95,5": "e.g. 95.5",
+  "z. B. 19,5": "e.g. 19.5",
+  "z. B. Teilnehmer A": "e.g. Participant A",
+  "z. B. Teilnehmer B": "e.g. Participant B",
+  "Teilnehmer 1": "Participant 1",
+  "Teilnehmer 2": "Participant 2",
+  "Teilnehmer A": "Participant A",
+  "z. B. Teilnehmer A (Linie separat)": "e.g. Participant A (line separately)",
+  "Nettoprofit, z. B. 10,00": "Net profit, e.g. 10.00",
+  "Nettoprofit nach Einsatz": "Net profit after the stake",
+  "1x2 reguläre Spielzeit": "1x2 regulation time",
+  "Punkte Heimmannschaft": "Home team points",
+  "Punkte Auswärtsmannschaft": "Away team points",
+  "Siegmarge": "Winning margin",
+  "Punkte gerade / ungerade": "Total points odd/even",
+  "Rennen zu Punkten": "Race to points",
+  "Punkte + Rebounds": "Points + rebounds",
+  "Punkte + Assists": "Points + assists",
+  "Steals + Blocks": "Steals + blocks",
+  "Freiwürfe getroffen": "Free throws made",
+  "Feldwürfe getroffen": "Field goals made",
+  "Double-Double": "Double-double",
+  "Triple-Double": "Triple-double",
+  "Erster Korb": "First basket",
+  "Sieger 1. Halbzeit": "1st half winner",
+  "Handicap 1. Halbzeit": "1st half handicap",
+  "Gesamtpunkte 1. Halbzeit": "1st half total points",
+  "Sieger 2. Halbzeit": "2nd half winner",
+  "Handicap 2. Halbzeit": "2nd half handicap",
+  "Gesamtpunkte 2. Halbzeit": "2nd half total points",
+  "Sieger 1. Viertel": "Quarter 1 winner",
+  "Handicap 1. Viertel": "Quarter 1 handicap",
+  "Gesamtpunkte 1. Viertel": "Quarter 1 total points",
+  "Sieger 2. Viertel": "Quarter 2 winner",
+  "Handicap 2. Viertel": "Quarter 2 handicap",
+  "Gesamtpunkte 2. Viertel": "Quarter 2 total points",
+  "Sieger 3. Viertel": "Quarter 3 winner",
+  "Handicap 3. Viertel": "Quarter 3 handicap",
+  "Gesamtpunkte 3. Viertel": "Quarter 3 total points",
+  "Sieger 4. Viertel": "Quarter 4 winner",
+  "Handicap 4. Viertel": "Quarter 4 handicap",
+  "Gesamtpunkte 4. Viertel": "Quarter 4 total points",
+  "Punkte 1. Halbzeit": "Points 1st half",
+  "Rebounds 1. Halbzeit": "Rebounds 1st half",
+  "Assists 1. Halbzeit": "Assists 1st half",
+  "Punkte 1. Viertel": "Points 1st quarter",
+  "Rebounds 1. Viertel": "Rebounds 1st quarter",
+  "Assists 1. Viertel": "Assists 1st quarter",
+  "Torreichste Halbzeit": "Highest-scoring half",
+  "Rennen zu Toren": "Race to goals",
+  "Siebenmeter Heimmannschaft getroffen": "Home team 7m throws scored",
+  "Siebenmeter Auswärtsmannschaft getroffen": "Away team 7m throws scored",
+  "Bester Torschütze im Spiel": "Top goalscorer in match",
+  "Gesamttore 1. Halbzeit": "1st half total goals",
+  "Gesamttore 2. Halbzeit": "2nd half total goals",
+  "Matchsieger inkl. Verlängerung / Shootout": "Winner incl. overtime / shootout",
+  "Shootout-Sieger": "Shootout winner",
+  "Erstes Teamtor": "First team to score",
+  "Letztes Teamtor": "Last team to score",
+  "Torreichstes Drittel": "Highest-scoring period",
+  "Gegentore Torwart": "Goalie goals against",
+  "Tor in Verlängerung": "Goal in overtime",
+  "Torwart ohne Gegentor": "Goalie shutout",
+  "Torwart gewinnt": "Goalie win",
+  "Sieger 1. Drittel": "Period 1 winner",
+  "Handicap 1. Drittel": "Period 1 handicap",
+  "Gesamttore 1. Drittel": "Period 1 total goals",
+  "Sieger 2. Drittel": "Period 2 winner",
+  "Handicap 2. Drittel": "Period 2 handicap",
+  "Gesamttore 2. Drittel": "Period 2 total goals",
+  "Sieger 3. Drittel": "Period 3 winner",
+  "Handicap 3. Drittel": "Period 3 handicap",
+  "Gesamttore 3. Drittel": "Period 3 total goals",
+  "Sätze gesamt": "Total sets",
+  "Satz-Handicap": "Set handicap",
+  "Genaues Satzergebnis": "Correct set score",
+  "Tie-Break im Match": "Tie-break in match",
+  "Spiele gerade / ungerade": "Total games odd/even",
+  "Satz- und Matchsieger": "Set and match winner",
+  "Spiele gewonnen (Spieler)": "Player games won",
+  "Gewinnt mindestens einen Satz": "To win a set",
+  "Sieg ohne Satzverlust": "To win in straight sets",
+  "Sieg nach Satzrückstand": "To win from behind",
+  "Sieger 1. Satz": "Set 1 winner",
+  "Spiele 1. Satz": "Set 1 games",
+  "Handicap 1. Satz": "Set 1 handicap",
+  "Sieger 2. Satz": "Set 2 winner",
+  "Spiele 2. Satz": "Set 2 games",
+  "Handicap 2. Satz": "Set 2 handicap",
+  "Sieger 3. Satz": "Set 3 winner",
+  "Spiele 3. Satz": "Set 3 games",
+  "Handicap 3. Satz": "Set 3 handicap",
+  "Sieger 4. Satz": "Set 4 winner",
+  "Spiele 4. Satz": "Set 4 games",
+  "Handicap 4. Satz": "Set 4 handicap",
+  "Sieger 5. Satz": "Set 5 winner",
+  "Spiele 5. Satz": "Set 5 games",
+  "Handicap 5. Satz": "Set 5 handicap",
+  "Maps gesamt": "Total maps",
+  "Map-Handicap": "Map handicap",
+  "Genaues Map-Ergebnis": "Correct map score",
+  "Map-Sieger": "Map winner",
+  "Runden-Handicap": "Round handicap",
+  "Rundensieger": "Round winner",
+  "Pistolenrunde Sieger": "Pistol round winner",
+  "Rennen zu Runden": "Race to rounds",
+  "Overtime auf Map": "Overtime on map",
+  "Kills gesamt (Map)": "Total kills (map)",
+  "Kills Heimteam (Map)": "Home team kills (map)",
+  "Kills Auswärtsteam (Map)": "Away team kills (map)",
+  "Kill-Handicap (Map)": "Kill handicap (map)",
+  "First Blood Team": "First blood team",
+  "Türme gesamt (Map)": "Total towers (map)",
+  "Spieldauer (Map, Minuten)": "Map duration (minutes)",
+  "Erster Drache Team": "First dragon team",
+  "Erster Baron Team": "First Baron team",
+  "Erster Roshan Team": "First Roshan team",
+  "Kills (LoL / Dota 2)": "Kills (LoL / Dota 2)",
+  "Spielerstatistiken": "Player statistics",
+  "Spielerspezialwetten": "Player specials",
+  "Halbzeiten / Viertel": "Halves / quarters",
+  "Spieler nach Zeitraum": "Player by period",
+  "Drittel": "Periods",
+  "Spiele / Sätze": "Games / sets",
+  "Einzelne Sätze": "Individual sets",
+  "Maps / Runden": "Maps / rounds",
+  "z. B. Boston Celtics zuerst 20 Punkte": "e.g. Boston Celtics first to 20 points",
+  "z. B. Heimteam zuerst 10 Tore": "e.g. Home team first to 10 goals",
+  "z. B. 1. Drittel": "e.g. Period 1",
+  "z. B. Carlos Alcaraz: 1. Satz und Match": "e.g. Carlos Alcaraz: set 1 and match",
+  "z. B. Heimteam gewinnt Map 1": "e.g. Home team wins map 1",
+  "z. B. Heimteam gewinnt Runde 1": "e.g. Home team wins round 1",
+  "z. B. Heimteam gewinnt erste Pistolenrunde": "e.g. Home team wins first pistol round",
+  "z. B. Heimteam zuerst 5 Runden": "e.g. Home team first to 5 rounds",
+  "Über/Unter X · Map oder Match ergänzen": "Over/Under X · specify map or match",
+  "Über/Unter X · Map ergänzen": "Over/Under X · specify map",
+  "Wettmarkt suchen oder eingeben": "Search or enter a market",
+  "Keine passenden Wettmärkte": "No matching markets",
+  "Als eigenen Wettmarkt erfassen": "Use as a custom market",
+  "Auswahl und Zeitraum bei „Dein Tipp“ ergänzen.": "Add your pick and period in “Your selection”.",
+  "Wettmärkte anzeigen": "Show markets",
+  "z. B. 109,5": "e.g. 109.5",
+  "z. B. 105,5": "e.g. 105.5",
+  "z. B. 107,5": "e.g. 107.5",
+  "z. B. 53,5": "e.g. 53.5",
+  "z. B. 27,5": "e.g. 27.5",
+  "z. B. 11,5": "e.g. 11.5",
+  "z. B. 32,5": "e.g. 32.5",
+  "z. B. Heimteam mit 1–5 Punkten": "e.g. Home team by 1–5 points",
+  "z. B. Heimteam mit 1–5 Toren": "e.g. Home team by 1–5 goals",
+  "Plane deinen Einsatz Schritt für Schritt. Nach einem Gewinn zeigt dir AURUM den nächsten Einsatz und wann du etwas beiseitelegen kannst.": "Plan your stakes step by step. After a win, AURUM shows the next stake and when you can set money aside.",
+  "Was ist eine Leiter?": "What is a ladder?",
+  "Du startest mit einem Betrag und setzt nach einem Gewinn den verbleibenden Betrag in der nächsten Stufe ein. An festgelegten Checkpoints legst du einen Teil beiseite.": "Start with an amount and, after a win, use the remaining balance as the next stage’s stake. At planned checkpoints, set part of it aside.",
+  "Start festlegen": "Set your starting point",
+  "Betrag und eigene Quote eingeben.": "Enter your starting amount and your own odds.",
+  "Stufen verfolgen": "Follow the stages",
+  "Nach jedem Gewinn die Stufe abhaken.": "Mark each stage complete after a win.",
+  "Beträge beiseitelegen": "Set money aside",
+  "Der Plan zeigt dir, wann und wie viel.": "The plan shows when and how much.",
+  "Die nächsten Stufen setzen jeweils einen Gewinn voraus. Ein verlorener Einsatz steht für die nächste Stufe nicht mehr zur Verfügung.": "Each following stage assumes a win. A lost stake is no longer available for the next stage.",
+  "Zielbetrag nach Entnahmen": "Target balance after set-asides",
+  "Was am Ende für die Leiter übrig bleiben soll.": "The amount you want left in the ladder at the end.",
+  "Startquote aus Vorlage": "Start with preset odds",
+  "Deine Quote pro Stufe": "Your odds per stage",
+  "Frei wählbar. Einzelne Stufen kannst du später mit ihrer tatsächlichen Quote anpassen.": "Choose any supported odds. You can adjust individual stages to their actual odds later.",
+  "Wann etwas beiseitelegen? Checkpoints anpassen": "When to set money aside · adjust checkpoints",
+  "Ein Checkpoint ist eine geplante Entnahme. Erreicht die Auszahlung den Schwellenbetrag, wird der angegebene Teil beiseitegelegt. Der Rest ist der nächste Einsatz.": "A checkpoint is a planned set-aside. When the return reaches the threshold, set aside the specified amount. The rest becomes the next stake.",
+  "Die vorbelegten Beträge sind ein veränderbares Planungsbeispiel.": "The preset amounts are an editable planning example.",
+  "Entnahme-Vorlage zurücksetzen": "Reset set-aside template",
+  "Plan speichern": "Save plan",
+  "Mit welcher Quote möchtest du planen?": "What odds would you like to plan with?",
+  "Wähle eine Startvorlage oder gib direkt deine eigene Quote ein. Danach legst du Startbetrag und Ziel fest.": "Choose a starting template or enter your own odds. Then set your starting amount and target.",
+  "STARTVORLAGE": "STARTING TEMPLATE",
+  "Zum Starten übernehmen – jederzeit frei ändern.": "Use as a starting point — freely editable.",
+  "Oder deine eigene Quote": "Or enter your own odds",
+  "Du bist nicht an 1,30 oder 1,50 gebunden.": "You’re not limited to 1.30 or 1.50.",
+  "z. B. 1,42": "e.g. 1.42",
+  "Mit eigener Quote starten": "Start with my odds",
+  "Gewonnene Stufe abhaken": "Complete winning stage",
+  "Gewinn und Entnahme abhaken": "Confirm win and set-aside",
+  "Erst nach einem Gewinn abhaken. Das verschiebt kein Geld bei deinem Buchmacher.": "Only mark a stage complete after a win. This does not move any money at your bookmaker.",
+  "Alle Stufen und Checkpoints ansehen": "View all stages and checkpoints",
+  "Nach Gewinn": "After a win",
+  "Nächster Einsatz": "Next stake",
+  "Dein Plan wird lokal gespeichert. Die Leiter dient nur der Planung und hat keinen Einfluss auf deine Wettstatistik. Auszahlungen und Entnahmen führst du selbst beim Buchmacher aus.": "Your plan is saved locally. The ladder is a planning tool and does not affect your betting statistics. Handle returns and withdrawals yourself at your bookmaker.",
+  "Geplante Stufen": "Planned stages",
+  "Geplant beiseitegelegt": "Planned set-asides",
+  "Restbetrag am Ziel": "Final remaining balance",
+  "Gewonnene Stufen": "Winning stages",
+  "Aktueller Leiterbetrag": "Current ladder balance",
+  "Als beiseitegelegt markiert": "Marked as set aside",
+  "Nach Gewinn · inkl. Einsatz": "After a win · including stake",
+  "Davon beiseitelegen": "Set aside from this return",
+  "Nächste Entnahme": "Next set-aside",
+  "Leitern, Player Props und ihre Zähler werden separat und automatisch lokal gesichert.": "Ladders, Player Props and their counters are backed up separately and automatically on this device.",
+  "Erweiterte Wettmärkte mit direkter Suche und eigener Eingabe.": "Expanded markets with direct search and custom entry.",
+  "Übersichtlichere Leiter mit frei wählbarer Startquote.": "A clearer Ladder Planner with freely chosen starting odds.",
+  "Passende Eingabebeispiele für Sportart und Wettmarkt.": "Input examples matched to the sport and market."
 }
 ;
   let language='de',currency='EUR';
@@ -8345,7 +9974,75 @@ const ProfitChart=(()=>{
   }
   return {create};
 })();
-</script><script>/* Selectable presentation only; storage acknowledgement precedes the transition. */
+</script><script>/* Shared presentation-only examples. No values, selections or records are set. */
+const AurumFormExamples=(()=>{
+ const translations={};
+ const text=(de,en)=>{translations[de]=en;return de;};
+ const example=(de,en=de)=>text('z. B. '+de,'e.g. '+en);
+ function subject(sport){
+  switch(sport==='NBA'?'Basketball':sport){
+   case 'Fußball':return {home:example('Hertha BSC'),away:example('Bayern München','Bayern Munich'),player:example('Spielername','Player name'),homeLabel:'Heimmannschaft',awayLabel:'Auswärtsmannschaft',pick:'Hertha BSC'};
+   case 'Basketball':return {home:example('Boston Celtics'),away:example('Los Angeles Lakers'),player:example('Jayson Tatum'),homeLabel:'Heimmannschaft',awayLabel:'Auswärtsmannschaft',pick:'Boston Celtics'};
+   case 'Tennis':return {home:example('Carlos Alcaraz'),away:example('Jannik Sinner'),player:example('Carlos Alcaraz'),homeLabel:'Spieler 1',awayLabel:'Spieler 2',pick:'Carlos Alcaraz'};
+   case 'Darts':return {home:example('Luke Littler'),away:example('Luke Humphries'),player:example('Luke Littler'),homeLabel:'Spieler 1',awayLabel:'Spieler 2',pick:'Luke Littler'};
+   case 'Sonstiges':return {home:example('Teilnehmer A','Participant A'),away:example('Teilnehmer B','Participant B'),player:example('Spielername','Player name'),homeLabel:text('Teilnehmer 1','Participant 1'),awayLabel:text('Teilnehmer 2','Participant 2'),pick:text('Teilnehmer A','Participant A'),pickEn:'Participant A'};
+   default:return {home:example('Heimteam','Home team'),away:example('Auswärtsteam','Away team'),player:example('Spielername','Player name'),homeLabel:'Heimmannschaft',awayLabel:'Auswärtsmannschaft',pick:text('Heimteam','Home team'),pickEn:'Home team'};
+  }
+ }
+ function get(sport,kind,market){
+  const C=typeof Core!=='undefined'?Core:require('./core.js'),s=sport==='NBA'?'Basketball':sport,r=C.marketRule(market),p=subject(s),m=String(market||'');
+  let value='2,5';
+  if(r.mode==='handicap')value=s==='Fußball'?(/Asiatisches/.test(m)?'−0,25':/Ecken/.test(m)?'−1,5':'−1'):s==='Basketball'?'−3,5':s==='Tennis'||s==='Handball'?'−2,5':'−1,5';
+  else if(s==='Basketball'){
+   const stat=m.replace(/ (?:1|2)\. (?:Halbzeit|Viertel)$/,'');
+   value=({'Punkte':'20,5','Rebounds':'6,5','Assists':'5,5','PRA':'35,5','PAR':'35,5','Punkte + Rebounds':'27,5','Punkte + Assists':'25,5','Assists + Rebounds':'10,5','Dreier':'2,5','Steals':'1,5','Blocks':'1,5','Steals + Blocks':'2,5','Ballverluste':'2,5','Freiwürfe getroffen':'4,5','Feldwürfe getroffen':'7,5','Gesamtpunkte':'215,5','Punkte Heimmannschaft':'109,5','Punkte Auswärtsmannschaft':'105,5'})[stat]||'20,5';
+   if(/Viertel/.test(m))value=kind==='player'?(stat==='Punkte'?'5,5':'1,5'):'53,5';
+   else if(/Halbzeit/.test(m))value=kind==='player'?(stat==='Punkte'?'10,5':'2,5'):'107,5';
+  }
+  else if(s==='Fußball'){
+   if(kind==='player')value=({'Tore':'0,5','Assists':'0,5','Schüsse':'2,5','Schüsse aufs Tor':'1,5','Pässe':'39,5','Tackles':'1,5','Fouls begangen':'1,5','Fouls erlitten':'1,5'})[m]||'0,5';
+   else if(/Asiatische Torlinie/.test(m))value='2,25';
+   else if(/^Tore (Heim|Auswärts)/.test(m))value='0,5';
+   else if(/^Gesamttore.*Halbzeit/.test(m))value='1,5';
+   else if(/^Ecken/.test(m))value=/Halbzeit/.test(m)?'4,5':/Heimmannschaft/.test(m)?'4,5':/Auswärtsmannschaft/.test(m)?'3,5':'8,5';
+   else if(/^Karten/.test(m))value=/Heimmannschaft|Auswärtsmannschaft|Halbzeit/.test(m)?'1,5':'4,5';
+   else value=({'Schüsse gesamt':'21,5','Schüsse aufs Tor gesamt':'7,5','Abseits gesamt':'3,5','Fouls gesamt':'23,5','Freistöße gesamt':'24,5','Einwürfe gesamt':'39,5','Abstöße gesamt':'13,5'})[m]||'2,5';
+  }else if(s==='Darts')value=({'Legs gesamt':'9,5','Sets gesamt':'5,5','180er gesamt':'5,5','Checkout-Höhe':'99,5','Bullseye-Finishes gesamt':'0,5','180er (Spieler)':'2,5','Legs gewonnen (Spieler)':'4,5','Sets gewonnen (Spieler)':'1,5','Höchstes Checkout (Spieler)':'99,5','100+ Checkouts (Spieler)':'1,5','Bullseye-Finishes (Spieler)':'0,5','3-Dart-Average':'95,5'})[m]||'2,5';
+  else if(s==='Handball')value=kind==='player'?'4,5':/Halbzeit|Heimmannschaft|Auswärtsmannschaft/.test(m)?'27,5':/Siebenmeter/.test(m)?'3,5':'55,5';
+  else if(s==='Eishockey')value=kind==='player'?({'Tore':'0,5','Assists':'0,5','Scorerpunkte':'0,5','Schüsse aufs Tor':'2,5','Torwartparaden':'25,5','Powerplay-Punkte':'0,5','Geblockte Schüsse':'1,5','Gegentore Torwart':'2,5'})[m]||'0,5':/Drittel/.test(m)?'1,5':/Heimmannschaft|Auswärtsmannschaft/.test(m)?'2,5':'5,5';
+  else if(s==='Tennis')value=kind==='player'?(m==='Asse'?'6,5':m==='Spiele gewonnen (Spieler)'?'11,5':'2,5'):/Sätze/.test(m)?'2,5':/\. Satz/.test(m)?'9,5':'22,5';
+  else if(s==='E-Sport')value=kind==='player'?(m==='Kills'?'19,5':m.startsWith('Kills (')?'4,5':'9,5'):/Maps/.test(m)?'2,5':/Kills/.test(m)?'25,5':/Türme/.test(m)?'11,5':/Spieldauer/.test(m)?'32,5':'24,5';
+  if(m==='Satz-Handicap')value='−1,5';
+  let choice;
+  if(r.hint)choice=r.hint;
+  else if(r.choices.length)choice=r.choices.join(' / ');
+  else if(r.mode==='total')choice=text('Über/Unter X','Over/Under X');
+  else if(r.mode==='handicap')choice=example(p.pick+' (Linie separat)',(p.pickEn||p.pick)+' (line separately)');
+  else if(m==='Genaues Ergebnis')choice=example('2:1');
+  else if(m==='Halbzeit / Endstand')choice=example('1 / 1');
+  else if(m==='Siegmarge')choice=s==='Handball'?example('Heimteam mit 1–5 Toren','Home team by 1–5 goals'):example('Heimteam mit 1–5 Punkten','Home team by 1–5 points');
+  else if(m==='Ergebnis + Beide Teams treffen')choice=example('1 & Ja','1 & Yes');
+  else if(m==='Ergebnis + Gesamttore')choice=example('1 & Über 2,5','1 & Over 2.5');
+  else if(s==='Darts'){
+   const special={
+    'Genaues Ergebnis (Legs)':['6:4','6:4'],'Genaues Ergebnis (Sets)':['3:1','3:1'],
+    'Führung nach Legs / Sets':['Luke Littler nach 4 Legs','Luke Littler after 4 legs'],
+    'Match / Set Double':['Luke Littler: Match und 1. Set','Luke Littler: match and set 1'],
+    'Match / Set Treble':['Luke Littler: Match und erste 2 Sets','Luke Littler: match and first 2 sets'],
+    'Erster Dart':['20','20'],'Checkout-Farbe':['Rot','Red'],'Checkout-Doppel':['D20','D20'],
+    'Doppeltes Ergebnis (Legs / Sets)':['3:1 Sets / 10:6 Legs','3:1 sets / 10:6 legs'],
+    'Turnierplatzierung':['Top 4','Top 4']
+   };
+   choice=special[m]?example(...special[m]):example(p.pick,p.pickEn||p.pick);
+  }else if(m==='Sieger'&&s==='Fußball')choice=example('Hertha BSC oder Unentschieden','Hertha BSC or Draw');
+  else choice=example(p.pick,p.pickEn||p.pick);
+  return {...p,choice,line:r.line?example(value,value.replace(',','.')):'—'};
+ }
+ return {get,translations};
+})();
+if(typeof module!=='undefined')module.exports=AurumFormExamples;
+
+/* Selectable presentation only; storage acknowledgement precedes the transition. */
 const DesignThemes=(()=>{
  let lastFrame='',frameRequest=0;
  function apply(prefs,native){
@@ -8492,7 +10189,9 @@ const AurumLive=(()=>{
   const propDialog=$('live-prop-dialog'),propForm=$('live-prop-form');let submitting=false;
   $('live-prop-market').innerHTML=C.manualMarkets.map(m=>`<option value="${esc(m)}">${esc(Core.marketLabel(m))}</option>`).join('');
   function propError(message=''){$('live-prop-error').textContent=t(message);$('live-prop-error').classList.toggle('hidden',!message);}
-  function openProp(){if(saving||(!ready&&!isDemo()))return;propForm.reset();DateFields.refresh();propError();$('live-prop-date').value=today();DateFields.refresh();SelectMenus.refresh();UIChrome.refresh();I18n.localize(propDialog);propDialog.showModal();$('live-prop-player').focus({preventScroll:true});}
+  function propExample(){ $('live-prop-line').placeholder=AurumFormExamples.get('Basketball','player',$('live-prop-market').value).line; }
+  $('live-prop-market').addEventListener('change',propExample);
+  function openProp(){if(saving||(!ready&&!isDemo()))return;propForm.reset();propExample();DateFields.refresh();propError();$('live-prop-date').value=today();DateFields.refresh();SelectMenus.refresh();UIChrome.refresh();I18n.localize(propDialog);propDialog.showModal();$('live-prop-player').focus({preventScroll:true});}
   function closeProp(){if(submitting)return;propDialog.close();}
   propDialog.querySelectorAll('[data-live-prop-close]').forEach(n=>n.addEventListener('click',closeProp));
   propDialog.addEventListener('cancel',e=>{if(submitting)e.preventDefault();});
@@ -8506,7 +10205,7 @@ const AurumLive=(()=>{
 
 /* Local planning UI. Its store, backups and progress never touch journal bets. */
 const AurumLadder=(()=>{
- function create({native,download,toast,confirm,getPrefs,isDemo=()=>false}){
+ function create({native,toast,confirm,getPrefs,isDemo=()=>false}){
   const C=AurumLadderCore,$=id=>document.getElementById(id),root=$('ladder-section'),empty=()=>({app:'AURUM.Leiter',version:2,ladders:[]});
   const capable=typeof native?.ladderLoad==='function'&&typeof native?.ladderSave==='function';
   const STORE='aurum.ladders.v1',PREVIOUS='aurum.ladders.previous.v1';
@@ -8520,34 +10219,37 @@ const AurumLadder=(()=>{
   function formError(s=''){$('ladder-form-error').textContent=t(s);}
   function points(values){$('ladder-checkpoint-inputs').innerHTML=values.map((p,i)=>`<div class="ladder-point" data-point="${i}"><input aria-label="${esc(t('Ab Auszahlung'))}" data-point-at inputmode="decimal" maxlength="20" value="${esc(input(p.atCents))}"><input aria-label="${esc(t('Beiseitelegen'))}" data-point-take inputmode="decimal" maxlength="20" value="${esc(input(p.takeCents))}"><button class="icon-btn" type="button" data-ladder="point-remove" aria-label="${esc(t('Checkpoint entfernen'))}">×</button></div>`).join('');}
   function getDraft(){return {id:editing||id(),name:$('ladder-name').value.trim(),variant:$('ladder-variant').value,odds:$('ladder-odds').value.replace(',','.'),startCents:C.cents($('ladder-start').value),goalCents:C.cents($('ladder-goal').value),completed:0,stageOdds:editing?(state().ladders.find(x=>x.id===editing)?.stageOdds||[]):[],checkpoints:Array.from($('ladder-checkpoint-inputs').children,n=>({atCents:C.cents(n.querySelector('[data-point-at]').value),takeCents:C.cents(n.querySelector('[data-point-take]').value)}))};}
-  function draftPreview(){try{const draft=C.rebuild(getDraft()),p=draft.plan,r=C.project(p);$('ladder-draft-summary').textContent=t('Geplanter Verlauf')+': '+r.length+' '+t('Stufen')+' · '+t('Sicherungen')+': '+money(r.at(-1).bankCents)+' · '+t('Leiterbetrag am Ziel')+': '+money(r.at(-1).nextCents)+(draft.removed?' · '+t('Spätere Einzelquoten entfallen')+': '+draft.removed:'');formError();}catch(e){$('ladder-draft-summary').textContent='';formError(e.message);}}
+  function quotePresets(){const q=C.decimal($('ladder-odds').value);for(const button of root.querySelectorAll('[data-ladder="set-quote"]')){button.textContent=I18n.number(Number(button.dataset.variant),{minimumFractionDigits:2});button.setAttribute('aria-pressed',String(!!q&&q.numerator===C.decimal(button.dataset.variant).numerator));}for(const button of root.querySelectorAll('[data-ladder="preset"]'))button.querySelector('strong').textContent=I18n.number(Number(button.dataset.variant),{minimumFractionDigits:2});}
+  function draftPreview(){quotePresets();try{const draft=C.rebuild(getDraft()),p=draft.plan,r=C.project(p);$('ladder-draft-summary').innerHTML=[['Geplante Stufen',String(r.length)],['Geplant beiseitegelegt',money(r.at(-1).bankCents)],['Restbetrag am Ziel',money(r.at(-1).nextCents)]].map(([label,value])=>`<div><span>${esc(t(label))}</span><strong data-user-text>${esc(value)}</strong></div>`).join('')+(draft.removed?`<p>${esc(t('Spätere Einzelquoten entfallen'))}: ${draft.removed}</p>`:'');formError();}catch(e){$('ladder-draft-summary').replaceChildren();formError(e.message);}}
   function applyDefaults(){const start=C.cents($('ladder-start').value);if(!start||start>100000000)return;const p=C.preset(start,$('ladder-variant').value);$('ladder-goal').value=input(p.goalCents);points(p.checkpoints);custom=false;draftPreview();}
-  function open(variant='1.30',p=null){
+  function open(variant='1.30',p=null,ownOdds=null){
    if(busy||(!isDemo()&&!ready))return;
    if(!p&&state().ladders.length>=C.MAX_PLANS){toast('Maximal 20 Leitern sind möglich.');return;}
    if(p?.completed){toast('Bitte den Fortschritt zurücksetzen, bevor du den Plan änderst.');return;}
-   stageEdit=null;editing=p?.id||null;const data=p||{...C.preset(500,variant),name:t('Leiter')+' '+I18n.number(Number(variant),{minimumFractionDigits:2})};custom=!!p;
+   stageEdit=null;editing=p?.id||null;const data=p||{...C.preset(500,variant),odds:ownOdds||variant,name:t('Leiter')+' '+(state().ladders.length+1)};custom=!!p;
    $('ladder-editor-title').textContent=t(p?'Leiter bearbeiten':'Neue Leiter');$('ladder-name').value=data.name;$('ladder-variant').value=data.variant;$('ladder-start').value=input(data.startCents);$('ladder-odds').value=data.odds.replace('.',I18n.language==='de'?',':'.');$('ladder-goal').value=input(data.goalCents);points(data.checkpoints);$('ladder-editor').classList.remove('hidden');$('ladder-editor').querySelector('details').open=false;draftPreview();SelectMenus.refresh();UIChrome.refresh();$('ladder-start').focus({preventScroll:true});
-   $('ladder-editor').scrollIntoView?.({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});
+   render();$('ladder-editor').scrollIntoView?.({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?'instant':'smooth',block:'nearest'});
   }
   function render(){
    const data=state(),p=current(),available=isDemo()||ready;
    if(p)selected=p.id;if(!p||p.id!==stagePlan)stageEdit=null;
-   $('ladder-empty').classList.toggle('hidden',!available||!!p);$('ladder-content').classList.toggle('hidden',!available||!p);
+   const editorOpen=!$('ladder-editor').classList.contains('hidden');
+   $('ladder-empty').classList.toggle('hidden',!available||!!p||editorOpen);$('ladder-content').classList.toggle('hidden',!available||!p||editorOpen);
    $('ladder-recovery').classList.toggle('hidden',isDemo()||!problem);$('ladder-recover').disabled=busy||!snapshot?.recovery;
    root.querySelector('[data-ladder="new"]').disabled=busy||!available;
-   root.querySelector('[data-ladder="export"]').disabled=busy||!available;
-   root.querySelector('[data-ladder="import"]').disabled=busy;
-   for(const el of root.querySelectorAll('#ladder-editor input,#ladder-editor select,#ladder-editor button,#ladder-content button,#ladder-content input,.ladder-variants button'))el.disabled=busy;
+   root.querySelector('[data-ladder="new"]').classList.toggle('hidden',editorOpen);
+   for(const el of root.querySelectorAll('#ladder-editor input,#ladder-editor select,#ladder-editor button,#ladder-content button,#ladder-content input,#ladder-empty input,#ladder-empty button'))el.disabled=busy;
+   quotePresets();
    if(!p){I18n.localize(root);return;}
    const s=C.progress(p);$('ladder-plan-name').textContent=p.name;
    $('ladder-plan-description').textContent=t('Startbetrag')+' '+money(p.startCents)+' · '+t('Geplante Quote')+' '+I18n.number(Number(p.odds),{minimumFractionDigits:2,maximumFractionDigits:4})+' · '+s.rows.length+' '+t('Stufen');
    $('ladder-tabs').innerHTML=data.ladders.map(x=>`<button class="${x.id===p.id?'is-active':''}" data-ladder="select" data-plan="${esc(x.id)}" aria-pressed="${x.id===p.id}" ${busy?'disabled':''}><span data-user-text>${esc(x.name)}</span><small data-user-text>${x.completed} / ${C.project(x).length}</small></button>`).join('');
    const metric=(label,value)=>`<article><span>${esc(t(label))}</span><strong data-user-text>${esc(value)}</strong></article>`;
-   $('ladder-summary').innerHTML=metric('Fortschritt',s.completed+' / '+s.rows.length)+metric('In der Leiter',money(s.activeCents))+metric('Als gesichert markiert',money(s.bankCents));
+   $('ladder-summary').innerHTML=metric('Gewonnene Stufen',s.completed+' / '+s.rows.length)+metric('Aktueller Leiterbetrag',money(s.activeCents))+metric('Als beiseitegelegt markiert',money(s.bankCents));
    $('ladder-next').classList.toggle('is-checkpoint',!!s.next?.takeCents);
-   $('ladder-next').innerHTML=s.finished?`<strong>${esc(t('Alle Stufen abgehakt.'))}</strong><span>${esc(t('Der Plan ist abgeschlossen.'))}</span>`:`<div><span>${esc(t('Nächste Stufe'))} ${s.next.stage}</span><strong data-user-text>${esc(money(s.next.stakeCents))} → ${esc(money(s.next.payoutCents))}</strong></div><div><span>${esc(t(s.next.takeCents?'An diesem Checkpoint beiseitelegen':'Nächster Checkpoint'))}</span><strong data-user-text>${s.next.takeCents?esc(money(s.next.takeCents)):s.upcoming?esc(t('Stufe')+' '+s.upcoming.stage+' · '+money(s.upcoming.takeCents)):'—'}</strong></div>`;
-   $('ladder-advance').textContent=t(s.next?.takeCents?'Stufe und Checkpoint abhaken':'Stufe abhaken');$('ladder-advance').disabled=busy||s.finished||stageEdit!==null;root.querySelector('[data-ladder="undo"]').disabled=busy||!s.completed||stageEdit!==null;
+   $('ladder-next').innerHTML=s.finished?`<strong>${esc(t('Alle Stufen abgehakt.'))}</strong><span>${esc(t('Der Plan ist abgeschlossen.'))}</span>`:`<div><span>${esc(t('Stufe')+' '+s.next.stage+' · '+t('Nächster Einsatz'))}</span><strong data-user-text>${esc(money(s.next.stakeCents))}</strong></div><div><span>${esc(t('Nach Gewinn · inkl. Einsatz'))}</span><strong data-user-text>${esc(money(s.next.payoutCents))}</strong></div><div><span>${esc(t('Davon beiseitelegen'))}</span><strong data-user-text>${esc(money(s.next.takeCents))}</strong>${!s.next.takeCents&&s.upcoming?`<small>${esc(t('Nächste Entnahme')+': '+t('Stufe')+' '+s.upcoming.stage+' · '+money(s.upcoming.takeCents))}</small>`:''}</div>`;
+   $('ladder-step-count').textContent=s.rows.length+' '+t('Stufen');
+   $('ladder-advance').textContent=t(s.next?.takeCents?'Gewinn und Entnahme abhaken':'Gewonnene Stufe abhaken');$('ladder-advance').disabled=busy||s.finished||stageEdit!==null;root.querySelector('[data-ladder="undo"]').disabled=busy||!s.completed||stageEdit!==null;
    root.querySelector('[data-ladder="edit"]').disabled=busy||!!s.completed;root.querySelector('[data-ladder="edit"]').title=s.completed?t('Bitte den Fortschritt zurücksetzen, bevor du den Plan änderst.'):'';
    $('ladder-steps').innerHTML=s.rows.map((r,i)=>`<li class="ladder-step ${i<s.completed?'is-done':i===s.completed?'is-current':''} ${r.takeCents?'has-checkpoint':''}"><span class="ladder-stage" aria-label="${esc(t(i<s.completed?'Erledigt':i===s.completed?'Aktuelle Stufe':'Geplant'))}">${i<s.completed?'✓':r.stage}</span><button type="button" class="ladder-quote ${r.customOdds?'is-custom':''}" data-ladder="stage-edit" data-stage="${r.stage}" aria-label="${esc(t('Quote anpassen')+' · '+t('Stufe')+' '+r.stage)}" ${busy?'disabled':''}><span data-user-text>${esc(I18n.number(Number(r.odds),{minimumFractionDigits:2,maximumFractionDigits:4}))}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10.5 2.5 3 3-7.5 7.5-3.5.5.5-3.5zM9 4l3 3"/></svg></button><span data-user-text>${esc(money(r.stakeCents))}</span><span data-user-text>${esc(money(r.payoutCents))}</span><span class="ladder-reserve" data-user-text>${r.takeCents?esc(money(r.takeCents)):'—'}</span><strong data-user-text>${esc(money(r.nextCents))}</strong>${r.takeCents?`<div class="ladder-bank-line">${esc(t(i<s.completed?'Als gesichert markiert':'Geplant gesichert'))}: <b data-user-text>${esc(money(r.bankCents))}</b></div>`:''}${stageEdit===r.stage?stageEditor(p,r):''}</li>`).join('');
    I18n.localize(root);SelectMenus.refresh();UIChrome.refresh();if(stageEdit!==null)stagePreview();if(busy)for(const el of root.querySelectorAll('input,button,select'))el.disabled=true;
@@ -8581,11 +10283,13 @@ const AurumLadder=(()=>{
   async function editProgress(delta){const p=current();if(!p)return;const next=state().ladders.map(x=>x.id===p.id?{...x,completed:x.completed+delta}:x);await save({...state(),ladders:next});}
   $('ladder-form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;try{const p=C.rebuild(getDraft()).plan,ladders=editing?state().ladders.map(x=>x.id===editing?p:x):[...state().ladders,p];if(await save({...state(),ladders})){selected=p.id;$('ladder-editor').classList.add('hidden');render();}}catch(e){formError(e.message);}});
   $('ladder-form').addEventListener('input',e=>{if(e.target.matches('[data-point-at],[data-point-take],#ladder-goal'))custom=true;if(e.target.id==='ladder-start'&&!custom)applyDefaults();else draftPreview();});
-  $('ladder-variant').addEventListener('change',()=>{$('ladder-odds').value=$('ladder-variant').value.replace('.',I18n.language==='de'?',':'.');draftPreview();});
+  $('ladder-custom-form').addEventListener('submit',e=>{e.preventDefault();if(busy||document.body.classList.contains('is-saving'))return;try{const q=C.config({...C.preset(500,'1.30'),odds:$('ladder-custom-odds').value.trim().replace(',','.')}).odds;$('ladder-custom-error').textContent='';$('ladder-custom-odds').removeAttribute('aria-invalid');open('1.30',null,q);}catch(error){$('ladder-custom-error').textContent=t(error.message);$('ladder-custom-odds').setAttribute('aria-invalid','true');$('ladder-custom-odds').focus({preventScroll:true});}});
+  $('ladder-custom-odds').addEventListener('input',()=>{$('ladder-custom-error').textContent='';$('ladder-custom-odds').removeAttribute('aria-invalid');});
   root.addEventListener('click',async e=>{
    const b=e.target.closest('[data-ladder]');if(!b||b.disabled||busy||document.body.classList.contains('is-saving'))return;const p=current();
    switch(b.dataset.ladder){
-    case 'new':open();break;case 'preset':open(b.dataset.variant);break;case 'edit':if(p)open(p.variant,p);break;case 'cancel':$('ladder-editor').classList.add('hidden');break;
+    case 'new':open();break;case 'preset':open(b.dataset.variant);break;case 'edit':if(p)open(p.variant,p);break;case 'cancel':$('ladder-editor').classList.add('hidden');render();break;
+    case 'set-quote':$('ladder-variant').value=b.dataset.variant;$('ladder-odds').value=b.dataset.variant.replace('.',I18n.language==='de'?',':'.');draftPreview();break;
     case 'select':stageEdit=null;selected=b.dataset.plan;render();break;
     case 'defaults':applyDefaults();break;
     case 'point-remove':b.closest('.ladder-point').remove();custom=true;draftPreview();break;
@@ -8597,13 +10301,10 @@ const AurumLadder=(()=>{
     case 'undo':if(stageEdit===null&&p?.completed)await editProgress(-1);break;
     case 'reset':if(p&&await confirm('Leiterfortschritt zurücksetzen?','Nur die abgehakten Leiterstufen werden zurückgesetzt. Deine Wetten bleiben unverändert.'))await save({...state(),ladders:state().ladders.map(x=>x.id===p.id?{...x,completed:0}:x)});break;
     case 'delete':if(p&&await confirm('Leiter löschen?',p.name))await save({...state(),ladders:state().ladders.filter(x=>x.id!==p.id)});break;
-    case 'export':try{const ok=await download(new Blob([JSON.stringify(state(),null,2)],{type:'application/json'}),'AURUM_Leiter'+(isDemo()?'_DEMO':'')+'_Backup.json');toast(ok?'Leiter-Backup gespeichert.':'Export abgebrochen.');}catch(e){error(e.message);}break;
-    case 'import':$('ladder-import-file').click();break;
     case 'reload':await load();break;
     case 'recover':if(snapshot?.recovery&&await confirm('Vorigen Leiterstand wiederherstellen?','Nur die Leiterpläne werden ersetzt. Deine Wetten bleiben unverändert.')){try{await save(C.document(JSON.parse(snapshot.recovery)),true);}catch(e){error(e.message);}}break;
    }
   });
-  $('ladder-import-file').addEventListener('change',async()=>{const file=$('ladder-import-file').files?.[0];if(!file)return;try{if(file.size>2*1024*1024)throw Error('Leiterdatei ist zu groß');const next=C.document(JSON.parse(await file.text()));if(await confirm('Leiter-Backup wiederherstellen?','Alle bisherigen Leiterpläne werden durch diese Sicherung ersetzt. Deine Wetten bleiben unverändert.')){if(await save(next,true)){$('ladder-editor').classList.add('hidden');render();}}}catch(e){error(e.message);}finally{$('ladder-import-file').value='';}});
   window.addEventListener('beforeunload',event=>{if(busy){event.preventDefault();event.returnValue='';}});
   load();return {refresh:render};
  }
@@ -8987,7 +10688,7 @@ const UIChrome=(()=>{
   return {refresh,configure({toast}){notify=toast;},close(){DateFields.close();clearTooltip();closeContext();}};
 })();
 
-/* Select-only combobox UI. Native selects remain the sole value/event model. */
+/* Market inputs support search; native selects remain the value/event model. */
 const SelectMenus=(()=>{
   const entries=new Map();let serial=0,active=null,queued=false,positionFrame=0,started=false,prepareJob=0;
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -8996,12 +10697,15 @@ const SelectMenus=(()=>{
   const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
   function attr(node,name,value){if(value===null){if(node.hasAttribute(name))node.removeAttribute(name);}else if(node.getAttribute(name)!==String(value))node.setAttribute(name,String(value));}
   function text(node,value){if(node.textContent!==value)node.textContent=value;}
-  function options(select){return Array.from(select.options,(o,index)=>({index,value:o.value,label:o.label||o.textContent,group:o.parentElement?.tagName==='OPTGROUP'?o.parentElement.label:'',disabled:o.disabled||o.parentElement?.disabled===true}));}
+  const normalize=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').toLocaleLowerCase().trim();
+  function options(select){return Array.from(select.options,(o,index)=>({index,value:o.value,label:o.label||o.textContent,terms:o.dataset.searchTerms||'',group:o.parentElement?.tagName==='OPTGROUP'?o.parentElement.label:'',disabled:o.disabled||o.parentElement?.disabled===true}));}
   function available(entry){return entry.select.isConnected&&!entry.select.disabled&&!entry.select.closest('.hidden,[hidden],dialog:not([open])')&&!document.body.classList.contains('is-saving');}
   function enable(entry){return entry.items.filter(item=>!item.disabled).map(item=>item.index);}
+  const navigable=state=>state.visible.filter(item=>!item.disabled).map(item=>item.index);
   function close({focus=false,instant=false}={}){
     const state=active;if(!state)return;active=null;
     attr(state.entry.button,'aria-expanded','false');attr(state.entry.button,'aria-activedescendant',null);attr(state.entry.button,'aria-controls',null);
+    if(state.entry.editable)state.entry.button.value=state.entry.items.find(item=>item.index===state.entry.select.selectedIndex)?.label||'';
     state.menu.classList.add('is-closing');state.menu.inert=true;state.menu.setAttribute('aria-hidden','true');
     const computed=getComputedStyle(state.menu),from={opacity:computed.opacity,transform:computed.transform==='none'?'translateY(0) scale(1)':computed.transform};
     state.openAnimation?.cancel();
@@ -9040,7 +10744,7 @@ const SelectMenus=(()=>{
   function queuePosition(){if(!positionFrame)positionFrame=requestAnimationFrame(()=>{positionFrame=0;position();});}
   function highlight(index,{scroll=true}={}){
     if(!active)return;
-    const state=active,item=state.entry.items.find(item=>item.index===index);if(!item||item.disabled)return;
+    const state=active,item=state.visible.find(item=>item.index===index);if(!item||item.disabled)return;
     state.index=index;
     for(const row of state.menu.querySelectorAll('[data-index]'))row.classList.toggle('is-highlighted',Number(row.dataset.index)===index);
     const row=state.menu.querySelector(`[data-index="${index}"]`);if(!row)return;
@@ -9049,19 +10753,28 @@ const SelectMenus=(()=>{
   }
   function paint(state){
     state.menu.replaceChildren();
-    let group='';for(const item of state.entry.items){
-      if(item.group&&item.group!==group){const title=$('div');title.className='select-group';title.setAttribute('role','presentation');title.setAttribute('aria-hidden','true');title.textContent=I18n.t(item.group);state.menu.append(title);group=item.group;}
+    const tokens=normalize(state.query||'').split(/\s+/).filter(Boolean);
+    state.visible=state.entry.items.filter(item=>!tokens.length||tokens.every(token=>normalize(item.label+' '+item.value+' '+item.terms).includes(token)));
+    if(tokens.length){const query=normalize(state.query),rank=item=>{const label=normalize(item.label),value=normalize(item.value);return label===query||value===query?0:label.startsWith(query)||value.startsWith(query)?1:tokens.every(t=>normalize(item.label+' '+item.value).includes(t))?2:3;};state.visible.sort((a,b)=>rank(a)-rank(b)||a.index-b.index);}
+    const custom=state.entry.editable&&tokens.length&&state.entry.items.find(item=>item.value==='Eigener Wettmarkt'&&!item.disabled);
+    if(custom)state.visible.push({index:-2,value:custom.value,label:I18n.t('Als eigenen Wettmarkt erfassen'),group:'',customText:state.query.trim()});
+    if(!state.visible.some(item=>!item.disabled&&item.index!==-2)){
+      const empty=$('div');empty.className='select-empty';empty.setAttribute('role','status');empty.textContent=I18n.t('Keine passenden Wettmärkte');state.menu.append(empty);
+    }
+    let group='';for(const item of state.visible){
+      if(!tokens.length&&item.group&&item.group!==group){const title=$('div');title.className='select-group';title.setAttribute('role','presentation');title.setAttribute('aria-hidden','true');title.textContent=I18n.t(item.group);state.menu.append(title);group=item.group;}
       const row=$('div');row.className='select-option';row.id=state.id+'-'+item.index;row.dataset.index=String(item.index);row.setAttribute('role','option');row.setAttribute('aria-selected',String(item.index===state.entry.select.selectedIndex));
       if(item.disabled)row.setAttribute('aria-disabled','true');
       const mark=$('span');mark.className='select-option-check';mark.innerHTML=check;
       const label=$('span');label.className='select-option-text';label.dataset.userText='';label.textContent=item.label;
+      if(item.index===-2){row.classList.add('select-custom');const hint=$('small');hint.textContent=item.customText;label.append(hint);}
       row.append(mark,label);state.menu.append(row);
     }
   }
   function prepare(entry){
     if(entry.prepared||active?.entry===entry||!available(entry)||entry.button.disabled)return;
     const menu=$('div'),id='aurum-select-menu-'+(++serial);menu.className='select-menu';menu.id=id;menu.setAttribute('role','listbox');menu.setAttribute('aria-labelledby',entry.label.id);menu.setAttribute('popover','manual');
-    const state={entry,menu,id,index:entry.select.selectedIndex,above:false,typed:'',typedAt:0};paint(state);
+    const state={entry,menu,id,index:entry.select.selectedIndex,above:false,typed:'',typedAt:0,query:''};paint(state);
     menu.addEventListener('pointerdown',event=>{if(active===state&&event.target.closest('[role="option"]'))event.preventDefault();});
     menu.addEventListener('pointermove',event=>{const row=event.target.closest('[role="option"]');if(active===state&&row)highlight(Number(row.dataset.index),{scroll:false});});
     menu.addEventListener('click',event=>{const row=event.target.closest('[role="option"]');if(active===state&&row)choose(Number(row.dataset.index));});
@@ -9084,15 +10797,16 @@ const SelectMenus=(()=>{
     prepareJob=window.requestIdleCallback?window.requestIdleCallback(run,{timeout:500}):setTimeout(run,80);
   }
   function choose(index){
-    const state=active;if(!state||!available(state.entry)||!state.entry.items.some(item=>item.index===index&&!item.disabled))return;
-    const select=state.entry.select,changed=select.selectedIndex!==index;
+    const state=active,item=state?.visible.find(item=>item.index===index&&!item.disabled);if(!state||!available(state.entry)||!item)return;
+    const select=state.entry.select,custom=index===-2,selectedIndex=custom?state.entry.items.find(item=>item.value==='Eigener Wettmarkt'&&!item.disabled).index:index,changed=select.selectedIndex!==selectedIndex;
     close({focus:true});
-    if(changed){select.selectedIndex=index;sync(state.entry);select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));}
+    if(changed){select.selectedIndex=selectedIndex;sync(state.entry);select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));}
+    if(custom)document.dispatchEvent(new CustomEvent('aurum-custom-market',{detail:{selectId:select.id,text:item.customText}}));
     refresh();
   }
-  function open(entry){
+  function open(entry,{toggle=true}={}){
     if(!available(entry)||entry.button.disabled)return;
-    if(active?.entry===entry){close({focus:true});return;}
+    if(active?.entry===entry){if(toggle)close({focus:true});return;}
     document.dispatchEvent(new CustomEvent('aurum-overlay-opening',{detail:{owner:'select'}}));close({instant:true});sync(entry);
     prepare(entry);const state=entry.prepared;if(!state)return;entry.prepared=null;
     const {menu,id}=state;active=state;state.index=entry.select.selectedIndex;
@@ -9102,19 +10816,20 @@ const SelectMenus=(()=>{
     attr(entry.button,'aria-expanded','true');attr(entry.button,'aria-controls',id);
     position();if(active!==state)return;
     const enabled=enable(entry);if(!enabled.includes(state.index))state.index=enabled[0]??-1;
-    highlight(state.index);entry.button.focus({preventScroll:true});
+    highlight(state.index);entry.button.focus({preventScroll:true});if(entry.editable)entry.button.select();
     if(!reduced?.matches)state.openAnimation=menu.animate?.([{opacity:0,transform:`translateY(${state.above?4:-4}px) scale(.965)`},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:185,easing:'cubic-bezier(.16,1,.3,1)'});
   }
   function key(entry,event){
-    if(event.altKey||event.ctrlKey||event.metaKey||!available(entry))return;
-    const navigation=['ArrowDown','ArrowUp','Home','End','PageDown','PageUp'].includes(event.key);
-    const commit=event.key==='Enter'||event.key===' ';
+    if(event.isComposing||event.altKey||event.ctrlKey||event.metaKey||!available(entry))return;
+    const navigation=(entry.editable?['ArrowDown','ArrowUp','PageDown','PageUp']:['ArrowDown','ArrowUp','Home','End','PageDown','PageUp']).includes(event.key);
+    const commit=event.key==='Enter'||!entry.editable&&event.key===' ';
     const printable=event.key.length===1&&!commit;
+    if(entry.editable&&!navigation&&!commit)return;
     if(!navigation&&!commit&&!printable)return;
     event.preventDefault();
     const wasOpen=active?.entry===entry;
     if(!wasOpen){open(entry);if(!active)return;}
-    const ids=enable(entry),at=ids.indexOf(active.index);
+    const ids=navigable(active),at=ids.indexOf(active.index);
     if(commit){if(wasOpen)choose(active.index);return;}
     if(printable){
       const now=performance.now();active.typed=(now-active.typedAt<650?active.typed:'')+event.key.toLocaleLowerCase();active.typedAt=now;
@@ -9130,24 +10845,32 @@ const SelectMenus=(()=>{
     const {select,button}=entry;entry.items=options(select);
     const signature=JSON.stringify(entry.items),changed=signature!==entry.signature;entry.signature=signature;
     if(changed){entry.prepared=null;entry.widthHint=Math.min(360,Math.max(180,Math.max(0,...entry.items.map(item=>item.label.length))*6.6+54));}
-    const chosen=select.options[select.selectedIndex];text(entry.value,chosen?.label||chosen?.textContent||I18n.t('Bitte wählen'));
+    const chosen=select.options[select.selectedIndex],selectedLabel=chosen?.label||chosen?.textContent||I18n.t('Bitte wählen');
+    if(entry.editable){if(active?.entry!==entry)entry.button.value=selectedLabel;entry.button.placeholder=I18n.t('Wettmarkt suchen oder eingeben');entry.toggle.disabled=select.disabled;attr(entry.toggle,'aria-label',I18n.t('Wettmärkte anzeigen'));}
+    else text(entry.value,selectedLabel);
     const label=select.getAttribute('aria-label')||Array.from(select.labels||[],l=>l.textContent.trim()).join(' ')||I18n.t('Auswahl');text(entry.label,label);
     const disabled=select.disabled||!enable(entry).length;if(button.disabled!==disabled)button.disabled=disabled;
     attr(button,'aria-describedby',select.getAttribute('aria-describedby'));attr(button,'aria-invalid',select.getAttribute('aria-invalid'));attr(button,'aria-required',select.required?'true':null);
     const hidden=select.hidden||select.classList.contains('hidden');if(entry.wrapper.hidden!==hidden)entry.wrapper.hidden=hidden;
-    if(active?.entry===entry){if(!available(entry)||disabled){close({instant:true});return;}if(changed){paint(active);const ids=enable(entry);highlight(ids.includes(active.index)?active.index:ids[0]);}else for(const row of active.menu.querySelectorAll('[data-index]'))attr(row,'aria-selected',String(Number(row.dataset.index)===select.selectedIndex));}
+    if(active?.entry===entry){if(!available(entry)||disabled){close({instant:true});return;}if(changed){paint(active);const ids=navigable(active);highlight(ids.includes(active.index)?active.index:ids[0]);}else for(const row of active.menu.querySelectorAll('[data-index]'))attr(row,'aria-selected',String(Number(row.dataset.index)===select.selectedIndex));}
   }
   function enhance(select){
-    const wrapper=$('span'),button=$('button'),value=$('span'),label=$('span'),arrow=$('span');
+    const editable=select.hasAttribute('data-searchable'),wrapper=$('span'),button=$(editable?'input':'button'),value=$('span'),label=$('span'),arrow=$('span'),toggle=editable?$('button'):null;
     if(!select.id)select.id='aurum-select-'+(++serial);
     wrapper.className='select-field';wrapper.dataset.selectId=select.id;
-    button.className='select-trigger';button.type='button';button.id=select.id+'-control';button.setAttribute('role','combobox');button.setAttribute('aria-haspopup','listbox');button.setAttribute('aria-expanded','false');button.dataset.userText='';
+    button.className='select-trigger';button.type=editable?'text':'button';button.id=select.id+'-control';button.setAttribute('role','combobox');button.setAttribute('aria-haspopup','listbox');button.setAttribute('aria-expanded','false');button.dataset.userText='';
     value.className='select-trigger-value';value.id='aurum-select-value-'+select.id;label.className='sr-only';label.id='aurum-select-label-'+select.id;label.dataset.userText='';
     arrow.className='select-trigger-arrow';arrow.innerHTML=chevron;
-    button.setAttribute('aria-labelledby',label.id+' '+value.id);button.append(value,arrow);
+    button.setAttribute('aria-labelledby',label.id+(editable?'':' '+value.id));if(!editable)button.append(value,arrow);
     select.before(wrapper);wrapper.append(select,label,button);select.classList.add('select-native');select.tabIndex=-1;select.setAttribute('aria-hidden','true');
-    const entry={select,wrapper,button,value,label,signature:'',items:[]};entries.set(select,entry);
-    button.addEventListener('click',()=>open(entry));button.addEventListener('keydown',event=>key(entry,event));
+    const entry={select,wrapper,button,value,label,editable,toggle,signature:'',items:[]};entries.set(select,entry);
+    if(editable){
+      wrapper.classList.add('select-search-field');button.autocomplete='off';button.spellcheck=false;button.maxLength=180;button.setAttribute('aria-autocomplete','list');
+      toggle.type='button';toggle.className='select-search-toggle';toggle.tabIndex=-1;toggle.append(arrow);wrapper.append(toggle);
+      toggle.addEventListener('pointerdown',event=>event.preventDefault());toggle.addEventListener('click',()=>open(entry));
+      button.addEventListener('input',()=>{const query=button.value;if(active?.entry!==entry)open(entry,{toggle:false});if(active?.entry!==entry)return;button.value=query;active.query=query;paint(active);active.index=-1;attr(button,'aria-activedescendant',null);highlight(navigable(active)[0]);queuePosition();});
+    }
+    button.addEventListener('click',()=>open(entry,{toggle:!editable}));button.addEventListener('keydown',event=>key(entry,event));
     button.addEventListener('pointerenter',()=>prepare(entry));button.addEventListener('focus',()=>prepare(entry));
     select.addEventListener('focus',()=>button.focus({preventScroll:true}));
     select.addEventListener('click',event=>{event.preventDefault();open(entry);});
@@ -9164,7 +10887,7 @@ const SelectMenus=(()=>{
   function schedule(){if(!window.document?.documentElement)return;if(!queued){queued=true;queueMicrotask(()=>{queued=false;refresh();});}}
   new MutationObserver(records=>{if(!started)return;if(records.some(record=>{const changed=[...record.addedNodes,...record.removedNodes];if(record.type==='childList'&&changed.length&&changed.every(node=>node.nodeType===1&&node.matches('.select-menu')))return false;const node=record.target.nodeType===1?record.target:record.target.parentElement;if(!node)return true;if(node.closest('.select-menu,.stat-value-previous'))return false;if(node.closest('.select-field')&&!node.closest('select'))return false;return true;}))schedule();}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['disabled','selected','value','label','class','hidden','open','aria-label','aria-describedby','aria-invalid']});
   document.addEventListener('pointerdown',event=>{if(active&&!active.entry.wrapper.contains(event.target)&&!active.menu.contains(event.target))close();},true);
-  document.addEventListener('focusin',event=>{if(active&&event.target!==active.entry.button&&event.target!==active.entry.select&&!active.menu.contains(event.target))close();});
+  document.addEventListener('focusin',event=>{if(active&&!active.entry.wrapper.contains(event.target)&&!active.menu.contains(event.target))close();});
   document.addEventListener('keydown',event=>{if(!active)return;if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();close({focus:true});}else if(event.key==='Tab')close();},true);
   document.addEventListener('scroll',event=>{if(active&&!active.menu.contains(event.target))queuePosition();else if(!active)queuePreparation();},true);
   document.addEventListener('close',event=>{if(active&&event.target.contains?.(active.entry.button))close({instant:true});},true);
@@ -9509,6 +11232,7 @@ const Onboarding=(()=>{
   $('bet-edit-dialog').addEventListener('cancel',event=>{event.preventDefault();if(!saving)closeEditor();});
   $('bet-edit-dialog').addEventListener('close',()=>{if(editorModal&&!$('bet-edit-dialog').open)closeEditor();});
   const marketKind = draft => draft?.original && !draft.original.eventType && !draft.dirty ? undefined : draft?.kind;
+  const compatibleMarketInput=(before,after,pick='')=>before===after||(['Sieger','Matchsieger'].includes(before)&&['Sieger','Matchsieger'].includes(after)&&!(after==='Matchsieger'&&/^(?:x|draw|tie|remis|unentschieden)$/i.test(String(pick).trim())));
   function editorMarkets(sport,draft,current,retain=false) {
     const options=marketsFor(sport,marketKind(draft));
     // Historical records remain editable; unavailable stored markets are read-only.
@@ -9516,9 +11240,9 @@ const Onboarding=(()=>{
     return options.map(value=>({value}));
   }
   function marketOptionsMarkup(options,selected) {
-    let html='',group=null;for(const o of options){const next=o.legacy?'Bisheriger Eintrag':Core.marketRule(o.value).group||'Weitere Märkte';if(next!==group){if(group!==null)html+='</optgroup>';html+=`<optgroup label="${esc(next)}">`;group=next;}html+=`<option value="${esc(o.value)}" ${o.value===selected?'selected':''} ${o.legacy?'disabled':''}>${esc(o.legacy?I18n.t('Bisheriger Eintrag')+': '+Core.marketLabel(o.value):Core.marketLabel(o.value))}</option>`;}return html+(group!==null?'</optgroup>':'');
+    let html='',group=null;for(const o of options){const rule=Core.marketRule(o.value),next=o.legacy?'Bisheriger Eintrag':rule.group||'Weitere Märkte';if(next!==group){if(group!==null)html+='</optgroup>';html+=`<optgroup label="${esc(next)}">`;group=next;}const search=[o.value,Core.marketLabel(o.value),I18n.english[Core.marketLabel(o.value)]||'',...(rule.aliases||[])].join(' ');html+=`<option value="${esc(o.value)}" data-search-terms="${esc(search)}" ${o.value===selected?'selected':''} ${o.legacy?'disabled':''}>${esc(o.legacy?I18n.t('Bisheriger Eintrag')+': '+Core.marketLabel(o.value):Core.marketLabel(o.value))}</option>`;}return html+(group!==null?'</optgroup>':'');
   }
-  function marketChoiceHint(market,sport){const r=Core.marketRule(market);return r.hint|| (r.mode==='total'?'Über/Unter X':sport==='Darts'?'z. B. Luke Littler':r.mode==='handicap'?'z. B. Hertha BSC (Linie separat)':market.includes('Ergebnis')?'z. B. 2:1':'z. B. Hertha BSC oder Unentschieden');}
+  function marketChoiceHint(market,sport,kind='match'){return AurumFormExamples.get(sport,kind,market).choice;}
   function configureMarkets(sport, preferred = '', retain=false) {
     const options=editorMarkets(sport,eventDraft,preferred,retain);
     const selected=retain&&options.some(o=>o.value===preferred)?preferred:Core.marketForSport(sport,preferred,marketKind(eventDraft));
@@ -9532,7 +11256,7 @@ const Onboarding=(()=>{
     eventDraft.kind=kind;eventDraft.dirty=true;
     const draft=eventDraft.marketDrafts[kind],sport=$('bet-sport').value;
     configureMarkets(sport,draft?.market||'');
-    const restore=draft&&draft.market===$('bet-market').value;
+    const restore=draft&&compatibleMarketInput(draft.market,$('bet-market').value,draft.choice);
     $('bet-pick').value=restore?draft.choice:'';$('bet-line').value=restore?draft.line:'';
     applyMarketRules(!restore);if(restore)$('bet-side').value=draft.side;
     renderEventInputs();structuredSelection();
@@ -9543,7 +11267,7 @@ const Onboarding=(()=>{
     draft.marketDrafts ||= {};draft.marketDrafts[draft.kind]={market:leg.market,choice:leg.choice,line:leg.line,side:leg.side};
     draft.kind=kind;draft.dirty=true;
     const stored=draft.marketDrafts[kind],market=Core.marketForSport(leg.sport,stored?.market||'',kind);
-    Object.assign(leg,stored&&stored.market===market?stored:{market,choice:'',line:'',side:Core.marketRule(market).choice?'none':'over'});
+    Object.assign(leg,stored&&compatibleMarketInput(stored.market,market,stored.choice)?{...stored,market}:{market,choice:'',line:'',side:Core.marketRule(market).choice?'none':'over'});
     leg.event=draftSubject(draft).event;leg.selectionDirty=true;leg.selection=draftSelection(leg);
     renderLegs();preview();
   }
@@ -9553,13 +11277,13 @@ const Onboarding=(()=>{
     const fixed=!!r.choices.length&&!legacyChoice;
     $('bet-pick').closest('.entry-pick').classList.toggle('hidden',!single||!straight);
     $('bet-pick').closest('.entry-pick').classList.toggle('is-winner',!r.line);
-    $('bet-pick').placeholder=marketChoiceHint(market,$('bet-sport').value);
+    $('bet-pick').placeholder=marketChoiceHint(market,$('bet-sport').value,eventDraft?.kind);
     $('bet-pick').classList.toggle('hidden',fixed);$('bet-choice-controls').classList.toggle('hidden',!fixed);
     $('bet-choice-controls').innerHTML=r.choices.map(value=>`<button type="button" data-form-choice="${esc(value)}" aria-pressed="${value===$('bet-pick').value}">${esc(I18n.t(value))}</button>`).join('');
     $('bet-side').closest('form').querySelector('.entry-side').classList.toggle('hidden',!single||straight);
     $('bet-line').closest('.entry-line').classList.toggle('hidden',!single||!r.line);$('bet-line').disabled=!r.line;
     $('side-label').textContent=eventDraft?.kind==='player'?'Dein Tipp':'Richtung';
-    $('bet-line').placeholder=!r.line?'—':r.mode==='handicap'?'z. B. −3,5':'z. B. 2,5';
+    $('bet-line').placeholder=AurumFormExamples.get($('bet-sport').value,eventDraft?.kind,market).line;
     document.querySelectorAll('[data-form-side]').forEach(button=>{button.disabled=straight?button.dataset.formSide!=='none':button.dataset.formSide==='none';});
     if(resetValues){$('bet-side').value=straight?'none':'over';if(!r.line)$('bet-line').value='';if(!r.choice)$('bet-pick').value='';if(r.choices.length&&!r.choices.includes($('bet-pick').value))$('bet-pick').value='';}
   }
@@ -9944,15 +11668,15 @@ const Onboarding=(()=>{
   function renderEventInputs() {
     if(!eventDraft)return;
     const combo=$('bet-type').value==='combo',match=eventDraft.kind==='match',unassigned=!!eventDraft.original&&!eventDraft.original.eventType&&!eventDraft.dirty&&!match;
-    const darts=$('bet-sport').value==='Darts';
-    $('bet-home-team').previousElementSibling.textContent=darts?'Spieler 1':'Heimmannschaft';$('bet-away-team').previousElementSibling.textContent=darts?'Spieler 2':'Auswärtsmannschaft';
-    $('bet-home-team').placeholder=darts?'z. B. Luke Littler':'z. B. Hertha BSC';$('bet-away-team').placeholder=darts?'z. B. Luke Humphries':'z. B. Bayern München';
+    const examples=AurumFormExamples.get($('bet-sport').value,eventDraft.kind,$('bet-market').value);
+    $('bet-home-team').previousElementSibling.textContent=examples.homeLabel;$('bet-away-team').previousElementSibling.textContent=examples.awayLabel;
+    $('bet-home-team').placeholder=examples.home;$('bet-away-team').placeholder=examples.away;
     $('bet-home-team').value=eventDraft.home;$('bet-away-team').value=eventDraft.away;
     $('bet-editor').querySelector('.entry-event-kind').classList.toggle('hidden',combo);
     $('bet-editor').querySelector('.entry-teams').classList.toggle('hidden',combo||!match);
     $('bet-editor').querySelector('.entry-match').classList.toggle('hidden',!combo&&match);
     $('bet-event-label').textContent=combo?'Scheinname':unassigned?'Spieler / Match':'Spieler';
-    $('bet-event').placeholder=combo?'z. B. Abend-Kombi (sonst automatisch benannt)':darts?'z. B. Luke Littler':'z. B. Tatum';
+    $('bet-event').placeholder=combo?'z. B. Abend-Kombi (sonst automatisch benannt)':examples.player;
     $('bet-event').value=combo?comboNameDraft:match?draftSubject(eventDraft).event:eventDraft.player;
     document.querySelectorAll('[data-event-kind]').forEach(n=>n.setAttribute('aria-pressed',String(!unassigned&&n.dataset.eventKind===eventDraft.kind)));
     I18n.localize($('bet-editor'));
@@ -9981,20 +11705,20 @@ const Onboarding=(()=>{
   }
   function renderLegs() {
     $('combo-legs').innerHTML = editorLegs.map((leg,index)=>{
-      const rule=Core.marketRule(leg.market),straight=rule.choice,draft=leg.eventDraft,unassigned=!!draft.original&&!draft.original.eventType&&!draft.dirty&&draft.kind==='player';
+      const rule=Core.marketRule(leg.market),straight=rule.choice,draft=leg.eventDraft,examples=AurumFormExamples.get(leg.sport,leg.eventDraft.kind,leg.market),unassigned=!!draft.original&&!draft.original.eventType&&!draft.dirty&&draft.kind==='player';
       const field=(name,label,content)=>`<div class="leg-field leg-${name}${name==='choice'&&!straight||name==='side'&&straight||name==='line'&&!rule.line?' hidden':''}"><label for="leg-${esc(leg.id)}-${name}">${label}</label>${content}</div>`;
-      const input=(name,placeholder='')=>`<input id="leg-${esc(leg.id)}-${name}" data-leg-field="${name}" value="${esc(leg[name]??'')}" ${['event','choice'].includes(name)?'maxlength="180" autocomplete="off"':'inputmode="decimal" maxlength="14"'} placeholder="${placeholder}" ${name==='line'&&!rule.line?'disabled':''}>`;
-      const select=(name,options)=>name==='market'?`<select id="leg-${esc(leg.id)}-${name}" data-leg-field="${name}">${marketOptionsMarkup(editorMarkets(leg.sport,draft,leg.market,!!editorSource&&!leg.selectionDirty),leg.market)}</select>`:`<select id="leg-${esc(leg.id)}-${name}" data-leg-field="${name}">${options.map(([value,label,disabled])=>`<option ${disabled?'disabled ':''}value="${esc(value)}" ${(name==='sport'?Core.sportLabel(leg[name]):leg[name])===value?'selected':''}>${esc(label)}</option>`).join('')}</select>`;
+      const input=(name,placeholder='')=>`<input id="leg-${esc(leg.id)}-${name}" data-leg-field="${name}" value="${esc(leg[name]??'')}" ${['event','choice'].includes(name)?'maxlength="180" autocomplete="off"':'inputmode="decimal" maxlength="14"'} placeholder="${esc(placeholder)}" ${name==='line'&&!rule.line?'disabled':''}>`;
+      const select=(name,options)=>name==='market'?`<select id="leg-${esc(leg.id)}-${name}" data-searchable data-leg-field="${name}">${marketOptionsMarkup(editorMarkets(leg.sport,draft,leg.market,!!editorSource&&!leg.selectionDirty),leg.market)}</select>`:`<select id="leg-${esc(leg.id)}-${name}" data-leg-field="${name}">${options.map(([value,label,disabled])=>`<option ${disabled?'disabled ':''}value="${esc(value)}" ${(name==='sport'?Core.sportLabel(leg[name]):leg[name])===value?'selected':''}>${esc(label)}</option>`).join('')}</select>`;
       return `<section class="leg-editor${rule.mode==='handicap'?' is-handicap':''}${!rule.line?' is-straight':''}${draft.kind==='player'?' is-player':''}" data-leg-id="${esc(leg.id)}" aria-label="Tipp ${index+1}"><div class="leg-editor-head"><strong>Tipp ${index+1}</strong><button type="button" class="icon-btn" data-action="leg-remove" data-leg="${esc(leg.id)}" aria-label="Tipp ${index+1} entfernen" ${editorLegs.length<=2?'disabled':''}>${icon('trash')}</button></div><div class="leg-grid">`+
         `<div class="leg-field leg-kind"><label>Wettbezug</label><div class="segmented" role="group" aria-label="Wettbezug"><button type="button" data-leg-kind="match" aria-pressed="${!unassigned&&draft.kind==='match'}">Spielwette</button><button type="button" data-leg-kind="player" aria-pressed="${!unassigned&&draft.kind==='player'}">Spielerwette</button></div></div>`+
         field('sport','Sportart',select('sport',Core.sportOptions.map(s=>[s,s])))+
-        `<div class="leg-field leg-teams${draft.kind==='match'?'':' hidden'}"><div><label for="leg-${esc(leg.id)}-home">${leg.sport==='Darts'?'Spieler 1':'Heimmannschaft'}</label><input id="leg-${esc(leg.id)}-home" data-leg-field="home" maxlength="176" autocomplete="off" placeholder="${leg.sport==='Darts'?'z. B. Luke Littler':'z. B. Hertha BSC'}" value="${esc(draft.home)}"></div><span class="teams-dash" aria-hidden="true">-</span><div><label for="leg-${esc(leg.id)}-away">${leg.sport==='Darts'?'Spieler 2':'Auswärtsmannschaft'}</label><input id="leg-${esc(leg.id)}-away" data-leg-field="away" maxlength="176" autocomplete="off" placeholder="${leg.sport==='Darts'?'z. B. Luke Humphries':'z. B. Bayern München'}" value="${esc(draft.away)}"></div></div>`+
-        `<div class="leg-field leg-event${draft.kind==='player'?'':' hidden'}"><label for="leg-${esc(leg.id)}-event">${unassigned?'Spieler / Match':'Spieler'}</label>${input('event',leg.sport==='Darts'?'z. B. Luke Littler':'z. B. Tatum')}</div>`+
+        `<div class="leg-field leg-teams${draft.kind==='match'?'':' hidden'}"><div><label for="leg-${esc(leg.id)}-home">${examples.homeLabel}</label><input id="leg-${esc(leg.id)}-home" data-leg-field="home" maxlength="176" autocomplete="off" placeholder="${esc(examples.home)}" value="${esc(draft.home)}"></div><span class="teams-dash" aria-hidden="true">-</span><div><label for="leg-${esc(leg.id)}-away">${examples.awayLabel}</label><input id="leg-${esc(leg.id)}-away" data-leg-field="away" maxlength="176" autocomplete="off" placeholder="${esc(examples.away)}" value="${esc(draft.away)}"></div></div>`+
+        `<div class="leg-field leg-event${draft.kind==='player'?'':' hidden'}"><label for="leg-${esc(leg.id)}-event">${unassigned?'Spieler / Match':'Spieler'}</label>${input('event',examples.player)}</div>`+
         field('market','Wettmarkt',select('market',editorMarkets(leg.sport,draft,leg.market,!!editorSource&&!leg.selectionDirty).map(({value,legacy})=>[value,legacy?I18n.t('Bisheriger Eintrag')+': '+Core.marketLabel(value):Core.marketLabel(value),!!legacy])))+
-        field('choice','Dein Tipp',rule.choices.length?select('choice',[['','Bitte auswählen'],...rule.choices.map(c=>[c,c])]):input('choice',marketChoiceHint(leg.market,leg.sport)))+
+        field('choice','Dein Tipp',rule.choices.length?select('choice',[['','Bitte auswählen'],...rule.choices.map(c=>[c,c])]):input('choice',marketChoiceHint(leg.market,leg.sport,draft.kind)))+
         (!marketsFor(leg.sport,marketKind(draft)).length?'<div class="leg-field leg-market-help field-help">Wähle für Spielerwetten eine konkrete Sportart.</div>':'')+
         field('side',draft.kind==='player'?'Dein Tipp':'Richtung',select('side',(straight?[['none','Keine']]:[['over','▲ Über'],['under','▼ Unter']])) )+
-        field('line','Linie',input('line',!rule.line?'—':'z. B. 2,5'))+
+        field('line','Linie',input('line',examples.line))+
         field('odds','Einzelquote',input('odds','1,35'))+
         field('status','Ergebnis',select('status',Core.statuses.map(status=>[status,labels[status]])))+
         '</div></section>';
@@ -10091,7 +11815,7 @@ const Onboarding=(()=>{
     if(field==='sport'){
       leg.market=Core.marketForSport(leg.sport,previousMarket,marketKind(leg.eventDraft));
       if(leg.market!==previousMarket){
-        leg.choice='';leg.line='';leg.side=Core.marketRule(leg.market).choice?'none':'over';
+        if(!compatibleMarketInput(previousMarket,leg.market,leg.choice)){leg.choice='';leg.line='';leg.side=Core.marketRule(leg.market).choice?'none':'over';}
         leg.selectionDirty=true;leg.selection=draftSelection(leg);
       }
       renderLegs();
@@ -10141,6 +11865,7 @@ const Onboarding=(()=>{
     }
   }
   function preview() {
+    $('bet-profit-override').placeholder=$('bet-status').value==='won'?'Nettoprofit, z. B. 10,00':$('bet-status').value==='lost'?'Nettoprofit, z. B. −10,00':'Nettoprofit nach Einsatz';
     if($('bet-type').value==='combo')return previewCombo();
     document.querySelectorAll('[data-form-status]').forEach(button=>button.disabled=false);
     const stake=Core.decimal($('bet-stake').value), odds=Core.decimal($('bet-odds').value,4), status=$('bet-status').value;
@@ -10198,14 +11923,26 @@ const Onboarding=(()=>{
   $('bet-line').addEventListener('input',structuredSelection);
   $('bet-pick').addEventListener('input',structuredSelection);
   $('bet-market').addEventListener('change',()=>{applyMarketRules(true);structuredSelection();});
+  document.addEventListener('aurum-custom-market',event=>{
+    const {selectId,text}=event.detail||{},select=$(selectId);
+    if(!select||select.value!=='Eigener Wettmarkt'||typeof text!=='string')return;
+    if(selectId==='bet-market'){
+      $('bet-pick').value=text;structuredSelection();$('bet-pick').focus({preventScroll:true});
+    }else{
+      const leg=editorLegs.find(l=>'leg-'+l.id+'-market'===selectId);if(!leg)return;
+      leg.choice=text;leg.selectionDirty=true;leg.selection=draftSelection(leg);renderLegs();preview();
+      document.querySelector(`[data-leg-id="${leg.id}"] [data-leg-field="choice"]`)?.focus({preventScroll:true});
+    }
+  });
   $('bet-sport').addEventListener('change',()=>{
     if($('bet-type').value==='combo'){preview();return;}
     editorSportDirty=true;
     const previousMarket=$('bet-market').value;
     configureMarkets($('bet-sport').value,previousMarket);
     const changedMarket=$('bet-market').value!==previousMarket;
-    if(changedMarket){$('bet-line').value='';$('bet-pick').value='';}
-    applyMarketRules(changedMarket);renderEventInputs();
+    const resetInput=changedMarket&&!compatibleMarketInput(previousMarket,$('bet-market').value,$('bet-pick').value);
+    if(resetInput){$('bet-line').value='';$('bet-pick').value='';}
+    applyMarketRules(resetInput);renderEventInputs();
     if(changedMarket)structuredSelection();else preview();
   });
   async function settleBet(betId,value) {

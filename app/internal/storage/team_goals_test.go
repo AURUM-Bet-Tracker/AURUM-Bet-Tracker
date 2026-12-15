@@ -26,7 +26,7 @@ func TestTeamGoalsBrowserNativeParity(t *testing.T) {
 	if err != nil || loaded.Data != string(data) || loaded.Data != saved.Data {
 		t.Fatal("Team goal metadata changed", err)
 	}
-	if err = Validate([]byte(strings.ReplaceAll(string(data), `"sport": "Fußball"`, `"sport": "Handball"`))); err == nil {
-		t.Fatal("Football-only combo market accepted for another sport")
+	if err = Validate([]byte(strings.ReplaceAll(string(data), `"sport": "Fußball"`, `"sport": "Tennis"`))); err == nil {
+		t.Fatal("Team-goal combo market accepted for tennis")
 	}
 }

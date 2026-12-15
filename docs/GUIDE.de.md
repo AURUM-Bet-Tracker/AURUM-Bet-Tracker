@@ -7,7 +7,7 @@ Jede Wette. Jedes Ergebnis.
 
 Windows 10/11 · 64 Bit · Deutsch / English · Kostenlos · Open Source (MIT)
 
-**Version v0.1.0-beta.11** · [Versionshinweise](../RELEASE_NOTES.md)
+**Version v0.1.0-beta.12** · [Versionshinweise](../RELEASE_NOTES.md)
 
 AURUM ist ein lokales Wettjournal für Einzel- und Kombiwetten. Erfasse deine Tipps, behalte die Bilanz im Blick und sieh im Kalender, wie sich Tage, Monate und dein Jahr entwickelt haben.
 
@@ -77,9 +77,9 @@ Die Beispiele zeigen die englische Programmoberfläche, keine Windows-Sicherheit
 
 ### Windows-Meldungen und Prüfsummen
 
-AURUM Beta 11 ist **nicht digital signiert**. SmartScreen kann bei wenig verbreiteten Dateien oder noch unbekannten Herausgebern warnen. Eine solche Warnung allein entscheidet nicht, ob eine Datei sicher ist. [Erklärung von Microsoft](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).
+AURUM Beta 12 ist **nicht digital signiert**. SmartScreen kann bei wenig verbreiteten Dateien oder noch unbekannten Herausgebern warnen. Eine solche Warnung allein entscheidet nicht, ob eine Datei sicher ist. [Erklärung von Microsoft](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).
 
-1. **AURUM.exe** aus dem [offiziellen Beta-11-Release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.11) herunterladen. Repository und Version vor dem Öffnen prüfen.
+1. **AURUM.exe** aus dem [offiziellen Beta-12-Release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.12) herunterladen. Repository und Version vor dem Öffnen prüfen.
 2. Zeigt Windows eine Warnung wegen einer unbekannten App, öffnet **Weitere Informationen** die Dateidetails. Wenn du die Quelle geprüft hast und fortfahren möchtest, ist gegebenenfalls **Trotzdem ausführen** verfügbar. Sicherheitssoftware nicht deaktivieren.
 3. Nennt ein Virenscanner eine konkrete Bedrohung, zunächst stoppen und [die genaue Erkennung melden](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues), statt einen reinen Bekanntheits-Hinweis anzunehmen.
 
@@ -91,10 +91,10 @@ Im Release liegt **SHA256SUMS.txt**. Im Ordner mit der heruntergeladenen Datei P
 Get-FileHash .\AURUM.exe -Algorithm SHA256
 ```
 
-Den vollständigen Hash mit der Release-Prüfsumme vergleichen. Für **v0.1.0-beta.11 / AURUM.exe** lautet er:
+Den vollständigen Hash mit der Release-Prüfsumme vergleichen. Für **v0.1.0-beta.12 / AURUM.exe** lautet er:
 
 ```text
-ec338b0fccbb3105fdb4fda24b09a5d1ec2c191c2e076f7171bd53e8c171dbf2
+8f0a3ef86ffcf6eff0e072eafd657c3bdb608f133e0b54ab3c5cd34276251fe0
 ```
 
 Ein passender Hash bestätigt, dass die Datei den veröffentlichten Bytes entspricht. Er ist keine digitale Signatur und kein Nachweis von Schadsoftwarefreiheit. Bei einer Abweichung die Datei nicht starten, sondern erneut aus dem offiziellen Release herunterladen.
@@ -107,7 +107,7 @@ Das normale Journal liegt getrennt von der EXE unter:
 %LOCALAPPDATA%\AURUM . Wettjournal\Daten\journal.json
 ```
 
-Vor dem Austausch der EXE ein JSON-Backup exportieren und AURUM schließen. **Beta 9 verwendet den bisherigen Datenordner und das Journalformat 5 weiter.** Bestehende Einträge bleiben lesbar; uneindeutige alte Beschreibungen werden nicht blind aufgeteilt. Studio-Vorschau und PNG-Export schreiben keine Wetten. Exporte aus dem Demo-Modus werden als Beispieldaten gekennzeichnet.
+Vor dem Austausch der EXE ein JSON-Backup exportieren und AURUM schließen. **Beta 12 verwendet den bisherigen Datenordner und das Journalformat 5 weiter.** Bestehende Einträge bleiben lesbar; uneindeutige alte Beschreibungen werden nicht blind aufgeteilt. Studio-Vorschau und PNG-Export schreiben keine Wetten. Exporte aus dem Demo-Modus werden als Beispieldaten gekennzeichnet.
 
 Bisherige Testlabor-Daten unter `%LOCALAPPDATA%\AURUM Testlabor` bleiben getrennt. Diese Fassung übernimmt sie nicht automatisch. Bei Bedarf dort eine JSON-Sicherung exportieren und bewusst in das normale Journal einlesen.
 
@@ -126,12 +126,30 @@ Die aktualisierten Dokumentationsbilder zeigen die Oberfläche der Beta 5 mit hi
 
 ## Player Props und Leiter
 
-Der Reiter Player Props enthält manuell gepflegte Basketball-Zähler; siehe [Anleitung](LIVE.md). Die Leiter ist ein getrennter Stufen-/Checkpoint-Planer; siehe [Anleitung](LEITER.md). Die Leiter hat eigene Sicherungs- und Importfunktionen. Im Player Prop Tracker kannst du eigene Einträge mit NBA-Spielervorschlägen nur dort ergänzen; sie werden automatisch lokal gespeichert. Für eine zusätzliche Kopie AURUM schließen und `%LOCALAPPDATA%\AURUM . Wettjournal\Live` kopieren. Beide Bereiche sind nicht in der Journal-Sicherung enthalten und verändern keine Wettstatistik.
+Der Reiter Player Props enthält manuell gepflegte Basketball-Zähler; siehe [Anleitung](LIVE.md). Die Leiter ist ein getrennter Stufen-/Checkpoint-Planer; siehe [Anleitung](LEITER.md). Die Leiter bietet optionale Startvorlagen 1,30/1,50 und ein freies Quotenfeld. Die vollständige Stufenliste ist aufklappbar. Die manuellen Leiter-Export-/Import-Buttons entfallen; automatische lokale Speicherung und vorherige Dateistände bleiben erhalten. Im Player Prop Tracker kannst du eigene Einträge mit NBA-Spielervorschlägen nur dort ergänzen; sie werden automatisch lokal gespeichert. Für eine zusätzliche Kopie AURUM schließen und die Ordner `Live` und `Leiter` unter `%LOCALAPPDATA%\AURUM . Wettjournal` kopieren. Beide Bereiche sind nicht in der Journal-Sicherung enthalten und verändern keine Wettstatistik.
 
 
-## Wettmärkte in Beta 9
+## Wettmärkte suchen in Beta 12
 
-Fußball- und Dartsmärkte sind nach Bereichen gruppiert. Zuerst den Markt wählen, dann die passenden Ja/Nein-, Doppelte-Chance-, Ergebnis-, Handicap- oder Über/Unter-Felder nutzen. Mannschaftstore beziehen sich auf das Heim- oder Auswärtsteam, nicht auf einen einzelnen Spieler. Unter „Eigener Wettmarkt“ den vollständigen Spezialmarkt und Tipp einschließlich Zeitraum eintragen. Ergebnisse werden manuell erfasst; bei abweichender Abrechnung den vorhandenen Profit Override verwenden. Offene Scheine zeigen den möglichen Nettogewinn getrennt von der erzielten Bilanz. Siehe [Wettmarktkatalog](../app/PLAYER_MARKETS.md). Ältere Versionen unterstützen neu gespeicherte Wettmärkte möglicherweise nicht.
+Zuerst Sportart und Spiel-/Spielerwette wählen, dann direkt im Wettmarkt-Feld
+tippen. Vorschläge filtern sofort und erkennen deutsche/englische Namen sowie
+übliche Begriffe wie BTTS, Moneyline und PRA. Pfeiltasten bewegen die Markierung,
+Enter wählt aus. Escape oder Verlassen des Felds stellt den bisherigen Markt
+wieder her; die Suche speichert nichts.
+
+Über **Als eigenen Wettmarkt erfassen** den Suchtext in **Dein Tipp** übernehmen
+und Teilnehmer, Zeitraum und Auswahl ergänzen. Das funktioniert bei Einzelwetten
+und jedem Kombi-Tipp. Es gibt keine Sammlung eigener Marktsuchverläufe und keinen
+neuen Quotenabruf. Fußball, Basketball, Handball, Eishockey, Tennis, Darts und
+E-Sport haben getrennte Spiel-/Spielermärkte. Sonstiges bietet eine eigene Eingabe.
+E-Sport-Statistiken sind nach Spiel getrennt. Eingaben für Ja/Nein, Über/Unter und
+Handicap richten sich nach dem Markt. Siehe [Katalog und Quellen](../app/MARKET_CATALOG.md).
+
+Ergebnisse werden manuell erfasst; maßgeblich bleiben die Regeln des Buchmachers.
+Bei abweichender finanzieller Abrechnung den vorhandenen Profit Override nutzen.
+Bestehende Wetten bleiben lesbar. Ältere AURUM-Versionen unterstützen neue Märkte
+gegebenenfalls nicht, insbesondere in Kombis. Vor einem Downgrade einen Stand
+vor dem Update aufbewahren.
 
 
 ## Beta 10: Updates und Design
@@ -151,14 +169,11 @@ künftige Updatehinweise erscheinen können.
 
 ## Updateprüfung nach der Kontoumbenennung
 
-Beta 11 verwendet direkt das aktuelle GitHub-Repository. Beim ersten Start
-werden Update-Metadaten, ETag und Wartezeiten der früheren Adresse verworfen;
-die Einstellung zur automatischen Prüfung und übersprungene Versionen bleiben
-erhalten. Erfolgreich geladene Metadaten werden anschließend wieder gespeichert.
-Journal-, Player-Prop- und Leiterdateien werden dadurch nicht verändert.
+Beta 11 und neuer verwenden direkt das aktuelle GitHub-Repository. Alte
+Update-Metadaten werden beim ersten Start erneuert; Einstellung zur Startprüfung
+und übersprungene Versionen bleiben erhalten. Beta 12 behält diese Korrektur.
 
-**Beta-10-Nutzer müssen Beta 11 einmal manuell installieren.** Die alte Prüfung
-kann die neue Adresse nicht selbst übernehmen. Offizielles Release herunterladen,
-AURUM schließen und AURUM.exe ersetzen. Künftige Prüfungen können neuere Versionen
-im korrigierten Repository anbieten. Downloads öffnen den Browser; die Installation
+Beta 11 kann dieses Release über die Updateprüfung anbieten. **Beta 10 und ältere
+Versionen müssen die aktuelle Version einmal manuell herunterladen.** AURUM
+schließen und die EXE ersetzen. Downloads öffnen den Browser; die Installation
 bleibt manuell.

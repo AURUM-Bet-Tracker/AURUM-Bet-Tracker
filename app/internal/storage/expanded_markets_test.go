@@ -14,6 +14,10 @@ func TestExpandedMarketsAllBrowserRecords(t *testing.T) {
 	if err = Validate(data); err != nil {
 		t.Fatal("Browser/native market catalogue mismatch", err)
 	}
+	legacyNBA := strings.ReplaceAll(string(data), `"sport": "Basketball"`, `"sport": "NBA"`)
+	if err = Validate([]byte(legacyNBA)); err != nil {
+		t.Fatal("NBA alias must accept old and expanded basketball markets", err)
+	}
 	s, err := New(t.TempDir())
 	if err != nil {
 		t.Fatal(err)

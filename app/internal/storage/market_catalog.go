@@ -29,6 +29,9 @@ var expandedCatalogue = func() map[string]expandedSportMarkets {
 }()
 
 func extendedMarket(sport, key string) (expandedMarketRule, bool) {
+	if sport == "NBA" {
+		sport = "Basketball"
+	}
 	s, ok := expandedCatalogue[sport]
 	if !ok {
 		return expandedMarketRule{}, false
@@ -39,4 +42,12 @@ func extendedMarket(sport, key string) (expandedMarketRule, bool) {
 		}
 	}
 	return expandedMarketRule{}, false
+}
+
+func hasExtendedMarkets(sport string) bool {
+	if sport == "NBA" {
+		sport = "Basketball"
+	}
+	_, ok := expandedCatalogue[sport]
+	return ok
 }

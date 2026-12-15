@@ -29,3 +29,11 @@ select.select-native{position:absolute!important;inset:auto!important;left:0!imp
 @media(prefers-reduced-motion:reduce){.select-trigger,.select-trigger-arrow,.select-option{transition:none}}
 
 .select-group{padding:13px 12px 5px;color:var(--muted);font-size:9px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;pointer-events:none}.select-group:not(:first-child){border-top:1px solid var(--line);margin-top:5px}
+.select-search-field .select-trigger{display:block;padding-right:40px;cursor:text;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.entry-grid .select-search-field .select-trigger,.leg-grid .select-search-field .select-trigger{padding-right:40px}
+.select-search-toggle{position:absolute;right:3px;top:3px;bottom:3px;display:grid;place-items:center;width:34px;min-width:0;padding:0;border:0;border-radius:7px;background:transparent;color:var(--muted)}
+.select-search-toggle:hover{background:var(--accentSoft);color:var(--accent)}
+.select-trigger[aria-expanded="true"]~.select-search-toggle .select-trigger-arrow{transform:rotate(180deg);color:var(--accent)}
+.select-empty{padding:13px 12px;color:var(--muted);font-size:12px}
+.select-custom{margin-top:5px;border-top:1px solid var(--line);color:var(--accent)}
+.select-custom small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:3px;overflow-wrap:anywhere}

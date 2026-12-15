@@ -1,6 +1,6 @@
 # AURUM · Repository and release workflow
 
-Owner's current preferences · updated 14 December 2026 · [path metadata](release-layout.json)
+Owner's current preferences · updated 15 December 2026 · [path metadata](release-layout.json)
 
 ## Public entry: the repository README
 
@@ -33,9 +33,9 @@ Keep developer documentation distinct from the two public introductions.
 
 ## Download button and version updates
 
-Verified public baseline: **v0.1.0-beta.8**. The download asset is:
+Verified public baseline: **v0.1.0-beta.11**. The download asset is:
 
-https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.8/AURUM.exe
+https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.11/AURUM.exe
 
 The root README and German README have both a linked button image and a normal
 text download link. Both link to the same public asset. Keep the separate release
@@ -44,12 +44,14 @@ independent; the version appears as ordinary text beneath the button.
 
 All observed releases are prereleases. Do not assume a latest/download shortcut
 resolves to the newest beta. Check the actual release and AURUM.exe asset first.
-For the next app release, update both language files' download URLs, both visible
-version labels and release-layout.json only after the new public asset exists.
+Final release packages contain both languages' new download URLs and visible
+version labels. The new links work once the owner publishes the matching asset.
+The release tag must point to the matching application source commit; keep
+manual publishing steps and any README-link transition short and explicit.
 
 Beta 6 and its AURUM.exe asset have been observed publicly. The owner has
 superseded the former two-step README delivery: future packages contain one
-final version of each README directly in Repository/. There is no Nach-Release/
+final version of each README directly in GitHub/. There is no Nach-Release/
 overlay and no separate instruction file. See the minimal handover policy below.
 
 ## Sharing as a visible product benefit
@@ -87,7 +89,7 @@ Use the actual public exporter for example images and retain example labels.
 
 Deliver only files that the owner will upload, in two direct folders:
 
-- Repository/: actual repository paths: unpacked app/ source, final README.md,
+- GitHub/: actual repository paths: unpacked app/ source, final README.md,
   docs/README.de.md, required assets/docs, RELEASE_NOTES.md and licences.
 - Release/: only assets intended for upload to the GitHub release.
 
@@ -98,7 +100,7 @@ logs locally. Required licences, vendored code and meaningful source tests stay.
 Do not add a website or enable Pages. Do not copy obsolete helper TXT documents
 from prior handovers into the next delivered source folder; preserve licences.
 
-Both README files in Repository/ must already show the final new version and
+Both README files in GitHub/ must already show the final new version and
 its exact release-asset URL. No second README variant, staged README, or extra
 post-publication folder: the owner wants a single obvious final file set.
 
@@ -106,7 +108,7 @@ Put concise numbered upload instructions and copyable bilingual patchnotes in
 the chat response. Root RELEASE_NOTES.md remains a repository file. Explain any
 necessary publishing order in chat; do not make a second upload package. Do
 not publish GitHub changes automatically. Check live releases before selecting
-a version; the observed published version is v0.1.0-beta.9.
+a version; the observed published version is v0.1.0-beta.11.
 
 Before handover, build from the matching source, run appropriate checks, confirm
 versions/assets/source match and preserve the existing journal. State actual

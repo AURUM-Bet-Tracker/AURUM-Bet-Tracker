@@ -27,7 +27,9 @@ const AurumLive=(()=>{
   const propDialog=$('live-prop-dialog'),propForm=$('live-prop-form');let submitting=false;
   $('live-prop-market').innerHTML=C.manualMarkets.map(m=>`<option value="${esc(m)}">${esc(Core.marketLabel(m))}</option>`).join('');
   function propError(message=''){$('live-prop-error').textContent=t(message);$('live-prop-error').classList.toggle('hidden',!message);}
-  function openProp(){if(saving||(!ready&&!isDemo()))return;propForm.reset();DateFields.refresh();propError();$('live-prop-date').value=today();DateFields.refresh();SelectMenus.refresh();UIChrome.refresh();I18n.localize(propDialog);propDialog.showModal();$('live-prop-player').focus({preventScroll:true});}
+  function propExample(){ $('live-prop-line').placeholder=AurumFormExamples.get('Basketball','player',$('live-prop-market').value).line; }
+  $('live-prop-market').addEventListener('change',propExample);
+  function openProp(){if(saving||(!ready&&!isDemo()))return;propForm.reset();propExample();DateFields.refresh();propError();$('live-prop-date').value=today();DateFields.refresh();SelectMenus.refresh();UIChrome.refresh();I18n.localize(propDialog);propDialog.showModal();$('live-prop-player').focus({preventScroll:true});}
   function closeProp(){if(submitting)return;propDialog.close();}
   propDialog.querySelectorAll('[data-live-prop-close]').forEach(n=>n.addEventListener('click',closeProp));
   propDialog.addEventListener('cancel',e=>{if(submitting)e.preventDefault();});

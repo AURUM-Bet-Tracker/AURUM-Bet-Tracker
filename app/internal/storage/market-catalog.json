@@ -4,7 +4,13 @@
       {
         "key": "Sieger",
         "mode": "choice",
-        "group": "Ergebnis"
+        "group": "Ergebnis",
+        "aliases": [
+          "1x2",
+          "1X2",
+          "winner",
+          "Sieger"
+        ]
       },
       {
         "key": "Doppelte Chance",
@@ -19,7 +25,11 @@
       {
         "key": "Unentschieden keine Wette",
         "mode": "choice",
-        "group": "Ergebnis"
+        "group": "Ergebnis",
+        "aliases": [
+          "DNB",
+          "draw no bet"
+        ]
       },
       {
         "key": "Handicap",
@@ -83,6 +93,11 @@
         "choices": [
           "Ja",
           "Nein"
+        ],
+        "aliases": [
+          "BTTS",
+          "both teams to score",
+          "BTS"
         ]
       },
       {
@@ -729,6 +744,1334 @@
         "key": "Eigener Wettmarkt",
         "mode": "choice",
         "group": "Eigene Märkte",
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ]
+  },
+  "Basketball": {
+    "match": [
+      {
+        "key": "Matchsieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "aliases": [
+          "moneyline",
+          "ML",
+          "winner"
+        ]
+      },
+      {
+        "key": "1x2 reguläre Spielzeit",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Handicap",
+        "mode": "handicap",
+        "group": "Ergebnis",
+        "aliases": [
+          "spread"
+        ]
+      },
+      {
+        "key": "Gesamtpunkte",
+        "mode": "total",
+        "group": "Punkte",
+        "aliases": [
+          "total",
+          "OU"
+        ]
+      },
+      {
+        "key": "Punkte Heimmannschaft",
+        "mode": "total",
+        "group": "Punkte",
+        "aliases": [
+          "home team total"
+        ]
+      },
+      {
+        "key": "Punkte Auswärtsmannschaft",
+        "mode": "total",
+        "group": "Punkte",
+        "aliases": [
+          "away team total"
+        ]
+      },
+      {
+        "key": "Siegmarge",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Halbzeit / Endstand",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Punkte gerade / ungerade",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "choices": [
+          "Gerade",
+          "Ungerade"
+        ]
+      },
+      {
+        "key": "Verlängerung",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Rennen zu Punkten",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "hint": "z. B. Boston Celtics zuerst 20 Punkte"
+      },
+      {
+        "key": "Sieger 1. Halbzeit",
+        "mode": "choice",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Handicap 1. Halbzeit",
+        "mode": "handicap",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Gesamtpunkte 1. Halbzeit",
+        "mode": "total",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Sieger 2. Halbzeit",
+        "mode": "choice",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Handicap 2. Halbzeit",
+        "mode": "handicap",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Gesamtpunkte 2. Halbzeit",
+        "mode": "total",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Sieger 1. Viertel",
+        "mode": "choice",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Handicap 1. Viertel",
+        "mode": "handicap",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Gesamtpunkte 1. Viertel",
+        "mode": "total",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Sieger 2. Viertel",
+        "mode": "choice",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Handicap 2. Viertel",
+        "mode": "handicap",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Gesamtpunkte 2. Viertel",
+        "mode": "total",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Sieger 3. Viertel",
+        "mode": "choice",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Handicap 3. Viertel",
+        "mode": "handicap",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Gesamtpunkte 3. Viertel",
+        "mode": "total",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Sieger 4. Viertel",
+        "mode": "choice",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Handicap 4. Viertel",
+        "mode": "handicap",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Gesamtpunkte 4. Viertel",
+        "mode": "total",
+        "group": "Halbzeiten / Viertel"
+      },
+      {
+        "key": "Sieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "legacy": true,
+        "aliases": [
+          "1x2",
+          "1X2",
+          "winner",
+          "Sieger"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ],
+    "player": [
+      {
+        "key": "Punkte",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "pts"
+        ]
+      },
+      {
+        "key": "Rebounds",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "reb"
+        ]
+      },
+      {
+        "key": "Assists",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "ast"
+        ]
+      },
+      {
+        "key": "PRA",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "PAR",
+          "PRA",
+          "points rebounds assists",
+          "Punkte Rebounds Assists"
+        ]
+      },
+      {
+        "key": "Punkte + Rebounds",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "PR",
+          "PTS REB"
+        ]
+      },
+      {
+        "key": "Punkte + Assists",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "PA",
+          "PTS AST"
+        ]
+      },
+      {
+        "key": "Assists + Rebounds",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "RA",
+          "REB AST"
+        ]
+      },
+      {
+        "key": "Dreier",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "3PM",
+          "3pt",
+          "threes"
+        ]
+      },
+      {
+        "key": "Steals",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "stl"
+        ]
+      },
+      {
+        "key": "Blocks",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "blk"
+        ]
+      },
+      {
+        "key": "Steals + Blocks",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "stocks"
+        ]
+      },
+      {
+        "key": "Ballverluste",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "TO",
+          "TOV"
+        ]
+      },
+      {
+        "key": "Freiwürfe getroffen",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "FTM"
+        ]
+      },
+      {
+        "key": "Feldwürfe getroffen",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "FGM"
+        ]
+      },
+      {
+        "key": "Double-Double",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Triple-Double",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Erster Korb",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Punkte 1. Halbzeit",
+        "mode": "total",
+        "group": "Spieler nach Zeitraum"
+      },
+      {
+        "key": "Rebounds 1. Halbzeit",
+        "mode": "total",
+        "group": "Spieler nach Zeitraum"
+      },
+      {
+        "key": "Assists 1. Halbzeit",
+        "mode": "total",
+        "group": "Spieler nach Zeitraum"
+      },
+      {
+        "key": "Punkte 1. Viertel",
+        "mode": "total",
+        "group": "Spieler nach Zeitraum"
+      },
+      {
+        "key": "Rebounds 1. Viertel",
+        "mode": "total",
+        "group": "Spieler nach Zeitraum"
+      },
+      {
+        "key": "Assists 1. Viertel",
+        "mode": "total",
+        "group": "Spieler nach Zeitraum"
+      },
+      {
+        "key": "PAR",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "legacy": true
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ]
+  },
+  "Handball": {
+    "match": [
+      {
+        "key": "Sieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "aliases": [
+          "1x2",
+          "1X2",
+          "winner",
+          "Sieger"
+        ]
+      },
+      {
+        "key": "Doppelte Chance",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "choices": [
+          "1X",
+          "X2",
+          "12"
+        ]
+      },
+      {
+        "key": "Unentschieden keine Wette",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "aliases": [
+          "DNB",
+          "draw no bet"
+        ]
+      },
+      {
+        "key": "Handicap",
+        "mode": "handicap",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Gesamttore",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Tore Heimmannschaft",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Tore Auswärtsmannschaft",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Qualifikation",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Siegmarge",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Halbzeit / Endstand",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Tore gerade / ungerade",
+        "mode": "choice",
+        "group": "Tore",
+        "choices": [
+          "Gerade",
+          "Ungerade"
+        ]
+      },
+      {
+        "key": "Torreichste Halbzeit",
+        "mode": "choice",
+        "group": "Halbzeiten",
+        "choices": [
+          "1. Halbzeit",
+          "2. Halbzeit",
+          "Gleich viele"
+        ]
+      },
+      {
+        "key": "Rennen zu Toren",
+        "mode": "choice",
+        "group": "Tore",
+        "hint": "z. B. Heimteam zuerst 10 Tore"
+      },
+      {
+        "key": "Siebenmeter Heimmannschaft getroffen",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Siebenmeter Auswärtsmannschaft getroffen",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Sieger 1. Halbzeit",
+        "mode": "choice",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Handicap 1. Halbzeit",
+        "mode": "handicap",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Gesamttore 1. Halbzeit",
+        "mode": "total",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Sieger 2. Halbzeit",
+        "mode": "choice",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Handicap 2. Halbzeit",
+        "mode": "handicap",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Gesamttore 2. Halbzeit",
+        "mode": "total",
+        "group": "Halbzeiten"
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ],
+    "player": [
+      {
+        "key": "Tore",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Erster Torschütze",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Letzter Torschütze",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Bester Torschütze im Spiel",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ]
+  },
+  "Eishockey": {
+    "match": [
+      {
+        "key": "Sieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "aliases": [
+          "1x2",
+          "1X2",
+          "winner",
+          "Sieger"
+        ]
+      },
+      {
+        "key": "Matchsieger inkl. Verlängerung / Shootout",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "aliases": [
+          "moneyline",
+          "ML"
+        ]
+      },
+      {
+        "key": "Handicap",
+        "mode": "handicap",
+        "group": "Ergebnis",
+        "aliases": [
+          "puck line"
+        ]
+      },
+      {
+        "key": "Gesamttore",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Tore Heimmannschaft",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Tore Auswärtsmannschaft",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Doppelte Chance",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "choices": [
+          "1X",
+          "X2",
+          "12"
+        ]
+      },
+      {
+        "key": "Genaues Ergebnis",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Verlängerung",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Shootout-Sieger",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Qualifikation",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Erstes Teamtor",
+        "mode": "choice",
+        "group": "Tore"
+      },
+      {
+        "key": "Letztes Teamtor",
+        "mode": "choice",
+        "group": "Tore"
+      },
+      {
+        "key": "Tore gerade / ungerade",
+        "mode": "choice",
+        "group": "Tore",
+        "choices": [
+          "Gerade",
+          "Ungerade"
+        ]
+      },
+      {
+        "key": "Torreichstes Drittel",
+        "mode": "choice",
+        "group": "Drittel",
+        "hint": "z. B. 1. Drittel"
+      },
+      {
+        "key": "Sieger 1. Drittel",
+        "mode": "choice",
+        "group": "Drittel"
+      },
+      {
+        "key": "Handicap 1. Drittel",
+        "mode": "handicap",
+        "group": "Drittel"
+      },
+      {
+        "key": "Gesamttore 1. Drittel",
+        "mode": "total",
+        "group": "Drittel"
+      },
+      {
+        "key": "Sieger 2. Drittel",
+        "mode": "choice",
+        "group": "Drittel"
+      },
+      {
+        "key": "Handicap 2. Drittel",
+        "mode": "handicap",
+        "group": "Drittel"
+      },
+      {
+        "key": "Gesamttore 2. Drittel",
+        "mode": "total",
+        "group": "Drittel"
+      },
+      {
+        "key": "Sieger 3. Drittel",
+        "mode": "choice",
+        "group": "Drittel"
+      },
+      {
+        "key": "Handicap 3. Drittel",
+        "mode": "handicap",
+        "group": "Drittel"
+      },
+      {
+        "key": "Gesamttore 3. Drittel",
+        "mode": "total",
+        "group": "Drittel"
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ],
+    "player": [
+      {
+        "key": "Tore",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Assists",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Scorerpunkte",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "points"
+        ]
+      },
+      {
+        "key": "Schüsse aufs Tor",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "SOG",
+          "shots on target"
+        ]
+      },
+      {
+        "key": "Torwartparaden",
+        "mode": "total",
+        "group": "Spielerstatistiken",
+        "aliases": [
+          "saves"
+        ]
+      },
+      {
+        "key": "Powerplay-Punkte",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Geblockte Schüsse",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Gegentore Torwart",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Torschütze jederzeit",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Erster Torschütze",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Letzter Torschütze",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Tor in Verlängerung",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Torwart ohne Gegentor",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Torwart gewinnt",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ]
+  },
+  "Tennis": {
+    "match": [
+      {
+        "key": "Matchsieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "aliases": [
+          "moneyline",
+          "ML"
+        ]
+      },
+      {
+        "key": "Handicap",
+        "mode": "handicap",
+        "group": "Ergebnis",
+        "aliases": [
+          "game handicap"
+        ]
+      },
+      {
+        "key": "Gesamtspiele",
+        "mode": "total",
+        "group": "Spiele / Sätze"
+      },
+      {
+        "key": "Sätze gesamt",
+        "mode": "total",
+        "group": "Spiele / Sätze"
+      },
+      {
+        "key": "Satz-Handicap",
+        "mode": "handicap",
+        "group": "Spiele / Sätze"
+      },
+      {
+        "key": "Genaues Satzergebnis",
+        "mode": "choice",
+        "group": "Spiele / Sätze",
+        "hint": "z. B. 2:1"
+      },
+      {
+        "key": "Tie-Break im Match",
+        "mode": "choice",
+        "group": "Spiele / Sätze",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Spiele gerade / ungerade",
+        "mode": "choice",
+        "group": "Spiele / Sätze",
+        "choices": [
+          "Gerade",
+          "Ungerade"
+        ]
+      },
+      {
+        "key": "Satz- und Matchsieger",
+        "mode": "choice",
+        "group": "Spiele / Sätze",
+        "hint": "z. B. Carlos Alcaraz: 1. Satz und Match"
+      },
+      {
+        "key": "Sieger 1. Satz",
+        "mode": "choice",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Spiele 1. Satz",
+        "mode": "total",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Handicap 1. Satz",
+        "mode": "handicap",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Sieger 2. Satz",
+        "mode": "choice",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Spiele 2. Satz",
+        "mode": "total",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Handicap 2. Satz",
+        "mode": "handicap",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Sieger 3. Satz",
+        "mode": "choice",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Spiele 3. Satz",
+        "mode": "total",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Handicap 3. Satz",
+        "mode": "handicap",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Sieger 4. Satz",
+        "mode": "choice",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Spiele 4. Satz",
+        "mode": "total",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Handicap 4. Satz",
+        "mode": "handicap",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Sieger 5. Satz",
+        "mode": "choice",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Spiele 5. Satz",
+        "mode": "total",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Handicap 5. Satz",
+        "mode": "handicap",
+        "group": "Einzelne Sätze"
+      },
+      {
+        "key": "Sieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "legacy": true,
+        "aliases": [
+          "1x2",
+          "1X2",
+          "winner",
+          "Sieger"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ],
+    "player": [
+      {
+        "key": "Asse",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Doppelfehler",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Spiele gewonnen (Spieler)",
+        "mode": "total",
+        "group": "Spielerstatistiken"
+      },
+      {
+        "key": "Gewinnt mindestens einen Satz",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Sieg ohne Satzverlust",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Sieg nach Satzrückstand",
+        "mode": "choice",
+        "group": "Spielerspezialwetten",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ]
+  },
+  "E-Sport": {
+    "match": [
+      {
+        "key": "Matchsieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "aliases": [
+          "moneyline",
+          "ML"
+        ]
+      },
+      {
+        "key": "Handicap",
+        "mode": "handicap",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Maps gesamt",
+        "mode": "total",
+        "group": "Maps / Runden"
+      },
+      {
+        "key": "Map-Handicap",
+        "mode": "handicap",
+        "group": "Maps / Runden"
+      },
+      {
+        "key": "Genaues Map-Ergebnis",
+        "mode": "choice",
+        "group": "Maps / Runden",
+        "hint": "z. B. 2:1"
+      },
+      {
+        "key": "Map-Sieger",
+        "mode": "choice",
+        "group": "Maps / Runden",
+        "hint": "z. B. Heimteam gewinnt Map 1"
+      },
+      {
+        "key": "Gesamtrunden",
+        "mode": "total",
+        "group": "CS2 / FPS"
+      },
+      {
+        "key": "Runden-Handicap",
+        "mode": "handicap",
+        "group": "CS2 / FPS"
+      },
+      {
+        "key": "Rundensieger",
+        "mode": "choice",
+        "group": "CS2 / FPS",
+        "hint": "z. B. Heimteam gewinnt Runde 1"
+      },
+      {
+        "key": "Pistolenrunde Sieger",
+        "mode": "choice",
+        "group": "CS2 / FPS",
+        "hint": "z. B. Heimteam gewinnt erste Pistolenrunde"
+      },
+      {
+        "key": "Rennen zu Runden",
+        "mode": "choice",
+        "group": "CS2 / FPS",
+        "hint": "z. B. Heimteam zuerst 5 Runden"
+      },
+      {
+        "key": "Overtime auf Map",
+        "mode": "choice",
+        "group": "CS2 / FPS",
+        "choices": [
+          "Ja",
+          "Nein"
+        ]
+      },
+      {
+        "key": "Kills gesamt (Map)",
+        "mode": "total",
+        "group": "LoL / Dota 2"
+      },
+      {
+        "key": "Kills Heimteam (Map)",
+        "mode": "total",
+        "group": "LoL / Dota 2"
+      },
+      {
+        "key": "Kills Auswärtsteam (Map)",
+        "mode": "total",
+        "group": "LoL / Dota 2"
+      },
+      {
+        "key": "Kill-Handicap (Map)",
+        "mode": "handicap",
+        "group": "LoL / Dota 2"
+      },
+      {
+        "key": "First Blood Team",
+        "mode": "choice",
+        "group": "LoL / Dota 2"
+      },
+      {
+        "key": "Türme gesamt (Map)",
+        "mode": "total",
+        "group": "LoL / Dota 2"
+      },
+      {
+        "key": "Spieldauer (Map, Minuten)",
+        "mode": "total",
+        "group": "LoL / Dota 2"
+      },
+      {
+        "key": "Erster Drache Team",
+        "mode": "choice",
+        "group": "LoL"
+      },
+      {
+        "key": "Erster Baron Team",
+        "mode": "choice",
+        "group": "LoL"
+      },
+      {
+        "key": "Erster Roshan Team",
+        "mode": "choice",
+        "group": "Dota 2"
+      },
+      {
+        "key": "Sieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "legacy": true,
+        "aliases": [
+          "1x2",
+          "1X2",
+          "winner",
+          "Sieger"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ],
+    "player": [
+      {
+        "key": "Kills",
+        "mode": "total",
+        "group": "CS2 / FPS",
+        "hint": "Über/Unter X · Map oder Match ergänzen"
+      },
+      {
+        "key": "Headshots",
+        "mode": "total",
+        "group": "CS2 / FPS",
+        "aliases": [
+          "HS"
+        ],
+        "hint": "Über/Unter X · Map oder Match ergänzen"
+      },
+      {
+        "key": "Kills (LoL / Dota 2)",
+        "mode": "total",
+        "group": "LoL / Dota 2",
+        "hint": "Über/Unter X · Map ergänzen"
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ]
+  },
+  "Sonstiges": {
+    "match": [
+      {
+        "key": "Matchsieger",
+        "mode": "choice",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Handicap",
+        "mode": "handicap",
+        "group": "Ergebnis"
+      },
+      {
+        "key": "Gesamtpunkte",
+        "mode": "total",
+        "group": "Punkte"
+      },
+      {
+        "key": "Gesamttore",
+        "mode": "total",
+        "group": "Tore"
+      },
+      {
+        "key": "Sieger",
+        "mode": "choice",
+        "group": "Ergebnis",
+        "legacy": true,
+        "aliases": [
+          "1x2",
+          "1X2",
+          "winner",
+          "Sieger"
+        ]
+      },
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
+        "hint": "Markt und Auswahl vom Wettschein übernehmen"
+      }
+    ],
+    "player": [
+      {
+        "key": "Eigener Wettmarkt",
+        "mode": "choice",
+        "group": "Weitere Märkte",
+        "aliases": [
+          "custom",
+          "sonstige",
+          "freitext"
+        ],
         "hint": "Markt und Auswahl vom Wettschein übernehmen"
       }
     ]

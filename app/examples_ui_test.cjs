@@ -1,9 +1,15 @@
-const assert=require('node:assert/strict');const {boot,until,delay}=require('./ui_test.cjs');
-async function main(){
-  const app=boot({data:'',revision:'0'});await until(()=>app.$('#global-stats').children.length===5);
-  app.click('.tracker-actions [data-action="add"]');assert.match(app.$('#bet-event').placeholder,/Tatum/);assert.match(app.$('#bet-home-team').placeholder,/Hertha BSC/);assert.match(app.$('#bet-away-team').placeholder,/Bayern München/);assert.match(app.$('#bet-pick').placeholder,/Hertha BSC/);assert.doesNotMatch(app.$('#bet-pick').placeholder,/Schalke/);
-  app.click('#language-en');await until(()=>!app.d.body.classList.contains('is-saving'));await delay(5);assert.match(app.$('#bet-event').placeholder,/e.g. Tatum/);assert.match(app.$('#bet-pick').placeholder,/Hertha BSC/);
-  app.click('[data-bet-type="combo"]');await delay(5);for(const node of app.d.querySelectorAll('[data-leg-field="event"]'))assert.match(node.placeholder,/Tatum/);for(const node of app.d.querySelectorAll('[data-leg-field="choice"]'))assert.match(node.placeholder,/Hertha BSC/);
-  assert.equal(app.saved().bets.length,0,'Examples never create real bets');assert.equal(app.errors.length,0,app.errors.join('\n'));app.dom.window.close();console.log('PASS: Tatum/Hertha examples in both languages and both bet forms, without adding real bets.');
-}
-main().catch(error=>{console.error(error);process.exit(1);});
+const A=require('node:assert/strict'),{boot,until,delay}=require('./ui_test.cjs');
+(async()=>{
+ const app=boot({data:JSON.stringify({app:'AURUM',version:5,currency:'EUR',language:'de',bets:[]}),revision:'1'},{beforeParse(w){w.aurumDesktop.liveLoad=async()=>({data:'',revision:'zero'});w.aurumDesktop.liveSave=async()=>{throw Error('Examples must not save props')}}});await until(()=>app.$('#global-stats').children.length===5);A.equal(app.writes(),0);
+ app.click('.tracker-actions [data-action=add]');A.match(app.$('#bet-home-team').placeholder,/Hertha/);A.match(app.$('#bet-pick').placeholder,/Hertha/);
+ app.change('#bet-sport','Tennis');A.equal(app.$('#bet-home-team').previousElementSibling.textContent,'Spieler 1');A.match(app.$('#bet-home-team').placeholder,/Alcaraz/);A.doesNotMatch(app.$('#bet-pick').placeholder,/Hertha|Unentschieden/);
+ app.change('#bet-sport','Basketball');app.click('[data-event-kind=player]');A.match(app.$('#bet-event').placeholder,/Jayson Tatum/);app.change('#bet-market','PRA');A.match(app.$('#bet-line').placeholder,/35,5/);
+ app.fill('#bet-event','Mein Spieler');app.fill('#bet-line','37,5');app.change('#bet-market','Assists');A.equal(app.$('#bet-event').value,'Mein Spieler');A.equal(app.$('#bet-line').value,'37,5');A.match(app.$('#bet-line').placeholder,/5,5/);
+ app.click('[data-action=language-en]');await until(()=>!app.d.body.classList.contains('is-saving'));await delay(5);A.match(app.$('#bet-line').placeholder,/e.g. 5\.5/);A.equal(app.$('#bet-line').value,'37,5');A.equal(app.$('#bet-event').value,'Mein Spieler');
+ app.click('[data-form-status=won]');await delay(5);A.match(app.$('#bet-profit-override').placeholder,/e.g. 10\.00/);A.doesNotMatch(app.$('#bet-profit-override').placeholder,/−/);app.click('[data-form-status=lost]');await delay(5);A.match(app.$('#bet-profit-override').placeholder,/−10\.00/);
+ app.click('[data-bet-type=combo]');await delay(5);const id=app.$('[data-leg-id]').dataset.legId,q=f=>`[data-leg-id="${id}"] [data-leg-field="${f}"]`;
+ app.change(q('sport'),'Darts');await delay(5);A.match(app.$(q('home')).placeholder,/Luke Littler/);app.change(q('market'),'Checkout-Doppel');await delay(5);A.match(app.$(q('choice')).placeholder,/D20/);
+ app.change(q('sport'),'Basketball');app.click(`[data-leg-id="${id}"] [data-leg-kind=player]`);app.change(q('market'),'Rebounds');await delay(5);A.match(app.$(q('event')).placeholder,/Jayson Tatum/);A.match(app.$(q('line')).placeholder,/e.g. 6\.5/);
+ app.click('[data-action=language-de]');await until(()=>!app.d.body.classList.contains('is-saving'));await delay(5);A.match(app.$(q('line')).placeholder,/z\. B\. 6,5/);
+ A.equal(app.saved().bets.length,0);A.equal(app.writes(),2,'Only the two explicit language changes save preferences');app.click('[data-action=view-live]');await until(()=>!app.$('.live-tools [data-live=add-prop]').disabled);app.click('.live-tools [data-live=add-prop]');A.match(app.$('#live-prop-line').placeholder,/20,5/);app.fill('#live-prop-line','8,5');app.change('#live-prop-market','Dreier');await delay(5);A.match(app.$('#live-prop-line').placeholder,/2,5/);A.equal(app.$('#live-prop-line').value,'8,5');app.click('[data-live-prop-close]');A.deepEqual(app.errors,[]);app.w.close();console.log('PASS single/combo sport and market examples, DE/EN roundtrip and unchanged drafts/records.');
+})().catch(e=>{console.error(e);process.exit(1)});

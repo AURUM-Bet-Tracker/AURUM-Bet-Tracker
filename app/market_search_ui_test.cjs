@@ -1,0 +1,31 @@
+const A=require('node:assert/strict'),{boot,until,delay,legacy}=require('./ui_test.cjs'),C=require('./ui/core.js'),L=require('./ui/live-core.js');
+(async()=>{
+ const historical=C.validateBet({...legacy,id:'old_tennis',sport:'Tennis',eventType:'match',homeTeam:'Player A',awayTeam:'Player B',event:'Player A - Player B',market:'Sieger',selection:'Player A'});
+ const disk={data:JSON.stringify({app:'AURUM',version:5,currency:'EUR',language:'de',bets:[historical]}),revision:'1'},app=boot(disk);
+ await until(()=>app.$('#filter-status-control'));const ctl=id=>'#'+id+'-control',menu=()=>app.$('.select-menu:not(.is-closing)'),rows=()=>Array.from(menu()?.querySelectorAll('[role=option]')||[]),key=(id,k)=>app.$(ctl(id)).dispatchEvent(new app.w.KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
+ const search=async(id,q)=>{await delay(5);app.click(ctl(id));app.fill(ctl(id),q);await delay(5);};
+ const pick=async label=>{const row=rows().find(n=>n.querySelector('.select-option-text').firstChild.textContent===label);A.ok(row,label);row.click();await delay(5);};
+ const save=async()=>{app.click('#bet-form button[type=submit]');await until(()=>!app.d.body.classList.contains('is-saving'));A.equal(app.$('#form-error').textContent,'');};
+ app.click('.tracker-actions [data-action=add]');await search('bet-market','BTTS');A.equal(app.$('#bet-market').value,'Sieger','Typing never changes the native market');A.ok(rows().some(n=>n.textContent.includes('Beide Teams treffen')));A.ok(!rows().some(n=>n.textContent.trim()==='Rebounds'));A.equal(app.writes(),0);
+ key('bet-market','Escape');A.equal(app.$('#bet-market-control').value,'1x2');A.ok(!app.$('#bet-editor').classList.contains('hidden'));
+ await search('bet-market','beide teams');key('bet-market','Enter');A.equal(app.$('#bet-market').value,'Beide Teams treffen');A.equal(app.d.querySelectorAll('[data-form-choice]').length,2);
+ app.change('#bet-sport','Basketball');app.click('[data-event-kind=player]');await search('bet-market','PRA');await pick('PTS+REB+AST');A.equal(app.$('#bet-market').value,'PRA');A.equal(app.$('#bet-market-control').value,'PTS+REB+AST');
+ await search('bet-market','zzzzzz');A.ok(menu().querySelector('[role=status]'));key('bet-market','Escape');A.equal(app.$('#bet-market').value,'PRA');A.equal(app.writes(),0);
+ const phrase='Punkte im 3. Viertel — Tatum Über 5,5';await search('bet-market',phrase);key('bet-market','Enter');A.equal(app.$('#bet-market').value,'Eigener Wettmarkt');A.equal(app.$('#bet-pick').value,phrase);A.equal(app.d.activeElement,app.$('#bet-pick'));
+ app.fill('#bet-event','Jayson Tatum');app.fill('#bet-date','2026-12-15');app.fill('#bet-odds','1.5');app.fill('#bet-stake','25');await save();const custom=app.saved().bets.find(b=>b.event==='Jayson Tatum');A.equal(custom.selection,phrase);A.equal(custom.market,'Eigener Wettmarkt');A.equal(C.potentialProfit(custom),1250);
+ app.click(`.bet-actions [data-action=edit][data-id="${custom.id}"]`);await search('bet-market','Assists');A.equal(menu().parentElement.id,'bet-edit-dialog');key('bet-market','Escape');A.equal(app.$('#bet-edit-dialog').open,true);A.equal(app.$('#bet-pick').value,phrase);app.$('#bet-edit-dialog').dispatchEvent(new app.w.Event('cancel',{cancelable:true}));A.equal(app.$('#bet-edit-dialog').open,false);
+ app.click('.bet-actions [data-action=edit][data-id=old_tennis]');A.equal(app.$('#bet-market').value,'Sieger');A.equal(app.$('#bet-market').selectedOptions[0].disabled,true);await save();A.equal(app.saved().bets.find(b=>b.id==='old_tennis').selection,'Player A');
+ app.click('.tracker-actions [data-action=add]');app.click('[data-bet-type=combo]');await delay(5);const ids=Array.from(app.d.querySelectorAll('[data-leg-id]'),n=>n.dataset.legId),f=(i,k)=>`[data-leg-id="${ids[i]}"] [data-leg-field="${k}"]`;
+ app.fill('#bet-event','Custom combination');app.fill('#bet-date','2026-12-15');app.fill('#bet-stake','25');
+ for(let i=0;i<2;i++){
+  app.change(f(i,'sport'),i?'Tennis':'Handball');await delay(5);const id='leg-'+ids[i]+'-market';await search(id,i?'2. Satz: Alcaraz gewinnt zu Null':'Team A: 7m Über 3,5');key(id,'Enter');
+  A.equal(app.$(f(i,'market')).value,'Eigener Wettmarkt');A.equal(app.$(f(i,'choice')).value,i?'2. Satz: Alcaraz gewinnt zu Null':'Team A: 7m Über 3,5');
+  app.fill(f(i,'home'),i?'Carlos Alcaraz':'Team A');app.fill(f(i,'away'),i?'Jannik Sinner':'Team B');app.fill(f(i,'odds'),i?'1.20':'1.30');
+ }
+ await save();const combo=app.saved().bets.find(b=>b.event==='Custom combination');A.equal(combo.odds,'1.56');A.equal(combo.legs[0].selection,'Team A: 7m Über 3,5');A.ok(combo.legs.every(l=>l.market==='Eigener Wettmarkt'));
+ app.click('#language-en');await until(()=>!app.d.body.classList.contains('is-saving'));app.click('.tracker-actions [data-action=add]');app.click('[data-bet-type=single]');app.click('[data-event-kind=match]');await search('bet-market','own strange market');A.match(menu().textContent,/Use as a custom market/);key('bet-market','Escape');app.change('#bet-sport','Basketball');await search('bet-market','moneyline');key('bet-market','Enter');A.equal(app.$('#bet-market').value,'Matchsieger');A.equal(app.$('#bet-market-control').value,'Match winner');
+ const before=app.writes();await search('bet-market','<img src=x onerror=alert(1)>');A.equal(menu().querySelector('img'),null);app.$('#bet-home-team').focus();A.equal(menu(),null);A.equal(app.$('#bet-market-control').value,'Match winner');A.equal(app.writes(),before);
+ const comboRows=L.candidates([{...custom,market:'Punkte + Rebounds',side:'over',line:'25.5',status:'pending'}, {...custom,id:'binary',market:'Double-Double',selection:'Ja',side:'none',line:''}]);A.equal(comboRows.length,1);A.deepEqual(comboRows[0].fields,['points','rebounds']);
+ A.deepEqual(app.errors,[]);const snapshot=app.saved();app.w.close();const restart=boot(disk);await until(()=>restart.$('#global-stats').children.length===5);A.deepEqual(restart.saved(),snapshot);A.equal(restart.writes(),0);restart.w.close();
+ console.log('PASS market search/aliases/keyboard/Escape/blur, explicit custom text single+combo+edit+restart, DE/EN, legacy winner retention, escaped input, no search writes and numeric-only Prop integration.');
+})().catch(e=>{console.error(e);process.exit(1)});

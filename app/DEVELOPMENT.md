@@ -1,3 +1,21 @@
+# Current release: AURUM v0.1.0-beta.12
+
+This source matches the Beta 12 executable. The shared market catalogue and its
+native/browser validation are documented in [MARKET_CATALOG.md](MARKET_CATALOG.md).
+The current Ladder workflow is in [docs/LEITER.md](../docs/LEITER.md): presets are
+shortcuts, arbitrary odds are supported, and manual export/import controls have
+been removed while automatic local snapshots remain. Older sections below are
+development history, not current UI instructions.
+
+Build the embedded UI with `python build_ui.py` and Windows resources with
+`python resource.py`, then build Windows amd64 with the existing vendored Go
+command below. The embedded UI and main_windows.go must carry the same version.
+The final binary is a normal unsigned Windows GUI executable, without an installer
+or executable packer. Browser tests simulate the native host; Windows cross-build
+checks do not replace an actual Windows/WebView2 launch test.
+
+## Development history
+
 # AURUM Desktop v0.1.0-beta.7
 
 Windows x64, pure-Go WebView2 bindings, offline embedded HTML. No server/account.

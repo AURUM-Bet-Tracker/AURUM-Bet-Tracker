@@ -468,7 +468,7 @@ func validateCombo(b bet) error {
 		}
 		straight := l.Market == "Sieger" || l.Market == "Handicap"
 		needsLine := l.Market != "Sieger"
-		if _, expanded := expandedCatalogue[l.Sport]; expanded {
+		if hasExtendedMarkets(l.Sport) {
 			rule, ok := extendedMarket(l.Sport, l.Market)
 			validMarket = ok
 			straight = rule.Mode != "total"

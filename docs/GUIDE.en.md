@@ -7,7 +7,7 @@ Every bet. Every result.
 
 Windows 10/11 · 64-bit · Deutsch / English · Free · Open source (MIT)
 
-**Version v0.1.0-beta.11** · [Release notes](../RELEASE_NOTES.md)
+**Version v0.1.0-beta.12** · [Release notes](../RELEASE_NOTES.md)
 
 AURUM is a local journal for singles and accumulators. Record your selections, review your results and use the calendar to see how individual days, months and the year have developed.
 
@@ -76,9 +76,9 @@ These are example screens from the app interface, not Windows security dialogs.
 
 ### Windows messages and checksums
 
-AURUM Beta 11 is **unsigned**. SmartScreen can warn when an app has little download or publisher reputation. That warning alone does not determine whether a file is safe. [Microsoft’s explanation](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).
+AURUM Beta 12 is **unsigned**. SmartScreen can warn when an app has little download or publisher reputation. That warning alone does not determine whether a file is safe. [Microsoft’s explanation](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).
 
-1. Download **AURUM.exe** from the [official Beta 11 release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.11). Check the repository and version before opening it.
+1. Download **AURUM.exe** from the [official Beta 12 release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.12). Check the repository and version before opening it.
 2. If Windows shows an unrecognised-app warning, choose **More info** to inspect the file details. If you have checked where the download came from, trust it and choose to proceed, **Run anyway** may be available. Do not disable your security software.
 3. If antivirus software names a specific threat, stop and [report the exact detection](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues) rather than assuming it is a reputation warning.
 
@@ -90,10 +90,10 @@ The release includes **SHA256SUMS.txt**. In the folder containing your download,
 Get-FileHash .\AURUM.exe -Algorithm SHA256
 ```
 
-Compare the entire hash with the release checksum. For **v0.1.0-beta.11 / AURUM.exe**, it is:
+Compare the entire hash with the release checksum. For **v0.1.0-beta.12 / AURUM.exe**, it is:
 
 ```text
-ec338b0fccbb3105fdb4fda24b09a5d1ec2c191c2e076f7171bd53e8c171dbf2
+8f0a3ef86ffcf6eff0e072eafd657c3bdb608f133e0b54ab3c5cd34276251fe0
 ```
 
 A matching hash confirms that your file has the published bytes. It is not a digital signature or a malware-free certificate. If the hash differs, do not run that file; download it again from the official release.
@@ -106,7 +106,7 @@ The normal journal is stored separately from the executable:
 %LOCALAPPDATA%\AURUM . Wettjournal\Daten\journal.json
 ```
 
-Export a JSON backup and close AURUM before replacing the executable. **Beta 11 retains the existing data folder and version-5 journal format.** Existing entries remain readable; ambiguous legacy descriptions are not blindly split. Studio previews and PNG exports do not write bets. Exports from demo mode are labeled as example data.
+Export a JSON backup and close AURUM before replacing the executable. **Beta 12 retains the existing data folder and version-5 journal format.** Existing entries remain readable; ambiguous legacy descriptions are not blindly split. Studio previews and PNG exports do not write bets. Exports from demo mode are labeled as example data.
 
 Previous test-lab data under `%LOCALAPPDATA%\AURUM Testlabor` remains separate. This build does not automatically adopt it. If needed, export a JSON backup there and deliberately import it into the normal journal.
 
@@ -125,12 +125,28 @@ The updated documentation images show the Beta 5 interface with historical Decem
 
 ## Player Props and Ladder
 
-The Player Props tab contains manually updated basketball counters; see [the guide](LIVE.md). The Ladder tab is a separate bankroll/checkpoint planner; see [the guide](LEITER.md). The Ladder tab has its own backup/import controls. Player Props adds custom tracker-only entries, with NBA suggestions and automatic local saving. To keep an additional copy, close AURUM and copy `%LOCALAPPDATA%\AURUM . Wettjournal\Live`. Journal JSON backup does not include these separate files. Neither area changes the journal record or profit statistics.
+The Player Props tab contains manually updated basketball counters; see [the guide](LIVE.md). The Ladder tab is a separate bankroll/checkpoint planner; see [the guide](LEITER.md). The Ladder Planner offers optional 1.30/1.50 starting templates and a free odds field. Its full stage table is expandable. Manual ladder export/import controls have been removed; automatic local saves and recovery snapshots remain. Player Props adds custom tracker-only entries, with NBA suggestions and automatic local saving. To keep an additional copy, close AURUM and copy the `Live` and `Leiter` folders under `%LOCALAPPDATA%\AURUM . Wettjournal`. Journal JSON backup does not include these separate files. Neither area changes the journal record or profit statistics.
 
 
-## Beta 9 markets
+## Searchable markets in Beta 12
 
-Football and darts markets are grouped by category. Pick a market first, then use its Yes/No, double-chance, score, handicap or Over/Under fields. Team goal totals describe the home or away team, not an individual player. For specialist markets, Custom market accepts the complete market and pick, including the period. Results remain manual; use the existing net-profit override when the actual settlement differs. Pending tickets show potential net profit separately from realised statistics. See [market coverage](../app/PLAYER_MARKETS.md). Older versions may not support newly saved market types.
+Choose the sport and match/player context first, then type in the market field.
+Suggestions filter immediately and recognise German/English names and common
+aliases such as BTTS, Moneyline and PRA. Arrow keys move the highlight; Enter
+selects. Escape or leaving the field restores the current market without saving.
+Choose **Use as a custom market** to copy your search into **Your selection**,
+then complete the participant, period and pick. This works for singles and each
+accumulator leg. No personal market-history collection or odds feed is added.
+
+Football, basketball, handball, ice hockey, tennis, darts and esports have
+separate match/player catalogues. Other provides custom entry. Esports statistics
+are grouped by game. Yes/No, totals and handicap inputs follow the selected
+category. See the [market catalogue and sources](../app/MARKET_CATALOG.md).
+
+Results are entered manually; original bookmaker rules still determine settlement.
+Use the existing net-profit override for nonstandard financial settlements.
+Existing records remain readable. Older AURUM versions may reject new market
+types, particularly in accumulators; retain a pre-update copy before downgrading.
 
 
 ## Beta 10 updates and appearance
@@ -149,13 +165,10 @@ once before they can show future update notices.
 
 ## Update checks after the account rename
 
-Beta 11 uses the current GitHub repository directly. On the first run, update
-metadata, ETag and retry timestamps from the previous address are discarded;
-your automatic-check preference and skipped version are retained. Successful
-metadata is cached for subsequent checks. No journal/Player Props/ladder file
-is changed by this migration.
+Beta 11 and later use the current GitHub repository directly. On the first run,
+old update metadata is refreshed while automatic-check and skip preferences are
+retained. Beta 12 keeps that correction.
 
-**Beta 10 users must install Beta 11 manually once.** The old app cannot learn
-the new address through its broken check. Download the official release, close
-AURUM and replace AURUM.exe. Future checks can offer newer releases from the
-corrected repository. Downloading opens your browser; installation remains manual.
+Beta 11 can offer this release through its update check. **Beta 10 and earlier
+need a manual download of the current version once.** Close AURUM and replace
+the executable. Downloads open your browser; installation remains manual.

@@ -1,54 +1,48 @@
-Update checks repaired after the GitHub account rename, with clearer documentation and verified downloads.
+Expanded markets, faster entry and a clearer Ladder Planner.
 
-## Fixed and improved
+## New and improved
 
-- **Update checks:** use the current LowkeyPicks/AURUM-Bet-Tracker repository directly. Only the exact official AURUM.exe asset is offered; unexpected redirects and other download addresses remain blocked.
-- **Old cache handling:** refresh metadata, ETag and retry timestamps from the former address. Automatic-check preferences and skipped versions are kept.
-- **README:** highlight Player Props, Ladder Planner and sharing tools. Add startup guidance beside the download and correct the author link to LowkeyPicks in both languages.
-- **Consistent structure:** repository notices now live in licenses/. The portable app retains its existing Lizenzen/ folder.
-- **Download verification:** SHA256SUMS.txt accompanies the executable and portable ZIP. A matching checksum confirms file identity, not proof of safety.
+- **Sport-specific markets:** reviewed and expanded match/player catalogues for football, basketball, handball, ice hockey, tennis, darts and esports. Other supports custom entry.
+- **Type to find a market:** filtered suggestions in single bets and each accumulator leg, including German/English names and aliases such as BTTS, Moneyline and PRA. Confirm a suggestion or explicitly use your text as a custom market.
+- **Clearer Ladder Planner:** 1.30/1.50 are starting templates. Enter your own odds in the row below; the misleading variant selector is gone. The next stake, return after a win and set-aside are shown separately. Expand the full plan when needed.
+- **Less clutter:** separate ladder backup/import buttons removed. Automatic local saves, recovery snapshots and existing progress remain.
+- **Compatible sport switches:** keep an entered team pick when switching between equivalent winner markets; clear a draw when moving to a two-way winner.
+- **Better input examples:** sport-, role- and market-specific placeholders in English and German, including numeric lines and profit/loss overrides. Examples do not fill real bet values.
 
-Classic/Court designs, the smooth theme transition, Player Props, ladders, exports and all betting functions are retained. Your journal folder, data formats and financial calculations remain unchanged.
+Existing bets, PAR/PRA keys, Player Prop counters and ladder files remain readable. Journal accounting and the data folder stay unchanged. Results and progress are still recorded manually.
 
-**Important for Beta 10 users:** install Beta 11 manually once. Export a backup, fully close AURUM and replace AURUM.exe. The old checker cannot discover this fix after the account rename. Future checks use the corrected repository; installation remains manual.
+**Updating:** export your journal JSON backup, fully close AURUM and replace AURUM.exe. For an additional copy of Player Props and ladders, copy the separate Live and Leiter folders while the app is closed. Journal JSON does not contain these files. New market types require Beta 12; keep a pre-update copy before downgrading.
 
-Windows 10/11 · 64-bit · Microsoft Edge WebView2 Runtime · No installer · v0.1.0-beta.11
+Windows 10/11 · 64-bit · WebView2 Runtime · No installer · v0.1.0-beta.12
 
 ## Download verification
 
 AURUM.exe · SHA-256:
 
 ```text
-ec338b0fccbb3105fdb4fda24b09a5d1ec2c191c2e076f7171bd53e8c171dbf2
+8f0a3ef86ffcf6eff0e072eafd657c3bdb608f133e0b54ab3c5cd34276251fe0
 ```
 
-In PowerShell: `Get-FileHash .\AURUM.exe -Algorithm SHA256`. The attached SHA256SUMS.txt also covers the portable ZIP.
+SHA256SUMS.txt also covers the portable ZIP. A matching checksum confirms file identity, not proof of safety.
 
 <details>
 <summary>Deutsch</summary>
 
-## Behoben und verbessert
+## Neu und verbessert
 
-- **Updateprüfung:** verwendet direkt das aktuelle Repository LowkeyPicks/AURUM-Bet-Tracker. Angeboten wird nur die exakte offizielle AURUM.exe; unerwartete Weiterleitungen und andere Downloadadressen bleiben gesperrt.
-- **Alte Cache-Daten:** Metadaten, ETag und Wartezeiten der früheren Adresse werden erneuert. Einstellung zur Startprüfung und übersprungene Versionen bleiben erhalten.
-- **README:** Player Props, Leiter und Teilen-Funktion stehen im Vordergrund. Starthilfe direkt beim Download und korrekter Autorenlink zu LowkeyPicks in beiden Sprachen.
-- **Einheitliche Struktur:** Lizenzhinweise liegen im Repository unter licenses/. Die portable App behält ihren bisherigen Ordner Lizenzen/.
-- **Downloadprüfung:** SHA256SUMS.txt begleitet EXE und portable ZIP. Eine passende Prüfsumme bestätigt die Dateigleichheit, nicht die Sicherheit.
+- **Passende Wettmärkte:** Spiel-/Spielerkataloge für Fußball, Basketball, Handball, Eishockey, Tennis, Darts und E-Sport geprüft und erweitert. Sonstiges unterstützt eine eigene Eingabe.
+- **Wettmarkt direkt suchen:** gefilterte Vorschläge bei Einzelwetten und jedem Kombi-Tipp, auch mit deutschen/englischen Namen und Begriffen wie BTTS, Moneyline oder PRA. Vorschlag auswählen oder den Text ausdrücklich als eigenen Markt übernehmen.
+- **Übersichtlichere Leiter:** 1,30/1,50 sind Startvorlagen. Eigene Quote in der Zeile darunter eingeben; die verwirrende Varianten-Auswahl entfällt. Nächsten Einsatz, Auszahlung nach Gewinn und Entnahme getrennt sehen. Der vollständige Plan ist aufklappbar.
+- **Weniger Ballast:** separate Leiter-Backup-/Import-Buttons entfernt. Automatische lokale Speicherung, vorherige Dateistände und vorhandener Fortschritt bleiben erhalten.
+- **Passende Sportwechsel:** eingegebene Teamauswahlen bleiben bei gleichwertigen Siegermärkten erhalten; ein Unentschieden wird beim Wechsel zum Zweiweg-Sieger zurückgesetzt.
+- **Passende Eingabebeispiele:** Hinweise richten sich nach Sportart, Spiel-/Spielerwette und Markt – auf Deutsch und Englisch, einschließlich Linien und Profit-/Verlust-Overrides. Beispiele tragen keine echten Wettwerte ein.
 
-Classic/Court, der fließende Themewechsel, Player Props, Leiter, Exporte und Wettfunktionen bleiben erhalten. Journalordner, Datenformate und Berechnungen ändern sich nicht.
+Bestehende Wetten, PAR-/PRA-Schlüssel, Player-Prop-Zähler und Leiterdateien bleiben lesbar. Berechnungen und Datenordner ändern sich nicht. Ergebnisse und Fortschritt werden weiterhin manuell erfasst.
 
-**Wichtig für Beta-10-Nutzer:** Beta 11 einmal manuell installieren. Backup exportieren, AURUM vollständig schließen und AURUM.exe ersetzen. Die alte Prüfung kann diese Korrektur nach der Kontoumbenennung nicht finden. Künftige Prüfungen verwenden das korrigierte Repository; die Installation bleibt manuell.
+**Update:** Journal-JSON sichern, AURUM vollständig schließen und AURUM.exe ersetzen. Für eine zusätzliche Kopie von Player Props und Leitern bei geschlossener App die separaten Ordner Live und Leiter kopieren. Das Journal-JSON enthält diese Dateien nicht. Neue Wettmärkte benötigen Beta 12; vor einem Downgrade einen Stand vor dem Update aufbewahren.
 
-Windows 10/11 · 64 Bit · Microsoft Edge WebView2 Runtime · Ohne Setup · v0.1.0-beta.11
+Windows 10/11 · 64 Bit · WebView2 Runtime · Ohne Setup · v0.1.0-beta.12
 
-## Download prüfen
-
-AURUM.exe · SHA-256:
-
-```text
-ec338b0fccbb3105fdb4fda24b09a5d1ec2c191c2e076f7171bd53e8c171dbf2
-```
-
-In PowerShell: `Get-FileHash .\AURUM.exe -Algorithm SHA256`. SHA256SUMS.txt enthält auch die Prüfsumme der portablen ZIP.
+Die SHA-256-Prüfsumme steht oben; SHA256SUMS.txt enthält auch die portable ZIP. Eine passende Prüfsumme bestätigt die Dateigleichheit, nicht die Sicherheit.
 
 </details>
