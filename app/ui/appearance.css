@@ -568,3 +568,21 @@ dialog[open] { animation: aurum-dialog 180ms var(--ease); }
 .potential-profit-label{display:block;margin-top:2px;color:var(--muted);font-size:9px;font-weight:500;line-height:1.2;letter-spacing:.01em}
 
 #bet-choice-controls{display:flex;flex-wrap:wrap;gap:6px}#bet-choice-controls.hidden{display:none}#bet-choice-controls button{min-width:65px;flex:1}
+
+/* An explicit, labelled opt-in for a bookmaker's actual net settlement. */
+.entry-grid .profit-adjust-toggle{display:flex;align-items:flex-start;gap:9px;min-height:40px;padding:10px 0;margin:0;font-size:11px;font-weight:600;line-height:1.6;cursor:pointer}
+.entry-grid .profit-adjust-toggle input[type=checkbox]{flex:0 0 16px;width:16px;height:16px;min-height:0;padding:0;margin:1px 0 0;accent-color:var(--accent);cursor:pointer}
+.profit-adjust-fields{margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.entry-grid .profit-adjust-fields .field-help{font-size:10px;line-height:1.7}.entry-grid .profit-adjust-fields label{line-height:1.6}#profit-adjust-status{color:var(--accent)}
+/* Fast entry: compact, keyboard-accessible, no extra form columns. */
+.entry-resume{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 20px;margin:16px 0;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;background:var(--surface,#15191f)}
+.entry-resume>div:first-child{display:grid;gap:5px;min-width:0}.entry-resume strong{font-size:13px}.entry-resume span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.entry-resume small{font-size:10px;color:var(--muted)}
+.entry-resume-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;flex-shrink:0}.entry-resume-actions .btn{white-space:nowrap}
+#entry-draft-status{font-size:10px;margin-top:12px;color:var(--muted)}.entry-keyboard-help{font-size:10px;margin:10px 0 0;color:var(--muted)}
+.entry-buttons{flex-wrap:wrap}#bet-save-next{white-space:nowrap;background:var(--accentSoft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+@media(max-width:760px){.entry-resume{align-items:flex-start;flex-direction:column}.entry-resume-actions{width:100%;flex-shrink:1}.entry-foot{align-items:stretch;gap:16px;flex-wrap:wrap}.entry-buttons{width:100%;gap:8px}.entry-buttons .btn{flex:1 1 auto}.entry-preview{margin-left:auto}}
+
+/* Validation belongs to the individual input, including custom select/date controls. */
+#bet-form .entry-invalid-control,#bet-form input[aria-invalid="true"],#bet-form .select-trigger[aria-invalid="true"]{border-color:var(--red,#ee8b9b)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--red,#ee8b9b) 18%,transparent)!important}
+#bet-form .segmented.entry-invalid-control{outline:1px solid var(--red,#ee8b9b);outline-offset:1px;border-radius:9px}
+.entry-field-error{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--red,#ee8b9b);overflow-wrap:anywhere;white-space:normal}

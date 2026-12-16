@@ -17,7 +17,7 @@ Der Reiter **Player Props** zeigt offene Basketball-Spielerwetten aus dem Journa
 ### Speicherung
 
 ```text
-%LOCALAPPDATA%\AURUM . Wettjournal\Live\live.json
+%LOCALAPPDATA%\AURUM-Bet-Tracker\Live\live.json
 ```
 
 Jede Zähleränderung wird automatisch in einer eigenen lokalen Datei gespeichert. Schnelle Klicks werden der Reihe nach gespeichert, ohne die letzten Eingaben zu verlieren. Währenddessen steht dort „Live-Zähler werden gespeichert …“. Schlägt das Schreiben fehl, wird der letzte bestätigte Stand wieder angezeigt und eine Fehlermeldung eingeblendet. Vorige Dateistände liegen in `Live\Backups`. Die Datei ist unverschlüsselt, wie das Journal.
@@ -45,7 +45,7 @@ Der separat gekennzeichnete Datensatz steht unter **CC BY-SA 4.0**, die ursprün
 
 Each pick keeps independent counters, even when the same player appears in several picks. No game identity is inferred from a name. The All open picks / Today filter is independent of tracker filters. Set a jersey number on a card, or append ` #0` to a basketball player name when entering the bet. Both `0` and `00` are preserved. The original, team-coloured jersey artwork appears on the live card and player pick/result PNGs. No team marks or player photographs are included. Live counter values never become official settlement results on exported slips.
 
-Data lives separately in `%LOCALAPPDATA%\AURUM . Wettjournal\Live\live.json`, with prior snapshots under `Live\Backups`. The local file is unencrypted. Rapid taps are saved in order; an unsuccessful write restores the last acknowledged state and displays an error. **Add player prop** creates a custom entry only in Player Prop Tracker. Enter a player, date, market, Over/Under and line, without odds or stake. It never creates or settles a journal bet, and has no effect on statistics, profit charts or ladders. Remove a custom card with × to delete only that entry and its own counters. Pending journal bets and accumulator legs still appear automatically. The redundant backup controls and general add-bet action have been removed from this view. Demo counters are temporary and do not write to the real live file.
+Data lives separately in `%LOCALAPPDATA%\AURUM-Bet-Tracker\Live\live.json`, with prior snapshots under `Live\Backups`. The local file is unencrypted. Rapid taps are saved in order; an unsuccessful write restores the last acknowledged state and displays an error. **Add player prop** creates a custom entry only in Player Prop Tracker. Enter a player, date, market, Over/Under and line, without odds or stake. It never creates or settles a journal bet, and has no effect on statistics, profit charts or ladders. Remove a custom card with × to delete only that entry and its own counters. Pending journal bets and accumulator legs still appear automatically. The redundant backup controls and general add-bet action have been removed from this view. Demo counters are temporary and do not write to the real live file.
 
 **NBA suggestions are included** for basketball player inputs in singles, accumulator legs and the edit dialog. The offline snapshot covers 525 roster players across all 30 teams, checked on 14 December 2026. It includes signed rookies, two-way players and injured roster members, and excludes free agents, waived players and unsigned draft rights. Roster membership is not game-day availability.
 

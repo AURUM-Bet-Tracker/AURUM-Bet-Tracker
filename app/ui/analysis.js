@@ -175,8 +175,8 @@ const Analysis=(()=>{
     window.addEventListener('resize',()=>{lastRect='';schedule();});window.addEventListener('scroll',schedule,{passive:true});
     document.addEventListener('visibilitychange',()=>{if(!canShow())hide();else{lastRect='';schedule();}});
     window.addEventListener('aurum-analysis-state',event=>applyState(event.detail||{}));
-    AnalysisManager.create({native,defaults,getSites:()=>sites,onSites:acceptSites,onReady:value=>{catalogReady=value;renderCatalog();},toast});
-    return {setActive(value){if(!value)motion.cancel();active=!!value;presentation();if(!active)hide();else if(viewer){epoch++;lastRect='';schedule();}},isViewer:()=>active&&viewer};
+    const manager=AnalysisManager.create({native,defaults,getSites:()=>sites,onSites:acceptSites,onReady:value=>{catalogReady=value;renderCatalog();},toast});
+    return {setActive(value){if(!value)motion.cancel();active=!!value;presentation();if(!active)hide();else if(viewer){epoch++;lastRect='';schedule();}},isViewer:()=>active&&viewer,backupReady:()=>!manager.saving()};
   }
   return {sites:defaults,create};
 })();

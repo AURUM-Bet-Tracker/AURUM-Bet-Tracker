@@ -107,9 +107,12 @@ Function ValidateDirectory
   ${StrStr} $2 "$0\" "$1\"
   GetFullPathName $1 "$LOCALAPPDATA\AURUM . Wettjournal"
   ${StrStr} $4 "$0\" "$1\"
+  GetFullPathName $1 "$LOCALAPPDATA\AURUM-Bet-Tracker"
+  ${StrStr} $5 "$0\" "$1\"
   ${GetRoot} "$0" $3
   ${If} $2 != ""
   ${OrIf} $4 != ""
+  ${OrIf} $5 != ""
   ${OrIf} $0 == "$3\"
   ${OrIf} $0 == "$PROFILE"
   ${OrIf} $0 == "$LOCALAPPDATA"

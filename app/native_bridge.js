@@ -1,6 +1,6 @@
 (()=>{
   const token=/*__SESSION_TOKEN__*/"";
-  let liveRevision='',ladderRevision='',revision='',catalogRevision='',requestSequence=0;
+  let entryRevision='',liveRevision='',ladderRevision='',revision='',catalogRevision='',requestSequence=0;
   const requests=new Map();
   const call=async(operation,payload='',recover=false)=>{
     const result=await window.aurumRPC(token,operation,payload,revision,recover);
@@ -37,7 +37,17 @@
     });
   }
   const analysisOpen=(site,rect,fresh=false)=>analysisRequest('analysis-open',{site,rect,fresh:!!fresh});
+  function backupRestore(data,expected){const requestId='backup_'+(++requestSequence);return new Promise((resolve,reject)=>{
+    const finish=()=>{clearTimeout(timer);window.removeEventListener('aurum-backup-result',listener);};
+    const listener=event=>{if(event.detail?.requestId!==requestId)return;finish();event.detail.error?reject(new Error(event.detail.error)):resolve(event.detail.result);};
+    const timer=setTimeout(()=>{finish();reject(new Error('Wiederherstellung noch nicht bestätigt. Bitte AURUM neu starten, bevor du weiterarbeitest.'));},120000);
+    window.addEventListener('aurum-backup-result',listener);call('backup-restore',JSON.stringify({requestId,data,expected})).catch(error=>{finish();reject(error)});
+  });}
   window.aurumDesktop=Object.freeze({
+    appReady:()=>call('app-ready'),appCloseResult:saved=>call('app-close-result',saved?'saved':'stay'),
+    entryLoad:async()=>{const r=await call('entry-load');entryRevision=r.revision;return r;},
+    entrySave:async data=>{const r=await call('entry-save',JSON.stringify({data,expected:entryRevision}));entryRevision=r.revision;return r;},
+    backupCreate:()=>call('backup-create'),backupInspect:data=>call('backup-inspect',data),backupRestore,backupPrevious:()=>call('backup-previous'),backupReload:()=>call('backup-reload'),
     updatesCheck,updatesStatus:()=>call('updates-status'),updatesPreferences:value=>call('updates-preferences',JSON.stringify(value)),updatesDownload:()=>call('updates-download'),
     liveLoad:async()=>{const result=await call('live-load');liveRevision=result.revision;return result;},
     liveSave:async(data,recover=false)=>{const result=await call('live-save',JSON.stringify({data,expected:liveRevision,recover}));liveRevision=result.revision;return result;},

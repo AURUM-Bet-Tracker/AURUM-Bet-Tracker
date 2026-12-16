@@ -1,11 +1,15 @@
 package datahome
 
 import (
+	"aurum.local/desktop/internal/backup"
+	"aurum.local/desktop/internal/entry"
+	"encoding/json"
 	"errors"
 	"io/fs"
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 
 	"aurum.local/desktop/internal/analysis"
@@ -56,6 +60,12 @@ func seed(t *testing.T, root string) {
 	write(t, root, "AURUM.log", []byte("AURUM 4.8.0-beta.7 started\nAURUM public 0.1.0-beta.1 started\n"))
 	write(t, root, "Analyseprofil/Default/Network/Cookies", []byte{0, 1, 2, 255, 42})
 	write(t, root, "Browsercache/Default/Preferences", []byte(`{"language":"en"}`))
+	write(t, root, "Live/live.json", []byte(`{"app":"AURUM.Live","version":2,"entries":[{"betId":"old1","itemId":"single","values":{"points":19},"jersey":"0"}],"props":[{"id":"own1","player":"Jayson Tatum","date":"2026-12-15","market":"PRA","side":"over","line":"35.5"}]}`))
+	write(t, root, "Leiter/leitern.json", []byte(`{"app":"AURUM.Leiter","version":2,"ladders":[{"id":"ladder1","name":"My ladder","variant":"1.30","odds":"1.42","startCents":500,"goalCents":1000,"completed":1,"checkpoints":[],"stageOdds":[]}]}`))
+	write(t, root, "Updates/preferences.json", []byte(`{"enabled":false,"skipped":"v0.1.0-beta.12","repository":"LowkeyPicks/AURUM-Bet-Tracker"}`))
+	write(t, root, "Eingabe/workflow.json", entry.Default())
+	write(t, root, "Sicherungen/letzter-export.json", []byte(`{"version":1,"at":"2026-12-15T12:00:00Z"}`))
+	write(t, root, "Meine eigenen Dateien/Notiz.bin", []byte{0, 255, 42, 128})
 	if err := os.MkdirAll(filepath.Join(root, "Analyseprofil/Empty"), 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -167,7 +177,7 @@ func TestFilesAndMissingBaseAreNotTreatedAsDataFolders(t *testing.T) {
 	if _, err := Resolve(""); err == nil {
 		t.Fatal("Empty base accepted")
 	}
-	for _, name := range []string{Name, LegacyName} {
+	for _, name := range []string{Name, PreviousName, LegacyName} {
 		base := t.TempDir()
 		path := filepath.Join(base, name)
 		if err := os.WriteFile(path, []byte("keep"), 0600); err != nil {
@@ -209,5 +219,186 @@ func TestMovedStartupLogRetainsOnlyGenuineLegacyDefaults(t *testing.T) {
 		if err != nil || len(snapshot.Sites) != test.want {
 			t.Fatalf("Moved catalog: %+v %v", snapshot, err)
 		}
+	}
+}
+
+func TestBothHistoricalNamesAndEmptyOldSiblings(t *testing.T) {
+	for _, oldName := range []string{PreviousName, LegacyName} {
+		for _, emptyTarget := range []bool{false, true} {
+			t.Run(oldName+map[bool]string{true: " empty target", false: " absent target"}[emptyTarget], func(t *testing.T) {
+				base := t.TempDir()
+				old, target := filepath.Join(base, oldName), filepath.Join(base, Name)
+				seed(t, old)
+				// A previous app leaving a second empty root must not block migration.
+				other := LegacyName
+				if oldName == LegacyName {
+					other = PreviousName
+				}
+				if e := os.MkdirAll(filepath.Join(base, other), 0700); e != nil {
+					t.Fatal(e)
+				}
+				if emptyTarget {
+					if e := os.MkdirAll(target, 0700); e != nil {
+						t.Fatal(e)
+					}
+				}
+				before := contents(t, old)
+				home, e := Resolve(base)
+				if e != nil || !home.Migrated || home.Dir != target {
+					t.Fatal(home, e)
+				}
+				if !reflect.DeepEqual(before, contents(t, target)) {
+					t.Fatal("Migration lost a domain or profile file")
+				}
+				if _, e = os.Stat(old); !os.IsNotExist(e) {
+					t.Fatal("Migration copied instead of moving the whole root")
+				}
+				again, e := Resolve(base)
+				if e != nil || again.Migrated || again.Dir != target || !reflect.DeepEqual(before, contents(t, target)) {
+					t.Fatal("Restart changed migrated data", e)
+				}
+			})
+		}
+	}
+}
+func TestNewRootWithEmptyOlderRootsIsUsable(t *testing.T) {
+	base := t.TempDir()
+	target := filepath.Join(base, Name)
+	seed(t, target)
+	before := contents(t, target)
+	for _, name := range []string{PreviousName, LegacyName} {
+		os.MkdirAll(filepath.Join(base, name), 0700)
+	}
+	home, e := Resolve(base)
+	if e != nil || home.Migrated || home.Dir != target || !reflect.DeepEqual(before, contents(t, target)) {
+		t.Fatal(home, e)
+	}
+}
+func TestAllNonemptyRootConflictsLeaveEveryTreeUntouched(t *testing.T) {
+	for _, names := range [][]string{{PreviousName, LegacyName}, {Name, PreviousName}, {Name, LegacyName}, {Name, PreviousName, LegacyName}} {
+		t.Run(strings.Join(names, " + "), func(t *testing.T) {
+			base := t.TempDir()
+			before := map[string]map[string]string{}
+			for i, name := range names {
+				root := filepath.Join(base, name)
+				seed(t, root)
+				write(t, root, "unique", []byte{byte(i)})
+				before[name] = contents(t, root)
+			}
+			if _, e := Resolve(base); e == nil {
+				t.Fatal("Conflict selected one of several real histories")
+			}
+			for name, want := range before {
+				if !reflect.DeepEqual(want, contents(t, filepath.Join(base, name))) {
+					t.Fatal("Conflict changed", name)
+				}
+			}
+			if names[0] != Name {
+				if _, e := os.Stat(filepath.Join(base, Name)); !os.IsNotExist(e) {
+					t.Fatal("Conflict created a fresh empty root")
+				}
+			}
+		})
+	}
+}
+func TestPreviousRootRenameFailureAndDestinationRace(t *testing.T) {
+	for _, emptyTarget := range []bool{false, true} {
+		base := t.TempDir()
+		old, target := filepath.Join(base, PreviousName), filepath.Join(base, Name)
+		seed(t, old)
+		before := contents(t, old)
+		if emptyTarget {
+			os.MkdirAll(target, 0700)
+		}
+		_, e := resolve(base, func(from, to string) error {
+			if from != old || to != target {
+				t.Fatal("Unexpected paths")
+			}
+			return os.ErrPermission
+		})
+		if !errors.Is(e, os.ErrPermission) || !reflect.DeepEqual(before, contents(t, old)) {
+			t.Fatal("Denied rename lost old data", e)
+		}
+		if _, e = os.Stat(target); !os.IsNotExist(e) {
+			t.Fatal("Failed rename opened a new data root")
+		}
+	}
+	base := t.TempDir()
+	old, target := filepath.Join(base, PreviousName), filepath.Join(base, Name)
+	seed(t, old)
+	before := contents(t, old)
+	_, e := resolve(base, func(from, to string) error {
+		if e := os.MkdirAll(to, 0700); e != nil {
+			return e
+		}
+		if e := os.WriteFile(filepath.Join(to, "racing-data"), []byte("keep"), 0600); e != nil {
+			return e
+		}
+		return os.Rename(from, to)
+	})
+	if e == nil || !reflect.DeepEqual(before, contents(t, old)) {
+		t.Fatal("Racing destination overwrote old data")
+	}
+	b, e := os.ReadFile(filepath.Join(target, "racing-data"))
+	if e != nil || string(b) != "keep" {
+		t.Fatal("Racing destination overwritten")
+	}
+}
+func TestLinksAreNotFollowedOrMoved(t *testing.T) {
+	for _, name := range []string{Name, PreviousName, LegacyName} {
+		base, outside := t.TempDir(), t.TempDir()
+		seed(t, outside)
+		before := contents(t, outside)
+		if e := os.Symlink(outside, filepath.Join(base, name)); e != nil {
+			t.Skip("Creating symlinks is unavailable")
+		}
+		if _, e := Resolve(base); e == nil {
+			t.Fatal("Link accepted as data root")
+		}
+		if !reflect.DeepEqual(before, contents(t, outside)) {
+			t.Fatal("Link target modified")
+		}
+	}
+}
+func TestMigrationPreservesAndRecoversInterruptedCompleteRestore(t *testing.T) {
+	base := t.TempDir()
+	old := filepath.Join(base, PreviousName)
+	seed(t, old)
+	before := contents(t, old)
+	type fileState struct {
+		ID     string `json:"id"`
+		Exists bool   `json:"exists"`
+		Data   []byte `json:"data"`
+	}
+	var files []fileState
+	for _, d := range []struct{ id, path string }{{"journal", "Daten/journal.json"}, {"props", "Live/live.json"}, {"ladders", "Leiter/leitern.json"}, {"analysis", "Analysen/seiten.json"}, {"updates", "Updates/preferences.json"}, {"entry", "Eingabe/workflow.json"}} {
+		files = append(files, fileState{d.id, true, []byte(before[filepath.FromSlash(d.path)])})
+	}
+	raw, e := json.Marshal(struct {
+		Version int         `json:"version"`
+		Files   []fileState `json:"files"`
+	}{1, files})
+	if e != nil {
+		t.Fatal(e)
+	}
+	write(t, old, "Sicherungen/wiederherstellung-aktiv.json", raw)
+	write(t, old, "Daten/journal.json", []byte("interrupted partial write"))
+	write(t, old, "Live/live.json", []byte("interrupted counter write"))
+	home, e := Resolve(base)
+	if e != nil {
+		t.Fatal(e)
+	}
+	manager := backup.New(home.Dir, "0.1.0-beta.13")
+	if !manager.Pending() {
+		t.Fatal("Restore marker lost during root migration")
+	}
+	if e = manager.Recover(); e != nil {
+		t.Fatal(e)
+	}
+	if !reflect.DeepEqual(before, contents(t, home.Dir)) {
+		t.Fatal("Startup recovery after root migration lost prior bytes")
+	}
+	if _, e = manager.Capture(); e != nil {
+		t.Fatal("Migrated and recovered data cannot form a full backup", e)
 	}
 }

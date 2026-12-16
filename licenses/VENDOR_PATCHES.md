@@ -83,3 +83,13 @@ remote document receives access to the trusted renderer's bridge.
   registers the local package. No new dependency or SDK interface is introduced.
 - The user log stopping inside controller.Close is consistent with corrupted
   native lifetime state, but native Windows resolution has not been live verified.
+
+
+Next AURUM entry workflow test build:
+- Added a UI-thread SetCloseHandler hook to go-webview2. WM_CLOSE may be deferred
+  while the owned app flushes an editor draft/counters. A close acknowledgement
+  posts the ordinary WM_CLOSE; the existing destroy/lifetime path is retained.
+- The guard is enabled only after the trusted embedded UI signals readiness.
+  Startup errors still allow the normal window close. A second close after a
+  delayed response permits an explicit native force-close confirmation.
+- No external browser interfaces or COM ownership rules are changed.

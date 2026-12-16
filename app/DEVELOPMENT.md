@@ -79,8 +79,10 @@ See [the Ladder guide](../docs/LEITER.md). The new `internal/ladder` and `ui/lad
 
 ## Data schema and compatibility
 
-Data path remains `%LOCALAPPDATA%\AURUM-Desktop\Daten\journal.json`. Do not change
-it for an update. Browsercache and the exe are separate from the journal.
+Current public data path: `%LOCALAPPDATA%\AURUM-Bet-Tracker\Daten\journal.json`.
+Datahome.Resolve migrates complete previous public roots under the unchanged
+instance mutex before any file handles open. Browsercache and the EXE remain
+separate from the journal. See ../docs/DATA_LOCATION.md.
 
 Schema 3 is written by 4.0–4.7; schemas 1, 2 and 3 can be loaded/imported/restored.
 Core validates older schemas in memory while preserving known fields, IDs,
@@ -923,7 +925,7 @@ No installer is distributed. Build and source are shipped together in a clean
 GitHub upload package with LICENSE and third-party notices.
 
 
-## Next working state: app data directory and small stake presets
+## Historical Beta 2 data directory change and small stake presets (superseded by Beta 13)
 
 Published v0.1.0-beta.1 artifacts stay immutable. No new public release is made.
 The current work tree identifies itself as 0.1.0-beta.2-dev (manifest 0.1.0.2).
@@ -1278,3 +1280,70 @@ For a reproducible local parse/check, use `--east FILE --west FILE --check-only`
 ## Embedded startup size budget
 
 `build_ui.py` checks the escaped startup page including the native bridge and a reserve. `ui_payload_test.py` protects this budget. WebView2 NavigateToString limits HTML navigation size; assets must not be embedded repeatedly. See https://learn.microsoft.com/microsoft-edge/webview2/concepts/working-with-local-content .
+
+## Next source checkpoint: complete backups and explicit net settlement
+
+See `../docs/BACKUP.md` for the bundle format, restore contract and exclusions.
+`internal/backup` composes existing domain validators; accounting and per-domain
+schemas stay compatible. `Recover` runs before stores/services open. Native
+restore uses a durable undo marker, a full revision check, a write lock, drained
+updater work and generation guards for queued analysis operations. Restore
+completion is asynchronous and request-correlated. Only the trusted host reloads
+the embedded document, recreating UI models and revisions.
+
+New checks: `manual_profit_ui_test.cjs`, `complete_backup_ui_test.cjs`,
+`backup_isolation_ui_test.cjs`, `complete_backup_browser_test.cjs` and
+`go test -race ./internal/...`. The browser test requires Playwright and
+`AURUM_CHROMIUM_PATH`; UI tests use the existing `AURUM_JSDOM_PATH` dependency.
+Manual amounts remain `profitOverrideCents`; accumulator custom settlements
+retain the historical `cashout` key. The visible controls now share one explicit
+checkbox and require a valid net amount and a Won/Lost result.
+
+Public readme/download links, final notes and manifest/resources are revised as
+one release only when the owner requests publication preparation. This source
+checkpoint has no new public executable.
+
+
+## Private entry workflow test
+
+See `../docs/ENTRY_WORKFLOW.md`. `internal/entry` is a revision-checked bounded
+store for market preferences and one non-journal draft. UI state and callbacks
+live in `ui/entry-workflow.js` and the app-scoped `entry-workflow-hooks.js` build
+fragment. `build_ui.py` inlines both. The draft's reserved ID prevents duplicate
+creation across a journal/draft acknowledgement interruption. Existing-bet
+drafts require an unchanged source record before resuming. New menu favourites
+retain each existing option's native index and context filtering.
+
+Build private executable with `-ldflags "-H=windowsgui -s -w -X main.TestBuild=1"`.
+This flag selects an independent instance lock/data directory, skips normal data
+migration and disables update checks in a fresh test profile. Without it, normal
+data home rules remain unchanged. The source checkpoint has no new public tag.
+
+New regression checks: entry_workflow_ui_test.cjs,
+entry_workflow_browser_test.cjs, internal/entry, and the complete-backup test
+for entry preferences/old-bundle compatibility. Close handshake is activated
+only after app-ready and retains normal native WM_CLOSE/WM_DESTROY ownership.
+
+
+Entry.2 field validation: errors from Core carry `field` metadata; leg errors also
+carry `legId`. `entry-workflow-hooks.js` maps them to inputs/custom controls and
+preserves existing `aria-describedby` hints while attaching inline messages.
+No card border is marked. Single assembly is reused for correction checks, and
+filesystem/native-save errors remain general. Regression: field_errors_ui_test.cjs
+plus the single-line and accumulator-odds real Chromium checks.
+
+
+## Beta 13 clean data directory
+
+Current root is AURUM-Bet-Tracker. Datahome.Resolve scans that directory plus
+AURUM . Wettjournal and AURUM-Desktop before any changes. Exactly one nonempty
+old root moves atomically to the new sibling; a confirmed empty destination may
+be removed. Multiple nonempty roots are a conflict; no merging, priority guessing
+or recursive deletion occurs. Empty legacy siblings are ignored. The same
+Local\AURUM.Desktop.Journal mutex protects both new and older public EXEs.
+Private entry-test directories and installer product identity are unchanged.
+Root migration precedes complete-backup recovery so relative undo markers remain
+usable after the move. Tests cover each old root, every pair/triple conflict,
+empty siblings, denied/racing renames, links, all six data areas, browser profiles
+and recovery of an interrupted complete restore after migration. Actual Windows
+WebView2 file locking still needs practical acceptance. No setup is distributed.

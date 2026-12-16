@@ -12,7 +12,7 @@ async function main(){
   const disk={data:JSON.stringify({app:'AURUM',version:3,bets:[single,oldNBA,combo],accent:'gold'}),revision:'1'};
   const app=boot(disk);await until(()=>app.$('#global-stats').children.length===5);
   const save=async()=>{app.click('#bet-form button[type=submit]');await until(()=>!app.d.body.classList.contains('is-saving'));assert.equal(app.$('#form-error').textContent,'');};
-  const close=()=>app.click('#bet-editor [data-action="editor-close"]');
+  const close=()=>{app.click('#bet-editor [data-action="editor-close"]');if(!app.$('#entry-resume').classList.contains('hidden'))app.click('[data-entry-draft=discard]');};
   const edit=id=>app.click('.bet-row[data-id="'+id+'"] .bet-actions [data-action="edit"]');
   const read=id=>app.saved().bets.find(b=>b.id===id);
 
@@ -32,7 +32,7 @@ async function main(){
   // Changed measurement/market: clear only pick-specific data, keep the match.
   edit('single');app.change('#bet-sport','Basketball');assert.equal(app.$('#bet-market').value,'Punkte');assert.equal(app.$('#bet-line').value,'');assert.equal(app.$('#bet-pick').value,'');assert.equal(app.$('#bet-side').value,'over');assert.equal(app.$('#bet-event').value,'Hertha - Schalke');close();assert.equal(read('single').sport,'Handball');
   edit('oldNBA');app.change('#bet-sport','Basketball');assert.equal(app.$('#bet-market').selectedOptions[0].textContent,'PTS+REB+AST');assert.equal(app.$('#bet-side').value,'under');assert.equal(app.$('#bet-line').value,'25,5');await save();assert.equal(read('oldNBA').selection,'Unter 25,5 PRA');
-  edit('oldNBA');app.change('#bet-sport','Fußball');assert.equal(app.$('#bet-market').value,'Sieger');assert.equal(app.$('#bet-side').value,'none');assert.equal(app.$('#bet-line').value,'');assert.equal(app.$('#bet-pick').value,'');app.click('#bet-form button[type=submit]');assert.match(app.$('#form-error').textContent,/konkrete Auswahl/);app.fill('#bet-pick','Heimteam');await save();assert.equal(read('oldNBA').selection,'Heimteam');assert.equal(read('oldNBA').market,'Sieger');
+  edit('oldNBA');app.change('#bet-sport','Fußball');assert.equal(app.$('#bet-market').value,'Sieger');assert.equal(app.$('#bet-side').value,'none');assert.equal(app.$('#bet-line').value,'');assert.equal(app.$('#bet-pick').value,'');app.click('#bet-form button[type=submit]');assert.match(app.$('.entry-field-error').textContent,/konkrete Auswahl/);app.fill('#bet-pick','Heimteam');await save();assert.equal(read('oldNBA').selection,'Heimteam');assert.equal(read('oldNBA').market,'Sieger');
 
   // Combo legs use the same compatible-market rule, in both edit and add.
   edit('combo');const field=(id,name)=>'#leg-'+id+'-'+name;

@@ -37,3 +37,8 @@ select.select-native{position:absolute!important;inset:auto!important;left:0!imp
 .select-empty{padding:13px 12px;color:var(--muted);font-size:12px}
 .select-custom{margin-top:5px;border-top:1px solid var(--line);color:var(--accent)}
 .select-custom small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:3px;overflow-wrap:anywhere}
+.market-favorite-toggle{margin-left:auto;flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;padding:0;min-height:0;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:19px;line-height:1;cursor:pointer}
+.market-favorite-toggle[aria-pressed=true],.market-favorite-toggle:hover{color:var(--accent);background:var(--accentSoft)}
+.market-favorite-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.select-option-text{flex:1 1 auto}
+.market-favorite-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}.market-favorite-toggle[aria-pressed=true] svg{fill:currentColor}

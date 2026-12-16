@@ -7,7 +7,7 @@ Jede Wette. Jedes Ergebnis.
 
 Windows 10/11 · 64 Bit · Deutsch / English · Kostenlos · Open Source (MIT)
 
-**Version v0.1.0-beta.12** · [Versionshinweise](../RELEASE_NOTES.md)
+**Version v0.1.0-beta.13** · [Versionshinweise](../RELEASE_NOTES.md)
 
 AURUM ist ein lokales Wettjournal für Einzel- und Kombiwetten. Erfasse deine Tipps, behalte die Bilanz im Blick und sieh im Kalender, wie sich Tage, Monate und dein Jahr entwickelt haben.
 
@@ -77,9 +77,9 @@ Die Beispiele zeigen die englische Programmoberfläche, keine Windows-Sicherheit
 
 ### Windows-Meldungen und Prüfsummen
 
-AURUM Beta 12 ist **nicht digital signiert**. SmartScreen kann bei wenig verbreiteten Dateien oder noch unbekannten Herausgebern warnen. Eine solche Warnung allein entscheidet nicht, ob eine Datei sicher ist. [Erklärung von Microsoft](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).
+AURUM Beta 13 ist **nicht digital signiert**. SmartScreen kann bei wenig verbreiteten Dateien oder noch unbekannten Herausgebern warnen. Eine solche Warnung allein entscheidet nicht, ob eine Datei sicher ist. [Erklärung von Microsoft](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).
 
-1. **AURUM.exe** aus dem [offiziellen Beta-12-Release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.12) herunterladen. Repository und Version vor dem Öffnen prüfen.
+1. **AURUM.exe** aus dem [offiziellen Beta-13-Release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.13) herunterladen. Repository und Version vor dem Öffnen prüfen.
 2. Zeigt Windows eine Warnung wegen einer unbekannten App, öffnet **Weitere Informationen** die Dateidetails. Wenn du die Quelle geprüft hast und fortfahren möchtest, ist gegebenenfalls **Trotzdem ausführen** verfügbar. Sicherheitssoftware nicht deaktivieren.
 3. Nennt ein Virenscanner eine konkrete Bedrohung, zunächst stoppen und [die genaue Erkennung melden](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues), statt einen reinen Bekanntheits-Hinweis anzunehmen.
 
@@ -91,10 +91,10 @@ Im Release liegt **SHA256SUMS.txt**. Im Ordner mit der heruntergeladenen Datei P
 Get-FileHash .\AURUM.exe -Algorithm SHA256
 ```
 
-Den vollständigen Hash mit der Release-Prüfsumme vergleichen. Für **v0.1.0-beta.12 / AURUM.exe** lautet er:
+Den vollständigen Hash mit der Release-Prüfsumme vergleichen. Für **v0.1.0-beta.13 / AURUM.exe** lautet er:
 
 ```text
-8f0a3ef86ffcf6eff0e072eafd657c3bdb608f133e0b54ab3c5cd34276251fe0
+1560ddb05ccdc82a03a1b34c242a0ebabe2c0bb9356efb485371917f809ca59e
 ```
 
 Ein passender Hash bestätigt, dass die Datei den veröffentlichten Bytes entspricht. Er ist keine digitale Signatur und kein Nachweis von Schadsoftwarefreiheit. Bei einer Abweichung die Datei nicht starten, sondern erneut aus dem offiziellen Release herunterladen.
@@ -104,12 +104,14 @@ Ein passender Hash bestätigt, dass die Datei den veröffentlichten Bytes entspr
 Das normale Journal liegt getrennt von der EXE unter:
 
 ```text
-%LOCALAPPDATA%\AURUM . Wettjournal\Daten\journal.json
+%LOCALAPPDATA%\AURUM-Bet-Tracker\Daten\journal.json
 ```
 
-Vor dem Austausch der EXE ein JSON-Backup exportieren und AURUM schließen. **Beta 12 verwendet den bisherigen Datenordner und das Journalformat 5 weiter.** Bestehende Einträge bleiben lesbar; uneindeutige alte Beschreibungen werden nicht blind aufgeteilt. Studio-Vorschau und PNG-Export schreiben keine Wetten. Exporte aus dem Demo-Modus werden als Beispieldaten gekennzeichnet.
+Vor dem Update AURUM vollständig schließen und den bisherigen Datenordner vorsorglich kopieren. Beta 13 verschiebt den gesamten bisherigen Ordner `AURUM . Wettjournal` oder das ältere `AURUM-Desktop` nach `%LOCALAPPDATA%\AURUM-Bet-Tracker`, bevor Dateien geöffnet werden. Wetten, Backups, Zähler, Leiterpläne, Entwürfe, Einstellungen, Analyseseiten und Browserprofile bleiben zusammen. Dateien werden nicht einzeln zusammengeführt. Bei mehreren gefüllten Datenordnern zeigt die App die Pfade an und ändert keinen davon. Ein fehlgeschlagenes Umbenennen erhält den alten Ordner und startet kein neues leeres Journal. Leere ältere Nebenordner blockieren einen eindeutigen Datenbestand nicht.
 
-Bisherige Testlabor-Daten unter `%LOCALAPPDATA%\AURUM Testlabor` bleiben getrennt. Diese Fassung übernimmt sie nicht automatisch. Bei Bedarf dort eine JSON-Sicherung exportieren und bewusst in das normale Journal einlesen.
+Nach der Migration die neue EXE verwenden: ältere Programme suchen noch am alten Ort. Das Journalformat bleibt 5; es gibt keine Währungsumrechnung oder Neuberechnung der Bilanz. Vollständige JSON-Sicherungen sind ab Beta 13 in den Einstellungen verfügbar. Siehe [Datenordner-Migration](DATA_LOCATION.md). Studio-Vorschau und PNG-Exporte schreiben keine Wetten. Demo-Exporte werden als Beispieldaten gekennzeichnet.
+
+Private Testordner, auch `%LOCALAPPDATA%\AURUM Testlabor Eingabe`, bleiben getrennt. Diese öffentliche Fassung übernimmt sie nicht automatisch. Bei Bedarf in der Testversion eine vollständige Sicherung exportieren und bewusst in die normale App einlesen; vorher den angezeigten Umfang prüfen.
 
 Die Datei ist lokal und nicht verschlüsselt. Automatische lokale Sicherungen sowie JSON-Export/-Import sind vorhanden. Es gibt keine Cloud-Synchronisierung und kein eigenes AURUM-Konto. Die Journalwährung bezeichnet die Beträge; ein Währungswechsel rechnet Zahlenwerte nicht um.
 
@@ -126,7 +128,7 @@ Die aktualisierten Dokumentationsbilder zeigen die Oberfläche der Beta 5 mit hi
 
 ## Player Props und Leiter
 
-Der Reiter Player Props enthält manuell gepflegte Basketball-Zähler; siehe [Anleitung](LIVE.md). Die Leiter ist ein getrennter Stufen-/Checkpoint-Planer; siehe [Anleitung](LEITER.md). Die Leiter bietet optionale Startvorlagen 1,30/1,50 und ein freies Quotenfeld. Die vollständige Stufenliste ist aufklappbar. Die manuellen Leiter-Export-/Import-Buttons entfallen; automatische lokale Speicherung und vorherige Dateistände bleiben erhalten. Im Player Prop Tracker kannst du eigene Einträge mit NBA-Spielervorschlägen nur dort ergänzen; sie werden automatisch lokal gespeichert. Für eine zusätzliche Kopie AURUM schließen und die Ordner `Live` und `Leiter` unter `%LOCALAPPDATA%\AURUM . Wettjournal` kopieren. Beide Bereiche sind nicht in der Journal-Sicherung enthalten und verändern keine Wettstatistik.
+Der Reiter Player Props enthält manuell gepflegte Basketball-Zähler; siehe [Anleitung](LIVE.md). Die Leiter ist ein getrennter Stufen-/Checkpoint-Planer; siehe [Anleitung](LEITER.md). Die Leiter bietet optionale Startvorlagen 1,30/1,50 und ein freies Quotenfeld. Die vollständige Stufenliste ist aufklappbar. Die manuellen Leiter-Export-/Import-Buttons entfallen; automatische lokale Speicherung und vorherige Dateistände bleiben erhalten. Im Player Prop Tracker kannst du eigene Einträge mit NBA-Spielervorschlägen nur dort ergänzen; sie werden automatisch lokal gespeichert. Die Einstellungen exportieren jetzt beide Bereiche gemeinsam mit Journal und weiteren enthaltenen Daten als eine vollständige JSON-Sicherung. Player Props und Leiter verändern weiterhin keine Wettstatistik.
 
 
 ## Wettmärkte suchen in Beta 12
@@ -134,19 +136,22 @@ Der Reiter Player Props enthält manuell gepflegte Basketball-Zähler; siehe [An
 Zuerst Sportart und Spiel-/Spielerwette wählen, dann direkt im Wettmarkt-Feld
 tippen. Vorschläge filtern sofort und erkennen deutsche/englische Namen sowie
 übliche Begriffe wie BTTS, Moneyline und PRA. Pfeiltasten bewegen die Markierung,
-Enter wählt aus. Escape oder Verlassen des Felds stellt den bisherigen Markt
-wieder her; die Suche speichert nichts.
+Enter wählt aus. Tab übernimmt einen hervorgehobenen getippten Suchtreffer und
+wechselt weiter; Escape bricht ab. Die Marktauswahl speichert keine Wette.
 
 Über **Als eigenen Wettmarkt erfassen** den Suchtext in **Dein Tipp** übernehmen
 und Teilnehmer, Zeitraum und Auswahl ergänzen. Das funktioniert bei Einzelwetten
-und jedem Kombi-Tipp. Es gibt keine Sammlung eigener Marktsuchverläufe und keinen
-neuen Quotenabruf. Fußball, Basketball, Handball, Eishockey, Tennis, Darts und
+und jedem Kombi-Tipp. Favoriten und zuletzt gespeicherte Märkte bleiben lokal und sind nach Sportart
+und Spiel-/Spielerwette getrennt. Es gibt keinen neuen Quotenabruf. Fußball, Basketball, Handball, Eishockey, Tennis, Darts und
 E-Sport haben getrennte Spiel-/Spielermärkte. Sonstiges bietet eine eigene Eingabe.
 E-Sport-Statistiken sind nach Spiel getrennt. Eingaben für Ja/Nein, Über/Unter und
 Handicap richten sich nach dem Markt. Siehe [Katalog und Quellen](../app/MARKET_CATALOG.md).
 
 Ergebnisse werden manuell erfasst; maßgeblich bleiben die Regeln des Buchmachers.
-Bei abweichender finanzieller Abrechnung den vorhandenen Profit Override nutzen.
+Bei abweichender Abrechnung **Gewinn / Verlust selbst festlegen** aktivieren und
+den Nettobetrag nach Abzug des Einsatzes eintragen: 50 Einsatz und 65 Auszahlung
+ergeben +15, bei 40 Auszahlung −10. Gewonnen/Verloren und ein ausdrücklicher
+Betrag sind nötig; auch 0 ist möglich.
 Bestehende Wetten bleiben lesbar. Ältere AURUM-Versionen unterstützen neue Märkte
 gegebenenfalls nicht, insbesondere in Kombis. Vor einem Downgrade einen Stand
 vor dem Update aufbewahren.
@@ -171,9 +176,29 @@ künftige Updatehinweise erscheinen können.
 
 Beta 11 und neuer verwenden direkt das aktuelle GitHub-Repository. Alte
 Update-Metadaten werden beim ersten Start erneuert; Einstellung zur Startprüfung
-und übersprungene Versionen bleiben erhalten. Beta 12 behält diese Korrektur.
+und übersprungene Versionen bleiben erhalten. Beta 13 behält diese Korrektur.
 
-Beta 11 kann dieses Release über die Updateprüfung anbieten. **Beta 10 und ältere
+Beta 11 und Beta 12 können dieses Release über die Updateprüfung anbieten. **Beta 10 und ältere
 Versionen müssen die aktuelle Version einmal manuell herunterladen.** AURUM
 schließen und die EXE ersetzen. Downloads öffnen den Browser; die Installation
 bleibt manuell.
+
+## Schneller erfassen und Entwürfe in Beta 13
+
+Bei neuen Wetten wartet **Speichern & nächste Wette** auf die bestätigte
+Speicherung und öffnet eine frische Eingabe mit gleichem Datum und Sport-/
+Marktkontext. Auswahl, Linie, Quote, Ergebnis und manuelle Abrechnung werden
+zurückgesetzt. Der Einsatz verwendet deine gespeicherte Voreinstellung.
+
+Mit dem Stern im Marktmenü oder F2 für den hervorgehobenen Eintrag Favoriten
+verwalten. Bis zu fünf zuletzt gespeicherte Märkte erscheinen je Sportart und
+Wettbezug. Tab/Shift+Tab wechseln Felder, Pfeile/Enter wählen Vorschläge.
+Strg+Umschalt+Enter ergänzt einen Kombi-Tipp. Ungültige Eingaben erhalten bei
+Einzelwetten und Kombis direkt am Feld eine rote Markierung mit Erklärung. Eine
+gültige Korrektur entfernt sie. Die gesamte Tipp-Box bleibt unverändert.
+
+Beim Schließen einer unvollständigen Eingabe bleibt ein lokaler Entwurf erhalten.
+Fortsetzen oder Verwerfen erscheint oberhalb des Formularbereichs. Erst Speichern
+macht daraus eine Journal-Wette. Ein veralteter Bearbeitungsentwurf überschreibt
+keinen inzwischen geänderten Datensatz. Siehe [Eingabehilfe](ENTRY_WORKFLOW.md)
+und [Gesamtsicherung](BACKUP.md) für Umfang und Wiederherstellung.

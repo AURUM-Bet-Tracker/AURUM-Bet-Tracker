@@ -1,5 +1,6 @@
 // Package datahome resolves the version-independent application data directory.
-// Call Resolve before opening data files and while holding the app instance lock.
+// Call Resolve before opening data files and while holding the existing shared
+// app instance lock, including the lock used by older releases.
 package datahome
 
 import (
@@ -7,9 +8,11 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
-const Name = "AURUM . Wettjournal"
+const Name = "AURUM-Bet-Tracker"
+const PreviousName = "AURUM . Wettjournal"
 const LegacyName = "AURUM-Desktop"
 
 type Home struct {
@@ -18,18 +21,16 @@ type Home struct {
 }
 
 func directoryExists(path string) (bool, error) {
-	info, err := os.Stat(path)
+	info, err := os.Lstat(path)
 	if errors.Is(err, os.ErrNotExist) {
-		// A dangling link is an error, not evidence that there were no old data.
-		if _, linkErr := os.Lstat(path); linkErr == nil {
-			return false, err
-		} else if !errors.Is(linkErr, os.ErrNotExist) {
-			return false, linkErr
-		}
 		return false, nil
 	}
 	if err != nil {
 		return false, err
+	}
+	// Do not move symbolic links or treat a file as an empty data directory.
+	if info.Mode()&os.ModeSymlink != 0 {
+		return false, fmt.Errorf("Verknüpfungen sind als AURUM-Datenordner nicht erlaubt: %s", path)
 	}
 	if !info.IsDir() {
 		return false, fmt.Errorf("Kein Datenordner: %s", path)
@@ -43,39 +44,56 @@ func resolve(base string, rename func(string, string) error) (Home, error) {
 	if base == "" {
 		return Home{}, errors.New("Der lokale Datenordner wurde nicht angegeben")
 	}
-	current, legacy := filepath.Join(base, Name), filepath.Join(base, LegacyName)
-	hasCurrent, err := directoryExists(current)
-	if err != nil {
-		return Home{}, err
+	type candidate struct {
+		path           string
+		exists, filled bool
 	}
-	hasLegacy, err := directoryExists(legacy)
-	if err != nil {
-		return Home{}, err
-	}
-	if !hasLegacy {
-		if err := os.MkdirAll(current, 0700); err != nil {
-			return Home{}, err
-		}
-		return Home{Dir: current}, nil
-	}
-	if hasCurrent {
-		entries, err := os.ReadDir(current)
+	roots := []candidate{{path: filepath.Join(base, Name)}, {path: filepath.Join(base, PreviousName)}, {path: filepath.Join(base, LegacyName)}}
+	var filled []string
+	// Inspect every known location before creating/removing anything. Empty old
+	// siblings are harmless; multiple nonempty roots must never be guessed/merged.
+	for i := range roots {
+		exists, err := directoryExists(roots[i].path)
 		if err != nil {
 			return Home{}, err
 		}
-		if len(entries) != 0 {
-			return Home{}, fmt.Errorf("Es existieren zwei Datenordner:\n%s\n%s\n\nEs wurde nichts zusammengeführt oder überschrieben. Bitte die Bestände prüfen, bevor AURUM gestartet wird", legacy, current)
+		roots[i].exists = exists
+		if exists {
+			entries, err := os.ReadDir(roots[i].path)
+			if err != nil {
+				return Home{}, err
+			}
+			roots[i].filled = len(entries) > 0
+			if roots[i].filled {
+				filled = append(filled, roots[i].path)
+			}
 		}
-		// Remove only a confirmed empty destination; a concurrent added file
-		// makes Remove fail, and no existing data is recursively deleted.
-		if err := os.Remove(current); err != nil {
+	}
+	if len(filled) > 1 {
+		return Home{}, fmt.Errorf("Es existieren mehrere gefüllte AURUM-Datenordner:\n%s\n\nEs wurde nichts zusammengeführt oder überschrieben. Bitte alle AURUM-Fenster schließen und die Bestände prüfen", strings.Join(filled, "\n"))
+	}
+	target := roots[0]
+	if len(filled) == 0 || filled[0] == target.path {
+		if !target.exists {
+			if err := os.MkdirAll(target.path, 0700); err != nil {
+				return Home{}, err
+			}
+		}
+		return Home{Dir: target.path}, nil
+	}
+	source := filled[0]
+	if target.exists {
+		// Only a confirmed empty destination is removed. If another file arrives
+		// meanwhile, Remove fails instead of deleting somebody's data.
+		if err := os.Remove(target.path); err != nil {
 			return Home{}, err
 		}
 	}
-	// Sibling paths stay on the same volume. Rename moves the complete tree
-	// including backups, profiles and the old log, without a partial copy.
-	if err := rename(legacy, current); err != nil {
-		return Home{}, fmt.Errorf("Der bisherige Datenordner konnte nicht umbenannt werden. Die Daten bleiben unter %s. Bitte alle AURUM-Fenster schließen und erneut versuchen: %w", legacy, err)
+	// Sibling paths stay on the same volume. Rename moves the entire tree, with
+	// backups, restore markers, counters, drafts, profiles and permissions intact.
+	// A failed move never opens a newly empty journal or starts a partial copy.
+	if err := rename(source, target.path); err != nil {
+		return Home{}, fmt.Errorf("Der bisherige Datenordner konnte nicht umbenannt werden. Die Daten bleiben unter %s. Bitte alle AURUM-Fenster schließen und erneut versuchen: %w", source, err)
 	}
-	return Home{Dir: current, Migrated: true}, nil
+	return Home{Dir: target.path, Migrated: true}, nil
 }

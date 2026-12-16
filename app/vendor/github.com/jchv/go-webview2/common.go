@@ -61,6 +61,9 @@ type WebView interface {
 	// the local controller is restricted to a fixed-height strip.
 	SetClientResizeHandler(handler func(width, height int32))
 
+	// SetCloseHandler runs on the window thread; false defers WM_CLOSE.
+	SetCloseHandler(handler func() bool)
+
 	// Navigate navigates webview to the given URL. URL may be a data URI, i.e.
 	// "data:text/text,<html>...</html>". It is often ok not to url-encode it
 	// properly, webview will re-encode it for you.

@@ -44,7 +44,7 @@ Das Ziel ist standardmäßig das 100,2-Fache des Startbetrags **nach** dem Beise
 ### Speicherung und Backups
 
 ```text
-%LOCALAPPDATA%\AURUM . Wettjournal\Leiter\leitern.json
+%LOCALAPPDATA%\AURUM-Bet-Tracker\Leiter\leitern.json
 ```
 
 Die eigene Leiterdatei wird nach jeder bestätigten Änderung gespeichert. Ein fehlgeschlagener Schreibvorgang wird angezeigt und übernimmt den Fortschritt nicht. Vorige Stände liegen im Unterordner `Backups`. Die Datei ist lokal und unverschlüsselt, wie das Journal.
@@ -65,6 +65,6 @@ Existing version-1 ladder files are read automatically; saves now use ladder for
 
 Both templates use the same capital thresholds relative to the starting stake. Odds determine when those levels are reached. For a €5 start, the threshold/reserve pairs are €25.30/€5, €45.67/€5, €137.25/€7.25, €195/€15, €270/€20 and €375/€41. At 1.50 these occur on stages 4, 6, 9, 10, 11 and 12; at 1.30 on stages 7, 10, 14, 16, 17 and 19. The default goal is 100.2 times the starting stake after reserves. Each payout is rounded **down** to whole cents before the reserve is deducted. The €5 examples take 13 stages at 1.50 or 20 at 1.30. This is a planning template, not a prediction or a safety guarantee.
 
-Plans and progress are stored separately in `%LOCALAPPDATA%\AURUM . Wettjournal\Leiter\leitern.json`, with local previous snapshots in `Leiter\Backups`. The file is not encrypted. Manual ladder export/import controls have been removed from the planner. Automatic local saves and recovery snapshots remain. Journal JSON backups do not contain ladders; to move them manually, copy the separate Ladder folder while AURUM is closed. Demo changes are temporary. Failed writes preserve the previous accepted progress.
+Plans and progress are stored separately in `%LOCALAPPDATA%\AURUM-Bet-Tracker\Leiter\leitern.json`, with local previous snapshots in `Leiter\Backups`. The file is not encrypted. Manual ladder export/import controls have been removed from the planner. Automatic local saves and recovery snapshots remain. From Beta 13 the complete backup in Settings includes ladders, journal and other supported areas in one file. Older journal-only backups do not contain ladders. Demo changes are temporary. Failed writes preserve the previous accepted progress.
 
 Beta 12 retains existing ladder files, arithmetic and separation from journal accounting.

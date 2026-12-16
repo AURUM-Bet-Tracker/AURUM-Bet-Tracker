@@ -1,0 +1,90 @@
+{
+  "app": "AURUM.Entry",
+  "version": 1,
+  "favorites": [],
+  "recent": [
+    {
+      "sport": "Basketball",
+      "kind": "player",
+      "market": "Assists"
+    }
+  ],
+  "draft": {
+    "savedAt": "2026-12-15T17:43:42.565Z",
+    "newID": "032abd2e-064a-4589-81be-3545dcf82bdd",
+    "source": "",
+    "fields": {
+      "bet-id": "",
+      "bet-type": "combo",
+      "bet-date": "2026-12-15",
+      "bet-sport": "Fußball",
+      "bet-event": "My unfinished double",
+      "bet-home-team": "",
+      "bet-away-team": "",
+      "bet-selection": "1x2",
+      "bet-market": "Sieger",
+      "bet-pick": "",
+      "bet-side": "none",
+      "bet-line": "",
+      "bet-odds": "",
+      "bet-stake": "25",
+      "bet-status": "pending",
+      "bet-profit-override": "",
+      "combo-odds-mode": "auto",
+      "combo-settlement": "auto"
+    },
+    "profitCustom": false,
+    "eventDraft": {
+      "kind": "match",
+      "home": "",
+      "away": "",
+      "player": "",
+      "dirty": true
+    },
+    "legs": [
+      {
+        "id": "ff135487-9a78-4bb7-a341-957c052af011",
+        "event": "Home 0 - Away 0",
+        "choice": "Home 0",
+        "sport": "Fußball",
+        "market": "Sieger",
+        "side": "none",
+        "line": "",
+        "odds": "1.4",
+        "status": "pending",
+        "selection": "Home 0",
+        "selectionDirty": true,
+        "eventDraft": {
+          "kind": "match",
+          "home": "Home 0",
+          "away": "Away 0",
+          "player": "",
+          "dirty": true
+        }
+      },
+      {
+        "id": "e1387bd1-617e-4b5f-a699-b0a6b3b45390",
+        "event": "Home 1 - Away 1",
+        "choice": "Home 1",
+        "sport": "Fußball",
+        "market": "Sieger",
+        "side": "none",
+        "line": "",
+        "odds": "bad",
+        "status": "pending",
+        "selection": "Home 1",
+        "selectionDirty": true,
+        "eventDraft": {
+          "kind": "match",
+          "home": "Home 1",
+          "away": "Away 1",
+          "player": "",
+          "dirty": true
+        }
+      }
+    ],
+    "comboName": "My unfinished double",
+    "selectionDirty": true,
+    "sportDirty": false
+  }
+}

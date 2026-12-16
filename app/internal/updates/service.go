@@ -444,3 +444,6 @@ func (s *Service) DownloadURL() (string, error) {
 	}
 	return s.lastGood.DownloadURL, nil
 }
+
+// ValidVersion uses the same version rules as update checks and saved skips.
+func ValidVersion(s string) bool { _, ok := parseVersion(s); return ok }

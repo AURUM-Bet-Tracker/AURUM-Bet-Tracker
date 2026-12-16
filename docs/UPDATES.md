@@ -1,6 +1,6 @@
-# AURUM update checks · Beta 12
+# AURUM update checks · Beta 13
 
-Prepared for v0.1.0-beta.12 on 15 December 2026. Publication is performed by the owner.
+Prepared for v0.1.0-beta.13 on 15 December 2026. Publication is performed by the owner.
 
 ## Behaviour
 
@@ -25,7 +25,7 @@ Prepared for v0.1.0-beta.12 on 15 December 2026. Publication is performed by the
   headings/lists; remote HTML, scripts, images and links are never executed.
 - Download opens the validated official AURUM.exe URL in the user's browser.
   AURUM neither downloads bytes itself nor executes, installs or overwrites the
-  executable. Export a journal backup, close AURUM and replace the EXE manually.
+  executable. Export a complete backup in Beta 13 or later, close AURUM and replace the EXE manually.
 - Offline, rate-limited and malformed responses do not block journal use.
   Settings shows the result; automatic network failure does not open a popup.
   Timeout is eight seconds. Exiting cancels pending requests.
@@ -35,7 +35,7 @@ Prepared for v0.1.0-beta.12 on 15 December 2026. Publication is performed by the
 Update preferences/cache are separate from bets, Player Props and ladders:
 
 ```text
-%LOCALAPPDATA%\AURUM . Wettjournal\Updates\preferences.json
+%LOCALAPPDATA%\AURUM-Bet-Tracker\Updates\preferences.json
 ```
 
 This file contains automatic-check preference, skipped release, request times,
@@ -49,7 +49,7 @@ The browser-only HTML does not perform native update checks.
 ## Publishing later
 
 Old EXEs cannot receive this new behaviour retroactively: users must install a
-build containing it once. The prepared package contains the final Beta 12 version, matching executable,
+build containing it once. The prepared package contains the final Beta 13 version, matching executable,
 source, README links and release notes. Follow the existing release workflow. The exact release asset
 must be called AURUM.exe. A draft, a tag with no release, a different product's
 EXE, or an unfinished upload is not an update notification.

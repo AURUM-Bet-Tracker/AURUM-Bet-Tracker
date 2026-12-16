@@ -65,21 +65,22 @@ const Core = (() => {
     const result = decimal(negative ? text.slice(1) : text, places);
     return result === null ? null : negative ? -result : result;
   }
+  function fieldError(message,field){const error=new Error(message);error.field=field;return error;}
   function eventMetadata(raw) {
     if(raw.eventType===undefined) {
-      if(raw.homeTeam!==undefined||raw.awayTeam!==undefined)throw new Error('Bitte Spielwette oder Spielerwette auswählen.');
+      if(raw.homeTeam!==undefined||raw.awayTeam!==undefined)throw fieldError('Bitte Spielwette oder Spielerwette auswählen.','kind');
       return {};
     }
-    if(raw.type==='combo')throw new Error('Ein Kombischein hat keinen eigenen Wettbezug.');
-    if(!['match','player'].includes(raw.eventType))throw new Error('Bitte Spielwette oder Spielerwette auswählen.');
+    if(raw.type==='combo')throw fieldError('Ein Kombischein hat keinen eigenen Wettbezug.','kind');
+    if(!['match','player'].includes(raw.eventType))throw fieldError('Bitte Spielwette oder Spielerwette auswählen.','kind');
     if(raw.eventType==='player') {
-      if(raw.homeTeam||raw.awayTeam)throw new Error('Eine Spielerwette enthält keine Heim-/Auswärtsmannschaft.');
+      if(raw.homeTeam||raw.awayTeam)throw fieldError('Eine Spielerwette enthält keine Heim-/Auswärtsmannschaft.','kind');
       return {eventType:'player'};
     }
-    if(typeof raw.homeTeam!=='string'||typeof raw.awayTeam!=='string')throw new Error('Bitte Heim- und Auswärtsmannschaft eintragen.');
+    if(typeof raw.homeTeam!=='string'||typeof raw.awayTeam!=='string')throw fieldError('Bitte Heim- und Auswärtsmannschaft eintragen.',typeof raw.homeTeam!=='string'?'home':'away');
     const homeTeam=raw.homeTeam.trim(),awayTeam=raw.awayTeam.trim();
-    if(!homeTeam||!awayTeam)throw new Error('Bitte Heim- und Auswärtsmannschaft eintragen.');
-    if(homeTeam.length>176||awayTeam.length>176||(homeTeam+' - '+awayTeam).length>180)throw new Error('Die Begegnung darf zusammen höchstens 180 Zeichen enthalten.');
+    if(!homeTeam||!awayTeam)throw fieldError('Bitte Heim- und Auswärtsmannschaft eintragen.',!homeTeam?'home':'away');
+    if(homeTeam.length>176||awayTeam.length>176||(homeTeam+' - '+awayTeam).length>180)throw fieldError('Die Begegnung darf zusammen höchstens 180 Zeichen enthalten.',homeTeam.length>176?'home':'away');
     if(raw.type==='combo'||(String(raw.event??'').trim()&&String(raw.event).trim()!==homeTeam+' - '+awayTeam))throw new Error('Begegnung und Mannschaften stimmen nicht überein.');
     return {eventType:'match',homeTeam,awayTeam};
   }
@@ -101,13 +102,13 @@ const Core = (() => {
     const selection = String(raw.selection ?? '').trim();
     const odds = decimal(raw.odds, 4);
     const stake = raw.stakeCents;
-    if (!validDate(raw.date)) throw new Error('Bitte ein gültiges Datum zwischen 1900 und 2200 wählen.');
-    if (!event || event.length > 180) throw new Error('Die Begegnung benötigt 1 bis 180 Zeichen.');
-    if (!selection || selection.length > 180) throw new Error('Die Auswahl benötigt 1 bis 180 Zeichen.');
-    if (!sports.includes(raw.sport)) throw new Error('Ungültige Sportart.');
-    if (!statuses.includes(raw.status)) throw new Error('Ungültiger Wettstatus.');
-    if (!Number.isInteger(stake) || stake < 1 || stake > 100000000) throw new Error('Der Einsatz muss zwischen 0,01 und 1.000.000 in deiner Journalwährung liegen.');
-    if (odds === null || odds < 10000 || odds > 10000000) throw new Error('Die Dezimalquote muss zwischen 1,00 und 1.000,00 liegen (maximal 4 Nachkommastellen).');
+    if (!validDate(raw.date)) throw fieldError('Bitte ein gültiges Datum zwischen 1900 und 2200 wählen.','date');
+    if (!event || event.length > 180) throw fieldError('Die Begegnung benötigt 1 bis 180 Zeichen.','event');
+    if (!selection || selection.length > 180) throw fieldError('Die Auswahl benötigt 1 bis 180 Zeichen.','selection');
+    if (!sports.includes(raw.sport)) throw fieldError('Ungültige Sportart.','sport');
+    if (!statuses.includes(raw.status)) throw fieldError('Ungültiger Wettstatus.','status');
+    if (!Number.isInteger(stake) || stake < 1 || stake > 100000000) throw fieldError('Der Einsatz muss zwischen 0,01 und 1.000.000 in deiner Journalwährung liegen.','stake');
+    if (odds === null || odds < 10000 || odds > 10000000) throw fieldError('Die Dezimalquote muss zwischen 1,00 und 1.000,00 liegen (maximal 4 Nachkommastellen).','odds');
     const bookmaker = String(raw.bookmaker ?? '').trim();
     const notes = String(raw.notes ?? '').trim();
     if (bookmaker.length > 80 || notes.length > 2000) throw new Error('Buchmacher oder Notiz ist zu lang.');
@@ -115,13 +116,13 @@ const Core = (() => {
     const market = String(raw.market ?? '').trim();
     const side = raw.side ?? 'none';
     const line = String(raw.line ?? '').trim().replace(',', '.').replaceAll('−','-');
-    if (market.length > 80) throw new Error('Der Wettmarkt darf höchstens 80 Zeichen enthalten.');
-    if (!['none','over','under'].includes(side)) throw new Error('Ungültige Über-/Unter-Auswahl.');
-    if (line && (signedDecimal(line,3) === null || Math.abs(signedDecimal(line,3)) > 100000000)) throw new Error('Bitte eine gültige Linie mit maximal 3 Nachkommastellen eingeben.');
-    if (side !== 'none' && (!market || !line)) throw new Error('Für Über/Unter bitte einen Markt und eine Linie angeben.');
+    if (market.length > 80) throw fieldError('Der Wettmarkt darf höchstens 80 Zeichen enthalten.','market');
+    if (!['none','over','under'].includes(side)) throw fieldError('Ungültige Über-/Unter-Auswahl.','side');
+    if (line && (signedDecimal(line,3) === null || Math.abs(signedDecimal(line,3)) > 100000000)) throw fieldError('Bitte eine gültige Linie mit maximal 3 Nachkommastellen eingeben.','line');
+    if (side !== 'none' && (!market || !line)) throw fieldError('Für Über/Unter bitte einen Markt und eine Linie angeben.','line');
     const profitOverrideCents = raw.profitOverrideCents ?? null;
-    if (profitOverrideCents !== null && (!Number.isSafeInteger(profitOverrideCents) || Math.abs(profitOverrideCents) > 100000000000)) throw new Error('Die manuelle Profitangabe ist ungültig.');
-    if (profitOverrideCents !== null && !['won','lost'].includes(raw.status)) throw new Error('Manueller Profit ist nur bei gewonnenen oder verlorenen Wetten möglich.');
+    if (profitOverrideCents !== null && (!Number.isSafeInteger(profitOverrideCents) || Math.abs(profitOverrideCents) > 100000000000)) throw fieldError('Die manuelle Profitangabe ist ungültig.','profit');
+    if (profitOverrideCents !== null && !['won','lost'].includes(raw.status)) throw fieldError('Manueller Profit ist nur bei gewonnenen oder verlorenen Wetten möglich.','status');
     return { ...metadata, type: 'single', id: raw.id, date: raw.date, event, selection, sport: raw.sport, status: raw.status,
       stakeCents: stake, odds: String(odds / 10000), bookmaker, notes, market, side, line, profitOverrideCents,
       createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : new Date().toISOString() };
@@ -156,19 +157,19 @@ const Core = (() => {
   function validateLeg(raw) {
     if (!raw || typeof raw !== 'object' || raw.legs !== undefined || (raw.type && raw.type !== 'single')) throw new Error('Ein Kombi-Tipp darf keine weitere Kombi enthalten.');
     const b = validateSingleBet({...raw,type:'single',date:'2000-01-01',stakeCents:1,profitOverrideCents:null});
-    if(b.sport === 'Kombi') throw new Error('Bitte je Tipp eine Sportart auswählen.');
+    if(b.sport === 'Kombi') throw fieldError('Bitte je Tipp eine Sportart auswählen.','sport');
     const markets=marketsFor(b.sport);
-    if(!markets.includes(b.market)) throw new Error('Bitte einen passenden Wettmarkt für jeden Tipp auswählen.');
-    if(marketRule(b.market).line&&!b.line) throw new Error('Bitte die Linie für jeden Handicap-/Über-/Unter-Tipp eintragen.');
+    if(!markets.includes(b.market)) throw fieldError('Bitte einen passenden Wettmarkt für jeden Tipp auswählen.','market');
+    if(marketRule(b.market).line&&!b.line) throw fieldError('Bitte die Linie für jeden Handicap-/Über-/Unter-Tipp eintragen.','line');
     const straight=marketRule(b.market).choice;
-    if(straight&&marketRule(b.market).choices.length&&!validMarketChoice(b.market,chosenTip(b)))throw new Error('Bitte eine passende konkrete Auswahl eintragen.');
-    if(straight?b.side!=='none':b.side==='none') throw new Error('Bitte eine passende Über-/Unter-Richtung je Tipp auswählen.');
+    if(straight&&marketRule(b.market).choices.length&&!validMarketChoice(b.market,chosenTip(b)))throw fieldError('Bitte eine passende konkrete Auswahl eintragen.','selection');
+    if(straight?b.side!=='none':b.side==='none') throw fieldError('Bitte eine passende Über-/Unter-Richtung je Tipp auswählen.','side');
     return {...(b.eventType?{eventType:b.eventType,...(b.eventType==='match'?{homeTeam:b.homeTeam,awayTeam:b.awayTeam}:{})}:{}),...Object.fromEntries(['id','event','selection','sport','status','odds','market','side','line'].map(key=>[key,b[key]]))};
   }
   function comboOdds(legs, mode = 'auto', manualOdds = '', precision = 4) {
     if(![2,4].includes(precision))throw new Error('Ungültige Genauigkeit der Kombi-Quote.');
     const manual = mode === 'manual' ? decimal(manualOdds,4) : null;
-    if(mode === 'manual' && (manual === null || manual < 10000 || manual > 10000000)) throw new Error('Bitte eine Gesamtquote zwischen 1,00 und 1.000,00 angeben.');
+    if(mode === 'manual' && (manual === null || manual < 10000 || manual > 10000000)) throw fieldError('Bitte eine Gesamtquote zwischen 1,00 und 1.000,00 angeben.','odds');
     const active = legs.filter(leg=>leg.status !== 'void');
     if(!active.length) return '1';
     if(mode === 'manual') return String(manual/10000);
@@ -188,7 +189,7 @@ const Core = (() => {
   }
   function validateCombo(raw) {
     if(!Array.isArray(raw.legs) || raw.legs.length < 2 || raw.legs.length > maxLegs) throw new Error('Eine Kombi benötigt 2 bis 20 Tipps.');
-    const legs = raw.legs.map(validateLeg);
+    const legs = raw.legs.map(leg=>{try{return validateLeg(leg);}catch(error){error.legId=leg.id;throw error;}});
     if(new Set(legs.map(leg=>leg.id)).size !== legs.length) throw new Error('Die Kombi enthält doppelte Tipp-IDs.');
     const oddsMode = raw.oddsMode ?? 'auto', settlementMode = raw.settlementMode ?? 'auto';
     if(!['auto','manual'].includes(oddsMode) || !['auto','cashout'].includes(settlementMode)) throw new Error('Ungültige Kombi-Abrechnung.');

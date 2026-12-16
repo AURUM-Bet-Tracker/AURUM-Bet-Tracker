@@ -64,7 +64,9 @@ const AurumLadder=(()=>{
     ready=true;
    }catch(e){error(e.message||String(e));}render();
   }
-  async function save(next,recover=false){
+  let saveTask=null;
+  function save(next,recover=false){if(saveTask)return Promise.resolve(false);saveTask=performSave(next,recover).finally(()=>{saveTask=null});return saveTask;}
+  async function performSave(next,recover=false){
    if(busy)return false;busy=true;render();
    try{
     const checked=C.document(next),text=JSON.stringify(checked);if(new TextEncoder().encode(text).length>2*1024*1024)throw Error('Leiterdatei ist zu groß');
@@ -101,7 +103,7 @@ const AurumLadder=(()=>{
    }
   });
   window.addEventListener('beforeunload',event=>{if(busy){event.preventDefault();event.returnValue='';}});
-  load();return {refresh:render};
+  const initialLoad=load();return {refresh:render,prepareBackup:async(requireValid=true)=>{await initialLoad;if(saveTask)await saveTask;if(requireValid&&!isDemo()&&(!ready||problem))throw Error(problem||'Die Leiterpläne sind noch nicht geladen.');return C.document(state());}};
  }
  return {create};
 })();

@@ -1,5 +1,6 @@
 /* Market inputs support search; native selects remain the value/event model. */
 const SelectMenus=(()=>{
+  let marketTools=null;
   const entries=new Map();let serial=0,active=null,queued=false,positionFrame=0,started=false,prepareJob=0;
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const $=tag=>document.createElement(tag);
@@ -71,6 +72,12 @@ const SelectMenus=(()=>{
     if(!state.visible.some(item=>!item.disabled&&item.index!==-2)){
       const empty=$('div');empty.className='select-empty';empty.setAttribute('role','status');empty.textContent=I18n.t('Keine passenden Wettmärkte');state.menu.append(empty);
     }
+    const tools=state.entry.editable&&marketTools?.(state.entry.select);
+    if(tools&&!tokens.length){
+      const remaining=new Map(state.visible.map(item=>[item.value,item])),ordered=[];
+      for(const [label,values]of [['Favoriten',tools.favorites],['Zuletzt verwendet',tools.recent]])for(const value of values){const item=remaining.get(value);if(item&&!item.disabled){ordered.push({...item,group:label});remaining.delete(value);}}
+      state.visible=[...ordered,...remaining.values()];
+    }
     let group='';for(const item of state.visible){
       if(!tokens.length&&item.group&&item.group!==group){const title=$('div');title.className='select-group';title.setAttribute('role','presentation');title.setAttribute('aria-hidden','true');title.textContent=I18n.t(item.group);state.menu.append(title);group=item.group;}
       const row=$('div');row.className='select-option';row.id=state.id+'-'+item.index;row.dataset.index=String(item.index);row.setAttribute('role','option');row.setAttribute('aria-selected',String(item.index===state.entry.select.selectedIndex));
@@ -78,7 +85,9 @@ const SelectMenus=(()=>{
       const mark=$('span');mark.className='select-option-check';mark.innerHTML=check;
       const label=$('span');label.className='select-option-text';label.dataset.userText='';label.textContent=item.label;
       if(item.index===-2){row.classList.add('select-custom');const hint=$('small');hint.textContent=item.customText;label.append(hint);}
-      row.append(mark,label);state.menu.append(row);
+      row.append(mark,label);
+      if(tools&&!item.disabled&&item.index>=0){const star=$('button');star.type='button';star.tabIndex=-1;star.className='market-favorite-toggle';star.dataset.favoriteIndex=String(item.index);const yes=tools.favorites.includes(item.value);star.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L2.9 9.6l6.3-.9Z"/></svg>';star.setAttribute('aria-pressed',String(yes));star.setAttribute('aria-label',I18n.t(yes?'Aus Favoriten entfernen':'Als Favorit merken')+': '+item.label);star.title=I18n.t(yes?'Aus Favoriten entfernen':'Als Favorit merken')+' · F2';row.append(star);}
+      state.menu.append(row);
     }
   }
   function prepare(entry){
@@ -87,7 +96,7 @@ const SelectMenus=(()=>{
     const state={entry,menu,id,index:entry.select.selectedIndex,above:false,typed:'',typedAt:0,query:''};paint(state);
     menu.addEventListener('pointerdown',event=>{if(active===state&&event.target.closest('[role="option"]'))event.preventDefault();});
     menu.addEventListener('pointermove',event=>{const row=event.target.closest('[role="option"]');if(active===state&&row)highlight(Number(row.dataset.index),{scroll:false});});
-    menu.addEventListener('click',event=>{const row=event.target.closest('[role="option"]');if(active===state&&row)choose(Number(row.dataset.index));});
+    menu.addEventListener('click',event=>{const favorite=event.target.closest('[data-favorite-index]');if(favorite&&active===state){event.preventDefault();event.stopPropagation();toggleFavorite(state,Number(favorite.dataset.favoriteIndex));return;}const row=event.target.closest('[role="option"]');if(active===state&&row)choose(Number(row.dataset.index));});
     entry.prepared=state;
   }
   function queuePreparation(){
@@ -106,6 +115,7 @@ const SelectMenus=(()=>{
     };
     prepareJob=window.requestIdleCallback?window.requestIdleCallback(run,{timeout:500}):setTimeout(run,80);
   }
+  function toggleFavorite(state,index){const item=state.entry.items.find(item=>item.index===index);if(!item||item.disabled)return;marketTools?.(state.entry.select)?.toggle(item.value);paint(state);highlight(index,{scroll:false});state.entry.button.focus({preventScroll:true});queuePosition();}
   function choose(index){
     const state=active,item=state?.visible.find(item=>item.index===index&&!item.disabled);if(!state||!available(state.entry)||!item)return;
     const select=state.entry.select,custom=index===-2,selectedIndex=custom?state.entry.items.find(item=>item.value==='Eigener Wettmarkt'&&!item.disabled).index:index,changed=select.selectedIndex!==selectedIndex;
@@ -113,6 +123,7 @@ const SelectMenus=(()=>{
     if(changed){select.selectedIndex=selectedIndex;sync(state.entry);select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));}
     if(custom)document.dispatchEvent(new CustomEvent('aurum-custom-market',{detail:{selectId:select.id,text:item.customText}}));
     refresh();
+    const replacement=document.getElementById(select.id+'-control');if(!custom&&replacement&&available(entries.get(document.getElementById(select.id))||state.entry))replacement.focus({preventScroll:true});
   }
   function open(entry,{toggle=true}={}){
     if(!available(entry)||entry.button.disabled)return;
@@ -130,6 +141,7 @@ const SelectMenus=(()=>{
     if(!reduced?.matches)state.openAnimation=menu.animate?.([{opacity:0,transform:`translateY(${state.above?4:-4}px) scale(.965)`},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:185,easing:'cubic-bezier(.16,1,.3,1)'});
   }
   function key(entry,event){
+    if(event.key==='F2'&&entry.editable&&active?.entry===entry){event.preventDefault();toggleFavorite(active,active.index);return;}
     if(event.isComposing||event.altKey||event.ctrlKey||event.metaKey||!available(entry))return;
     const navigation=(entry.editable?['ArrowDown','ArrowUp','PageDown','PageUp']:['ArrowDown','ArrowUp','Home','End','PageDown','PageUp']).includes(event.key);
     const commit=event.key==='Enter'||!entry.editable&&event.key===' ';
@@ -198,11 +210,19 @@ const SelectMenus=(()=>{
   new MutationObserver(records=>{if(!started)return;if(records.some(record=>{const changed=[...record.addedNodes,...record.removedNodes];if(record.type==='childList'&&changed.length&&changed.every(node=>node.nodeType===1&&node.matches('.select-menu')))return false;const node=record.target.nodeType===1?record.target:record.target.parentElement;if(!node)return true;if(node.closest('.select-menu,.stat-value-previous'))return false;if(node.closest('.select-field')&&!node.closest('select'))return false;return true;}))schedule();}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['disabled','selected','value','label','class','hidden','open','aria-label','aria-describedby','aria-invalid']});
   document.addEventListener('pointerdown',event=>{if(active&&!active.entry.wrapper.contains(event.target)&&!active.menu.contains(event.target))close();},true);
   document.addEventListener('focusin',event=>{if(active&&!active.entry.wrapper.contains(event.target)&&!active.menu.contains(event.target))close();});
-  document.addEventListener('keydown',event=>{if(!active)return;if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();close({focus:true});}else if(event.key==='Tab')close();},true);
+  document.addEventListener('keydown',event=>{if(!active)return;if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();close({focus:true});}else if(event.key==='Tab'){
+      const state=active;if(!state.entry.editable||!state.query.trim()){close();return;}
+      event.preventDefault();const id=state.entry.button.id,back=event.shiftKey;
+      if(navigable(state).includes(state.index))choose(state.index);else close();
+      const anchor=document.getElementById(id),scope=anchor?.closest('dialog[open]')||document;
+      const nodes=Array.from(scope.querySelectorAll('button,input,select,textarea,a[href]')).filter(n=>!n.disabled&&n.tabIndex>=0&&!n.closest('.hidden,[hidden],dialog:not([open])')&&n.getClientRects().length);
+      const index=nodes.indexOf(anchor),next=nodes[index+(back?-1:1)];next?.focus({preventScroll:true});
+    }},true);
   document.addEventListener('scroll',event=>{if(active&&!active.menu.contains(event.target))queuePosition();else if(!active)queuePreparation();},true);
   document.addEventListener('close',event=>{if(active&&event.target.contains?.(active.entry.button))close({instant:true});},true);
   document.addEventListener('aurum-overlay-opening',event=>{if(event.detail?.owner!=='select')close({instant:true});});
   document.addEventListener('reset',()=>queueMicrotask(refresh));window.addEventListener('blur',()=>close({instant:true}));window.addEventListener('resize',queuePosition);window.visualViewport?.addEventListener('resize',queuePosition);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)queuePreparation();});
-  return {refresh,close};
+  document.addEventListener('aurum-market-tools-changed',()=>{for(const entry of entries.values())entry.prepared=null;});
+  return {refresh,close,setMarketTools:provider=>{marketTools=provider;for(const entry of entries.values())entry.prepared=null;}};
 })();

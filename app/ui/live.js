@@ -36,7 +36,7 @@ const AurumLive=(()=>{
   async function saveOwn(next,message){if(saving||(!ready&&!isDemo()))return false;if(isDemo()){demo=next;render();toast(message);return true;}working=next;serial++;error();render();const ok=await flush();render();if(ok)toast(message);return ok;}
   propForm.addEventListener('submit',async e=>{e.preventDefault();if(submitting||saving||(!ready&&!isDemo()))return;try{const next=C.addProp(state(),{id:'p_'+(crypto.randomUUID?.()||Date.now().toString(36)+'_'+Math.random().toString(36).slice(2)),date:$('live-prop-date').value,player:$('live-prop-player').value,market:$('live-prop-market').value,side:$('live-prop-side').value,line:$('live-prop-line').value.trim()});submitting=true;$('live-prop-save').disabled=true;propError();if(await saveOwn(next,'Player Prop hinzugefügt.'))propDialog.close();else propError('Speichern nicht möglich. Bitte erneut versuchen.');}catch(e){propError(e.message);}finally{submitting=false;$('live-prop-save').disabled=false;}});
   $('live-scope').addEventListener('change',render);window.addEventListener('beforeunload',event=>{if(saving){event.preventDefault();event.returnValue='';}});
-  load();return {refresh:()=>{if(!root.classList.contains('hidden'))render();},badgeFor};
+  const initialLoad=load();return {refresh:()=>{if(!root.classList.contains('hidden'))render();},badgeFor,prepareBackup:async(requireValid=true)=>{await initialLoad;if(task)await task;if(requireValid&&!isDemo()&&(!ready||problem))throw Error(problem||'Player Props sind noch nicht geladen.');return C.document(state());}};
  }
  return {create};
 })();

@@ -54,6 +54,7 @@ type webview struct {
 	autofocus     bool
 	contentHeight int32
 	clientResize  func(width, height int32)
+	closeHandler  func() bool
 	maxsz         w32.Point
 	minsz         w32.Point
 	m             sync.Mutex
@@ -248,6 +249,9 @@ func wndproc(hwnd, msg, wp, lp uintptr) uintptr {
 				w.browser.Focus()
 			}
 		case w32.WMClose:
+			if w.closeHandler != nil && !w.closeHandler() {
+				return 0
+			}
 			_, _, _ = w32.User32DestroyWindow.Call(hwnd)
 		case w32.WMDestroy:
 			w.Terminate()
@@ -517,3 +521,6 @@ func (w *webview) Bind(name string, f interface{}) error {
 
 	return nil
 }
+
+// SetCloseHandler allows a UI-thread caller to defer WM_CLOSE until local saves finish.
+func (w *webview) SetCloseHandler(handler func() bool) { w.closeHandler = handler }

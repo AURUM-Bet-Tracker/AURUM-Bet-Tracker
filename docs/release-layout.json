@@ -1,8 +1,8 @@
 {
   "project": "AURUM",
   "repository": "LowkeyPicks/AURUM-Bet-Tracker",
-  "recordedOn": "2026-12-15",
-  "lastVerifiedRelease": "v0.1.0-beta.11",
+  "recordedOn": "2026-12-16",
+  "lastVerifiedRelease": "v0.1.0-beta.12",
   "repositoryPaths": {
     "appSource": "app",
     "readmeEnglish": "README.md",
@@ -35,7 +35,6 @@
   "automaticPublishing": false,
   "publishWebsiteAfterReleaseAsset": false,
   "documentationOnlyUpdateNeedsAppRelease": false,
-  "preserveJournalDataAndFolder": true,
   "website": {
     "currentEntry": null,
     "pagesFolderSettingNotRead": true,
@@ -74,11 +73,11 @@
     "downloadButton": {
       "assetEN": "docs/assets/download-windows-en.svg",
       "assetDE": "docs/assets/download-windows-de.svg",
-      "directExeUrl": "https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.12/AURUM.exe",
-      "release": "v0.1.0-beta.12",
+      "directExeUrl": "https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.13/AURUM.exe",
+      "release": "v0.1.0-beta.13",
       "pinPrereleaseAsset": true,
-      "updateBothLanguagesAfterReleaseAssetExists": true,
-      "visibleTextFallback": true
+      "visibleTextFallback": true,
+      "publishReleaseImmediatelyAfterRepoUpdate": true
     },
     "unreleasedAppFeaturesMustNotBeAdvertised": true,
     "sharingFeature": {
@@ -102,9 +101,9 @@
       "titlePreviewPreparedIn": "v0.1.0-beta.6"
     }
   },
-  "preparedRelease": "v0.1.0-beta.12",
+  "preparedRelease": "v0.1.0-beta.13",
   "preparedReleasePublished": false,
-  "publicationStatus": "beta12-prepared-owner-publishes",
+  "publicationStatus": "beta13-prepared-owner-publishes",
   "deliveryPolicy": {
     "minimalUploadOnly": true,
     "folderDepthBeforeActualUploadPaths": 1,
@@ -123,19 +122,21 @@
     "doNotDeleteTrackedFilesRemotelyWithoutScope": "Do not mutate GitHub as part of packaging."
   },
   "preparedChanges": [
-    "Expanded match/player market catalogue for all sports",
-    "Direct market search with aliases and explicit custom picks",
-    "Contextual bilingual input examples without value prefill",
-    "Clear Ladder setup, custom odds and collapsed full plan",
-    "Remove manual ladder import/export; retain automatic storage and recovery"
+    "Save & next bet",
+    "Sport/context favourite and recent markets",
+    "Local resume/discard entry drafts",
+    "Keyboard accumulator input and exact-field errors",
+    "One complete backup with validated restore and recovery",
+    "Explicit manual net settlement",
+    "Clean data directory with atomic whole-folder migration from both previous public roots"
   ],
   "runtimeLicenseFolder": "Lizenzen",
   "sourceLicenseFolder": "licenses",
   "checksums": {
     "algorithm": "SHA-256",
     "asset": "AURUM.exe",
-    "version": "v0.1.0-beta.12",
-    "sha256": "8f0a3ef86ffcf6eff0e072eafd657c3bdb608f133e0b54ab3c5cd34276251fe0",
+    "version": "v0.1.0-beta.13",
+    "sha256": "1560ddb05ccdc82a03a1b34c242a0ebabe2c0bb9356efb485371917f809ca59e",
     "verifiedAgainstPublishedGitHubDigest": false,
     "meaning": "Computed from final release assets; file identity, not proof of safety",
     "publishWithEachRelease": true
@@ -155,8 +156,23 @@
     "beta10NeedsOneManualUpdate": true
   },
   "queuedPreparationsIncluded": [
-    "Input examples",
-    "Sport/role market catalogue and search",
-    "Ladder clarity"
-  ]
+    "Save & next bet",
+    "Sport/context favourite and recent markets",
+    "Local resume/discard entry drafts",
+    "Keyboard accumulator input and exact-field errors",
+    "One complete backup with validated restore and recovery",
+    "Explicit manual net settlement"
+  ],
+  "dataLocation": {
+    "current": "%LOCALAPPDATA%\\AURUM-Bet-Tracker",
+    "previous": [
+      "%LOCALAPPDATA%\\AURUM . Wettjournal",
+      "%LOCALAPPDATA%\\AURUM-Desktop"
+    ],
+    "migration": "whole-folder rename before opening files under the unchanged shared instance mutex",
+    "conflicts": "multiple nonempty roots stop without merging or overwriting",
+    "privateTestFoldersUnchanged": true
+  },
+  "preserveJournalDataOnMigration": true,
+  "dataFolderRenameAuthorized": true
 }

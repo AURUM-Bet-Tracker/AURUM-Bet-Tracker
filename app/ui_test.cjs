@@ -8,7 +8,7 @@ const legacy={id:'legacy_1',date:'2026-12-08',event:'Vorhandene Wette',selection
 function boot(disk,options={}){
  const errors=[],exports=[];let localReads=0,writeCount=0,failSave=false,cancelExport=false;
  const console=new VirtualConsole();console.on('jsdomError',e=>errors.push(String(e)));
- const snapshot=()=>({...disk,folder:'C:\\Users\\Test\\AppData\\Local\\AURUM-Desktop\\Daten',file:'C:\\Users\\Test\\AppData\\Local\\AURUM-Desktop\\Daten\\journal.json'});
+ const snapshot=()=>({...disk,folder:'C:\\Users\\Test\\AppData\\Local\\AURUM-Bet-Tracker\\Daten',file:'C:\\Users\\Test\\AppData\\Local\\AURUM-Bet-Tracker\\Daten\\journal.json'});
  const dom=new JSDOM(html,{url:'https://aurum.local.test/',runScripts:'dangerously',virtualConsole:console,pretendToBeVisual:true,beforeParse(w){
   w.Blob=Blob;w.TextEncoder=TextEncoder;w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};
   w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};w.HTMLDialogElement.prototype.close=function(){this.open=false;};
@@ -17,6 +17,16 @@ function boot(disk,options={}){
    await delay(30);if(failSave)throw new Error('Datenträger ist schreibgeschützt');
    Core.validateBackup(JSON.parse(data));disk.recovery=disk.data;disk.data=data;disk.revision=String(Number(disk.revision||0)+1);writeCount++;return snapshot();
   },exportFile:async(name,base64)=>{if(cancelExport)return {saved:false};exports.push({name,data:Buffer.from(base64,'base64')});return {saved:true,path:'C:\\Downloads\\'+name};},noteBackup:async()=>{disk.backupAt='2026-12-08T12:00:00Z';return disk.backupAt;},openFolder:async()=>true};
+  const emptyProps=()=>({app:'AURUM.Live',version:2,entries:[],props:[]}),emptyLadders=()=>({app:'AURUM.Leiter',version:2,ladders:[]});
+  Object.assign(w.aurumDesktop,{
+   entryLoad:async()=>({data:disk.entry||JSON.stringify({app:'AURUM.Entry',version:1,favorites:[],recent:[],draft:null}),revision:'entry1'}),
+   entrySave:async data=>{await delay(5);disk.entry=data;return {data,revision:'entry2'};},
+   liveSave:async data=>{disk.playerProps=data;return {data,revision:'2'};},
+   ladderSave:async data=>{disk.ladders=data;return {data,revision:'2'};},
+   liveLoad:async()=>({data:disk.playerProps||JSON.stringify(emptyProps()),revision:'1'}),
+   ladderLoad:async()=>({data:disk.ladders||JSON.stringify(emptyLadders()),revision:'1'}),
+   backupCreate:async()=>({data:JSON.stringify({app:'AURUM.Backup',version:1,appVersion:'0.1.0-beta.12+backup.1',exportedAt:'2026-12-15T12:00:00Z',journal:disk.data?Core.validateBackup(JSON.parse(disk.data)):Core.validateBackup({app:'AURUM',version:5,currency:'EUR',bets:[]}),playerProps:disk.playerProps?JSON.parse(disk.playerProps):emptyProps(),ladders:disk.ladders?JSON.parse(disk.ladders):emptyLadders(),entry:JSON.parse(disk.entry||'{"app":"AURUM.Entry","version":1,"favorites":[],"recent":[],"draft":null}'),analysis:disk.analysis||{version:1,sites:[]},updates:disk.updates||{enabled:true,skipped:''}})})
+  });
   options.beforeParse?.(w);
  }});
  const w=dom.window,d=w.document,$=selector=>d.querySelector(selector);
@@ -58,8 +68,8 @@ async function main(){
  app.fail(true);const previous=disk.data;click('[data-action="settle-lost"][data-id="'+rich.id+'"]');await until(()=>!app.d.body.classList.contains('is-saving'));
  assert.equal(disk.data,previous);assert.equal($('#storage-error').classList.contains('hidden'),false);assert.match($('#save-badge').textContent,/Speicherung prüfen/);
  app.fail(false);click('[data-action="settle-lost"][data-id="'+rich.id+'"]');await until(()=>!app.d.body.classList.contains('is-saving'));assert.equal(app.saved().bets.find(b=>b.id===rich.id).status,'lost');
- click('.bet-actions [data-action="edit"][data-id="'+rich.id+'"]');fill('#bet-profit-override','−10,00');click('#bet-form button[type=submit]');await until(()=>!app.d.body.classList.contains('is-saving'));assert.equal(app.saved().bets.find(b=>b.id===rich.id).profitOverrideCents,-1000);
- click('[data-action="settings"]');click('#settings-dialog [data-action="backup"]');await until(()=>app.exports.length===1);await delay(10);assert.equal(JSON.parse(app.exports[0].data.toString()).bets.length,2);assert.ok(disk.backupAt);
+ click('.bet-actions [data-action="edit"][data-id="'+rich.id+'"]');click('#bet-profit-custom');fill('#bet-profit-override','−10,00');click('#bet-form button[type=submit]');await until(()=>!app.d.body.classList.contains('is-saving'));assert.equal(app.saved().bets.find(b=>b.id===rich.id).profitOverrideCents,-1000);
+ click('[data-action="settings"]');click('#settings-dialog [data-action="backup"]');await until(()=>app.exports.length===1);await delay(10);assert.equal(JSON.parse(app.exports[0].data.toString()).journal.bets.length,2);assert.ok(disk.backupAt);
  const count=app.exports.length;app.cancel(true);click('#settings-dialog [data-action="backup"]');await delay(20);assert.equal(app.exports.length,count);app.cancel(false);click('#settings-dialog [data-close="settings-dialog"]');
  click('#calendar-toggle');click('[data-action="export-csv"]');await until(()=>app.exports.length===2);assert.match(app.exports[1].data.toString(),/PTS\+REB\+AST/);
  assert.ok(app.$('#calendar-section')&&!app.$('#calendar-section').classList.contains('hidden'));click('.navigation [data-action="view-tracker"]');

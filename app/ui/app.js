@@ -54,7 +54,8 @@
   const themeCarousel=ThemeCarousel.create({viewport:$('theme-palette'),previous:$('theme-previous'),next:$('theme-next')});
   $('settings-dialog').addEventListener('close',()=>themeCarousel.stop());
   const blank = () => ({app:'AURUM',version:Core.schemaVersion,bets:[],currency:'EUR',accent:'gold',language:'de',updatedAt:null});
-  let studio=null,ladderUI=null,liveUI=null,rosterUI=null;
+  let studio=null,ladderUI=null,liveUI=null,rosterUI=null,entryFlow=null;
+ let editorBaseline="",editorNewId="",entryJustSaved=false;
   let firstLaunch = false;
   let state = blank(), demoState = null, isDemo = false, corrupt = false, pageLimit = 100;
   let view = {year:Number(today.slice(0,4)),month:Number(today.slice(5,7)) - 1,day:null};
@@ -147,6 +148,7 @@
     if(tracker)profitChart.resize();
   }
   function closeEditor() {
+    if(!entryJustSaved)entryFlow?.captureNow();
     rosterUI?.close();
     const modal=editorModal,position=editorReturn;
     editorModal=false;editorReturn=null;
@@ -155,6 +157,7 @@
     $('inline-editor-host').append($('bet-editor'));
     document.body.classList.remove('has-edit-dialog');
     editorSource=null;editorSelectionDirty=false;
+    entryFlow?.refresh();
     if(modal&&position) {
       const target=position.focus?.isConnected?position.focus:document.querySelector(`.bet-row[data-id="${position.id}"] .bet-title`);
       target?.focus({preventScroll:true});
@@ -226,7 +229,7 @@
   const dateLabel = value => new Intl.DateTimeFormat(I18n.locale(),{weekday:'short',day:'numeric',month:'long'}).format(new Date(value + 'T12:00:00'));
   function showStorageError(message) { $('storage-error').textContent = message; $('storage-error').classList.remove('hidden'); $('save-badge').innerHTML = '<span class="negative">Speicherung prüfen</span>'; }
   try {
-    if(native){nativeSnapshot=await native.load();lastBackupAt=nativeSnapshot.backupAt||'';if(nativeSnapshot.error)throw new Error(nativeSnapshot.error);}
+    if(native){nativeSnapshot=await native.load();lastBackupAt=nativeSnapshot.fullBackupAt||'';if(nativeSnapshot.error)throw new Error(nativeSnapshot.error);}
     const raw = native ? nativeSnapshot.data : localStorage.getItem(STORE);
     if (raw) state = Core.validateBackup(JSON.parse(raw));
     else firstLaunch = true;
@@ -236,9 +239,9 @@
     corrupt = true;
     showStorageError('Die lokalen Daten konnten nicht sicher geladen werden. Es wird nichts überschrieben. Öffne Einstellungen → „Vorigen Stand retten“ oder lies eine gültige JSON-Sicherung ein. ' + error.message);
   }
-  function setSaving(value) {
+  function setSaving(value,message='Wird gespeichert …') {
     saving=value;document.body.classList.toggle('is-saving',value);
-    if(value){disabledControls=Array.from(document.querySelectorAll('button,input,select,textarea')).map(element=>[element,element.disabled]);for(const [element] of disabledControls)element.disabled=true;$('save-badge').innerHTML='<span class="gold">Wird gespeichert …</span>';}
+    if(value){disabledControls=Array.from(document.querySelectorAll('button,input,select,textarea')).map(element=>[element,element.disabled]);for(const [element] of disabledControls)element.disabled=true;$('save-badge').innerHTML='<span class="gold">'+esc(message)+'</span>';}
     else{for(const [element,disabled] of disabledControls)element.disabled=disabled;disabledControls=[];if(!isDemo&&!corrupt&&$('storage-error').classList.contains('hidden'))$('save-badge').innerHTML='<i class="save-dot"></i><span>In Datendatei gespeichert</span>';}
   }
   async function commit(next, {recover = false, present = update => update()} = {}) {
@@ -439,7 +442,7 @@
         : `<span class="result-badge ${leg.status}">${labels[leg.status]}</span>`;
       return `<div class="combo-leg-row" data-leg="${esc(leg.id)}"><span class="leg-index">${index+1}</span><div class="leg-sport" title="${esc(Core.sportLabel(leg.sport))}">${icon(symbol)}</div><div class="combo-leg-main"><strong>${esc(leg.event)}</strong><span>${esc(p.subtitle)}</span></div><div class="bet-pick${p.straight?' chosen-pick':''}${p.missing?' pick-missing':''}">${marker}<span>${esc(p.pick)}</span></div><span class="num leg-quote" title="Einzelquote">${esc(String(leg.odds).replace('.',I18n.decimalSeparator()))}</span><div class="bet-status">${control}</div></div>`;
     }).join('');
-    const warning=bet.oddsMode==='manual'&&bet.legs.some(leg=>leg.status==='void')?'Storno: Prüfe die endgültige Gesamtquote beim Buchmacher und passe sie bei Bedarf über Bearbeiten an.':bet.settlementMode==='cashout'?'Cashout abgeschlossen · der manuelle Nettoprofit bestimmt die Scheinbilanz.':'Ein Einsatz für den ganzen Schein · Ergebnisse über Bearbeiten korrigieren.';
+    const warning=bet.oddsMode==='manual'&&bet.legs.some(leg=>leg.status==='void')?'Storno: Prüfe die endgültige Gesamtquote beim Buchmacher und passe sie bei Bedarf über Bearbeiten an.':bet.settlementMode==='cashout'?'Eigene Abrechnung · der eingetragene Nettobetrag bestimmt die Scheinbilanz.':'Ein Einsatz für den ganzen Schein · Ergebnisse über Bearbeiten korrigieren.';
     return `<div id="${esc(domId)}" class="combo-details">${rows}<p class="combo-detail-note">${esc(warning)}</p></div>`;
   }
   function syncEditorLeg(parent,legId) {
@@ -502,7 +505,7 @@
       const profit = Core.profit(b), potential=Core.potentialProfit(b), symbol = sportSymbol(b.sport);
       const combo=b.type==='combo';
       if(combo) html += '<div class="combo-ticket">';
-      const presentation = combo ? {side:'none',pick:`${b.legs.length} Tipps`,subtitle:`Kombi · ${b.legs.filter(leg=>leg.status!=='pending').length}/${b.legs.length} entschieden${b.settlementMode==='cashout'?' · Cashout':''}`} : betPresentation(b);
+      const presentation = combo ? {side:'none',pick:`${b.legs.length} Tipps`,subtitle:`Kombi · ${b.legs.filter(leg=>leg.status!=='pending').length}/${b.legs.length} entschieden${b.settlementMode==='cashout'?' · Eigene Abrechnung':''}`} : betPresentation(b);
       const selectionMarkup=combo?`<button class="combo-expand" data-action="combo-toggle" data-id="${esc(b.id)}" aria-expanded="${expandedCombos.has(b.id)}" aria-controls="combo-details-${esc(b.id)}">${esc(presentation.pick)}${icon(expandedCombos.has(b.id)?'chevronDown':'chevronRight')}</button>`:null;
       const marker = presentation.side !== 'none' ? `<svg class="pick-marker ${presentation.side}" viewBox="0 0 12 12" aria-hidden="true"><path d="${presentation.side === 'over' ? 'M6 2 11 10H1Z' : 'M1 2h10L6 10Z'}"/></svg>` : '';
       const odds = new Intl.NumberFormat(I18n.locale(),{minimumFractionDigits:2,maximumFractionDigits:4}).format(Number(b.odds));
@@ -566,6 +569,7 @@
     $('settings-currency').value=active().currency||'EUR';
   });
   function render() {
+    entryFlow?.refresh();
     I18n.setCurrency(active().currency||'EUR');
     const changedLanguage=I18n.setLanguage(active().language||'de');
     const monthFormat=new Intl.DateTimeFormat(I18n.locale(),{month:'long'}),shortFormat=new Intl.DateTimeFormat(I18n.locale(),{month:'short'});
@@ -584,7 +588,7 @@
     if(isDemo) $('save-badge').innerHTML='<span class="gold">Demo · nicht gespeichert</span>';
     else if(saving)$('save-badge').innerHTML='<span class="gold">Wird gespeichert …</span>';
     else if(!corrupt && $('storage-error').classList.contains('hidden')) $('save-badge').innerHTML='<i class="save-dot"></i><span>In Datendatei gespeichert</span>';
-    try {const stamp=native?lastBackupAt:localStorage.getItem(BACKUP_AT);$('backup-note').textContent=stamp?'Letzte zusätzliche JSON-Sicherung: '+new Date(stamp).toLocaleString(I18n.locale()):'Noch keine zusätzliche JSON-Sicherung gespeichert.';} catch {}
+    try {const stamp=native?lastBackupAt:localStorage.getItem(BACKUP_AT);$('backup-note').textContent=stamp?'Letzte vollständige Sicherung: '+new Date(stamp).toLocaleString(I18n.locale()):'Noch keine vollständige Sicherung gespeichert.';} catch {}
     I18n.localize();SelectMenus.refresh();UIChrome.refresh();
   }
   function initEventDraft(record) {
@@ -636,6 +640,7 @@
     return Core.pickSelection(leg.market,leg.side,leg.line,leg.choice);
   }
   function renderLegs() {
+    const priorFocus=document.activeElement,focusId=priorFocus?.closest('#combo-legs')?priorFocus.id:'',scroll=$('bet-editor').querySelector('.entry-body').scrollTop;
     $('combo-legs').innerHTML = editorLegs.map((leg,index)=>{
       const rule=Core.marketRule(leg.market),straight=rule.choice,draft=leg.eventDraft,examples=AurumFormExamples.get(leg.sport,leg.eventDraft.kind,leg.market),unassigned=!!draft.original&&!draft.original.eventType&&!draft.dirty&&draft.kind==='player';
       const field=(name,label,content)=>`<div class="leg-field leg-${name}${name==='choice'&&!straight||name==='side'&&straight||name==='line'&&!rule.line?' hidden':''}"><label for="leg-${esc(leg.id)}-${name}">${label}</label>${content}</div>`;
@@ -656,6 +661,9 @@
         '</div></section>';
     }).join('');
     const add=$('combo-editor').querySelector('[data-action="leg-add"]');add.disabled=editorLegs.length>=Core.maxLegs;
+    SelectMenus.refresh();refreshEntryKeyboard();queueMicrotask(refreshEntryError);
+    if(focusId){const replacement=document.getElementById(focusId+'-control')||document.getElementById(focusId);if(replacement&&!replacement.closest('.hidden'))replacement.focus({preventScroll:true});$('bet-editor').querySelector('.entry-body').scrollTop=scroll;}
+
   }
   function setEditorType(type) {
     if($('bet-type').value==='combo')comboNameDraft=$('bet-event').value;
@@ -688,14 +696,8 @@
   }
   function comboFromEditor(forPreview=false) {
     const cashout=$('combo-settlement').value==='cashout';
-    const rawManual=$('bet-profit-override').value.trim();
-    const manual=rawManual?Core.signedDecimal(rawManual):null;
-    if(rawManual && manual===null) throw new Error('Bitte einen gültigen Cashout-Nettoprofit eingeben.');
-    for(const leg of editorLegs) {
-      const existing=editorSource?.type==='combo'&&editorSource.legs.find(item=>item.id===leg.id);
-      if((!existing||leg.selectionDirty)&&!marketsFor(leg.sport,marketKind(leg.eventDraft)).includes(leg.market))throw new Error('Bitte einen passenden Wettmarkt für jeden Tipp auswählen.');
-      if(Core.marketRule(leg.market).choice&&(!existing||leg.selectionDirty)&&!Core.validMarketChoice(leg.market,Core.chosenTip({...leg,selection:draftSelection(leg)})))throw new Error('Bitte bei jedem Tipp die passende Auswahl eintragen.');
-    }
+    const manual=manualProfitValue();
+    for(const leg of editorLegs) {const error=legProblem(leg);if(error)throw error;}
     return Core.validateBet({type:'combo',id:$('bet-id').value||'draft_combo',date:$('bet-date').value||(forPreview?today:''),
       event:$('bet-event').value,stakeCents:Core.decimal($('bet-stake').value)||(forPreview?1:null),
       legs:editorLegs.map(leg=>({...legFromDraft(leg),line:String(leg.line).replace(',','.'),odds:leg.odds})),
@@ -704,11 +706,10 @@
       notes:editorSource?.notes||'',bookmaker:editorSource?.bookmaker||'',createdAt:editorSource?.createdAt||new Date().toISOString()});
   }
   function previewCombo() {
-    const cashout=$('combo-settlement').value==='cashout',automatic=$('combo-odds-mode').value==='auto';
+    $('combo-settlement').value=$('bet-profit-custom').checked?'cashout':'auto';
+    const cashout=$('bet-profit-custom').checked,automatic=$('combo-odds-mode').value==='auto';
     $('bet-odds').disabled=automatic;
-    $('bet-profit-override').disabled=!cashout;
-    if(!cashout) $('bet-profit-override').value='';
-    if(cashout&&!['won','lost'].includes($('bet-status').value)) $('bet-status').value='won';
+    profitControls();
     document.querySelectorAll('[data-form-status]').forEach(button=>{button.disabled=!cashout||!['won','lost'].includes(button.dataset.formStatus);button.setAttribute('aria-pressed',String(button.dataset.formStatus===$('bet-status').value));});
     // Quote preview requires only valid active quote factors. Incomplete match,
     // market, line, stake and cashout fields must not erase a valid total quote.
@@ -724,7 +725,7 @@
       const done=combo.legs.filter(leg=>leg.status!=='pending').length;
       const voidManual=combo.oddsMode==='manual'&&combo.legs.some(leg=>leg.status==='void');
       $('combo-summary').textContent=`${done}/${combo.legs.length} entschieden · ${labels[combo.status]}${voidManual?' · Storno: Buchmacher-Gesamtquote prüfen.':''}`;
-      $('preview-label').textContent=cashout?'Cashout · Nettoprofit':combo.status==='pending'?'Möglicher Nettogewinn':'Realisierter Profit / Verlust';
+      $('preview-label').textContent=cashout?'Eigener Gewinn / Verlust':combo.status==='pending'?'Möglicher Nettogewinn':'Realisierter Profit / Verlust';
       const result=Core.profit({...combo,status:combo.status==='pending'?'won':combo.status});
       $('preview-profit').textContent=Core.decimal($('bet-stake').value)>0?money(result,true):'—';$('preview-profit').className='num '+profitClass(result);
     } catch(error) {
@@ -756,9 +757,11 @@
     } else if(field==='side'||field==='choice'){leg.selectionDirty=true;leg.selection=draftSelection(leg);}
     preview();
   });
-  for(const name of ['combo-odds-mode','combo-settlement']) $(name).addEventListener('change',preview);
+  $('combo-odds-mode').addEventListener('change',preview);
+  $('combo-settlement').addEventListener('change',()=>{$('bet-profit-custom').checked=$('combo-settlement').value==='cashout';preview();});
 
   function openBet(betId) {
+    if(saving||entryFlow&&!entryFlow.canOpen())return;
     const b = betId ? bets().find(b=>b.id===betId) : null;
     if(betId&&!b) return;
     const useModal=!!b;
@@ -766,6 +769,7 @@
     if(editorModal)closeEditor();
     editorModal=useModal;editorReturn=returnPosition;
     $('bet-form').reset(); $('bet-id').value=b?b.id:'';
+    editorNewId=b?'':id();
     editorSource=b; editorSelectionDirty=!b;editorSportDirty=false;eventDraft=initEventDraft(b?.type==='combo'?null:b);comboNameDraft=b?.type==='combo'?b.event:'';
     editorLegs=b?.type==='combo'?b.legs.map(leg=>prepareLeg({...leg,choice:Core.chosenTip(leg),id:leg.id,status:leg.status})):[];
     $('combo-odds-mode').value=b?.type==='combo'?b.oddsMode:'auto';
@@ -778,11 +782,15 @@
     $('bet-pick').value=b?Core.chosenTip({...b,market:b.market||$('bet-market').value}):'';
     $('bet-side').value=b?.side||'none'; $('bet-line').value=String(b?.line||'').replace('.',I18n.decimalSeparator());
     $('bet-profit-override').value=Number.isSafeInteger(b?.profitOverrideCents)?(b.profitOverrideCents/100).toFixed(2).replace('.',I18n.decimalSeparator()):'';
+    $('bet-profit-custom').checked=Number.isSafeInteger(b?.profitOverrideCents);
     applyMarketRules(!b);
     $('form-error').textContent=''; $('modal-delete').classList.toggle('hidden',!b);
     $('bet-editor-title').textContent=b?'Wette bearbeiten':'Neue Wette';
     if(!b) structuredSelection();
     renderLegs();setEditorType(b?.type==='combo'?'combo':'single');
+    clearEntryErrors();refreshEntryKeyboard();
+    $('bet-save-next').classList.toggle('hidden',!!b);
+    editorBaseline=draftSignature(captureEntryDraft(true));
     $('bet-editor').querySelector('.entry-body').scrollTop=0;
     if(useModal) {
       $('bet-edit-host').append($('bet-editor'));$('bet-editor').classList.remove('hidden');
@@ -795,6 +803,24 @@
       const openingFocus=document.activeElement;
       setTimeout(()=>{if(!editorModal&&!$('bet-editor').classList.contains('hidden')&&document.activeElement===openingFocus)$('bet-date').focus({preventScroll:true});},50);
     }
+    entryFlow?.refresh();
+  }
+  /*__ENTRY_WORKFLOW_HOOKS__*/
+  function profitControls(){
+    const selected=$('bet-profit-custom').checked,eligible=['won','lost'].includes($('bet-status').value);
+    $('profit-adjust-fields').classList.toggle('hidden',!selected);$('profit-auto-help').classList.toggle('hidden',selected);
+    $('bet-profit-override').disabled=!selected||!eligible;
+    $('profit-adjust-status').textContent=selected&&!eligible?'Wähle zuerst „Gewonnen“ oder „Verloren“.':'';
+    $('bet-profit-override').setAttribute('aria-required',String(selected&&eligible));
+  }
+  function manualProfitValue(){
+    if(!$('bet-profit-custom').checked)return null;
+    if(!['won','lost'].includes($('bet-status').value))throw entryFieldError('Für einen eigenen Gewinn-/Verlustbetrag zuerst „Gewonnen“ oder „Verloren“ wählen.','status');
+    const raw=$('bet-profit-override').value.trim();
+    if(!raw)throw entryFieldError('Bitte den tatsächlichen Gewinn oder Verlust eingeben. Für einen ausgeglichenen Betrag 0 eintragen.','profit');
+    const value=Core.signedDecimal(raw);
+    if(value===null)throw entryFieldError('Bitte Gewinn oder Verlust mit maximal 2 Nachkommastellen eingeben.','profit');
+    return value;
   }
   function preview() {
     $('bet-profit-override').placeholder=$('bet-status').value==='won'?'Nettoprofit, z. B. 10,00':$('bet-status').value==='lost'?'Nettoprofit, z. B. −10,00':'Nettoprofit nach Einsatz';
@@ -803,11 +829,9 @@
     const stake=Core.decimal($('bet-stake').value), odds=Core.decimal($('bet-odds').value,4), status=$('bet-status').value;
     document.querySelectorAll('[data-form-status]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.formStatus===status)));
     document.querySelectorAll('[data-form-side]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.formSide===$('bet-side').value)));
-    const editableProfit=['won','lost'].includes(status); $('bet-profit-override').disabled=!editableProfit;
-    if(!editableProfit) $('bet-profit-override').value='';
-    const override=$('bet-profit-override').value.trim(),manual=override?Core.signedDecimal(override):null;
-    $('preview-label').textContent=override?'Manuell eingetragener Nettoprofit':status==='pending'?'Möglicher Nettogewinn':status==='void'?'Netto · Einsatz wird zurückgezahlt':'Realisierter Profit / Verlust';
-    const result=stake!==null && stake>0 && odds!==null && odds>=10000 && odds<=10000000 && (!override||manual!==null) ? Core.profit({stakeCents:stake,odds:String(odds/10000),status:status==='pending'?'won':status,profitOverrideCents:manual}) : null;
+    profitControls();let manual=null,valid=true;try{manual=manualProfitValue();}catch{valid=false;}
+    $('preview-label').textContent=$('bet-profit-custom').checked?'Eigener Gewinn / Verlust':status==='pending'?'Möglicher Nettogewinn':status==='void'?'Netto · Einsatz wird zurückgezahlt':'Realisierter Profit / Verlust';
+    const result=stake!==null && stake>0 && odds!==null && odds>=10000 && odds<=10000000 && valid ? Core.profit({stakeCents:stake,odds:String(odds/10000),status:status==='pending'?'won':status,profitOverrideCents:manual}) : null;
     $('preview-profit').textContent=result===null?'—':money(result,true); $('preview-profit').className='num '+(result===null?'':profitClass(result));
   }
   function structuredSelection() {
@@ -819,39 +843,50 @@
   $('bet-form').addEventListener('submit',async event => {
     event.preventDefault();
     $('form-error').textContent='';
+    clearEntryErrors();
+    const nextRequested=event.submitter?.id==='bet-save-next'&&!$('bet-id').value;
     try {
       const editId=$('bet-id').value, existing=bets().find(b=>b.id===editId),wasModal=editorModal;
       let b;
       if($('bet-type').value==='combo') {
-        b=comboFromEditor();b.id=editId||id();b.createdAt=existing?.createdAt||new Date().toISOString();
+        b=comboFromEditor();b.id=editId||editorNewId||id();b.createdAt=existing?.createdAt||new Date().toISOString();
       } else {
-        const keepSelection=editorSource&&!editorSelectionDirty&&editorSource.type!=='combo';
-        if(!keepSelection) {
-          if(!marketsFor($('bet-sport').value,marketKind(eventDraft)).includes($('bet-market').value))throw new Error('Bitte einen passenden Wettmarkt auswählen.');
-          if(Core.marketRule($('bet-market').value).line&&!$('bet-line').value.trim())throw new Error('Bitte eine Linie für diesen Wettmarkt eingeben.');
-          if(Core.marketRule($('bet-market').value).choice&&!Core.validMarketChoice($('bet-market').value,Core.chosenTip({market:$('bet-market').value,line:$('bet-line').value,selection:Core.pickSelection($('bet-market').value,'none',$('bet-line').value,$('bet-pick').value)})))throw new Error('Bitte bei \"Dein Tipp\" ein Team oder eine konkrete Auswahl eintragen.');
-          structuredSelection();
-        }
-        const override=$('bet-profit-override').value.trim();
-        const manual=override?Core.signedDecimal(override):null;
-        if(override&&manual===null)throw new Error('Bitte den manuellen Nettoprofit als Betrag mit maximal 2 Nachkommastellen eingeben.');
-        b=Core.validateBet({id:editId||id(),date:$('bet-date').value,sport:editorSource&&editorSource.type!=='combo'&&!editorSportDirty?editorSource.sport:$('bet-sport').value,...draftSubject(eventDraft),selection:$('bet-selection').value,
-          stakeCents:Core.decimal($('bet-stake').value),odds:$('bet-odds').value,status:$('bet-status').value,bookmaker:editorSource?.bookmaker||'',notes:editorSource?.notes||'',
-          market:keepSelection?editorSource.market||'':$('bet-market').value,side:keepSelection?editorSource.side||'none':$('bet-side').value,
-          line:keepSelection?editorSource.line||'':$('bet-line').value,profitOverrideCents:manual,createdAt:existing?.createdAt||new Date().toISOString()});
+        b=singleFromEditor();
         if(existing?.type==='combo'&&!await confirmAction('Kombi in Einzelwette umwandeln?','Die einzelnen Tipps werden aus diesem Schein entfernt. Eine Sicherung des bisherigen Stands bleibt erhalten.'))return;
       }
       const nextBets=existing?bets().map(item=>item.id===b.id?b:item):[...bets(),b];
       const nextView={year:Number(b.date.slice(0,4)),month:Number(b.date.slice(5,7))-1,day:null};
-      if(await commit({...active(),bets:nextBets})) {if(!wasModal){view=nextView;pageLimit=100;render();}closeEditor();toast(existing?'Wette aktualisiert.':'Wette eingetragen.');}
+      if(await commit({...active(),bets:nextBets})) {
+        entryFlow?.saved(b);entryJustSaved=true;
+        try{if(!wasModal){view=nextView;pageLimit=100;render();}closeEditor();}finally{entryJustSaved=false;}
+        if(nextRequested)openNextEntry(b);
+        toast(nextRequested?'Gespeichert. Bereit für die nächste Wette.':existing?'Wette aktualisiert.':'Wette eingetragen.');
+      }
       else showFormError('Die Wette konnte nicht gespeichert werden. Bitte den Speicherhinweis beachten.');
-    } catch(error) {showFormError(error.message);}
+    } catch(error) {showFormError(error.message,error);}
   });
-  function showFormError(message) {
+  function singleFromEditor(){
+    const editId=$('bet-id').value,existing=bets().find(b=>b.id===editId);
+        const keepSelection=editorSource&&!editorSelectionDirty&&editorSource.type!=='combo';
+        if(!keepSelection) {
+          if(!marketsFor($('bet-sport').value,marketKind(eventDraft)).includes($('bet-market').value))throw entryFieldError('Bitte einen passenden Wettmarkt auswählen.','market');
+          if(Core.marketRule($('bet-market').value).line&&!$('bet-line').value.trim())throw entryFieldError('Bitte eine Linie für diesen Wettmarkt eingeben.','line');
+          if(Core.marketRule($('bet-market').value).choice&&!Core.validMarketChoice($('bet-market').value,Core.chosenTip({market:$('bet-market').value,line:$('bet-line').value,selection:Core.pickSelection($('bet-market').value,'none',$('bet-line').value,$('bet-pick').value)})))throw entryFieldError('Bitte bei \"Dein Tipp\" ein Team oder eine konkrete Auswahl eintragen.','selection');
+          structuredSelection();
+        }
+        const manual=manualProfitValue();
+        return Core.validateBet({id:editId||editorNewId||id(),date:$('bet-date').value,sport:editorSource&&editorSource.type!=='combo'&&!editorSportDirty?editorSource.sport:$('bet-sport').value,...draftSubject(eventDraft),selection:$('bet-selection').value,
+          stakeCents:Core.decimal($('bet-stake').value),odds:$('bet-odds').value,status:$('bet-status').value,bookmaker:editorSource?.bookmaker||'',notes:editorSource?.notes||'',
+          market:keepSelection?editorSource.market||'':$('bet-market').value,side:keepSelection?editorSource.side||'none':$('bet-side').value,
+          line:keepSelection?editorSource.line||'':$('bet-line').value,profitOverrideCents:manual,createdAt:existing?.createdAt||new Date().toISOString()});
+  }
+  function showFormError(message,problem=null) {
     $('form-error').textContent=message;
+    if(markEntryErrors(problem)){$('form-error').textContent='';return;}
     if(editorModal){const body=$('bet-editor').querySelector('.entry-body');body.scrollTop=body.scrollHeight;}
   }
   for(const name of ['bet-stake','bet-odds','bet-status','bet-profit-override']) $(name).addEventListener('input',preview);
+  $('bet-profit-custom').addEventListener('change',preview);
   $('bet-line').addEventListener('input',structuredSelection);
   $('bet-pick').addEventListener('input',structuredSelection);
   $('bet-market').addEventListener('change',()=>{applyMarketRules(true);structuredSelection();});
@@ -900,6 +935,7 @@
     $('confirm-title').textContent=title;$('confirm-message').textContent=message;
     $('import-options').classList.toggle('hidden',!importMode);$('import-mode').value='merge';
     $('confirm-ok').textContent=importMode?'Backup hochladen':title.includes('löschen')?'Löschen':'Bestätigen';
+    $('confirm-ok').disabled=false;$('confirm-cancel').disabled=false;
     $('confirm-dialog').showModal();return new Promise(resolve=>{confirmResolve=resolve;});
   }
   function finishConfirm(value) {const resolve=confirmResolve;confirmResolve=null;$('confirm-dialog').close();resolve?.(value);}
@@ -1042,21 +1078,48 @@
   });
   function filename(extension,all=false) {return `AURUM${isDemo?'_DEMO':''}_${all?'alle_Wetten':prefix()}.${extension}`;}
   async function backup() {
+    if(saving)return;
+    setSaving(true,'Gesamtsicherung wird vorbereitet …');
     try{
-      const saved=await download(new Blob([JSON.stringify({...active(),demo:isDemo,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),`AURUM${isDemo?'_DEMO':''}_Sicherung_${today}.json`);
+      const [props,ladders]=await prepareCompleteBackup();
+      let data;
+      if(isDemo){data=JSON.stringify({app:'AURUM.Backup',version:1,appVersion:document.querySelector('.about-meta code').textContent.replace(/^v/,''),exportedAt:new Date().toISOString(),demo:true,journal:active(),playerProps:props,ladders,analysis:{version:1,sites:[]},updates:{enabled:false,skipped:''},entry:entryFlow?.exportDemo()},null,2);}
+      else {if(!native?.backupCreate)throw Error('Für die Gesamtsicherung bitte die aktuelle AURUM-Desktopversion verwenden.');data=(await native.backupCreate()).data;}
+      const saved=await download(new Blob([data],{type:'application/json'}),`AURUM${isDemo?'_DEMO':''}_Gesamtsicherung_${today}.json`);
       if(!saved)return toast('Sicherung abgebrochen.');
-      if(!isDemo){if(native)lastBackupAt=await native.noteBackup();else{try{localStorage.setItem(BACKUP_AT,new Date().toISOString());}catch{}}render();}
-      toast(isDemo?'Demo-Sicherung gespeichert.':'JSON-Sicherung gespeichert.');
-    }catch(error){toast('Sicherung nicht gespeichert: '+String(error?.message||error));}
+      let noteFailed=false;
+      if(!isDemo){try{if(native)lastBackupAt=await native.noteBackup();else localStorage.setItem(BACKUP_AT,new Date().toISOString());}catch{noteFailed=true;}render();}
+      toast(noteFailed?'Die Gesamtsicherung wurde gespeichert. Nur der Sicherungszeitpunkt konnte nicht lokal gespeichert werden.':isDemo?'Vollständige Demo-Sicherung gespeichert.':'Gesamtsicherung gespeichert.');
+    }catch(error){toast('Sicherung nicht gespeichert: '+String(error?.message||error));}finally{setSaving(false);}
+  }
+  async function prepareCompleteBackup(requireValid=true){
+    if(analysisUI?.backupReady&&!analysisUI.backupReady())throw Error('Bitte warten, bis die Analyseseiten gespeichert sind.');
+    if(entryFlow){const ok=await entryFlow.flush();if(requireValid&&!ok)throw Error('Eingabeentwurf oder Favoriten konnten nicht gespeichert werden.');}
+    return Promise.all([liveUI.prepareBackup(requireValid),ladderUI.prepareBackup(requireValid)]);
+  }
+  async function restoreCompleteBackup(data){
+    if(isDemo)throw Error('Bitte zuerst die Demo verlassen.');
+    if(!native?.backupInspect||!native?.backupRestore||!native?.backupReload)throw Error('Für die Gesamtsicherung bitte die aktuelle AURUM-Desktopversion verwenden.');
+    if(saving)return;
+    setSaving(true,'Gesamtsicherung wird geprüft …');let restored=false;
+    try{
+      await prepareCompleteBackup(false);const info=await native.backupInspect(data),t=I18n.t;
+      const message=[`${info.bets} ${t('Wetten')} · ${info.props} ${t('Eigene Player Props')} · ${info.counters} ${t('Zählerstände')}`,`${info.ladders} ${t('Leiterpläne')} · ${info.sites} ${t('Analyseseiten')}`,t('Währung:')+' '+info.currency,t('Einstellungen werden ebenfalls übernommen.'),info.entryIncluded===false?t('Diese ältere Gesamtsicherung enthält noch keine Eingabeentwürfe und Wettmarkt-Favoriten. Diese bleiben erhalten.'):'',info.demo?t('Achtung: Diese Datei enthält DEMO-Beispieldaten.'):'',t('Dieser Gesamtstand ersetzt deine gespeicherten AURUM-Daten. Der bisherige Stand wird vorher lokal gesichert. Ungespeicherte Eingaben werden verworfen. Nach dem Wiederherstellen wird die Ansicht neu geladen.')].filter(Boolean).join('\n\n');
+      if(!await confirmAction('Gesamtsicherung wiederherstellen?',message))return;
+      const result=await native.backupRestore(data,info.revision);if(!result?.restored)throw Error('Die Wiederherstellung wurde nicht bestätigt. Bitte AURUM neu starten.');
+      restored=true;backupReloading=true;await native.backupReload();
+    }finally{if(!restored)setSaving(false);}
   }
   $('import-file').addEventListener('change',async event=>{
     const file=event.target.files?.[0];event.target.value='';if(!file)return;
     try {
-      if(file.size>20*1024*1024)throw new Error('Die Sicherung ist größer als 20 MB.');
-      const raw=JSON.parse(await file.text()),incoming=Core.validateBackup(raw),currentIds=new Set(bets().map(b=>b.id));
+      if(file.size>48*1024*1024)throw new Error('Die Sicherung ist größer als 48 MB.');
+      const text=await file.text(),raw=JSON.parse(text);
+      if(raw?.app==='AURUM.Backup'){await restoreCompleteBackup(text);return;}
+      const incoming=Core.validateBackup(raw),currentIds=new Set(bets().map(b=>b.id));
       const conflicts=incoming.bets.filter(b=>currentIds.has(b.id)).length;
       const message=I18n.t(`${incoming.bets.length} Wetten in dieser Datei. ${conflicts} IDs sind bereits vorhanden.`)+'\n\n'+I18n.t('Währung:')+' '+incoming.currency+' · '+I18n.t('Aktuelles Journal:')+' '+(active().currency||'EUR')+'\n\n'+(raw.demo?I18n.t('Achtung: Diese Datei enthält DEMO-Beispieldaten.')+'\n\n':'')+I18n.t('Beim Zusammenführen bleiben bestehende Wetten unverändert. „Wiederherstellen“ ersetzt dein Journal. Der vorherige Stand bleibt lokal als Rettungskopie erhalten.');
-      if(!await confirmAction('Backup hochladen',message,true))return;
+      if(!await confirmAction('Ältere Journal-Sicherung',I18n.t('Diese ältere Datei enthält nur Wetten und Journal-Einstellungen. Player Props, Leiter und Analyseseiten bleiben erhalten.')+'\n\n'+message,true))return;
       const replace=$('import-mode').value==='replace';
       if(!replace&&bets().length&&incoming.currency!==(active().currency||'EUR'))throw new Error('Unterschiedliche Währungen lassen sich nicht zusammenführen. Bitte die Sicherung über Wiederherstellen als eigenes Journal übernehmen.');
       const next=replace?incoming:{...active(),currency:bets().length?(active().currency||'EUR'):incoming.currency,bets:[...bets(),...incoming.bets.filter(b=>!currentIds.has(b.id))]};
@@ -1067,9 +1130,10 @@
   async function recovery() {
     try {
       if(isDemo)return toast('Bitte zuerst die Demo verlassen.');
+      if(native?.backupPrevious){try{const snapshot=await native.backupPrevious();await restoreCompleteBackup(snapshot.data);return;}catch(error){if(!String(error.message).includes('Es gibt noch keinen vorherigen Gesamtstand'))throw error;}}
       const raw=native?nativeSnapshot?.recovery:localStorage.getItem(RECOVERY);if(!raw)return toast('Es gibt noch keinen vorherigen Datenstand.');
       const previous=Core.validateBackup(JSON.parse(raw));
-      if(await confirmAction('Vorigen Stand wiederherstellen?',`${previous.bets.length} Wetten im vorherigen Stand. Dein aktuelles Journal wird durch diesen Stand ersetzt.`))if(await commit(previous,{recover:true}))toast('Voriger Datenstand wiederhergestellt.');
+      if(await confirmAction('Vorigen Journalstand wiederherstellen?',I18n.t('Diese ältere Rettungskopie enthält nur dein Journal. Player Props, Leiter und Analyseseiten bleiben erhalten.')+'\n\n'+`${previous.bets.length} Wetten im vorherigen Stand. Dein aktuelles Journal wird durch diesen Stand ersetzt.`))if(await commit(previous,{recover:true}))toast('Voriger Datenstand wiederhergestellt.');
     }catch(error){toast('Wiederherstellung nicht möglich: '+error.message);}
   }
   async function exportCSV(all=false) {
@@ -1173,8 +1237,8 @@
       case 'tip-preview-close':closeTipPreview();break;
       case 'tip-preview-download':await downloadTipPreview();break;
       case 'tip-preview-retry':if(tipPreview)await paintTipPreview(tipPreview);break;
-      case 'leg-add':if(editorLegs.length<Core.maxLegs){editorLegs.push(blankLeg());renderLegs();preview();}break;
-      case 'leg-remove':if(editorLegs.length>2){editorLegs=editorLegs.filter(leg=>leg.id!==button.dataset.leg);renderLegs();preview();}break;
+      case 'leg-add':if(editorLegs.length<Core.maxLegs){editorLegs.push(blankLeg());renderLegs();preview();focusLeg(editorLegs.at(-1).id);}break;
+      case 'leg-remove':if(editorLegs.length>2){const at=editorLegs.findIndex(leg=>leg.id===button.dataset.leg);editorLegs=editorLegs.filter(leg=>leg.id!==button.dataset.leg);renderLegs();preview();focusLeg(editorLegs[Math.min(at,editorLegs.length-1)].id);}break;
       case 'combo-toggle':if(expandedCombos.has(button.dataset.id))expandedCombos.delete(button.dataset.id);else expandedCombos.add(button.dataset.id);renderList();break;
       case 'leg-settle':await settleLeg(button.dataset.id,button.dataset.leg,button.dataset.result);break;
       case 'settle-won':await settleBet(button.dataset.id,'won');break;
@@ -1239,7 +1303,11 @@
     if(!$('bet-editor').classList.contains('hidden')){showStorageError('Die Daten wurden in einem anderen Fenster geändert. Bitte dieses Formular schließen und die Anwendung neu laden, bevor du weiterarbeitest.');corrupt=true;return;}
     try{state=event.newValue?Core.validateBackup(JSON.parse(event.newValue)):blank();render();toast('Journal aus einem anderen Fenster aktualisiert.');}catch{corrupt=true;showStorageError('Ein anderer Datenstand konnte nicht geladen werden. Bitte die Sicherung prüfen.');}
   });
-  window.addEventListener('beforeunload',event=>{if(saving){event.preventDefault();event.returnValue='';}});
+  let backupReloading=false;
+  window.addEventListener('beforeunload',event=>{if(saving&&!backupReloading){event.preventDefault();event.returnValue='';}});
+  entryFlow=AurumEntryWorkflow.create({native,isDemo:()=>isDemo,getBets:()=>bets(),capture:captureEntryDraft,restore:restoreEntryDraft,isOpen:()=>!$('bet-editor').classList.contains('hidden'),toast});
+  await entryFlow.ready;
+  SelectMenus.setMarketTools(select=>{const leg=editorLegs.find(l=>l.id===select.closest('[data-leg-id]')?.dataset.legId),sport=leg?.sport||$('bet-sport').value,kind=leg?.eventDraft.kind||eventDraft?.kind||'match';return entryFlow.tools(sport,kind);});
   const onboarding=Onboarding.create({Core,I18n,getState:active,save:options=>commit({...active(),...options}),restore:render,onStart:openBet,onDemo:demoEnter});
   analysisUI=Analysis.create({native,icon,toast});
   studio=AurumStudio.create({getState:active,download,toast,today,prefix,isDemo:()=>isDemo});
@@ -1251,4 +1319,14 @@
   DesignThemes.create({getState:active,save:next=>commit(next,{present:DesignThemes.transition})});
   AurumUpdates.create({native});
   if(native&&nativeSnapshot){const element=$('native-data-path');if(element)element.textContent=nativeSnapshot.file;}
+  if(nativeSnapshot?.restored)toast('Gesamtsicherung vollständig wiederhergestellt.');
+  window.addEventListener('aurum-app-close',async()=>{
+    try{
+      if(saving||tipExportBusy||analysisUI?.backupReady&&!analysisUI.backupReady())throw Error('Bitte den laufenden Speichervorgang abwarten.');
+      await Promise.all([liveUI.prepareBackup(false),ladderUI.prepareBackup(false)]);
+      if(!await entryFlow.flush())throw Error('Entwurf nicht gespeichert. Bitte erneut versuchen.');
+      await native?.appCloseResult?.(true);
+    }catch(error){toast(error.message);await native?.appCloseResult?.(false);}
+  });
+  await native?.appReady?.();
 })();

@@ -29,7 +29,7 @@ async function main(){
  app.fail(true);app.change('#settings-currency','CHF');await until(()=>!app.d.body.classList.contains('is-saving'));
  assert.equal(app.saved().currency,'GBP');assert.equal(app.$('#settings-currency').value,'GBP');assert.match(app.$('.bet-stake').textContent,/£/);app.fail(false);
  app.change('#settings-currency','USD');await until(()=>!app.d.body.classList.contains('is-saving'));
- app.click('#settings-dialog [data-action="backup"]');await until(()=>app.exports.length===1);assert.equal(JSON.parse(app.exports[0].data.toString()).currency,'USD');
+ app.click('#settings-dialog [data-action="backup"]');await until(()=>app.exports.length===1);assert.equal(JSON.parse(app.exports[0].data.toString()).journal.currency,'USD');
  app.click('#settings-dialog [data-close="settings-dialog"]');app.click('#language-en');await until(()=>!app.d.body.classList.contains('is-saving'));
  assert.match(app.$('#settings-currency').textContent,/US dollar/);assert.equal(app.$('label[for="bet-stake"]').textContent,'Stake (USD)');
  app.click('.tracker-actions [data-action="add"]');app.fill('#bet-event','Draft stays');app.fill('#bet-pick','Hertha BSC');app.fill('#bet-odds','1.35');app.fill('#bet-stake','12.50');

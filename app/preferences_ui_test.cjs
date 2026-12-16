@@ -39,7 +39,7 @@ async function main(){
   assert.deepEqual(app.saved().bets,normalized);
   app.fail(true);app.click('#theme-purple');await until(()=>!app.d.body.classList.contains('is-saving'));assert.equal(app.saved().accent,'white');assert.match(app.$('#storage-error').textContent,/could not be saved/);app.fail(false);
   app.click('#theme-purple');await until(()=>!app.d.body.classList.contains('is-saving'));
-  app.click('#settings-dialog [data-action="backup"]');await until(()=>app.exports.length===1);const backup=JSON.parse(app.exports[0].data.toString());assert.equal(backup.language,'en');assert.equal(backup.accent,'purple');
+  app.click('#settings-dialog [data-action="backup"]');await until(()=>app.exports.length===1);const backup=JSON.parse(app.exports[0].data.toString()).journal;assert.equal(backup.language,'en');assert.equal(backup.accent,'purple');
   app.click('#settings-dialog [data-close="settings-dialog"]');app.click('[data-action="export-all-csv"]');await until(()=>app.exports.length===2);const csv=app.exports[1].data.toString();assert.match(csv,/Date;Sport;Event;Selection/);assert.match(csv,/Football/);assert.match(csv,/Under 25.5 PTS\+REB\+AST/);assert.match(csv,/25.00;1.35;Won/);assert.match(csv,/Deine Wetten/);
   app.click('#calendar-toggle');await delay(5);assert.equal(app.$('#page-title').textContent,'Calendar');assert.equal(app.d.querySelector('.weekdays').textContent,'MonTueWedThuFriSatSun');
   app.click('[data-action="export-png"]');await until(()=>app.exports.length===3);assert.ok(canvasText.includes('YOUR BETTING JOURNAL'));assert.ok(canvasText.includes('MONTHLY PROFIT'));assert.ok(canvasText.includes('MONDAY'));assert.ok(canvasText.some(text=>text.startsWith('YEAR OVERVIEW ')));

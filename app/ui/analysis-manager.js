@@ -57,7 +57,7 @@ const AnalysisManager=(()=>{
     dialog.addEventListener('cancel',event=>{if(saving)event.preventDefault();});
     for(const button of document.querySelectorAll('[data-analysis-manager="manage"],[data-analysis-manager="add"]'))button.disabled=!capable;
     Promise.resolve().then(load);
-    return {ready:()=>ready};
+    return {ready:()=>ready,saving:()=>saving};
   }
   return {create};
 })();

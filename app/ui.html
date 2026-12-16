@@ -603,6 +603,24 @@ dialog[open] { animation: aurum-dialog 180ms var(--ease); }
 
 #bet-choice-controls{display:flex;flex-wrap:wrap;gap:6px}#bet-choice-controls.hidden{display:none}#bet-choice-controls button{min-width:65px;flex:1}
 
+/* An explicit, labelled opt-in for a bookmaker's actual net settlement. */
+.entry-grid .profit-adjust-toggle{display:flex;align-items:flex-start;gap:9px;min-height:40px;padding:10px 0;margin:0;font-size:11px;font-weight:600;line-height:1.6;cursor:pointer}
+.entry-grid .profit-adjust-toggle input[type=checkbox]{flex:0 0 16px;width:16px;height:16px;min-height:0;padding:0;margin:1px 0 0;accent-color:var(--accent);cursor:pointer}
+.profit-adjust-fields{margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.entry-grid .profit-adjust-fields .field-help{font-size:10px;line-height:1.7}.entry-grid .profit-adjust-fields label{line-height:1.6}#profit-adjust-status{color:var(--accent)}
+/* Fast entry: compact, keyboard-accessible, no extra form columns. */
+.entry-resume{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 20px;margin:16px 0;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;background:var(--surface,#15191f)}
+.entry-resume>div:first-child{display:grid;gap:5px;min-width:0}.entry-resume strong{font-size:13px}.entry-resume span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.entry-resume small{font-size:10px;color:var(--muted)}
+.entry-resume-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;flex-shrink:0}.entry-resume-actions .btn{white-space:nowrap}
+#entry-draft-status{font-size:10px;margin-top:12px;color:var(--muted)}.entry-keyboard-help{font-size:10px;margin:10px 0 0;color:var(--muted)}
+.entry-buttons{flex-wrap:wrap}#bet-save-next{white-space:nowrap;background:var(--accentSoft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+@media(max-width:760px){.entry-resume{align-items:flex-start;flex-direction:column}.entry-resume-actions{width:100%;flex-shrink:1}.entry-foot{align-items:stretch;gap:16px;flex-wrap:wrap}.entry-buttons{width:100%;gap:8px}.entry-buttons .btn{flex:1 1 auto}.entry-preview{margin-left:auto}}
+
+/* Validation belongs to the individual input, including custom select/date controls. */
+#bet-form .entry-invalid-control,#bet-form input[aria-invalid="true"],#bet-form .select-trigger[aria-invalid="true"]{border-color:var(--red,#ee8b9b)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--red,#ee8b9b) 18%,transparent)!important}
+#bet-form .segmented.entry-invalid-control{outline:1px solid var(--red,#ee8b9b);outline-offset:1px;border-radius:9px}
+.entry-field-error{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--red,#ee8b9b);overflow-wrap:anywhere;white-space:normal}
+
 /* Beta: readable layouts at Windows scaling, restrained motion, keyboard focus. */
 .skip-link { position: fixed; top: 10px; left: 16px; padding: 11px 16px; background: var(--accent); color: #14171c; border-radius: 9px; z-index: 200; transform: translateY(-160%); }
 .skip-link:focus { transform: none; }
@@ -811,6 +829,11 @@ select.select-native{position:absolute!important;inset:auto!important;left:0!imp
 .select-empty{padding:13px 12px;color:var(--muted);font-size:12px}
 .select-custom{margin-top:5px;border-top:1px solid var(--line);color:var(--accent)}
 .select-custom small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:3px;overflow-wrap:anywhere}
+.market-favorite-toggle{margin-left:auto;flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;padding:0;min-height:0;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:19px;line-height:1;cursor:pointer}
+.market-favorite-toggle[aria-pressed=true],.market-favorite-toggle:hover{color:var(--accent);background:var(--accentSoft)}
+.market-favorite-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.select-option-text{flex:1 1 auto}
+.market-favorite-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}.market-favorite-toggle[aria-pressed=true] svg{fill:currentColor}
 
 /* The remaining journal controls share the AURUM surface language. */
 .ui-surface{position:fixed;inset:auto;margin:0;padding:12px;border:1px solid #ffffff24;border-radius:14px;background:#20242df2;color:var(--text);box-shadow:0 16px 48px #0006,0 3px 12px #0003,inset 0 1px 0 #ffffff06;backdrop-filter:blur(20px);z-index:100001;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
@@ -1137,16 +1160,16 @@ html body dialog :is(.modal-head,.modal-foot,.entry-head,.entry-foot){position:r
         <div class="entry-line single-only"><label for="bet-line">Linie</label><input id="bet-line" type="text" inputmode="decimal" placeholder="z. B. 2,5" maxlength="14"></div>
         <div class="entry-combo hidden" id="combo-editor"><div class="combo-editor-head"><div><h3>Deine Tipps</h3><p>2–20 Tipps · ein gemeinsamer Einsatz</p></div><button type="button" class="btn small ghost" data-action="leg-add">+ Tipp hinzufügen</button></div><div id="combo-legs"></div></div>
         <div class="entry-quote-mode combo-only hidden"><label for="combo-odds-mode">Gesamtquote</label><select id="combo-odds-mode"><option value="auto">Automatisch berechnen</option><option value="manual">Buchmacherquote eintragen</option></select></div>
-        <div class="entry-settlement combo-only hidden"><label for="combo-settlement">Abrechnung</label><select id="combo-settlement"><option value="auto">Automatisch aus Tipps</option><option value="cashout">Cashout / manueller Profit</option></select></div>
+        <input id="combo-settlement" type="hidden" value="auto">
         <div class="entry-combo-summary combo-only hidden"><span id="combo-summary" aria-live="polite">Gesamtquote und Ergebnis werden aus deinen Tipps berechnet.</span></div>
         <div class="entry-odds"><label for="bet-odds" id="bet-odds-label">Quote</label><input id="bet-odds" type="text" inputmode="decimal" placeholder="1,35" maxlength="10" required></div>
         <div class="entry-stake"><label for="bet-stake">Einsatz</label><input id="bet-stake" type="text" inputmode="decimal" placeholder="25,00" maxlength="12" required><div class="stake-presets" id="stake-presets" role="group" aria-label="Einsatz-Schnellbeträge"><button type="button" data-stake="5">5</button><button type="button" data-stake="10">10</button><button type="button" data-stake="15">15</button><button type="button" data-stake="20">20</button><button type="button" data-stake="25">25</button><button type="button" data-stake="50">50</button><button type="button" data-stake="100">100</button><button type="button" data-stake="250">250</button><button type="button" data-stake="500">500</button></div></div>
         <div class="entry-result"><label id="result-label">Ergebnis</label><select id="bet-status" class="hidden" aria-label="Ergebnis"><option value="pending">Ausstehend</option><option value="won">Gewonnen</option><option value="lost">Verloren</option><option value="void">Storniert · Einsatz zurück</option></select><div class="segmented result-options" role="group" aria-labelledby="result-label"><button type="button" data-form-status="pending" aria-pressed="true">Offen</button><button type="button" data-form-status="won" aria-pressed="false">W · Gewonnen</button><button type="button" data-form-status="lost" aria-pressed="false">L · Verloren</button><button type="button" data-form-status="void" aria-pressed="false">Push</button></div></div>
-        <div class="entry-override"><label for="bet-profit-override">Profit Override</label><input id="bet-profit-override" type="text" inputmode="decimal" placeholder="Nettoprofit nach Einsatz" maxlength="16"><div class="field-help">Für Cashouts: Nettoprofit nach Einsatz, keine Auszahlung.</div></div>
+        <div class="entry-override"><label class="profit-adjust-toggle" for="bet-profit-custom"><input id="bet-profit-custom" type="checkbox" aria-controls="profit-adjust-fields">Gewinn / Verlust selbst festlegen</label><div class="field-help" id="profit-auto-help">Ohne Haken berechnet AURUM deinen Gewinn oder Verlust automatisch.</div><div id="profit-adjust-fields" class="profit-adjust-fields hidden"><label for="bet-profit-override">Tatsächlicher Gewinn / Verlust</label><input id="bet-profit-override" type="text" inputmode="decimal" placeholder="z. B. 10,00 oder −10,00" maxlength="16" aria-describedby="profit-adjust-help profit-adjust-status"><div class="field-help" id="profit-adjust-help">Für Cashout oder eine abweichende Abrechnung. Nettobetrag nach Abzug des Einsatzes: Bei 50 Einsatz und 65 Auszahlung trägst du +15 ein; bei 40 Auszahlung −10. Dieser Betrag ersetzt die automatische Berechnung.</div><div id="profit-adjust-status" class="field-help" role="status"></div></div></div>
       </div>
-      <div id="form-error" class="form-error" role="alert"></div>
+      <div id="entry-draft-status" class="field-help" role="status"></div><p class="entry-keyboard-help field-help combo-only hidden">Tab: nächstes Feld · Pfeile/Enter: auswählen · Strg+Umschalt+Enter: Tipp hinzufügen</p><div id="form-error" class="form-error" role="alert"></div>
     </div>
-    <div class="entry-foot"><div class="entry-buttons"><button type="submit" class="btn primary"><span data-icon="check"></span>Wette speichern</button><button type="button" class="btn ghost" data-action="editor-close">Abbrechen</button><button id="modal-delete" type="button" class="btn danger hidden" data-action="delete-current">Löschen</button></div><div class="entry-preview"><span id="preview-label">Möglicher Nettogewinn</span><strong class="num" id="preview-profit">—</strong></div></div>
+    <div class="entry-foot"><div class="entry-buttons"><button type="submit" id="bet-save" class="btn primary"><span data-icon="check"></span>Wette speichern</button><button type="submit" id="bet-save-next" class="btn">Speichern & nächste Wette</button><button type="button" class="btn ghost" data-action="editor-close">Abbrechen</button><button id="modal-delete" type="button" class="btn danger hidden" data-action="delete-current">Löschen</button></div><div class="entry-preview"><span id="preview-label">Möglicher Nettogewinn</span><strong class="num" id="preview-profit">—</strong></div></div>
   </form>
 </section>
 </div>
@@ -1214,7 +1237,7 @@ html body dialog :is(.modal-head,.modal-foot,.entry-head,.entry-foot){position:r
  </form>
 </dialog>
 
-  <footer class="footer"><span><strong>AURUM</strong> &nbsp;·&nbsp; Dein privates Wettjournal</span><span>Datendatei auf deinem Gerät. <button data-action="help">Berechnung & Hilfe</button> &nbsp;·&nbsp; v0.1.0-beta.12</span></footer>
+  <footer class="footer"><span><strong>AURUM</strong> &nbsp;·&nbsp; Dein privates Wettjournal</span><span>Datendatei auf deinem Gerät. <button data-action="help">Berechnung & Hilfe</button> &nbsp;·&nbsp; v0.1.0-beta.13</span></footer>
 </main>
 <dialog id="update-dialog" class="update-dialog" aria-labelledby="update-title" aria-describedby="update-intro"><div class="modal-head"><div><div class="modal-kicker">AURUM UPDATE</div><h2 id="update-title">Eine neue Version ist da</h2></div><button type="button" class="icon-btn" data-update-action="later" aria-label="Schließen">×</button></div><div class="modal-body"><p id="update-intro">Entdecke die Neuerungen und lade die aktuelle Version von GitHub herunter.</p><div class="update-versions"><div><span>Installiert</span><strong id="update-current" data-user-text></strong></div><span class="update-arrow" aria-hidden="true">→</span><div class="update-version-new"><span>Verfügbar</span><strong id="update-new" data-user-text></strong></div></div><div class="update-notes-heading"><h3>Das ist neu</h3><span id="update-published" data-user-text></span></div><div id="update-notes" class="update-notes" data-user-text tabindex="0" aria-label="Patchnotes"></div><p class="update-install-note">Vor dem Ersetzen der EXE ein Journal-Backup exportieren und AURUM vollständig schließen. Der Download wird im Browser geöffnet.</p><p id="update-error" class="negative hidden" role="alert" data-user-text></p></div><div class="modal-foot update-actions"><button type="button" class="btn primary" data-update-action="download">Herunterladen</button><button type="button" class="btn ghost" data-update-action="later">Später</button><button type="button" class="update-skip" data-update-action="skip">Diese Version überspringen</button></div></dialog>
 
@@ -1275,7 +1298,7 @@ html body dialog :is(.modal-head,.modal-foot,.entry-head,.entry-foot){position:r
 </dialog>
 
 <dialog id="bet-edit-dialog" class="bet-edit-dialog" aria-labelledby="bet-editor-title"><div id="bet-edit-host"></div></dialog>
-<dialog id="settings-dialog" aria-labelledby="settings-title"><div class="modal-head"><div><div class="modal-kicker">Ganz dein Journal</div><h2 id="settings-title">Einstellungen & Daten</h2></div><button class="icon-btn" data-close="settings-dialog" aria-label="Schließen"><span data-icon="close"></span></button></div><div class="modal-body"><section class="settings-section"><div class="settings-section-heading"><h3>Dein Akzent</h3><div class="theme-carousel-controls"><button type="button" class="icon-btn" id="theme-previous" aria-label="Vorherige Farben" aria-controls="theme-palette"><span data-icon="chevronLeft"></span></button><button type="button" class="icon-btn" id="theme-next" aria-label="Weitere Farben" aria-controls="theme-palette"><span data-icon="chevronRight"></span></button></div></div><p>Gewinne bleiben grün, Verluste rot.</p><div class="theme-carousel"><div class="theme-palette" id="theme-palette" tabindex="0" role="group" aria-label="Akzentfarben" aria-describedby="theme-carousel-hint"></div></div><p class="field-help" id="theme-carousel-hint">Scrollen oder die Pfeile verwenden, um weitere Farben zu sehen.</p></section><section class="settings-section"><h3>Deine Währung</h3><label for="settings-currency">Währung</label><select id="settings-currency" aria-describedby="settings-currency-hint"></select><p id="settings-currency-hint" class="field-help">Eine gemeinsame Währung für dein Journal. Beträge bleiben unverändert; es findet keine Umrechnung statt.</p></section><section class="settings-section"><div class="settings-section-heading"><h3>Deine Einsatzfavoriten</h3><button type="button" class="btn small ghost favorites-edit" data-action="stake-favorites-toggle" id="stake-favorites-toggle" aria-expanded="false" aria-controls="stake-favorites-editor"><span id="stake-favorites-toggle-label">Bearbeiten</span><span data-icon="chevronDown"></span></button></div><div id="stake-favorites-summary" class="stake-favorites-summary" aria-label="Gespeicherte Einsatzfavoriten"></div><div id="stake-favorites-editor" class="hidden"><p>Gestalte die Schnellbeträge im Wettformular selbst. Reihenfolge und Beträge bestimmst du.</p><div id="stake-favorites-list" class="stake-favorites-list"></div><p id="stake-favorites-empty" class="field-help hidden">Keine Schnellbeträge. Du kannst den Einsatz weiterhin direkt eingeben.</p><p class="field-help">Bis zu 12 verschiedene Beträge, jeweils 0,01 bis 1.000.000 in deiner Journalwährung.</p><div class="settings-actions"><button class="btn small ghost" data-action="stake-favorite-add">Betrag hinzufügen</button><button class="btn small ghost" data-action="stake-favorites-defaults">Vorlage verwenden</button><button class="btn small primary" data-action="stake-favorites-save">Favoriten speichern</button></div><p id="stake-favorites-error" class="negative hidden" role="alert"></p><p class="field-help">Änderungen werden erst mit „Favoriten speichern“ übernommen.</p></div></section><section class="settings-section"><h3>Deine Datensicherung</h3><p>Leitern, Player Props und ihre Zähler werden separat und automatisch lokal gesichert.</p><div class="storage-assurance"><span data-icon="shield"></span><div><strong>Automatische lokale Speicherung</strong><span>Jede gespeicherte Wette und jeder W-/L-Klick bleibt nach dem Schließen erhalten.</span></div></div><p>Deine Wetten liegen in einer eigenen Datendatei außerhalb der Programmdatei. Neue Versionen verwenden denselben Speicherort. Vor Änderungen werden automatische Sicherungen angelegt. Eine zusätzliche JSON-Sicherung lässt sich auf ein anderes Gerät übertragen.</p><div class="data-location"><span>Datendatei</span><code id="native-data-path">Wird geladen …</code><button class="btn small ghost" data-action="data-folder">Datenordner öffnen</button></div><div class="settings-actions"><button class="btn" data-action="backup"><span data-icon="download"></span>Backup exportieren</button><button class="btn ghost" data-action="import"><span data-icon="upload"></span>Backup hochladen</button><button class="btn ghost" data-action="recovery">Vorigen Stand retten</button></div><div id="backup-note" class="backup-note"></div><p style="margin-top:12px">Zusätzlich zu den automatischen Sicherungen regelmäßig eine JSON-Datei an einem anderen Ort aufbewahren. Automatische Sicherungen auf derselben Festplatte schützen nicht vor einem Geräte- oder Festplattenverlust.</p></section><section class="settings-section"><h3>In Ruhe ausprobieren</h3><p>Die Demo verwendet eigene Beispieldaten. Deine tatsächlichen Wetten werden dabei weder ersetzt noch ergänzt.</p><button class="btn ghost" data-action="demo">Demo ansehen</button></section><section class="settings-section roster-info"><h3>NBA-Spielervorschläge</h3><p id="roster-info-status" data-user-text></p><p>Beim Eingeben eines Basketball-Spielers erscheinen passende Namen und Trikotnummern. Die Auswahl ist freiwillig; andere Spieler kannst du weiterhin frei eintragen.</p><details class="about-changelog"><summary>Datenquelle & Lizenz</summary><p class="roster-credit">Wikipedia-Mitwirkende · CC BY-SA 4.0. Namen, Teams und Trikotnummern wurden extrahiert und geprüft. Ein datierter Kaderstand, keine Echtzeit-Spielerliste.</p><code>https://en.wikipedia.org/wiki/List_of_current_NBA_team_rosters</code><code>https://creativecommons.org/licenses/by-sa/4.0/</code><p>Quellen und Datensatz liegen zusätzlich im Ordner Lizenzen.</p></details></section><section class="settings-section update-settings"><h3>Updates</h3><div class="update-settings-row"><label><input id="updates-auto" type="checkbox" checked>Beim Start nach Updates suchen</label><button type="button" id="updates-check" class="btn small ghost">Nach Updates suchen</button></div><p id="updates-status" role="status" data-user-text></p><p class="field-help">Die Prüfung ruft öffentliche Versionsinformationen von GitHub ab. Deine Wetten werden dabei nicht übertragen.</p></section><section class="settings-section about-section"><h3>Über AURUM</h3><div class="about-identity"><strong>AURUM</strong><span>Dein privates Wettjournal</span></div><dl class="about-meta"><div><dt>Version</dt><dd><code>v0.1.0-beta.12</code></dd></div><div><dt>Status</dt><dd>Öffentliche Beta</dd></div><div><dt>Lizenz</dt><dd>MIT · Open Source</dd></div></dl><details class="about-changelog"><summary>Neu in dieser Version</summary><ul><li>Erweiterte Wettmärkte mit direkter Suche und eigener Eingabe.</li><li>Übersichtlichere Leiter mit frei wählbarer Startquote.</li><li>Passende Eingabebeispiele für Sportart und Wettmarkt.</li></ul></details><details class="about-changelog export-font-license"><summary>Export-Schrift: Manrope · Open Font License</summary><pre data-user-text>Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+<dialog id="settings-dialog" aria-labelledby="settings-title"><div class="modal-head"><div><div class="modal-kicker">Ganz dein Journal</div><h2 id="settings-title">Einstellungen & Daten</h2></div><button class="icon-btn" data-close="settings-dialog" aria-label="Schließen"><span data-icon="close"></span></button></div><div class="modal-body"><section class="settings-section"><div class="settings-section-heading"><h3>Dein Akzent</h3><div class="theme-carousel-controls"><button type="button" class="icon-btn" id="theme-previous" aria-label="Vorherige Farben" aria-controls="theme-palette"><span data-icon="chevronLeft"></span></button><button type="button" class="icon-btn" id="theme-next" aria-label="Weitere Farben" aria-controls="theme-palette"><span data-icon="chevronRight"></span></button></div></div><p>Gewinne bleiben grün, Verluste rot.</p><div class="theme-carousel"><div class="theme-palette" id="theme-palette" tabindex="0" role="group" aria-label="Akzentfarben" aria-describedby="theme-carousel-hint"></div></div><p class="field-help" id="theme-carousel-hint">Scrollen oder die Pfeile verwenden, um weitere Farben zu sehen.</p></section><section class="settings-section"><h3>Deine Währung</h3><label for="settings-currency">Währung</label><select id="settings-currency" aria-describedby="settings-currency-hint"></select><p id="settings-currency-hint" class="field-help">Eine gemeinsame Währung für dein Journal. Beträge bleiben unverändert; es findet keine Umrechnung statt.</p></section><section class="settings-section"><div class="settings-section-heading"><h3>Deine Einsatzfavoriten</h3><button type="button" class="btn small ghost favorites-edit" data-action="stake-favorites-toggle" id="stake-favorites-toggle" aria-expanded="false" aria-controls="stake-favorites-editor"><span id="stake-favorites-toggle-label">Bearbeiten</span><span data-icon="chevronDown"></span></button></div><div id="stake-favorites-summary" class="stake-favorites-summary" aria-label="Gespeicherte Einsatzfavoriten"></div><div id="stake-favorites-editor" class="hidden"><p>Gestalte die Schnellbeträge im Wettformular selbst. Reihenfolge und Beträge bestimmst du.</p><div id="stake-favorites-list" class="stake-favorites-list"></div><p id="stake-favorites-empty" class="field-help hidden">Keine Schnellbeträge. Du kannst den Einsatz weiterhin direkt eingeben.</p><p class="field-help">Bis zu 12 verschiedene Beträge, jeweils 0,01 bis 1.000.000 in deiner Journalwährung.</p><div class="settings-actions"><button class="btn small ghost" data-action="stake-favorite-add">Betrag hinzufügen</button><button class="btn small ghost" data-action="stake-favorites-defaults">Vorlage verwenden</button><button class="btn small primary" data-action="stake-favorites-save">Favoriten speichern</button></div><p id="stake-favorites-error" class="negative hidden" role="alert"></p><p class="field-help">Änderungen werden erst mit „Favoriten speichern“ übernommen.</p></div></section><section class="settings-section"><h3>Deine Datensicherung</h3><p>Ein vollständiges Backup enthält Wetten, Player Props samt Zählern, Leiterpläne, Einstellungen, Analyseseiten sowie Eingabeentwürfe und Wettmarkt-Favoriten.</p><div class="storage-assurance"><span data-icon="shield"></span><div><strong>Automatische lokale Speicherung</strong><span>Jede gespeicherte Wette und jeder W-/L-Klick bleibt nach dem Schließen erhalten.</span></div></div><p>Deine Wetten liegen in einer eigenen Datendatei außerhalb der Programmdatei. Neue Versionen verwenden denselben Speicherort. Vor Änderungen werden automatische Sicherungen angelegt. Die Gesamtsicherung lässt sich in einer Datei auf ein anderes Gerät übertragen. Website-Anmeldungen und Browser-Sitzungen sind nicht enthalten.</p><div class="data-location"><span>Datendatei</span><code id="native-data-path">Wird geladen …</code><button class="btn small ghost" data-action="data-folder">Datenordner öffnen</button></div><div class="settings-actions"><button class="btn" data-action="backup"><span data-icon="download"></span>Backup exportieren</button><button class="btn ghost" data-action="import"><span data-icon="upload"></span>Backup hochladen</button><button class="btn ghost" data-action="recovery">Vorigen Stand retten</button></div><div id="backup-note" class="backup-note"></div><p style="margin-top:12px">Zusätzlich zu den automatischen Sicherungen regelmäßig eine JSON-Datei an einem anderen Ort aufbewahren. Automatische Sicherungen auf derselben Festplatte schützen nicht vor einem Geräte- oder Festplattenverlust.</p></section><section class="settings-section"><h3>In Ruhe ausprobieren</h3><p>Die Demo verwendet eigene Beispieldaten. Deine tatsächlichen Wetten werden dabei weder ersetzt noch ergänzt.</p><button class="btn ghost" data-action="demo">Demo ansehen</button></section><section class="settings-section roster-info"><h3>NBA-Spielervorschläge</h3><p id="roster-info-status" data-user-text></p><p>Beim Eingeben eines Basketball-Spielers erscheinen passende Namen und Trikotnummern. Die Auswahl ist freiwillig; andere Spieler kannst du weiterhin frei eintragen.</p><details class="about-changelog"><summary>Datenquelle & Lizenz</summary><p class="roster-credit">Wikipedia-Mitwirkende · CC BY-SA 4.0. Namen, Teams und Trikotnummern wurden extrahiert und geprüft. Ein datierter Kaderstand, keine Echtzeit-Spielerliste.</p><code>https://en.wikipedia.org/wiki/List_of_current_NBA_team_rosters</code><code>https://creativecommons.org/licenses/by-sa/4.0/</code><p>Quellen und Datensatz liegen zusätzlich im Ordner Lizenzen.</p></details></section><section class="settings-section update-settings"><h3>Updates</h3><div class="update-settings-row"><label><input id="updates-auto" type="checkbox" checked>Beim Start nach Updates suchen</label><button type="button" id="updates-check" class="btn small ghost">Nach Updates suchen</button></div><p id="updates-status" role="status" data-user-text></p><p class="field-help">Die Prüfung ruft öffentliche Versionsinformationen von GitHub ab. Deine Wetten werden dabei nicht übertragen.</p></section><section class="settings-section about-section"><h3>Über AURUM</h3><div class="about-identity"><strong>AURUM</strong><span>Dein privates Wettjournal</span></div><dl class="about-meta"><div><dt>Version</dt><dd><code>v0.1.0-beta.13</code></dd></div><div><dt>Status</dt><dd>Öffentliche Beta</dd></div><div><dt>Lizenz</dt><dd>MIT · Open Source</dd></div></dl><details class="about-changelog"><summary>Neu in dieser Version</summary><ul><li>Neuer Datenordner AURUM-Bet-Tracker mit automatischer Migration.</li><li>Speichern & nächste Wette, Markt-Favoriten und zuletzt verwendete Märkte.</li><li>Eingabeentwürfe lokal fortsetzen oder verwerfen.</li><li>Präzise Feldfehler und bessere Tastaturbedienung bei Einzelwetten und Kombis.</li><li>Eine vollständige Datensicherung und klarere manuelle Gewinn-/Verlust-Eingabe.</li></ul></details><details class="about-changelog export-font-license"><summary>Export-Schrift: Manrope · Open Font License</summary><pre data-user-text>Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -3524,21 +3547,22 @@ const Core = (() => {
     const result = decimal(negative ? text.slice(1) : text, places);
     return result === null ? null : negative ? -result : result;
   }
+  function fieldError(message,field){const error=new Error(message);error.field=field;return error;}
   function eventMetadata(raw) {
     if(raw.eventType===undefined) {
-      if(raw.homeTeam!==undefined||raw.awayTeam!==undefined)throw new Error('Bitte Spielwette oder Spielerwette auswählen.');
+      if(raw.homeTeam!==undefined||raw.awayTeam!==undefined)throw fieldError('Bitte Spielwette oder Spielerwette auswählen.','kind');
       return {};
     }
-    if(raw.type==='combo')throw new Error('Ein Kombischein hat keinen eigenen Wettbezug.');
-    if(!['match','player'].includes(raw.eventType))throw new Error('Bitte Spielwette oder Spielerwette auswählen.');
+    if(raw.type==='combo')throw fieldError('Ein Kombischein hat keinen eigenen Wettbezug.','kind');
+    if(!['match','player'].includes(raw.eventType))throw fieldError('Bitte Spielwette oder Spielerwette auswählen.','kind');
     if(raw.eventType==='player') {
-      if(raw.homeTeam||raw.awayTeam)throw new Error('Eine Spielerwette enthält keine Heim-/Auswärtsmannschaft.');
+      if(raw.homeTeam||raw.awayTeam)throw fieldError('Eine Spielerwette enthält keine Heim-/Auswärtsmannschaft.','kind');
       return {eventType:'player'};
     }
-    if(typeof raw.homeTeam!=='string'||typeof raw.awayTeam!=='string')throw new Error('Bitte Heim- und Auswärtsmannschaft eintragen.');
+    if(typeof raw.homeTeam!=='string'||typeof raw.awayTeam!=='string')throw fieldError('Bitte Heim- und Auswärtsmannschaft eintragen.',typeof raw.homeTeam!=='string'?'home':'away');
     const homeTeam=raw.homeTeam.trim(),awayTeam=raw.awayTeam.trim();
-    if(!homeTeam||!awayTeam)throw new Error('Bitte Heim- und Auswärtsmannschaft eintragen.');
-    if(homeTeam.length>176||awayTeam.length>176||(homeTeam+' - '+awayTeam).length>180)throw new Error('Die Begegnung darf zusammen höchstens 180 Zeichen enthalten.');
+    if(!homeTeam||!awayTeam)throw fieldError('Bitte Heim- und Auswärtsmannschaft eintragen.',!homeTeam?'home':'away');
+    if(homeTeam.length>176||awayTeam.length>176||(homeTeam+' - '+awayTeam).length>180)throw fieldError('Die Begegnung darf zusammen höchstens 180 Zeichen enthalten.',homeTeam.length>176?'home':'away');
     if(raw.type==='combo'||(String(raw.event??'').trim()&&String(raw.event).trim()!==homeTeam+' - '+awayTeam))throw new Error('Begegnung und Mannschaften stimmen nicht überein.');
     return {eventType:'match',homeTeam,awayTeam};
   }
@@ -3560,13 +3584,13 @@ const Core = (() => {
     const selection = String(raw.selection ?? '').trim();
     const odds = decimal(raw.odds, 4);
     const stake = raw.stakeCents;
-    if (!validDate(raw.date)) throw new Error('Bitte ein gültiges Datum zwischen 1900 und 2200 wählen.');
-    if (!event || event.length > 180) throw new Error('Die Begegnung benötigt 1 bis 180 Zeichen.');
-    if (!selection || selection.length > 180) throw new Error('Die Auswahl benötigt 1 bis 180 Zeichen.');
-    if (!sports.includes(raw.sport)) throw new Error('Ungültige Sportart.');
-    if (!statuses.includes(raw.status)) throw new Error('Ungültiger Wettstatus.');
-    if (!Number.isInteger(stake) || stake < 1 || stake > 100000000) throw new Error('Der Einsatz muss zwischen 0,01 und 1.000.000 in deiner Journalwährung liegen.');
-    if (odds === null || odds < 10000 || odds > 10000000) throw new Error('Die Dezimalquote muss zwischen 1,00 und 1.000,00 liegen (maximal 4 Nachkommastellen).');
+    if (!validDate(raw.date)) throw fieldError('Bitte ein gültiges Datum zwischen 1900 und 2200 wählen.','date');
+    if (!event || event.length > 180) throw fieldError('Die Begegnung benötigt 1 bis 180 Zeichen.','event');
+    if (!selection || selection.length > 180) throw fieldError('Die Auswahl benötigt 1 bis 180 Zeichen.','selection');
+    if (!sports.includes(raw.sport)) throw fieldError('Ungültige Sportart.','sport');
+    if (!statuses.includes(raw.status)) throw fieldError('Ungültiger Wettstatus.','status');
+    if (!Number.isInteger(stake) || stake < 1 || stake > 100000000) throw fieldError('Der Einsatz muss zwischen 0,01 und 1.000.000 in deiner Journalwährung liegen.','stake');
+    if (odds === null || odds < 10000 || odds > 10000000) throw fieldError('Die Dezimalquote muss zwischen 1,00 und 1.000,00 liegen (maximal 4 Nachkommastellen).','odds');
     const bookmaker = String(raw.bookmaker ?? '').trim();
     const notes = String(raw.notes ?? '').trim();
     if (bookmaker.length > 80 || notes.length > 2000) throw new Error('Buchmacher oder Notiz ist zu lang.');
@@ -3574,13 +3598,13 @@ const Core = (() => {
     const market = String(raw.market ?? '').trim();
     const side = raw.side ?? 'none';
     const line = String(raw.line ?? '').trim().replace(',', '.').replaceAll('−','-');
-    if (market.length > 80) throw new Error('Der Wettmarkt darf höchstens 80 Zeichen enthalten.');
-    if (!['none','over','under'].includes(side)) throw new Error('Ungültige Über-/Unter-Auswahl.');
-    if (line && (signedDecimal(line,3) === null || Math.abs(signedDecimal(line,3)) > 100000000)) throw new Error('Bitte eine gültige Linie mit maximal 3 Nachkommastellen eingeben.');
-    if (side !== 'none' && (!market || !line)) throw new Error('Für Über/Unter bitte einen Markt und eine Linie angeben.');
+    if (market.length > 80) throw fieldError('Der Wettmarkt darf höchstens 80 Zeichen enthalten.','market');
+    if (!['none','over','under'].includes(side)) throw fieldError('Ungültige Über-/Unter-Auswahl.','side');
+    if (line && (signedDecimal(line,3) === null || Math.abs(signedDecimal(line,3)) > 100000000)) throw fieldError('Bitte eine gültige Linie mit maximal 3 Nachkommastellen eingeben.','line');
+    if (side !== 'none' && (!market || !line)) throw fieldError('Für Über/Unter bitte einen Markt und eine Linie angeben.','line');
     const profitOverrideCents = raw.profitOverrideCents ?? null;
-    if (profitOverrideCents !== null && (!Number.isSafeInteger(profitOverrideCents) || Math.abs(profitOverrideCents) > 100000000000)) throw new Error('Die manuelle Profitangabe ist ungültig.');
-    if (profitOverrideCents !== null && !['won','lost'].includes(raw.status)) throw new Error('Manueller Profit ist nur bei gewonnenen oder verlorenen Wetten möglich.');
+    if (profitOverrideCents !== null && (!Number.isSafeInteger(profitOverrideCents) || Math.abs(profitOverrideCents) > 100000000000)) throw fieldError('Die manuelle Profitangabe ist ungültig.','profit');
+    if (profitOverrideCents !== null && !['won','lost'].includes(raw.status)) throw fieldError('Manueller Profit ist nur bei gewonnenen oder verlorenen Wetten möglich.','status');
     return { ...metadata, type: 'single', id: raw.id, date: raw.date, event, selection, sport: raw.sport, status: raw.status,
       stakeCents: stake, odds: String(odds / 10000), bookmaker, notes, market, side, line, profitOverrideCents,
       createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : new Date().toISOString() };
@@ -3615,19 +3639,19 @@ const Core = (() => {
   function validateLeg(raw) {
     if (!raw || typeof raw !== 'object' || raw.legs !== undefined || (raw.type && raw.type !== 'single')) throw new Error('Ein Kombi-Tipp darf keine weitere Kombi enthalten.');
     const b = validateSingleBet({...raw,type:'single',date:'2000-01-01',stakeCents:1,profitOverrideCents:null});
-    if(b.sport === 'Kombi') throw new Error('Bitte je Tipp eine Sportart auswählen.');
+    if(b.sport === 'Kombi') throw fieldError('Bitte je Tipp eine Sportart auswählen.','sport');
     const markets=marketsFor(b.sport);
-    if(!markets.includes(b.market)) throw new Error('Bitte einen passenden Wettmarkt für jeden Tipp auswählen.');
-    if(marketRule(b.market).line&&!b.line) throw new Error('Bitte die Linie für jeden Handicap-/Über-/Unter-Tipp eintragen.');
+    if(!markets.includes(b.market)) throw fieldError('Bitte einen passenden Wettmarkt für jeden Tipp auswählen.','market');
+    if(marketRule(b.market).line&&!b.line) throw fieldError('Bitte die Linie für jeden Handicap-/Über-/Unter-Tipp eintragen.','line');
     const straight=marketRule(b.market).choice;
-    if(straight&&marketRule(b.market).choices.length&&!validMarketChoice(b.market,chosenTip(b)))throw new Error('Bitte eine passende konkrete Auswahl eintragen.');
-    if(straight?b.side!=='none':b.side==='none') throw new Error('Bitte eine passende Über-/Unter-Richtung je Tipp auswählen.');
+    if(straight&&marketRule(b.market).choices.length&&!validMarketChoice(b.market,chosenTip(b)))throw fieldError('Bitte eine passende konkrete Auswahl eintragen.','selection');
+    if(straight?b.side!=='none':b.side==='none') throw fieldError('Bitte eine passende Über-/Unter-Richtung je Tipp auswählen.','side');
     return {...(b.eventType?{eventType:b.eventType,...(b.eventType==='match'?{homeTeam:b.homeTeam,awayTeam:b.awayTeam}:{})}:{}),...Object.fromEntries(['id','event','selection','sport','status','odds','market','side','line'].map(key=>[key,b[key]]))};
   }
   function comboOdds(legs, mode = 'auto', manualOdds = '', precision = 4) {
     if(![2,4].includes(precision))throw new Error('Ungültige Genauigkeit der Kombi-Quote.');
     const manual = mode === 'manual' ? decimal(manualOdds,4) : null;
-    if(mode === 'manual' && (manual === null || manual < 10000 || manual > 10000000)) throw new Error('Bitte eine Gesamtquote zwischen 1,00 und 1.000,00 angeben.');
+    if(mode === 'manual' && (manual === null || manual < 10000 || manual > 10000000)) throw fieldError('Bitte eine Gesamtquote zwischen 1,00 und 1.000,00 angeben.','odds');
     const active = legs.filter(leg=>leg.status !== 'void');
     if(!active.length) return '1';
     if(mode === 'manual') return String(manual/10000);
@@ -3647,7 +3671,7 @@ const Core = (() => {
   }
   function validateCombo(raw) {
     if(!Array.isArray(raw.legs) || raw.legs.length < 2 || raw.legs.length > maxLegs) throw new Error('Eine Kombi benötigt 2 bis 20 Tipps.');
-    const legs = raw.legs.map(validateLeg);
+    const legs = raw.legs.map(leg=>{try{return validateLeg(leg);}catch(error){error.legId=leg.id;throw error;}});
     if(new Set(legs.map(leg=>leg.id)).size !== legs.length) throw new Error('Die Kombi enthält doppelte Tipp-IDs.');
     const oddsMode = raw.oddsMode ?? 'auto', settlementMode = raw.settlementMode ?? 'auto';
     if(!['auto','manual'].includes(oddsMode) || !['auto','cashout'].includes(settlementMode)) throw new Error('Ungültige Kombi-Abrechnung.');
@@ -9165,7 +9189,82 @@ const I18n=(()=>{
   "Leitern, Player Props und ihre Zähler werden separat und automatisch lokal gesichert.": "Ladders, Player Props and their counters are backed up separately and automatically on this device.",
   "Erweiterte Wettmärkte mit direkter Suche und eigener Eingabe.": "Expanded markets with direct search and custom entry.",
   "Übersichtlichere Leiter mit frei wählbarer Startquote.": "A clearer Ladder Planner with freely chosen starting odds.",
-  "Passende Eingabebeispiele für Sportart und Wettmarkt.": "Input examples matched to the sport and market."
+  "Passende Eingabebeispiele für Sportart und Wettmarkt.": "Input examples matched to the sport and market.",
+  "Gewinn / Verlust selbst festlegen": "Set profit / loss manually",
+  "Der Gewinn oder Verlust wird automatisch aus Quote, Einsatz und Ergebnis berechnet.": "Profit or loss is calculated automatically from the odds, stake and result.",
+  "Tatsächlicher Gewinn / Verlust": "Actual net profit / loss",
+  "Für einen Cashout oder eine abweichende Abrechnung. Trage den Nettobetrag nach Abzug des Einsatzes ein: 50 Einsatz und 65 Auszahlung = +15; 50 Einsatz und 40 Auszahlung = −10. Dieser Betrag ersetzt die automatische Berechnung.": "For a cashout or a different settlement. Enter the net amount after deducting your stake: 50 staked and 65 returned = +15; 50 staked and 40 returned = −10. This amount replaces the automatic calculation.",
+  "Wähle zuerst „Gewonnen“ oder „Verloren“.": "Choose “Won” or “Lost” first.",
+  "Für einen eigenen Gewinn-/Verlustbetrag zuerst „Gewonnen“ oder „Verloren“ wählen.": "Choose “Won” or “Lost” before entering a custom profit or loss.",
+  "Bitte den tatsächlichen Gewinn oder Verlust eingeben. Für einen ausgeglichenen Betrag 0 eintragen.": "Enter the actual net profit or loss. Enter 0 to break even.",
+  "Bitte Gewinn oder Verlust mit maximal 2 Nachkommastellen eingeben.": "Enter profit or loss with no more than 2 decimal places.",
+  "Eigener Gewinn / Verlust": "Custom net profit / loss",
+  "Eigene Abrechnung": "Custom settlement",
+  "Eigene Abrechnung · der eingetragene Nettobetrag bestimmt die Scheinbilanz.": "Custom settlement · the net amount you entered determines the bet’s profit or loss.",
+  "Ein vollständiges Backup enthält Wetten, Player Props samt Zählern, Leiterpläne, Einstellungen und deine Analyseseiten.": "One complete backup contains bets, player props and counters, ladder plans, settings and your research bookmarks.",
+  "Deine Wetten liegen in einer eigenen Datendatei außerhalb der Programmdatei. Neue Versionen verwenden denselben Speicherort. Vor Änderungen werden automatische Sicherungen angelegt. Die Gesamtsicherung lässt sich in einer Datei auf ein anderes Gerät übertragen. Website-Anmeldungen und Browser-Sitzungen sind nicht enthalten.": "Your bets are stored separately from the program. Updates use the same location. Automatic backups are created before changes. A complete backup transfers your data to another device in one file. Website logins and browser sessions are not included.",
+  "Letzte vollständige Sicherung:": "Last complete backup:",
+  "Es wurde noch keine vollständige Sicherung exportiert.": "No complete backup has been exported yet.",
+  "Gesamtsicherung wird vorbereitet …": "Preparing a complete backup …",
+  "Für die Gesamtsicherung bitte die aktuelle AURUM-Desktopversion verwenden.": "Use the current AURUM desktop version for complete backups.",
+  "Vollständige Demo-Sicherung gespeichert.": "Complete demo backup saved.",
+  "Gesamtsicherung gespeichert.": "Complete backup saved.",
+  "Bitte warten, bis die Analyseseiten gespeichert sind.": "Wait for your research bookmarks to finish saving.",
+  "Player Props sind noch nicht geladen.": "Player props have not finished loading.",
+  "Die Leiterpläne sind noch nicht geladen.": "Ladder plans have not finished loading.",
+  "Gesamtsicherung wird geprüft …": "Checking the complete backup …",
+  "Eigene Player Props": "Custom player props",
+  "Zählerstände": "Counters",
+  "Leiterpläne": "Ladder plans",
+  "Einstellungen werden ebenfalls übernommen.": "Settings will also be restored.",
+  "Dieser Gesamtstand ersetzt deine gespeicherten AURUM-Daten. Der bisherige Stand wird vorher lokal gesichert. Ungespeicherte Eingaben werden verworfen. Nach dem Wiederherstellen wird die Ansicht neu geladen.": "This backup replaces your saved AURUM data. Your current data will be backed up locally first. Unsaved entries will be discarded. The app view will reload after restoring.",
+  "Gesamtsicherung wiederherstellen?": "Restore complete backup?",
+  "Die Wiederherstellung wurde nicht bestätigt. Bitte AURUM neu starten.": "Restoration was not confirmed. Please restart AURUM.",
+  "Die Sicherung ist größer als 48 MB.": "The backup is larger than 48 MB.",
+  "Ältere Journal-Sicherung": "Older journal backup",
+  "Diese ältere Datei enthält nur Wetten und Journal-Einstellungen. Player Props, Leiter und Analyseseiten bleiben erhalten.": "This older file contains only bets and journal settings. Player props, ladders and research bookmarks will be kept.",
+  "Gesamtsicherung vollständig wiederhergestellt.": "Complete backup restored.",
+  "Es gibt noch keinen vorherigen Gesamtstand": "There is no previous complete backup yet",
+  "Dieser ältere Rettungsstand enthält nur das Journal. Player Props, Leiter und Analyseseiten bleiben erhalten.": "This older recovery copy contains only your journal. Player props, ladders and research bookmarks will be kept.",
+  "Ohne Haken berechnet AURUM deinen Gewinn oder Verlust automatisch.": "When unchecked, AURUM calculates your profit or loss automatically.",
+  "Für Cashout oder eine abweichende Abrechnung. Nettobetrag nach Abzug des Einsatzes: Bei 50 Einsatz und 65 Auszahlung trägst du +15 ein; bei 40 Auszahlung −10. Dieser Betrag ersetzt die automatische Berechnung.": "For a cashout or a different settlement. Enter the net amount after deducting your stake: 50 staked and 65 returned means +15; 40 returned means −10. This amount replaces the automatic calculation.",
+  "Noch keine vollständige Sicherung gespeichert.": "No complete backup saved yet.",
+  "z. B. 10,00 oder −10,00": "e.g. 10.00 or −10.00",
+  "Die Gesamtsicherung wurde gespeichert. Nur der Sicherungszeitpunkt konnte nicht lokal gespeichert werden.": "The complete backup was saved, but its timestamp could not be recorded locally.",
+  "Speichern & nächste Wette": "Save & next bet",
+  "Gespeichert. Bereit für die nächste Wette.": "Saved. Ready for the next bet.",
+  "Favoriten": "Favourites",
+  "Zuletzt verwendet": "Recently used",
+  "Als Favorit merken": "Add to favourites",
+  "Aus Favoriten entfernen": "Remove from favourites",
+  "Maximal 100 Wettmarkt-Favoriten sind möglich.": "You can save up to 100 favourite markets.",
+  "Ungespeicherter Entwurf": "Unfinished draft",
+  "Eingabeentwurf": "Bet draft",
+  "Entwurf fortsetzen": "Resume draft",
+  "Verwerfen": "Discard",
+  "Entwurf verworfen.": "Draft discarded.",
+  "Entwurf fortgesetzt.": "Draft resumed.",
+  "Entwurf lokal gespeichert": "Draft saved locally",
+  "Entwurf in dieser Sitzung": "Draft kept for this session",
+  "Entwurf wird gespeichert …": "Saving draft …",
+  "Entwurf nicht gespeichert. Bitte erneut versuchen.": "Draft not saved. Please try again.",
+  "Demo · Entwurf bleibt in der Demo": "Demo · draft stays in demo mode",
+  "Bitte den vorhandenen Entwurf fortsetzen oder verwerfen.": "Please resume or discard your existing draft.",
+  "Die gespeicherte Wette wurde inzwischen geändert. Bitte den Entwurf verwerfen und die aktuelle Wette öffnen.": "The saved bet has changed since this draft was created. Discard the draft and open the current bet.",
+  "Entwurf konnte nicht geöffnet werden: ": "Could not open draft: ",
+  "Eingabe-Einstellungen konnten nicht geladen werden. Dein Journal bleibt unverändert.": "Entry preferences could not be loaded. Your journal is unchanged.",
+  "Eingabeentwurf oder Favoriten konnten nicht gespeichert werden.": "The draft or favourite markets could not be saved.",
+  "Tab: nächstes Feld · Pfeile/Enter: auswählen · Strg+Umschalt+Enter: Tipp hinzufügen": "Tab: next field · Arrows/Enter: select · Ctrl+Shift+Enter: add a leg",
+  "Bitte die passende Auswahl eintragen.": "Enter the appropriate selection.",
+  "Eingabe-Einstellungen sind beschädigt.": "Entry preferences are damaged.",
+  "Eingabeentwurf ist beschädigt.": "The bet draft is damaged.",
+  "Ein vollständiges Backup enthält Wetten, Player Props samt Zählern, Leiterpläne, Einstellungen, Analyseseiten sowie Eingabeentwürfe und Wettmarkt-Favoriten.": "One complete backup contains bets, player props and counters, ladder plans, settings, research bookmarks, entry drafts and favourite markets.",
+  "Diese ältere Gesamtsicherung enthält noch keine Eingabeentwürfe und Wettmarkt-Favoriten. Diese bleiben erhalten.": "This older complete backup does not include entry drafts or favourite markets. Your current entry preferences will be kept.",
+  "Speichern & nächste Wette, Markt-Favoriten und zuletzt verwendete Märkte.": "Save & next bet, favourite and recently used markets.",
+  "Eingabeentwürfe lokal fortsetzen oder verwerfen.": "Resume or discard local entry drafts.",
+  "Präzise Feldfehler und bessere Tastaturbedienung bei Einzelwetten und Kombis.": "Precise input errors and improved keyboard entry for singles and accumulators.",
+  "Eine vollständige Datensicherung und klarere manuelle Gewinn-/Verlust-Eingabe.": "One complete backup and clearer manual net settlement.",
+  "Neuer Datenordner AURUM-Bet-Tracker mit automatischer Migration.": "New AURUM-Bet-Tracker data folder with automatic migration."
 }
 ;
   let language='de',currency='EUR';
@@ -9636,7 +9735,7 @@ const AnalysisManager=(()=>{
     dialog.addEventListener('cancel',event=>{if(saving)event.preventDefault();});
     for(const button of document.querySelectorAll('[data-analysis-manager="manage"],[data-analysis-manager="add"]'))button.disabled=!capable;
     Promise.resolve().then(load);
-    return {ready:()=>ready};
+    return {ready:()=>ready,saving:()=>saving};
   }
   return {create};
 })();
@@ -9855,8 +9954,8 @@ const Analysis=(()=>{
     window.addEventListener('resize',()=>{lastRect='';schedule();});window.addEventListener('scroll',schedule,{passive:true});
     document.addEventListener('visibilitychange',()=>{if(!canShow())hide();else{lastRect='';schedule();}});
     window.addEventListener('aurum-analysis-state',event=>applyState(event.detail||{}));
-    AnalysisManager.create({native,defaults,getSites:()=>sites,onSites:acceptSites,onReady:value=>{catalogReady=value;renderCatalog();},toast});
-    return {setActive(value){if(!value)motion.cancel();active=!!value;presentation();if(!active)hide();else if(viewer){epoch++;lastRect='';schedule();}},isViewer:()=>active&&viewer};
+    const manager=AnalysisManager.create({native,defaults,getSites:()=>sites,onSites:acceptSites,onReady:value=>{catalogReady=value;renderCatalog();},toast});
+    return {setActive(value){if(!value)motion.cancel();active=!!value;presentation();if(!active)hide();else if(viewer){epoch++;lastRect='';schedule();}},isViewer:()=>active&&viewer,backupReady:()=>!manager.saving()};
   }
   return {sites:defaults,create};
 })();
@@ -9974,7 +10073,58 @@ const ProfitChart=(()=>{
   }
   return {create};
 })();
-</script><script>/* Shared presentation-only examples. No values, selections or records are set. */
+</script><script>/* One local preference/draft store. Never writes journal bets. */
+const AurumEntryWorkflow=(()=>{
+ const empty=()=>({app:'AURUM.Entry',version:1,favorites:[],recent:[],draft:null});
+ const key=m=>[m.sport,m.kind,m.market].join('\u001f');
+ const validRef=m=>m&&Core.sportOptions.includes(m.sport)&&['match','player'].includes(m.kind)&&typeof m.market==='string'&&m.market.length<=180;
+ function validate(raw){
+  if(!raw||raw.app!=='AURUM.Entry'||raw.version!==1||!Array.isArray(raw.favorites)||raw.favorites.length>100||!Array.isArray(raw.recent)||raw.recent.length>60)throw Error('Eingabe-Einstellungen sind beschädigt.');
+  const refs=list=>{if(list.some(m=>!validRef(m))||new Set(list.map(key)).size!==list.length)throw Error('Ungültige Wettmarkt-Favoriten.');return list.map(({sport,kind,market})=>({sport,kind,market}));};
+  const d=raw.draft;if(d&&(typeof d!=='object'||!d.fields||!['single','combo'].includes(d.fields['bet-type'])||!['match','player'].includes(d.eventDraft?.kind)||!Array.isArray(d.legs)||d.legs.length>Core.maxLegs||d.legs.some(l=>!l||!/^[a-zA-Z0-9_-]{1,100}$/.test(l.id)||!['match','player'].includes(l.eventDraft?.kind))||typeof d.savedAt!=='string'||!Number.isFinite(Date.parse(d.savedAt))))throw Error('Eingabeentwurf ist beschädigt.');
+  return {app:'AURUM.Entry',version:1,favorites:refs(raw.favorites),recent:refs(raw.recent),draft:d?JSON.parse(JSON.stringify(d)):null};
+ }
+ function create({native,isDemo,getBets,capture,restore,isOpen,toast}){
+  const capable=typeof native?.entryLoad==='function'&&typeof native?.entrySave==='function',browser=!native;
+  let real=empty(),demo=empty(),loaded=false,blocked=false,revision=0,serial=0,written=0,task=null,timer=0,draftTimer=0,resuming=false,issue='';
+  const state=()=>isDemo()?demo:real,t=I18n.t;
+  const notify=message=>{if(window.document?.documentElement)toast(message);};
+  const banner=documentElement('aside','entry-resume hidden');banner.id='entry-resume';banner.setAttribute('aria-label','Eingabeentwurf');
+  banner.innerHTML='<div><strong id="entry-draft-title"></strong><span id="entry-draft-description" data-user-text></span><small id="entry-draft-storage" role="status"></small></div><div class="entry-resume-actions"><button type="button" class="btn small" data-entry-draft="resume">Entwurf fortsetzen</button><button type="button" class="btn small ghost" data-entry-draft="discard">Verwerfen</button><button type="button" class="btn small ghost hidden" data-entry-draft="retry">Erneut versuchen</button></div>';
+  document.getElementById('inline-editor-host').before(banner);
+  function refresh(){
+   if(!window.document?.documentElement||!banner.isConnected)return;
+   const d=state().draft;banner.classList.toggle('hidden',isDemo()||!d||isOpen());
+   document.getElementById('entry-draft-title').textContent=t('Ungespeicherter Entwurf');
+   document.getElementById('entry-draft-description').textContent=d?(d.fields['bet-type']==='combo'?(d.comboName||t('Kombiwette')):d.fields['bet-event']||[d.fields['bet-home-team'],d.fields['bet-away-team']].filter(Boolean).join(' - ')||t('Neue Wette')):'';
+   const status=document.getElementById('entry-draft-status');if(status)status.textContent=isDemo()?t('Demo · Entwurf bleibt in der Demo'):issue?t('Entwurf nicht gespeichert. Bitte erneut versuchen.'):task||timer?t('Entwurf wird gespeichert …'):d?(capable||browser?t('Entwurf lokal gespeichert'):t('Entwurf in dieser Sitzung')):'';
+   if(status)status.classList.toggle('negative',!!issue);
+   document.getElementById('entry-draft-storage').textContent=issue?t('Entwurf nicht gespeichert. Bitte erneut versuchen.'):d?new Date(d.savedAt).toLocaleString(I18n.locale()):'';
+   banner.querySelector('[data-entry-draft=retry]').classList.toggle('hidden',!issue);I18n.localize(banner);
+  }
+  function documentElement(tag,cls){const n=document.createElement(tag);n.className=cls;return n;}
+  async function flush(){
+   clearTimeout(timer);timer=0;if(!loaded||blocked)return false;if(isDemo())return true;if(task)return task;if(written===serial)return true;
+   task=(async()=>{await Promise.resolve();try{while(written<serial){const at=serial,data=JSON.stringify(real);if(capable)await native.entrySave(data);else if(browser)localStorage.setItem('aurum.entry.v1',data);written=at;}issue='';return true;}catch(e){issue=String(e?.message||e);return false;}finally{task=null;refresh();}})();refresh();return task;
+  }
+  function changed(){if(!isDemo()){serial++;clearTimeout(timer);timer=setTimeout(()=>{timer=0;void flush();},220);}refresh();}
+  function captureNow(){if(!window.document?.documentElement)return;clearTimeout(draftTimer);draftTimer=0;if(!loaded||blocked)return;const d=capture();if(d===undefined)return;const s=state(),before=JSON.stringify(s.draft&&{...s.draft,savedAt:''}),after=JSON.stringify(d&&{...d,savedAt:''});if(before===after)return;s.draft=d;changed();}
+  function toggle(ref){if(!validRef(ref)||blocked||!loaded)return;const s=state(),k=key(ref),found=s.favorites.some(x=>key(x)===k);if(!found&&s.favorites.length>=100){notify('Maximal 100 Wettmarkt-Favoriten sind möglich.');return;}s.favorites=found?s.favorites.filter(x=>key(x)!==k):[...s.favorites,ref];changed();document.dispatchEvent(new CustomEvent('aurum-market-tools-changed'));}
+  function remember(bet){const items=bet.type==='combo'?bet.legs:[bet],s=state();for(const b of items){const kind=Core.eventParts(b).kind,ref={sport:Core.sportLabel(b.sport),kind,market:b.market};if(!validRef(ref))continue;s.recent=[ref,...s.recent.filter(x=>key(x)!==key(ref))].slice(0,60);}changed();document.dispatchEvent(new CustomEvent('aurum-market-tools-changed'));}
+  function saved(bet){clearTimeout(draftTimer);draftTimer=0;clearTimeout(timer);timer=0;state().draft=null;remember(bet);void flush();refresh();}
+  function canOpen(){if(resuming||isDemo()||!loaded)return true;captureNow();if(!state().draft)return true;refresh();notify('Bitte den vorhandenen Entwurf fortsetzen oder verwerfen.');if(!isOpen())banner.scrollIntoView?.({behavior:'smooth',block:'nearest'});return false;}
+  banner.addEventListener('click',async e=>{const action=e.target.closest('[data-entry-draft]')?.dataset.entryDraft;if(!action||document.body.classList.contains('is-saving'))return;if(action==='retry'){await flush();return;}if(action==='discard'){real.draft=null;changed();await flush();notify('Entwurf verworfen.');return;}const d=real.draft;if(!d)return;const id=d.fields['bet-id'];if(id){const b=getBets().find(b=>b.id===id);if(!b||JSON.stringify(b)!==d.source){notify('Die gespeicherte Wette wurde inzwischen geändert. Bitte den Entwurf verwerfen und die aktuelle Wette öffnen.');return;}}resuming=true;try{restore(JSON.parse(JSON.stringify(d)));}catch(e){notify('Entwurf konnte nicht geöffnet werden: '+e.message);}finally{resuming=false;refresh();}});
+  const ready=(async()=>{try{let raw;if(capable)raw=(await native.entryLoad()).data;else if(browser)raw=localStorage.getItem('aurum.entry.v1');real=raw?validate(JSON.parse(raw)):empty();loaded=true;if(real.draft?.newID&&getBets().some(b=>b.id===real.draft.newID)){real.draft=null;changed();await flush();}}catch(e){loaded=true;blocked=true;issue=String(e?.message||e);notify('Eingabe-Einstellungen konnten nicht geladen werden. Dein Journal bleibt unverändert.');}refresh();})();
+  document.addEventListener('input',e=>{if(e.target.closest('#bet-form')&&!document.body.classList.contains('is-saving')){clearTimeout(draftTimer);draftTimer=setTimeout(()=>{draftTimer=0;captureNow();},160);}});
+  document.addEventListener('change',e=>{if(e.target.closest('#bet-form')&&!document.body.classList.contains('is-saving'))queueMicrotask(captureNow);});
+  document.addEventListener('click',e=>{if(e.target.closest('#bet-form button')&&!e.target.closest('[type=submit]'))queueMicrotask(()=>{if(window.document?.body&&!document.body.classList.contains('is-saving'))captureNow();});});
+  window.addEventListener('beforeunload',event=>{captureNow();if(!isDemo()&&(task||serial>written)){event.preventDefault();event.returnValue='';void flush();}});
+  return {ready,flush:async()=>{captureNow();return flush();},captureNow,refresh,canOpen,saved,get resuming(){return resuming;},get busy(){return !!task;},exportDemo:()=>empty(),tools:(sport,kind)=>{const s=state();return{favorites:s.favorites.filter(x=>x.sport===sport&&x.kind===kind).map(x=>x.market),recent:s.recent.filter(x=>x.sport===sport&&x.kind===kind).slice(0,5).map(x=>x.market),toggle:market=>toggle({sport,kind,market})};}};
+ }
+ return {create,document:validate};
+})();
+
+/* Shared presentation-only examples. No values, selections or records are set. */
 const AurumFormExamples=(()=>{
  const translations={};
  const text=(de,en)=>{translations[de]=en;return de;};
@@ -10198,7 +10348,7 @@ const AurumLive=(()=>{
   async function saveOwn(next,message){if(saving||(!ready&&!isDemo()))return false;if(isDemo()){demo=next;render();toast(message);return true;}working=next;serial++;error();render();const ok=await flush();render();if(ok)toast(message);return ok;}
   propForm.addEventListener('submit',async e=>{e.preventDefault();if(submitting||saving||(!ready&&!isDemo()))return;try{const next=C.addProp(state(),{id:'p_'+(crypto.randomUUID?.()||Date.now().toString(36)+'_'+Math.random().toString(36).slice(2)),date:$('live-prop-date').value,player:$('live-prop-player').value,market:$('live-prop-market').value,side:$('live-prop-side').value,line:$('live-prop-line').value.trim()});submitting=true;$('live-prop-save').disabled=true;propError();if(await saveOwn(next,'Player Prop hinzugefügt.'))propDialog.close();else propError('Speichern nicht möglich. Bitte erneut versuchen.');}catch(e){propError(e.message);}finally{submitting=false;$('live-prop-save').disabled=false;}});
   $('live-scope').addEventListener('change',render);window.addEventListener('beforeunload',event=>{if(saving){event.preventDefault();event.returnValue='';}});
-  load();return {refresh:()=>{if(!root.classList.contains('hidden'))render();},badgeFor};
+  const initialLoad=load();return {refresh:()=>{if(!root.classList.contains('hidden'))render();},badgeFor,prepareBackup:async(requireValid=true)=>{await initialLoad;if(task)await task;if(requireValid&&!isDemo()&&(!ready||problem))throw Error(problem||'Player Props sind noch nicht geladen.');return C.document(state());}};
  }
  return {create};
 })();
@@ -10269,7 +10419,9 @@ const AurumLadder=(()=>{
     ready=true;
    }catch(e){error(e.message||String(e));}render();
   }
-  async function save(next,recover=false){
+  let saveTask=null;
+  function save(next,recover=false){if(saveTask)return Promise.resolve(false);saveTask=performSave(next,recover).finally(()=>{saveTask=null});return saveTask;}
+  async function performSave(next,recover=false){
    if(busy)return false;busy=true;render();
    try{
     const checked=C.document(next),text=JSON.stringify(checked);if(new TextEncoder().encode(text).length>2*1024*1024)throw Error('Leiterdatei ist zu groß');
@@ -10306,7 +10458,7 @@ const AurumLadder=(()=>{
    }
   });
   window.addEventListener('beforeunload',event=>{if(busy){event.preventDefault();event.returnValue='';}});
-  load();return {refresh:render};
+  const initialLoad=load();return {refresh:render,prepareBackup:async(requireValid=true)=>{await initialLoad;if(saveTask)await saveTask;if(requireValid&&!isDemo()&&(!ready||problem))throw Error(problem||'Die Leiterpläne sind noch nicht geladen.');return C.document(state());}};
  }
  return {create};
 })();
@@ -10690,6 +10842,7 @@ const UIChrome=(()=>{
 
 /* Market inputs support search; native selects remain the value/event model. */
 const SelectMenus=(()=>{
+  let marketTools=null;
   const entries=new Map();let serial=0,active=null,queued=false,positionFrame=0,started=false,prepareJob=0;
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const $=tag=>document.createElement(tag);
@@ -10761,6 +10914,12 @@ const SelectMenus=(()=>{
     if(!state.visible.some(item=>!item.disabled&&item.index!==-2)){
       const empty=$('div');empty.className='select-empty';empty.setAttribute('role','status');empty.textContent=I18n.t('Keine passenden Wettmärkte');state.menu.append(empty);
     }
+    const tools=state.entry.editable&&marketTools?.(state.entry.select);
+    if(tools&&!tokens.length){
+      const remaining=new Map(state.visible.map(item=>[item.value,item])),ordered=[];
+      for(const [label,values]of [['Favoriten',tools.favorites],['Zuletzt verwendet',tools.recent]])for(const value of values){const item=remaining.get(value);if(item&&!item.disabled){ordered.push({...item,group:label});remaining.delete(value);}}
+      state.visible=[...ordered,...remaining.values()];
+    }
     let group='';for(const item of state.visible){
       if(!tokens.length&&item.group&&item.group!==group){const title=$('div');title.className='select-group';title.setAttribute('role','presentation');title.setAttribute('aria-hidden','true');title.textContent=I18n.t(item.group);state.menu.append(title);group=item.group;}
       const row=$('div');row.className='select-option';row.id=state.id+'-'+item.index;row.dataset.index=String(item.index);row.setAttribute('role','option');row.setAttribute('aria-selected',String(item.index===state.entry.select.selectedIndex));
@@ -10768,7 +10927,9 @@ const SelectMenus=(()=>{
       const mark=$('span');mark.className='select-option-check';mark.innerHTML=check;
       const label=$('span');label.className='select-option-text';label.dataset.userText='';label.textContent=item.label;
       if(item.index===-2){row.classList.add('select-custom');const hint=$('small');hint.textContent=item.customText;label.append(hint);}
-      row.append(mark,label);state.menu.append(row);
+      row.append(mark,label);
+      if(tools&&!item.disabled&&item.index>=0){const star=$('button');star.type='button';star.tabIndex=-1;star.className='market-favorite-toggle';star.dataset.favoriteIndex=String(item.index);const yes=tools.favorites.includes(item.value);star.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L2.9 9.6l6.3-.9Z"/></svg>';star.setAttribute('aria-pressed',String(yes));star.setAttribute('aria-label',I18n.t(yes?'Aus Favoriten entfernen':'Als Favorit merken')+': '+item.label);star.title=I18n.t(yes?'Aus Favoriten entfernen':'Als Favorit merken')+' · F2';row.append(star);}
+      state.menu.append(row);
     }
   }
   function prepare(entry){
@@ -10777,7 +10938,7 @@ const SelectMenus=(()=>{
     const state={entry,menu,id,index:entry.select.selectedIndex,above:false,typed:'',typedAt:0,query:''};paint(state);
     menu.addEventListener('pointerdown',event=>{if(active===state&&event.target.closest('[role="option"]'))event.preventDefault();});
     menu.addEventListener('pointermove',event=>{const row=event.target.closest('[role="option"]');if(active===state&&row)highlight(Number(row.dataset.index),{scroll:false});});
-    menu.addEventListener('click',event=>{const row=event.target.closest('[role="option"]');if(active===state&&row)choose(Number(row.dataset.index));});
+    menu.addEventListener('click',event=>{const favorite=event.target.closest('[data-favorite-index]');if(favorite&&active===state){event.preventDefault();event.stopPropagation();toggleFavorite(state,Number(favorite.dataset.favoriteIndex));return;}const row=event.target.closest('[role="option"]');if(active===state&&row)choose(Number(row.dataset.index));});
     entry.prepared=state;
   }
   function queuePreparation(){
@@ -10796,6 +10957,7 @@ const SelectMenus=(()=>{
     };
     prepareJob=window.requestIdleCallback?window.requestIdleCallback(run,{timeout:500}):setTimeout(run,80);
   }
+  function toggleFavorite(state,index){const item=state.entry.items.find(item=>item.index===index);if(!item||item.disabled)return;marketTools?.(state.entry.select)?.toggle(item.value);paint(state);highlight(index,{scroll:false});state.entry.button.focus({preventScroll:true});queuePosition();}
   function choose(index){
     const state=active,item=state?.visible.find(item=>item.index===index&&!item.disabled);if(!state||!available(state.entry)||!item)return;
     const select=state.entry.select,custom=index===-2,selectedIndex=custom?state.entry.items.find(item=>item.value==='Eigener Wettmarkt'&&!item.disabled).index:index,changed=select.selectedIndex!==selectedIndex;
@@ -10803,6 +10965,7 @@ const SelectMenus=(()=>{
     if(changed){select.selectedIndex=selectedIndex;sync(state.entry);select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));}
     if(custom)document.dispatchEvent(new CustomEvent('aurum-custom-market',{detail:{selectId:select.id,text:item.customText}}));
     refresh();
+    const replacement=document.getElementById(select.id+'-control');if(!custom&&replacement&&available(entries.get(document.getElementById(select.id))||state.entry))replacement.focus({preventScroll:true});
   }
   function open(entry,{toggle=true}={}){
     if(!available(entry)||entry.button.disabled)return;
@@ -10820,6 +10983,7 @@ const SelectMenus=(()=>{
     if(!reduced?.matches)state.openAnimation=menu.animate?.([{opacity:0,transform:`translateY(${state.above?4:-4}px) scale(.965)`},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:185,easing:'cubic-bezier(.16,1,.3,1)'});
   }
   function key(entry,event){
+    if(event.key==='F2'&&entry.editable&&active?.entry===entry){event.preventDefault();toggleFavorite(active,active.index);return;}
     if(event.isComposing||event.altKey||event.ctrlKey||event.metaKey||!available(entry))return;
     const navigation=(entry.editable?['ArrowDown','ArrowUp','PageDown','PageUp']:['ArrowDown','ArrowUp','Home','End','PageDown','PageUp']).includes(event.key);
     const commit=event.key==='Enter'||!entry.editable&&event.key===' ';
@@ -10888,13 +11052,21 @@ const SelectMenus=(()=>{
   new MutationObserver(records=>{if(!started)return;if(records.some(record=>{const changed=[...record.addedNodes,...record.removedNodes];if(record.type==='childList'&&changed.length&&changed.every(node=>node.nodeType===1&&node.matches('.select-menu')))return false;const node=record.target.nodeType===1?record.target:record.target.parentElement;if(!node)return true;if(node.closest('.select-menu,.stat-value-previous'))return false;if(node.closest('.select-field')&&!node.closest('select'))return false;return true;}))schedule();}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['disabled','selected','value','label','class','hidden','open','aria-label','aria-describedby','aria-invalid']});
   document.addEventListener('pointerdown',event=>{if(active&&!active.entry.wrapper.contains(event.target)&&!active.menu.contains(event.target))close();},true);
   document.addEventListener('focusin',event=>{if(active&&!active.entry.wrapper.contains(event.target)&&!active.menu.contains(event.target))close();});
-  document.addEventListener('keydown',event=>{if(!active)return;if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();close({focus:true});}else if(event.key==='Tab')close();},true);
+  document.addEventListener('keydown',event=>{if(!active)return;if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();close({focus:true});}else if(event.key==='Tab'){
+      const state=active;if(!state.entry.editable||!state.query.trim()){close();return;}
+      event.preventDefault();const id=state.entry.button.id,back=event.shiftKey;
+      if(navigable(state).includes(state.index))choose(state.index);else close();
+      const anchor=document.getElementById(id),scope=anchor?.closest('dialog[open]')||document;
+      const nodes=Array.from(scope.querySelectorAll('button,input,select,textarea,a[href]')).filter(n=>!n.disabled&&n.tabIndex>=0&&!n.closest('.hidden,[hidden],dialog:not([open])')&&n.getClientRects().length);
+      const index=nodes.indexOf(anchor),next=nodes[index+(back?-1:1)];next?.focus({preventScroll:true});
+    }},true);
   document.addEventListener('scroll',event=>{if(active&&!active.menu.contains(event.target))queuePosition();else if(!active)queuePreparation();},true);
   document.addEventListener('close',event=>{if(active&&event.target.contains?.(active.entry.button))close({instant:true});},true);
   document.addEventListener('aurum-overlay-opening',event=>{if(event.detail?.owner!=='select')close({instant:true});});
   document.addEventListener('reset',()=>queueMicrotask(refresh));window.addEventListener('blur',()=>close({instant:true}));window.addEventListener('resize',queuePosition);window.visualViewport?.addEventListener('resize',queuePosition);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)queuePreparation();});
-  return {refresh,close};
+  document.addEventListener('aurum-market-tools-changed',()=>{for(const entry of entries.values())entry.prepared=null;});
+  return {refresh,close,setMarketTools:provider=>{marketTools=provider;for(const entry of entries.values())entry.prepared=null;}};
 })();
 
 /* One accent row. Wheel input changes position, never the chosen theme. */
@@ -11122,7 +11294,8 @@ const Onboarding=(()=>{
   const themeCarousel=ThemeCarousel.create({viewport:$('theme-palette'),previous:$('theme-previous'),next:$('theme-next')});
   $('settings-dialog').addEventListener('close',()=>themeCarousel.stop());
   const blank = () => ({app:'AURUM',version:Core.schemaVersion,bets:[],currency:'EUR',accent:'gold',language:'de',updatedAt:null});
-  let studio=null,ladderUI=null,liveUI=null,rosterUI=null;
+  let studio=null,ladderUI=null,liveUI=null,rosterUI=null,entryFlow=null;
+ let editorBaseline="",editorNewId="",entryJustSaved=false;
   let firstLaunch = false;
   let state = blank(), demoState = null, isDemo = false, corrupt = false, pageLimit = 100;
   let view = {year:Number(today.slice(0,4)),month:Number(today.slice(5,7)) - 1,day:null};
@@ -11215,6 +11388,7 @@ const Onboarding=(()=>{
     if(tracker)profitChart.resize();
   }
   function closeEditor() {
+    if(!entryJustSaved)entryFlow?.captureNow();
     rosterUI?.close();
     const modal=editorModal,position=editorReturn;
     editorModal=false;editorReturn=null;
@@ -11223,6 +11397,7 @@ const Onboarding=(()=>{
     $('inline-editor-host').append($('bet-editor'));
     document.body.classList.remove('has-edit-dialog');
     editorSource=null;editorSelectionDirty=false;
+    entryFlow?.refresh();
     if(modal&&position) {
       const target=position.focus?.isConnected?position.focus:document.querySelector(`.bet-row[data-id="${position.id}"] .bet-title`);
       target?.focus({preventScroll:true});
@@ -11294,7 +11469,7 @@ const Onboarding=(()=>{
   const dateLabel = value => new Intl.DateTimeFormat(I18n.locale(),{weekday:'short',day:'numeric',month:'long'}).format(new Date(value + 'T12:00:00'));
   function showStorageError(message) { $('storage-error').textContent = message; $('storage-error').classList.remove('hidden'); $('save-badge').innerHTML = '<span class="negative">Speicherung prüfen</span>'; }
   try {
-    if(native){nativeSnapshot=await native.load();lastBackupAt=nativeSnapshot.backupAt||'';if(nativeSnapshot.error)throw new Error(nativeSnapshot.error);}
+    if(native){nativeSnapshot=await native.load();lastBackupAt=nativeSnapshot.fullBackupAt||'';if(nativeSnapshot.error)throw new Error(nativeSnapshot.error);}
     const raw = native ? nativeSnapshot.data : localStorage.getItem(STORE);
     if (raw) state = Core.validateBackup(JSON.parse(raw));
     else firstLaunch = true;
@@ -11304,9 +11479,9 @@ const Onboarding=(()=>{
     corrupt = true;
     showStorageError('Die lokalen Daten konnten nicht sicher geladen werden. Es wird nichts überschrieben. Öffne Einstellungen → „Vorigen Stand retten“ oder lies eine gültige JSON-Sicherung ein. ' + error.message);
   }
-  function setSaving(value) {
+  function setSaving(value,message='Wird gespeichert …') {
     saving=value;document.body.classList.toggle('is-saving',value);
-    if(value){disabledControls=Array.from(document.querySelectorAll('button,input,select,textarea')).map(element=>[element,element.disabled]);for(const [element] of disabledControls)element.disabled=true;$('save-badge').innerHTML='<span class="gold">Wird gespeichert …</span>';}
+    if(value){disabledControls=Array.from(document.querySelectorAll('button,input,select,textarea')).map(element=>[element,element.disabled]);for(const [element] of disabledControls)element.disabled=true;$('save-badge').innerHTML='<span class="gold">'+esc(message)+'</span>';}
     else{for(const [element,disabled] of disabledControls)element.disabled=disabled;disabledControls=[];if(!isDemo&&!corrupt&&$('storage-error').classList.contains('hidden'))$('save-badge').innerHTML='<i class="save-dot"></i><span>In Datendatei gespeichert</span>';}
   }
   async function commit(next, {recover = false, present = update => update()} = {}) {
@@ -11507,7 +11682,7 @@ const Onboarding=(()=>{
         : `<span class="result-badge ${leg.status}">${labels[leg.status]}</span>`;
       return `<div class="combo-leg-row" data-leg="${esc(leg.id)}"><span class="leg-index">${index+1}</span><div class="leg-sport" title="${esc(Core.sportLabel(leg.sport))}">${icon(symbol)}</div><div class="combo-leg-main"><strong>${esc(leg.event)}</strong><span>${esc(p.subtitle)}</span></div><div class="bet-pick${p.straight?' chosen-pick':''}${p.missing?' pick-missing':''}">${marker}<span>${esc(p.pick)}</span></div><span class="num leg-quote" title="Einzelquote">${esc(String(leg.odds).replace('.',I18n.decimalSeparator()))}</span><div class="bet-status">${control}</div></div>`;
     }).join('');
-    const warning=bet.oddsMode==='manual'&&bet.legs.some(leg=>leg.status==='void')?'Storno: Prüfe die endgültige Gesamtquote beim Buchmacher und passe sie bei Bedarf über Bearbeiten an.':bet.settlementMode==='cashout'?'Cashout abgeschlossen · der manuelle Nettoprofit bestimmt die Scheinbilanz.':'Ein Einsatz für den ganzen Schein · Ergebnisse über Bearbeiten korrigieren.';
+    const warning=bet.oddsMode==='manual'&&bet.legs.some(leg=>leg.status==='void')?'Storno: Prüfe die endgültige Gesamtquote beim Buchmacher und passe sie bei Bedarf über Bearbeiten an.':bet.settlementMode==='cashout'?'Eigene Abrechnung · der eingetragene Nettobetrag bestimmt die Scheinbilanz.':'Ein Einsatz für den ganzen Schein · Ergebnisse über Bearbeiten korrigieren.';
     return `<div id="${esc(domId)}" class="combo-details">${rows}<p class="combo-detail-note">${esc(warning)}</p></div>`;
   }
   function syncEditorLeg(parent,legId) {
@@ -11570,7 +11745,7 @@ const Onboarding=(()=>{
       const profit = Core.profit(b), potential=Core.potentialProfit(b), symbol = sportSymbol(b.sport);
       const combo=b.type==='combo';
       if(combo) html += '<div class="combo-ticket">';
-      const presentation = combo ? {side:'none',pick:`${b.legs.length} Tipps`,subtitle:`Kombi · ${b.legs.filter(leg=>leg.status!=='pending').length}/${b.legs.length} entschieden${b.settlementMode==='cashout'?' · Cashout':''}`} : betPresentation(b);
+      const presentation = combo ? {side:'none',pick:`${b.legs.length} Tipps`,subtitle:`Kombi · ${b.legs.filter(leg=>leg.status!=='pending').length}/${b.legs.length} entschieden${b.settlementMode==='cashout'?' · Eigene Abrechnung':''}`} : betPresentation(b);
       const selectionMarkup=combo?`<button class="combo-expand" data-action="combo-toggle" data-id="${esc(b.id)}" aria-expanded="${expandedCombos.has(b.id)}" aria-controls="combo-details-${esc(b.id)}">${esc(presentation.pick)}${icon(expandedCombos.has(b.id)?'chevronDown':'chevronRight')}</button>`:null;
       const marker = presentation.side !== 'none' ? `<svg class="pick-marker ${presentation.side}" viewBox="0 0 12 12" aria-hidden="true"><path d="${presentation.side === 'over' ? 'M6 2 11 10H1Z' : 'M1 2h10L6 10Z'}"/></svg>` : '';
       const odds = new Intl.NumberFormat(I18n.locale(),{minimumFractionDigits:2,maximumFractionDigits:4}).format(Number(b.odds));
@@ -11634,6 +11809,7 @@ const Onboarding=(()=>{
     $('settings-currency').value=active().currency||'EUR';
   });
   function render() {
+    entryFlow?.refresh();
     I18n.setCurrency(active().currency||'EUR');
     const changedLanguage=I18n.setLanguage(active().language||'de');
     const monthFormat=new Intl.DateTimeFormat(I18n.locale(),{month:'long'}),shortFormat=new Intl.DateTimeFormat(I18n.locale(),{month:'short'});
@@ -11652,7 +11828,7 @@ const Onboarding=(()=>{
     if(isDemo) $('save-badge').innerHTML='<span class="gold">Demo · nicht gespeichert</span>';
     else if(saving)$('save-badge').innerHTML='<span class="gold">Wird gespeichert …</span>';
     else if(!corrupt && $('storage-error').classList.contains('hidden')) $('save-badge').innerHTML='<i class="save-dot"></i><span>In Datendatei gespeichert</span>';
-    try {const stamp=native?lastBackupAt:localStorage.getItem(BACKUP_AT);$('backup-note').textContent=stamp?'Letzte zusätzliche JSON-Sicherung: '+new Date(stamp).toLocaleString(I18n.locale()):'Noch keine zusätzliche JSON-Sicherung gespeichert.';} catch {}
+    try {const stamp=native?lastBackupAt:localStorage.getItem(BACKUP_AT);$('backup-note').textContent=stamp?'Letzte vollständige Sicherung: '+new Date(stamp).toLocaleString(I18n.locale()):'Noch keine vollständige Sicherung gespeichert.';} catch {}
     I18n.localize();SelectMenus.refresh();UIChrome.refresh();
   }
   function initEventDraft(record) {
@@ -11704,6 +11880,7 @@ const Onboarding=(()=>{
     return Core.pickSelection(leg.market,leg.side,leg.line,leg.choice);
   }
   function renderLegs() {
+    const priorFocus=document.activeElement,focusId=priorFocus?.closest('#combo-legs')?priorFocus.id:'',scroll=$('bet-editor').querySelector('.entry-body').scrollTop;
     $('combo-legs').innerHTML = editorLegs.map((leg,index)=>{
       const rule=Core.marketRule(leg.market),straight=rule.choice,draft=leg.eventDraft,examples=AurumFormExamples.get(leg.sport,leg.eventDraft.kind,leg.market),unassigned=!!draft.original&&!draft.original.eventType&&!draft.dirty&&draft.kind==='player';
       const field=(name,label,content)=>`<div class="leg-field leg-${name}${name==='choice'&&!straight||name==='side'&&straight||name==='line'&&!rule.line?' hidden':''}"><label for="leg-${esc(leg.id)}-${name}">${label}</label>${content}</div>`;
@@ -11724,6 +11901,9 @@ const Onboarding=(()=>{
         '</div></section>';
     }).join('');
     const add=$('combo-editor').querySelector('[data-action="leg-add"]');add.disabled=editorLegs.length>=Core.maxLegs;
+    SelectMenus.refresh();refreshEntryKeyboard();queueMicrotask(refreshEntryError);
+    if(focusId){const replacement=document.getElementById(focusId+'-control')||document.getElementById(focusId);if(replacement&&!replacement.closest('.hidden'))replacement.focus({preventScroll:true});$('bet-editor').querySelector('.entry-body').scrollTop=scroll;}
+
   }
   function setEditorType(type) {
     if($('bet-type').value==='combo')comboNameDraft=$('bet-event').value;
@@ -11756,14 +11936,8 @@ const Onboarding=(()=>{
   }
   function comboFromEditor(forPreview=false) {
     const cashout=$('combo-settlement').value==='cashout';
-    const rawManual=$('bet-profit-override').value.trim();
-    const manual=rawManual?Core.signedDecimal(rawManual):null;
-    if(rawManual && manual===null) throw new Error('Bitte einen gültigen Cashout-Nettoprofit eingeben.');
-    for(const leg of editorLegs) {
-      const existing=editorSource?.type==='combo'&&editorSource.legs.find(item=>item.id===leg.id);
-      if((!existing||leg.selectionDirty)&&!marketsFor(leg.sport,marketKind(leg.eventDraft)).includes(leg.market))throw new Error('Bitte einen passenden Wettmarkt für jeden Tipp auswählen.');
-      if(Core.marketRule(leg.market).choice&&(!existing||leg.selectionDirty)&&!Core.validMarketChoice(leg.market,Core.chosenTip({...leg,selection:draftSelection(leg)})))throw new Error('Bitte bei jedem Tipp die passende Auswahl eintragen.');
-    }
+    const manual=manualProfitValue();
+    for(const leg of editorLegs) {const error=legProblem(leg);if(error)throw error;}
     return Core.validateBet({type:'combo',id:$('bet-id').value||'draft_combo',date:$('bet-date').value||(forPreview?today:''),
       event:$('bet-event').value,stakeCents:Core.decimal($('bet-stake').value)||(forPreview?1:null),
       legs:editorLegs.map(leg=>({...legFromDraft(leg),line:String(leg.line).replace(',','.'),odds:leg.odds})),
@@ -11772,11 +11946,10 @@ const Onboarding=(()=>{
       notes:editorSource?.notes||'',bookmaker:editorSource?.bookmaker||'',createdAt:editorSource?.createdAt||new Date().toISOString()});
   }
   function previewCombo() {
-    const cashout=$('combo-settlement').value==='cashout',automatic=$('combo-odds-mode').value==='auto';
+    $('combo-settlement').value=$('bet-profit-custom').checked?'cashout':'auto';
+    const cashout=$('bet-profit-custom').checked,automatic=$('combo-odds-mode').value==='auto';
     $('bet-odds').disabled=automatic;
-    $('bet-profit-override').disabled=!cashout;
-    if(!cashout) $('bet-profit-override').value='';
-    if(cashout&&!['won','lost'].includes($('bet-status').value)) $('bet-status').value='won';
+    profitControls();
     document.querySelectorAll('[data-form-status]').forEach(button=>{button.disabled=!cashout||!['won','lost'].includes(button.dataset.formStatus);button.setAttribute('aria-pressed',String(button.dataset.formStatus===$('bet-status').value));});
     // Quote preview requires only valid active quote factors. Incomplete match,
     // market, line, stake and cashout fields must not erase a valid total quote.
@@ -11792,7 +11965,7 @@ const Onboarding=(()=>{
       const done=combo.legs.filter(leg=>leg.status!=='pending').length;
       const voidManual=combo.oddsMode==='manual'&&combo.legs.some(leg=>leg.status==='void');
       $('combo-summary').textContent=`${done}/${combo.legs.length} entschieden · ${labels[combo.status]}${voidManual?' · Storno: Buchmacher-Gesamtquote prüfen.':''}`;
-      $('preview-label').textContent=cashout?'Cashout · Nettoprofit':combo.status==='pending'?'Möglicher Nettogewinn':'Realisierter Profit / Verlust';
+      $('preview-label').textContent=cashout?'Eigener Gewinn / Verlust':combo.status==='pending'?'Möglicher Nettogewinn':'Realisierter Profit / Verlust';
       const result=Core.profit({...combo,status:combo.status==='pending'?'won':combo.status});
       $('preview-profit').textContent=Core.decimal($('bet-stake').value)>0?money(result,true):'—';$('preview-profit').className='num '+profitClass(result);
     } catch(error) {
@@ -11824,9 +11997,11 @@ const Onboarding=(()=>{
     } else if(field==='side'||field==='choice'){leg.selectionDirty=true;leg.selection=draftSelection(leg);}
     preview();
   });
-  for(const name of ['combo-odds-mode','combo-settlement']) $(name).addEventListener('change',preview);
+  $('combo-odds-mode').addEventListener('change',preview);
+  $('combo-settlement').addEventListener('change',()=>{$('bet-profit-custom').checked=$('combo-settlement').value==='cashout';preview();});
 
   function openBet(betId) {
+    if(saving||entryFlow&&!entryFlow.canOpen())return;
     const b = betId ? bets().find(b=>b.id===betId) : null;
     if(betId&&!b) return;
     const useModal=!!b;
@@ -11834,6 +12009,7 @@ const Onboarding=(()=>{
     if(editorModal)closeEditor();
     editorModal=useModal;editorReturn=returnPosition;
     $('bet-form').reset(); $('bet-id').value=b?b.id:'';
+    editorNewId=b?'':id();
     editorSource=b; editorSelectionDirty=!b;editorSportDirty=false;eventDraft=initEventDraft(b?.type==='combo'?null:b);comboNameDraft=b?.type==='combo'?b.event:'';
     editorLegs=b?.type==='combo'?b.legs.map(leg=>prepareLeg({...leg,choice:Core.chosenTip(leg),id:leg.id,status:leg.status})):[];
     $('combo-odds-mode').value=b?.type==='combo'?b.oddsMode:'auto';
@@ -11846,11 +12022,15 @@ const Onboarding=(()=>{
     $('bet-pick').value=b?Core.chosenTip({...b,market:b.market||$('bet-market').value}):'';
     $('bet-side').value=b?.side||'none'; $('bet-line').value=String(b?.line||'').replace('.',I18n.decimalSeparator());
     $('bet-profit-override').value=Number.isSafeInteger(b?.profitOverrideCents)?(b.profitOverrideCents/100).toFixed(2).replace('.',I18n.decimalSeparator()):'';
+    $('bet-profit-custom').checked=Number.isSafeInteger(b?.profitOverrideCents);
     applyMarketRules(!b);
     $('form-error').textContent=''; $('modal-delete').classList.toggle('hidden',!b);
     $('bet-editor-title').textContent=b?'Wette bearbeiten':'Neue Wette';
     if(!b) structuredSelection();
     renderLegs();setEditorType(b?.type==='combo'?'combo':'single');
+    clearEntryErrors();refreshEntryKeyboard();
+    $('bet-save-next').classList.toggle('hidden',!!b);
+    editorBaseline=draftSignature(captureEntryDraft(true));
     $('bet-editor').querySelector('.entry-body').scrollTop=0;
     if(useModal) {
       $('bet-edit-host').append($('bet-editor'));$('bet-editor').classList.remove('hidden');
@@ -11863,6 +12043,132 @@ const Onboarding=(()=>{
       const openingFocus=document.activeElement;
       setTimeout(()=>{if(!editorModal&&!$('bet-editor').classList.contains('hidden')&&document.activeElement===openingFocus)$('bet-date').focus({preventScroll:true});},50);
     }
+    entryFlow?.refresh();
+  }
+    // Scoped entry helpers; these functions share the editor's existing model.
+  const entryDraftFields=['bet-id','bet-type','bet-date','bet-sport','bet-event','bet-home-team','bet-away-team','bet-selection','bet-market','bet-pick','bet-side','bet-line','bet-odds','bet-stake','bet-status','bet-profit-override','combo-odds-mode','combo-settlement'];
+  function cleanSubject(d){return {kind:d?.kind||'match',home:d?.home||'',away:d?.away||'',player:d?.player||'',dirty:!!d?.dirty,...(d?.marketDrafts?{marketDrafts:Object.fromEntries(Object.entries(d.marketDrafts).map(([k,v])=>[k,{market:v.market||'',choice:v.choice||'',line:v.line||'',side:v.side||'none'}]))}:{})};}
+  function draftSignature(d){return JSON.stringify(d?{...d,savedAt:''}:null);}
+  function captureEntryDraft(force=false){
+    if(!eventDraft||!force&&$('bet-editor').classList.contains('hidden'))return undefined;
+    const fields=Object.fromEntries(entryDraftFields.map(name=>[name,$(name).value]));
+    const d={savedAt:new Date().toISOString(),newID:editorNewId,source:editorSource?JSON.stringify(editorSource):'',fields,profitCustom:$('bet-profit-custom').checked,eventDraft:cleanSubject(eventDraft),legs:editorLegs.map(l=>({id:l.id,event:l.event||'',choice:l.choice||'',sport:l.sport,market:l.market,side:l.side,line:String(l.line||''),odds:String(l.odds||''),status:l.status,selection:l.selection||'',selectionDirty:!!l.selectionDirty,eventDraft:cleanSubject(l.eventDraft)})),comboName:comboNameDraft,selectionDirty:editorSelectionDirty,sportDirty:editorSportDirty};
+    return !force&&draftSignature(d)===editorBaseline?null:d;
+  }
+  function restoreEntryDraft(d){
+    openBet(d.fields['bet-id']||undefined);
+    editorNewId=d.newID||editorNewId;
+    eventDraft={...eventDraft,...d.eventDraft};editorLegs=d.legs.map(l=>{const before=editorSource?.type==='combo'?editorSource.legs.find(x=>x.id===l.id):null;return {...l,eventDraft:{...initEventDraft(before),...l.eventDraft}};});
+    comboNameDraft=d.comboName;editorSelectionDirty=d.selectionDirty;editorSportDirty=d.sportDirty;
+    for(const name of entryDraftFields)if(!['bet-market','bet-type'].includes(name))$(name).value=d.fields[name]??'';
+    configureMarkets($('bet-sport').value,d.fields['bet-market'],!!editorSource);
+    $('bet-market').value=d.fields['bet-market'];$('bet-profit-custom').checked=!!d.profitCustom;
+    renderLegs();setEditorType(d.fields['bet-type']);
+    // Rule setup must not replace an unfinished pick/line or a signed amount.
+    for(const name of ['bet-pick','bet-line','bet-side','bet-odds','bet-stake','bet-profit-override'])$(name).value=d.fields[name]??'';
+    $('bet-status').value=d.fields['bet-status']||'pending';structuredSelection();preview();DateFields.refresh();SelectMenus.refresh();refreshEntryKeyboard();
+    clearEntryErrors();focusEntrySubject();toast('Entwurf fortgesetzt.');
+  }
+  function focusEntrySubject(){const target=$('bet-type').value==='combo'?$('bet-event'):eventDraft.kind==='match'?$('bet-home-team'):$('bet-event');target.focus({preventScroll:true});}
+  function openNextEntry(b){
+    openBet();$('bet-date').value=b.date;
+    const sample=b.type==='combo'?b.legs[0]:b,parts=Core.eventParts(sample);
+    $('bet-sport').value=editableSport(sample.sport);eventDraft=initEventDraft(null);eventDraft.kind=parts.kind;eventDraft.dirty=true;
+    configureMarkets($('bet-sport').value,sample.market);applyMarketRules(true);
+    if(b.type==='combo'){
+      editorLegs=b.legs.slice(0,2).map(l=>{const fresh=blankLeg();fresh.sport=editableSport(l.sport);fresh.eventDraft.kind=Core.eventParts(l).kind;fresh.market=Core.marketForSport(fresh.sport,l.market,fresh.eventDraft.kind);fresh.side=Core.marketRule(fresh.market).choice?'none':'over';fresh.selection=draftSelection(fresh);return fresh;});
+    }
+    $('bet-profit-custom').checked=false;$('bet-profit-override').value='';$('bet-status').value='pending';$('bet-odds').value='';renderLegs();setEditorType(b.type==='combo'?'combo':'single');structuredSelection();preview();DateFields.refresh();SelectMenus.refresh();
+    editorBaseline=draftSignature(captureEntryDraft(true));focusEntrySubject();
+  }
+  function entryFieldError(message,field){const error=new Error(message);error.field=field;return error;}
+  function legProblem(leg){
+    try{
+      const existing=editorSource?.type==='combo'&&editorSource.legs.find(item=>item.id===leg.id);
+      if((!existing||leg.selectionDirty)&&!marketsFor(leg.sport,marketKind(leg.eventDraft)).includes(leg.market))throw entryFieldError('Bitte einen passenden Wettmarkt auswählen.','market');
+      const rule=Core.marketRule(leg.market);
+      if(rule.line&&!String(leg.line).trim())throw entryFieldError('Bitte eine Linie für diesen Wettmarkt eingeben.','line');
+      if(rule.choice&&(!existing||leg.selectionDirty)&&!Core.validMarketChoice(leg.market,Core.chosenTip({...leg,selection:draftSelection(leg)})))throw entryFieldError('Bitte die passende Auswahl eintragen.','selection');
+      Core.validateLeg({...legFromDraft(leg),line:String(leg.line).replace(',','.'),selection:draftSelection(leg)});return null;
+    }catch(error){error.legId=leg.id;return error;}
+  }
+  function legIssue(leg){return legProblem(leg)?.message||'';}
+  let markedEntryError=null;
+  const entryErrorDescriptions=new Map();
+  function errorFieldId(error){
+    if(!error?.field)return '';
+    if(error.legId){const field={selection:'choice',kind:'kind'}[error.field]||error.field;return 'leg-'+error.legId+'-'+field;}
+    return {date:'bet-date',home:'bet-home-team',away:'bet-away-team',event:'bet-event',selection:'bet-pick',sport:'bet-sport',market:'bet-market',line:'bet-line',odds:'bet-odds',stake:'bet-stake',side:'bet-side',status:'bet-status',profit:'bet-profit-override',kind:'event-kind-label'}[error.field]||'';
+  }
+  function fieldProxy(id){
+    const source=$(id);if(!source)return null;
+    if(id==='bet-status')return $('bet-form').querySelector('.result-options');
+    if(id==='bet-side')return $('bet-form').querySelector('.side-options');
+    if(id==='bet-pick'&&!$('bet-choice-controls').classList.contains('hidden'))return $('bet-choice-controls');
+    if(id==='event-kind-label')return $('bet-form').querySelector('.event-kind-options');
+    return $(id+'-control')||source;
+  }
+  function clearEntryErrors(){
+    for(const [node,original]of entryErrorDescriptions){node.removeAttribute('aria-invalid');node.classList.remove('entry-invalid-control');if(original===null)node.removeAttribute('aria-describedby');else node.setAttribute('aria-describedby',original);}
+    entryErrorDescriptions.clear();markedEntryError=null;
+    $('bet-editor').querySelectorAll('.entry-field-error').forEach(node=>node.remove());
+    SelectMenus.refresh();DateFields.refresh();
+  }
+  function markEntryErrors(error,{focus=true}={}){
+    const id=errorFieldId(error),source=$(id),proxy=fieldProxy(id);if(!source||!proxy)return false;
+    markedEntryError=error;const messageId=id+'-error';
+    const note=document.createElement('p');note.id=messageId;note.className='entry-field-error';note.setAttribute('role','alert');note.textContent=I18n.t(error.message);
+    const host=proxy.closest('.select-field,.date-field')||proxy;host.after(note);
+    for(const node of new Set([source,proxy])){entryErrorDescriptions.set(node,node.getAttribute('aria-describedby'));node.setAttribute('aria-invalid','true');node.classList.add('entry-invalid-control');node.setAttribute('aria-describedby',[node.getAttribute('aria-describedby'),messageId].filter(Boolean).join(' '));}
+    SelectMenus.refresh();DateFields.refresh();
+    if(focus){proxy.scrollIntoView?.({behavior:scrollBehavior(),block:'nearest'});(proxy.matches('input,button,select')?proxy:proxy.querySelector('button:not(:disabled),input:not(:disabled)'))?.focus({preventScroll:true});}
+    return true;
+  }
+  function refreshEntryError(){
+    if(!window.document?.documentElement||!markedEntryError)return;
+    const previous=markedEntryError,oldId=errorFieldId(previous);let issue=null;
+    try{if(previous.legId){const leg=editorLegs.find(l=>l.id===previous.legId);issue=leg?legProblem(leg):null;}else if($('bet-type').value==='combo')comboFromEditor();else singleFromEditor();}catch(error){issue=error;}
+    clearEntryErrors();
+    // Corrected fields clear immediately. Another field is shown on the next save.
+    if(issue&&errorFieldId(issue)===oldId)markEntryErrors(issue,{focus:false});
+    else $('form-error').textContent='';
+  }
+  function focusLeg(legId){const card=$('combo-legs').querySelector(`[data-leg-id="${legId}"]`);if(!card)return;const field=card.querySelector('.leg-teams:not(.hidden) input,.leg-event:not(.hidden) input');field?.focus({preventScroll:true});card.scrollIntoView?.({behavior:scrollBehavior(),block:'nearest'});}
+  function refreshEntryKeyboard(){
+    if(!window.document?.documentElement)return;
+    for(const group of $('bet-form').querySelectorAll('.segmented,.stake-presets')){
+      const buttons=Array.from(group.querySelectorAll('button')).filter(b=>!b.disabled),selected=buttons.find(b=>b.getAttribute('aria-pressed')==='true')||buttons.find(b=>b===document.activeElement)||buttons[0];
+      for(const b of buttons)b.tabIndex=b===selected?0:-1;
+    }
+  }
+  $('bet-form').addEventListener('keydown',event=>{
+    const group=event.target.closest('.segmented,.stake-presets');
+    if(group&&event.target.matches('button')&&['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){
+      event.preventDefault();const buttons=Array.from(group.querySelectorAll('button')).filter(b=>!b.disabled),at=buttons.indexOf(event.target),n=event.key==='Home'?0:event.key==='End'?buttons.length-1:(at+(event.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length;buttons[n]?.click();buttons[n]?.focus({preventScroll:true});refreshEntryKeyboard();return;
+    }
+    if(event.ctrlKey&&event.shiftKey&&event.key==='Enter'&&$('bet-type').value==='combo'){
+      event.preventDefault();$('combo-editor').querySelector('[data-action=leg-add]').click();
+    }
+  });
+  for(const name of ['input','change','click'])$('bet-form').addEventListener(name,()=>queueMicrotask(refreshEntryError));
+  $('bet-form').addEventListener('click',()=>queueMicrotask(refreshEntryKeyboard));
+
+
+  function profitControls(){
+    const selected=$('bet-profit-custom').checked,eligible=['won','lost'].includes($('bet-status').value);
+    $('profit-adjust-fields').classList.toggle('hidden',!selected);$('profit-auto-help').classList.toggle('hidden',selected);
+    $('bet-profit-override').disabled=!selected||!eligible;
+    $('profit-adjust-status').textContent=selected&&!eligible?'Wähle zuerst „Gewonnen“ oder „Verloren“.':'';
+    $('bet-profit-override').setAttribute('aria-required',String(selected&&eligible));
+  }
+  function manualProfitValue(){
+    if(!$('bet-profit-custom').checked)return null;
+    if(!['won','lost'].includes($('bet-status').value))throw entryFieldError('Für einen eigenen Gewinn-/Verlustbetrag zuerst „Gewonnen“ oder „Verloren“ wählen.','status');
+    const raw=$('bet-profit-override').value.trim();
+    if(!raw)throw entryFieldError('Bitte den tatsächlichen Gewinn oder Verlust eingeben. Für einen ausgeglichenen Betrag 0 eintragen.','profit');
+    const value=Core.signedDecimal(raw);
+    if(value===null)throw entryFieldError('Bitte Gewinn oder Verlust mit maximal 2 Nachkommastellen eingeben.','profit');
+    return value;
   }
   function preview() {
     $('bet-profit-override').placeholder=$('bet-status').value==='won'?'Nettoprofit, z. B. 10,00':$('bet-status').value==='lost'?'Nettoprofit, z. B. −10,00':'Nettoprofit nach Einsatz';
@@ -11871,11 +12177,9 @@ const Onboarding=(()=>{
     const stake=Core.decimal($('bet-stake').value), odds=Core.decimal($('bet-odds').value,4), status=$('bet-status').value;
     document.querySelectorAll('[data-form-status]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.formStatus===status)));
     document.querySelectorAll('[data-form-side]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.formSide===$('bet-side').value)));
-    const editableProfit=['won','lost'].includes(status); $('bet-profit-override').disabled=!editableProfit;
-    if(!editableProfit) $('bet-profit-override').value='';
-    const override=$('bet-profit-override').value.trim(),manual=override?Core.signedDecimal(override):null;
-    $('preview-label').textContent=override?'Manuell eingetragener Nettoprofit':status==='pending'?'Möglicher Nettogewinn':status==='void'?'Netto · Einsatz wird zurückgezahlt':'Realisierter Profit / Verlust';
-    const result=stake!==null && stake>0 && odds!==null && odds>=10000 && odds<=10000000 && (!override||manual!==null) ? Core.profit({stakeCents:stake,odds:String(odds/10000),status:status==='pending'?'won':status,profitOverrideCents:manual}) : null;
+    profitControls();let manual=null,valid=true;try{manual=manualProfitValue();}catch{valid=false;}
+    $('preview-label').textContent=$('bet-profit-custom').checked?'Eigener Gewinn / Verlust':status==='pending'?'Möglicher Nettogewinn':status==='void'?'Netto · Einsatz wird zurückgezahlt':'Realisierter Profit / Verlust';
+    const result=stake!==null && stake>0 && odds!==null && odds>=10000 && odds<=10000000 && valid ? Core.profit({stakeCents:stake,odds:String(odds/10000),status:status==='pending'?'won':status,profitOverrideCents:manual}) : null;
     $('preview-profit').textContent=result===null?'—':money(result,true); $('preview-profit').className='num '+(result===null?'':profitClass(result));
   }
   function structuredSelection() {
@@ -11887,39 +12191,50 @@ const Onboarding=(()=>{
   $('bet-form').addEventListener('submit',async event => {
     event.preventDefault();
     $('form-error').textContent='';
+    clearEntryErrors();
+    const nextRequested=event.submitter?.id==='bet-save-next'&&!$('bet-id').value;
     try {
       const editId=$('bet-id').value, existing=bets().find(b=>b.id===editId),wasModal=editorModal;
       let b;
       if($('bet-type').value==='combo') {
-        b=comboFromEditor();b.id=editId||id();b.createdAt=existing?.createdAt||new Date().toISOString();
+        b=comboFromEditor();b.id=editId||editorNewId||id();b.createdAt=existing?.createdAt||new Date().toISOString();
       } else {
-        const keepSelection=editorSource&&!editorSelectionDirty&&editorSource.type!=='combo';
-        if(!keepSelection) {
-          if(!marketsFor($('bet-sport').value,marketKind(eventDraft)).includes($('bet-market').value))throw new Error('Bitte einen passenden Wettmarkt auswählen.');
-          if(Core.marketRule($('bet-market').value).line&&!$('bet-line').value.trim())throw new Error('Bitte eine Linie für diesen Wettmarkt eingeben.');
-          if(Core.marketRule($('bet-market').value).choice&&!Core.validMarketChoice($('bet-market').value,Core.chosenTip({market:$('bet-market').value,line:$('bet-line').value,selection:Core.pickSelection($('bet-market').value,'none',$('bet-line').value,$('bet-pick').value)})))throw new Error('Bitte bei \"Dein Tipp\" ein Team oder eine konkrete Auswahl eintragen.');
-          structuredSelection();
-        }
-        const override=$('bet-profit-override').value.trim();
-        const manual=override?Core.signedDecimal(override):null;
-        if(override&&manual===null)throw new Error('Bitte den manuellen Nettoprofit als Betrag mit maximal 2 Nachkommastellen eingeben.');
-        b=Core.validateBet({id:editId||id(),date:$('bet-date').value,sport:editorSource&&editorSource.type!=='combo'&&!editorSportDirty?editorSource.sport:$('bet-sport').value,...draftSubject(eventDraft),selection:$('bet-selection').value,
-          stakeCents:Core.decimal($('bet-stake').value),odds:$('bet-odds').value,status:$('bet-status').value,bookmaker:editorSource?.bookmaker||'',notes:editorSource?.notes||'',
-          market:keepSelection?editorSource.market||'':$('bet-market').value,side:keepSelection?editorSource.side||'none':$('bet-side').value,
-          line:keepSelection?editorSource.line||'':$('bet-line').value,profitOverrideCents:manual,createdAt:existing?.createdAt||new Date().toISOString()});
+        b=singleFromEditor();
         if(existing?.type==='combo'&&!await confirmAction('Kombi in Einzelwette umwandeln?','Die einzelnen Tipps werden aus diesem Schein entfernt. Eine Sicherung des bisherigen Stands bleibt erhalten.'))return;
       }
       const nextBets=existing?bets().map(item=>item.id===b.id?b:item):[...bets(),b];
       const nextView={year:Number(b.date.slice(0,4)),month:Number(b.date.slice(5,7))-1,day:null};
-      if(await commit({...active(),bets:nextBets})) {if(!wasModal){view=nextView;pageLimit=100;render();}closeEditor();toast(existing?'Wette aktualisiert.':'Wette eingetragen.');}
+      if(await commit({...active(),bets:nextBets})) {
+        entryFlow?.saved(b);entryJustSaved=true;
+        try{if(!wasModal){view=nextView;pageLimit=100;render();}closeEditor();}finally{entryJustSaved=false;}
+        if(nextRequested)openNextEntry(b);
+        toast(nextRequested?'Gespeichert. Bereit für die nächste Wette.':existing?'Wette aktualisiert.':'Wette eingetragen.');
+      }
       else showFormError('Die Wette konnte nicht gespeichert werden. Bitte den Speicherhinweis beachten.');
-    } catch(error) {showFormError(error.message);}
+    } catch(error) {showFormError(error.message,error);}
   });
-  function showFormError(message) {
+  function singleFromEditor(){
+    const editId=$('bet-id').value,existing=bets().find(b=>b.id===editId);
+        const keepSelection=editorSource&&!editorSelectionDirty&&editorSource.type!=='combo';
+        if(!keepSelection) {
+          if(!marketsFor($('bet-sport').value,marketKind(eventDraft)).includes($('bet-market').value))throw entryFieldError('Bitte einen passenden Wettmarkt auswählen.','market');
+          if(Core.marketRule($('bet-market').value).line&&!$('bet-line').value.trim())throw entryFieldError('Bitte eine Linie für diesen Wettmarkt eingeben.','line');
+          if(Core.marketRule($('bet-market').value).choice&&!Core.validMarketChoice($('bet-market').value,Core.chosenTip({market:$('bet-market').value,line:$('bet-line').value,selection:Core.pickSelection($('bet-market').value,'none',$('bet-line').value,$('bet-pick').value)})))throw entryFieldError('Bitte bei \"Dein Tipp\" ein Team oder eine konkrete Auswahl eintragen.','selection');
+          structuredSelection();
+        }
+        const manual=manualProfitValue();
+        return Core.validateBet({id:editId||editorNewId||id(),date:$('bet-date').value,sport:editorSource&&editorSource.type!=='combo'&&!editorSportDirty?editorSource.sport:$('bet-sport').value,...draftSubject(eventDraft),selection:$('bet-selection').value,
+          stakeCents:Core.decimal($('bet-stake').value),odds:$('bet-odds').value,status:$('bet-status').value,bookmaker:editorSource?.bookmaker||'',notes:editorSource?.notes||'',
+          market:keepSelection?editorSource.market||'':$('bet-market').value,side:keepSelection?editorSource.side||'none':$('bet-side').value,
+          line:keepSelection?editorSource.line||'':$('bet-line').value,profitOverrideCents:manual,createdAt:existing?.createdAt||new Date().toISOString()});
+  }
+  function showFormError(message,problem=null) {
     $('form-error').textContent=message;
+    if(markEntryErrors(problem)){$('form-error').textContent='';return;}
     if(editorModal){const body=$('bet-editor').querySelector('.entry-body');body.scrollTop=body.scrollHeight;}
   }
   for(const name of ['bet-stake','bet-odds','bet-status','bet-profit-override']) $(name).addEventListener('input',preview);
+  $('bet-profit-custom').addEventListener('change',preview);
   $('bet-line').addEventListener('input',structuredSelection);
   $('bet-pick').addEventListener('input',structuredSelection);
   $('bet-market').addEventListener('change',()=>{applyMarketRules(true);structuredSelection();});
@@ -11968,6 +12283,7 @@ const Onboarding=(()=>{
     $('confirm-title').textContent=title;$('confirm-message').textContent=message;
     $('import-options').classList.toggle('hidden',!importMode);$('import-mode').value='merge';
     $('confirm-ok').textContent=importMode?'Backup hochladen':title.includes('löschen')?'Löschen':'Bestätigen';
+    $('confirm-ok').disabled=false;$('confirm-cancel').disabled=false;
     $('confirm-dialog').showModal();return new Promise(resolve=>{confirmResolve=resolve;});
   }
   function finishConfirm(value) {const resolve=confirmResolve;confirmResolve=null;$('confirm-dialog').close();resolve?.(value);}
@@ -12110,21 +12426,48 @@ const Onboarding=(()=>{
   });
   function filename(extension,all=false) {return `AURUM${isDemo?'_DEMO':''}_${all?'alle_Wetten':prefix()}.${extension}`;}
   async function backup() {
+    if(saving)return;
+    setSaving(true,'Gesamtsicherung wird vorbereitet …');
     try{
-      const saved=await download(new Blob([JSON.stringify({...active(),demo:isDemo,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),`AURUM${isDemo?'_DEMO':''}_Sicherung_${today}.json`);
+      const [props,ladders]=await prepareCompleteBackup();
+      let data;
+      if(isDemo){data=JSON.stringify({app:'AURUM.Backup',version:1,appVersion:document.querySelector('.about-meta code').textContent.replace(/^v/,''),exportedAt:new Date().toISOString(),demo:true,journal:active(),playerProps:props,ladders,analysis:{version:1,sites:[]},updates:{enabled:false,skipped:''},entry:entryFlow?.exportDemo()},null,2);}
+      else {if(!native?.backupCreate)throw Error('Für die Gesamtsicherung bitte die aktuelle AURUM-Desktopversion verwenden.');data=(await native.backupCreate()).data;}
+      const saved=await download(new Blob([data],{type:'application/json'}),`AURUM${isDemo?'_DEMO':''}_Gesamtsicherung_${today}.json`);
       if(!saved)return toast('Sicherung abgebrochen.');
-      if(!isDemo){if(native)lastBackupAt=await native.noteBackup();else{try{localStorage.setItem(BACKUP_AT,new Date().toISOString());}catch{}}render();}
-      toast(isDemo?'Demo-Sicherung gespeichert.':'JSON-Sicherung gespeichert.');
-    }catch(error){toast('Sicherung nicht gespeichert: '+String(error?.message||error));}
+      let noteFailed=false;
+      if(!isDemo){try{if(native)lastBackupAt=await native.noteBackup();else localStorage.setItem(BACKUP_AT,new Date().toISOString());}catch{noteFailed=true;}render();}
+      toast(noteFailed?'Die Gesamtsicherung wurde gespeichert. Nur der Sicherungszeitpunkt konnte nicht lokal gespeichert werden.':isDemo?'Vollständige Demo-Sicherung gespeichert.':'Gesamtsicherung gespeichert.');
+    }catch(error){toast('Sicherung nicht gespeichert: '+String(error?.message||error));}finally{setSaving(false);}
+  }
+  async function prepareCompleteBackup(requireValid=true){
+    if(analysisUI?.backupReady&&!analysisUI.backupReady())throw Error('Bitte warten, bis die Analyseseiten gespeichert sind.');
+    if(entryFlow){const ok=await entryFlow.flush();if(requireValid&&!ok)throw Error('Eingabeentwurf oder Favoriten konnten nicht gespeichert werden.');}
+    return Promise.all([liveUI.prepareBackup(requireValid),ladderUI.prepareBackup(requireValid)]);
+  }
+  async function restoreCompleteBackup(data){
+    if(isDemo)throw Error('Bitte zuerst die Demo verlassen.');
+    if(!native?.backupInspect||!native?.backupRestore||!native?.backupReload)throw Error('Für die Gesamtsicherung bitte die aktuelle AURUM-Desktopversion verwenden.');
+    if(saving)return;
+    setSaving(true,'Gesamtsicherung wird geprüft …');let restored=false;
+    try{
+      await prepareCompleteBackup(false);const info=await native.backupInspect(data),t=I18n.t;
+      const message=[`${info.bets} ${t('Wetten')} · ${info.props} ${t('Eigene Player Props')} · ${info.counters} ${t('Zählerstände')}`,`${info.ladders} ${t('Leiterpläne')} · ${info.sites} ${t('Analyseseiten')}`,t('Währung:')+' '+info.currency,t('Einstellungen werden ebenfalls übernommen.'),info.entryIncluded===false?t('Diese ältere Gesamtsicherung enthält noch keine Eingabeentwürfe und Wettmarkt-Favoriten. Diese bleiben erhalten.'):'',info.demo?t('Achtung: Diese Datei enthält DEMO-Beispieldaten.'):'',t('Dieser Gesamtstand ersetzt deine gespeicherten AURUM-Daten. Der bisherige Stand wird vorher lokal gesichert. Ungespeicherte Eingaben werden verworfen. Nach dem Wiederherstellen wird die Ansicht neu geladen.')].filter(Boolean).join('\n\n');
+      if(!await confirmAction('Gesamtsicherung wiederherstellen?',message))return;
+      const result=await native.backupRestore(data,info.revision);if(!result?.restored)throw Error('Die Wiederherstellung wurde nicht bestätigt. Bitte AURUM neu starten.');
+      restored=true;backupReloading=true;await native.backupReload();
+    }finally{if(!restored)setSaving(false);}
   }
   $('import-file').addEventListener('change',async event=>{
     const file=event.target.files?.[0];event.target.value='';if(!file)return;
     try {
-      if(file.size>20*1024*1024)throw new Error('Die Sicherung ist größer als 20 MB.');
-      const raw=JSON.parse(await file.text()),incoming=Core.validateBackup(raw),currentIds=new Set(bets().map(b=>b.id));
+      if(file.size>48*1024*1024)throw new Error('Die Sicherung ist größer als 48 MB.');
+      const text=await file.text(),raw=JSON.parse(text);
+      if(raw?.app==='AURUM.Backup'){await restoreCompleteBackup(text);return;}
+      const incoming=Core.validateBackup(raw),currentIds=new Set(bets().map(b=>b.id));
       const conflicts=incoming.bets.filter(b=>currentIds.has(b.id)).length;
       const message=I18n.t(`${incoming.bets.length} Wetten in dieser Datei. ${conflicts} IDs sind bereits vorhanden.`)+'\n\n'+I18n.t('Währung:')+' '+incoming.currency+' · '+I18n.t('Aktuelles Journal:')+' '+(active().currency||'EUR')+'\n\n'+(raw.demo?I18n.t('Achtung: Diese Datei enthält DEMO-Beispieldaten.')+'\n\n':'')+I18n.t('Beim Zusammenführen bleiben bestehende Wetten unverändert. „Wiederherstellen“ ersetzt dein Journal. Der vorherige Stand bleibt lokal als Rettungskopie erhalten.');
-      if(!await confirmAction('Backup hochladen',message,true))return;
+      if(!await confirmAction('Ältere Journal-Sicherung',I18n.t('Diese ältere Datei enthält nur Wetten und Journal-Einstellungen. Player Props, Leiter und Analyseseiten bleiben erhalten.')+'\n\n'+message,true))return;
       const replace=$('import-mode').value==='replace';
       if(!replace&&bets().length&&incoming.currency!==(active().currency||'EUR'))throw new Error('Unterschiedliche Währungen lassen sich nicht zusammenführen. Bitte die Sicherung über Wiederherstellen als eigenes Journal übernehmen.');
       const next=replace?incoming:{...active(),currency:bets().length?(active().currency||'EUR'):incoming.currency,bets:[...bets(),...incoming.bets.filter(b=>!currentIds.has(b.id))]};
@@ -12135,9 +12478,10 @@ const Onboarding=(()=>{
   async function recovery() {
     try {
       if(isDemo)return toast('Bitte zuerst die Demo verlassen.');
+      if(native?.backupPrevious){try{const snapshot=await native.backupPrevious();await restoreCompleteBackup(snapshot.data);return;}catch(error){if(!String(error.message).includes('Es gibt noch keinen vorherigen Gesamtstand'))throw error;}}
       const raw=native?nativeSnapshot?.recovery:localStorage.getItem(RECOVERY);if(!raw)return toast('Es gibt noch keinen vorherigen Datenstand.');
       const previous=Core.validateBackup(JSON.parse(raw));
-      if(await confirmAction('Vorigen Stand wiederherstellen?',`${previous.bets.length} Wetten im vorherigen Stand. Dein aktuelles Journal wird durch diesen Stand ersetzt.`))if(await commit(previous,{recover:true}))toast('Voriger Datenstand wiederhergestellt.');
+      if(await confirmAction('Vorigen Journalstand wiederherstellen?',I18n.t('Diese ältere Rettungskopie enthält nur dein Journal. Player Props, Leiter und Analyseseiten bleiben erhalten.')+'\n\n'+`${previous.bets.length} Wetten im vorherigen Stand. Dein aktuelles Journal wird durch diesen Stand ersetzt.`))if(await commit(previous,{recover:true}))toast('Voriger Datenstand wiederhergestellt.');
     }catch(error){toast('Wiederherstellung nicht möglich: '+error.message);}
   }
   async function exportCSV(all=false) {
@@ -12241,8 +12585,8 @@ const Onboarding=(()=>{
       case 'tip-preview-close':closeTipPreview();break;
       case 'tip-preview-download':await downloadTipPreview();break;
       case 'tip-preview-retry':if(tipPreview)await paintTipPreview(tipPreview);break;
-      case 'leg-add':if(editorLegs.length<Core.maxLegs){editorLegs.push(blankLeg());renderLegs();preview();}break;
-      case 'leg-remove':if(editorLegs.length>2){editorLegs=editorLegs.filter(leg=>leg.id!==button.dataset.leg);renderLegs();preview();}break;
+      case 'leg-add':if(editorLegs.length<Core.maxLegs){editorLegs.push(blankLeg());renderLegs();preview();focusLeg(editorLegs.at(-1).id);}break;
+      case 'leg-remove':if(editorLegs.length>2){const at=editorLegs.findIndex(leg=>leg.id===button.dataset.leg);editorLegs=editorLegs.filter(leg=>leg.id!==button.dataset.leg);renderLegs();preview();focusLeg(editorLegs[Math.min(at,editorLegs.length-1)].id);}break;
       case 'combo-toggle':if(expandedCombos.has(button.dataset.id))expandedCombos.delete(button.dataset.id);else expandedCombos.add(button.dataset.id);renderList();break;
       case 'leg-settle':await settleLeg(button.dataset.id,button.dataset.leg,button.dataset.result);break;
       case 'settle-won':await settleBet(button.dataset.id,'won');break;
@@ -12307,7 +12651,11 @@ const Onboarding=(()=>{
     if(!$('bet-editor').classList.contains('hidden')){showStorageError('Die Daten wurden in einem anderen Fenster geändert. Bitte dieses Formular schließen und die Anwendung neu laden, bevor du weiterarbeitest.');corrupt=true;return;}
     try{state=event.newValue?Core.validateBackup(JSON.parse(event.newValue)):blank();render();toast('Journal aus einem anderen Fenster aktualisiert.');}catch{corrupt=true;showStorageError('Ein anderer Datenstand konnte nicht geladen werden. Bitte die Sicherung prüfen.');}
   });
-  window.addEventListener('beforeunload',event=>{if(saving){event.preventDefault();event.returnValue='';}});
+  let backupReloading=false;
+  window.addEventListener('beforeunload',event=>{if(saving&&!backupReloading){event.preventDefault();event.returnValue='';}});
+  entryFlow=AurumEntryWorkflow.create({native,isDemo:()=>isDemo,getBets:()=>bets(),capture:captureEntryDraft,restore:restoreEntryDraft,isOpen:()=>!$('bet-editor').classList.contains('hidden'),toast});
+  await entryFlow.ready;
+  SelectMenus.setMarketTools(select=>{const leg=editorLegs.find(l=>l.id===select.closest('[data-leg-id]')?.dataset.legId),sport=leg?.sport||$('bet-sport').value,kind=leg?.eventDraft.kind||eventDraft?.kind||'match';return entryFlow.tools(sport,kind);});
   const onboarding=Onboarding.create({Core,I18n,getState:active,save:options=>commit({...active(),...options}),restore:render,onStart:openBet,onDemo:demoEnter});
   analysisUI=Analysis.create({native,icon,toast});
   studio=AurumStudio.create({getState:active,download,toast,today,prefix,isDemo:()=>isDemo});
@@ -12319,6 +12667,16 @@ const Onboarding=(()=>{
   DesignThemes.create({getState:active,save:next=>commit(next,{present:DesignThemes.transition})});
   AurumUpdates.create({native});
   if(native&&nativeSnapshot){const element=$('native-data-path');if(element)element.textContent=nativeSnapshot.file;}
+  if(nativeSnapshot?.restored)toast('Gesamtsicherung vollständig wiederhergestellt.');
+  window.addEventListener('aurum-app-close',async()=>{
+    try{
+      if(saving||tipExportBusy||analysisUI?.backupReady&&!analysisUI.backupReady())throw Error('Bitte den laufenden Speichervorgang abwarten.');
+      await Promise.all([liveUI.prepareBackup(false),ladderUI.prepareBackup(false)]);
+      if(!await entryFlow.flush())throw Error('Entwurf nicht gespeichert. Bitte erneut versuchen.');
+      await native?.appCloseResult?.(true);
+    }catch(error){toast(error.message);await native?.appCloseResult?.(false);}
+  });
+  await native?.appReady?.();
 })();
 </script>
 </body></html>

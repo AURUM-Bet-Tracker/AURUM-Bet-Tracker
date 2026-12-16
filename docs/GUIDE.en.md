@@ -7,7 +7,7 @@ Every bet. Every result.
 
 Windows 10/11 · 64-bit · Deutsch / English · Free · Open source (MIT)
 
-**Version v0.1.0-beta.12** · [Release notes](../RELEASE_NOTES.md)
+**Version v0.1.0-beta.13** · [Release notes](../RELEASE_NOTES.md)
 
 AURUM is a local journal for singles and accumulators. Record your selections, review your results and use the calendar to see how individual days, months and the year have developed.
 
@@ -76,9 +76,9 @@ These are example screens from the app interface, not Windows security dialogs.
 
 ### Windows messages and checksums
 
-AURUM Beta 12 is **unsigned**. SmartScreen can warn when an app has little download or publisher reputation. That warning alone does not determine whether a file is safe. [Microsoft’s explanation](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).
+AURUM Beta 13 is **unsigned**. SmartScreen can warn when an app has little download or publisher reputation. That warning alone does not determine whether a file is safe. [Microsoft’s explanation](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).
 
-1. Download **AURUM.exe** from the [official Beta 12 release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.12). Check the repository and version before opening it.
+1. Download **AURUM.exe** from the [official Beta 13 release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.13). Check the repository and version before opening it.
 2. If Windows shows an unrecognised-app warning, choose **More info** to inspect the file details. If you have checked where the download came from, trust it and choose to proceed, **Run anyway** may be available. Do not disable your security software.
 3. If antivirus software names a specific threat, stop and [report the exact detection](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues) rather than assuming it is a reputation warning.
 
@@ -90,10 +90,10 @@ The release includes **SHA256SUMS.txt**. In the folder containing your download,
 Get-FileHash .\AURUM.exe -Algorithm SHA256
 ```
 
-Compare the entire hash with the release checksum. For **v0.1.0-beta.12 / AURUM.exe**, it is:
+Compare the entire hash with the release checksum. For **v0.1.0-beta.13 / AURUM.exe**, it is:
 
 ```text
-8f0a3ef86ffcf6eff0e072eafd657c3bdb608f133e0b54ab3c5cd34276251fe0
+1560ddb05ccdc82a03a1b34c242a0ebabe2c0bb9356efb485371917f809ca59e
 ```
 
 A matching hash confirms that your file has the published bytes. It is not a digital signature or a malware-free certificate. If the hash differs, do not run that file; download it again from the official release.
@@ -103,12 +103,14 @@ A matching hash confirms that your file has the published bytes. It is not a dig
 The normal journal is stored separately from the executable:
 
 ```text
-%LOCALAPPDATA%\AURUM . Wettjournal\Daten\journal.json
+%LOCALAPPDATA%\AURUM-Bet-Tracker\Daten\journal.json
 ```
 
-Export a JSON backup and close AURUM before replacing the executable. **Beta 12 retains the existing data folder and version-5 journal format.** Existing entries remain readable; ambiguous legacy descriptions are not blindly split. Studio previews and PNG exports do not write bets. Exports from demo mode are labeled as example data.
+Before updating, fully close AURUM and copy your existing data folder as a precaution. Beta 13 moves the complete previous `AURUM . Wettjournal` folder, or the older `AURUM-Desktop`, to `%LOCALAPPDATA%\AURUM-Bet-Tracker` before opening data files. Bets, backups, counters, ladders, drafts, settings, research bookmarks and browser profiles remain together. There is no file-by-file merge. If several nonempty roots exist, startup lists the paths and changes none of them. A failed rename preserves the original folder and does not start a fresh empty journal. Empty older siblings do not block a single real data folder.
 
-Previous test-lab data under `%LOCALAPPDATA%\AURUM Testlabor` remains separate. This build does not automatically adopt it. If needed, export a JSON backup there and deliberately import it into the normal journal.
+After migration, use the new EXE: older executables still look in their old directory. The journal remains format 5; no currency conversion or financial recalculation occurs. Complete JSON backups are available in Settings from Beta 13. See [data-folder migration](DATA_LOCATION.md) for all cases. Studio previews and PNG exports do not write bets. Demo exports are labeled as example data.
+
+Private test folders, including `%LOCALAPPDATA%\AURUM Testlabor Eingabe`, remain separate. This public build does not automatically adopt their data. If needed, export a complete backup in the test build and deliberately import it into the normal app; preview the replacement scope first.
 
 The local file is not encrypted. Automatic local backups and JSON export/import are available. There is no cloud synchronization or dedicated AURUM account. The selected currency labels the amounts; changing currency does not convert numeric values.
 
@@ -125,7 +127,7 @@ The updated documentation images show the Beta 5 interface with historical Decem
 
 ## Player Props and Ladder
 
-The Player Props tab contains manually updated basketball counters; see [the guide](LIVE.md). The Ladder tab is a separate bankroll/checkpoint planner; see [the guide](LEITER.md). The Ladder Planner offers optional 1.30/1.50 starting templates and a free odds field. Its full stage table is expandable. Manual ladder export/import controls have been removed; automatic local saves and recovery snapshots remain. Player Props adds custom tracker-only entries, with NBA suggestions and automatic local saving. To keep an additional copy, close AURUM and copy the `Live` and `Leiter` folders under `%LOCALAPPDATA%\AURUM . Wettjournal`. Journal JSON backup does not include these separate files. Neither area changes the journal record or profit statistics.
+The Player Props tab contains manually updated basketball counters; see [the guide](LIVE.md). The Ladder tab is a separate bankroll/checkpoint planner; see [the guide](LEITER.md). The Ladder Planner offers optional 1.30/1.50 starting templates and a free odds field. Its full stage table is expandable. Manual ladder export/import controls have been removed; automatic local saves and recovery snapshots remain. Player Props adds custom tracker-only entries, with NBA suggestions and automatic local saving. Settings now exports both areas together with the journal and other included data in one complete JSON backup. Neither area changes the journal record or profit statistics.
 
 
 ## Searchable markets in Beta 12
@@ -133,10 +135,10 @@ The Player Props tab contains manually updated basketball counters; see [the gui
 Choose the sport and match/player context first, then type in the market field.
 Suggestions filter immediately and recognise German/English names and common
 aliases such as BTTS, Moneyline and PRA. Arrow keys move the highlight; Enter
-selects. Escape or leaving the field restores the current market without saving.
+selects. Escape cancels the search. Enter selects; Tab accepts a highlighted typed search and advances. Choosing a market does not save a bet.
 Choose **Use as a custom market** to copy your search into **Your selection**,
 then complete the participant, period and pick. This works for singles and each
-accumulator leg. No personal market-history collection or odds feed is added.
+accumulator leg. Favourite and recently saved markets stay local and are scoped by sport and match/player context; no odds feed is added.
 
 Football, basketball, handball, ice hockey, tennis, darts and esports have
 separate match/player catalogues. Other provides custom entry. Esports statistics
@@ -144,7 +146,7 @@ are grouped by game. Yes/No, totals and handicap inputs follow the selected
 category. See the [market catalogue and sources](../app/MARKET_CATALOG.md).
 
 Results are entered manually; original bookmaker rules still determine settlement.
-Use the existing net-profit override for nonstandard financial settlements.
+For a nonstandard settlement, enable **Set profit / loss manually** and enter net profit/loss after subtracting the stake. With 50 staked and 65 returned enter +15; with 40 returned enter −10. A Won/Lost result and an explicit amount are required; 0 is valid.
 Existing records remain readable. Older AURUM versions may reject new market
 types, particularly in accumulators; retain a pre-update copy before downgrading.
 
@@ -167,8 +169,26 @@ once before they can show future update notices.
 
 Beta 11 and later use the current GitHub repository directly. On the first run,
 old update metadata is refreshed while automatic-check and skip preferences are
-retained. Beta 12 keeps that correction.
+retained. Beta 13 keeps that correction.
 
-Beta 11 can offer this release through its update check. **Beta 10 and earlier
+Beta 11 and Beta 12 can offer this release through its update check. **Beta 10 and earlier
 need a manual download of the current version once.** Close AURUM and replace
 the executable. Downloads open your browser; installation remains manual.
+
+## Faster entry and drafts in Beta 13
+
+For new bets, **Save & next bet** waits for confirmed storage, then opens a fresh
+form with the same date and sport/market context. Actual selections, lines, odds,
+results and manual settlements are cleared; stake uses your saved default.
+
+Use the star in a market menu, or F2 for its highlighted option, to manage
+favourites. Up to five recently saved markets are shown for that sport/context.
+Tab/Shift+Tab move between fields; arrows/Enter choose suggestions.
+Ctrl+Shift+Enter adds an accumulator leg. Invalid inputs in singles and
+accumulators get their own red border and inline explanation; correcting the
+value clears the mark. The entire leg is not outlined.
+
+Closing an unfinished entry preserves a local draft. Resume or Discard appears
+above the entry area. Nothing becomes a journal bet until you save it. A changed
+source record cannot be overwritten by an old edit draft. See [entry details](ENTRY_WORKFLOW.md)
+and [complete backup details](BACKUP.md) for included data and restore behaviour.
