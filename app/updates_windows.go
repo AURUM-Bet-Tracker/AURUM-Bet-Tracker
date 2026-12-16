@@ -7,57 +7,69 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"os/exec"
 	"strings"
 	"sync"
 )
 
 type updateHost struct {
-	service  *updates.Service
-	ctx      context.Context
-	cancel   context.CancelFunc
-	wg       sync.WaitGroup
-	dispatch func(func())
-	eval     func(string)
+	service                 *updates.Service
+	ctx                     context.Context
+	cancel                  context.CancelFunc
+	wg                      sync.WaitGroup
+	mu                      sync.Mutex
+	root                    string
+	downloading, installing bool
+	downloadCancel          context.CancelFunc
+	prepared                *updates.Downloaded
+	dispatch                func(func())
+	eval                    func(string)
+	restart                 func()
 }
 
-func newUpdateHost(root string, dispatch func(func()), eval func(string)) *updateHost {
+func newUpdateHost(root string, dispatch func(func()), eval func(string), restart func()) *updateHost {
 	ctx, cancel := context.WithCancel(context.Background())
-	return &updateHost{service: updates.New(root, Version), ctx: ctx, cancel: cancel, dispatch: dispatch, eval: eval}
+	return &updateHost{service: updates.New(root, Version), ctx: ctx, cancel: cancel, root: root, dispatch: dispatch, eval: eval, restart: restart}
 }
-func (h *updateHost) Close() { h.cancel(); h.wg.Wait() }
+func (h *updateHost) IsInstalling() bool { h.mu.Lock(); defer h.mu.Unlock(); return h.installing }
+func (h *updateHost) Close()             { h.cancel(); h.wg.Wait() }
+func (h *updateHost) emit(channel string, data any) {
+	b, _ := json.Marshal(data)
+	h.dispatch(func() {
+		if h.ctx.Err() == nil {
+			h.eval("window.dispatchEvent(new CustomEvent('" + channel + "',{detail:" + string(b) + "}));")
+		}
+	})
+}
+func requestID(payload string) (string, error) {
+	var r struct {
+		RequestID string `json:"requestId"`
+	}
+	if len(payload) > 512 || json.Unmarshal([]byte(payload), &r) != nil || len(r.RequestID) < 1 || len(r.RequestID) > 80 {
+		return "", errors.New("Ungültiger Update-Auftrag.")
+	}
+	return r.RequestID, nil
+}
 func (h *updateHost) Handle(operation, payload string) (any, error) {
 	switch operation {
 	case "updates-status":
 		return h.service.Status(), nil
 	case "updates-check":
-		var req struct {
+		var r struct {
 			RequestID string `json:"requestId"`
 			Manual    bool   `json:"manual"`
 		}
-		if len(payload) > 512 || json.Unmarshal([]byte(payload), &req) != nil || len(req.RequestID) < 1 || len(req.RequestID) > 80 {
+		if len(payload) > 512 || json.Unmarshal([]byte(payload), &r) != nil || len(r.RequestID) < 1 || len(r.RequestID) > 80 {
 			return nil, errors.New("Ungültige Updateprüfung")
 		}
 		h.wg.Add(1)
 		go func() {
 			defer h.wg.Done()
-			result := h.service.Check(h.ctx, req.Manual)
-			if h.ctx.Err() != nil {
-				return
-			}
-			data, _ := json.Marshal(struct {
-				RequestID string         `json:"requestId"`
-				Result    updates.Result `json:"result"`
-			}{req.RequestID, result})
-			h.dispatch(func() {
-				if h.ctx.Err() == nil {
-					h.eval("window.dispatchEvent(new CustomEvent('aurum-updates-result',{detail:" + string(data) + "}));")
-				}
-			})
+			result := h.service.Check(h.ctx, r.Manual)
+			h.emit("aurum-updates-result", map[string]any{"requestId": r.RequestID, "result": result})
 		}()
 		return true, nil
 	case "updates-preferences":
-		var req struct {
+		var r struct {
 			Enabled *bool `json:"enabled"`
 			Skip    bool  `json:"skip"`
 		}
@@ -66,17 +78,89 @@ func (h *updateHost) Handle(operation, payload string) (any, error) {
 		}
 		decoder := json.NewDecoder(strings.NewReader(payload))
 		decoder.DisallowUnknownFields()
-		if decoder.Decode(&req) != nil {
+		if decoder.Decode(&r) != nil {
 			return nil, errors.New("Ungültige Update-Einstellung")
 		}
-		return h.service.Preferences(req.Enabled, req.Skip)
+		return h.service.Preferences(r.Enabled, r.Skip)
 	case "updates-download":
-		// The trusted service supplies an exact, validated official asset URL.
-		uri, err := h.service.DownloadURL()
-		if err != nil {
-			return nil, err
+		id, e := requestID(payload)
+		if e != nil {
+			return nil, e
 		}
-		return true, exec.Command("rundll32.exe", "url.dll,FileProtocolHandler", uri).Start()
+		h.mu.Lock()
+		if h.downloading || h.installing {
+			h.mu.Unlock()
+			return nil, errors.New("Ein Update wird bereits vorbereitet.")
+		}
+		h.downloading = true
+		h.prepared = nil
+		ctx, cancel := context.WithCancel(h.ctx)
+		h.downloadCancel = cancel
+		h.mu.Unlock()
+		h.wg.Add(1)
+		go func() {
+			defer h.wg.Done()
+			defer cancel()
+			d, e := h.service.Download(ctx, func(p updates.Progress) {
+				h.emit("aurum-update-transfer", map[string]any{"requestId": id, "state": "downloading", "received": p.Received, "total": p.Total})
+			})
+			h.mu.Lock()
+			h.downloading = false
+			h.downloadCancel = nil
+			if e == nil {
+				h.prepared = d
+			}
+			h.mu.Unlock()
+			if e != nil {
+				state := "error"
+				if errors.Is(e, context.Canceled) {
+					state = "cancelled"
+				}
+				h.emit("aurum-update-transfer", map[string]any{"requestId": id, "state": state, "error": e.Error()})
+			} else {
+				h.emit("aurum-update-transfer", map[string]any{"requestId": id, "state": "ready", "version": d.Version, "received": d.Size, "total": d.Size})
+			}
+		}()
+		return true, nil
+	case "updates-cancel":
+		h.mu.Lock()
+		if h.downloadCancel != nil {
+			h.downloadCancel()
+		}
+		h.mu.Unlock()
+		return true, nil
+	case "updates-install":
+		id, e := requestID(payload)
+		if e != nil {
+			return nil, e
+		}
+		h.mu.Lock()
+		if h.downloading || h.installing || h.prepared == nil {
+			h.mu.Unlock()
+			return nil, errors.New("Bitte das Update zuerst vollständig herunterladen.")
+		}
+		d := *h.prepared
+		h.installing = true
+		h.mu.Unlock()
+		h.wg.Add(1)
+		go func() {
+			defer h.wg.Done()
+			e := startUpdateHelper(h.root, d)
+			if e != nil {
+				h.mu.Lock()
+				h.installing = false
+				h.mu.Unlock()
+				h.emit("aurum-update-install", map[string]any{"requestId": id, "error": e.Error()})
+				return
+			}
+			h.emit("aurum-update-install", map[string]any{"requestId": id, "started": true})
+			h.dispatch(func() {
+				if h.ctx.Err() == nil {
+					h.restart()
+				}
+			})
+		}()
+		return true, nil
 	}
 	return nil, errors.New("Unbekannte Update-Funktion")
 }

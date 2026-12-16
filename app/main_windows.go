@@ -34,7 +34,7 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-const Version = "0.1.0-beta.13"
+const Version = "0.1.0-beta.14"
 const runtimeDownload = "https://developer.microsoft.com/microsoft-edge/webview2/"
 
 //go:embed ui.html
@@ -56,6 +56,9 @@ func message(text string, flags uintptr) uintptr {
 var TestBuild string
 
 func main() {
+	if runUpdateHelper() {
+		return
+	}
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
 	base, err := os.UserCacheDir()
@@ -67,7 +70,7 @@ func main() {
 	// opening or moving data so an older running version cannot race migration.
 	instanceName := "Local\\AURUM.Desktop.Journal"
 	if TestBuild == "1" {
-		instanceName += ".EntryTest"
+		instanceName += ".StatisticsTest"
 	}
 	lockName, _ := windows.UTF16PtrFromString(instanceName)
 	lock, err := windows.CreateMutex(nil, false, lockName)
@@ -84,7 +87,7 @@ func main() {
 	}
 	var home datahome.Home
 	if TestBuild == "1" {
-		home.Dir = filepath.Join(base, "AURUM Testlabor Eingabe")
+		home.Dir = filepath.Join(base, "AURUM Testlabor Statistik")
 		err = os.MkdirAll(home.Dir, 0700)
 	} else {
 		home, err = datahome.Resolve(base)
@@ -151,7 +154,7 @@ func main() {
 	}
 	w := webview.NewWithOptions(webview.WebViewOptions{Debug: false, DataPath: filepath.Join(root, "Browsercache"), AutoFocus: true, WindowOptions: webview.WindowOptions{Title: func() string {
 		if TestBuild == "1" {
-			return "AURUM · Eingabe-Testversion"
+			return "AURUM · Statistik-Testversion"
 		}
 		return "AURUM - Dein privates Wettjournal"
 	}(), Width: 1380, Height: 930, Center: true, IconId: applicationIconID}})
@@ -160,7 +163,8 @@ func main() {
 		return
 	}
 	defer w.Destroy()
-	updater := newUpdateHost(root, w.Dispatch, w.Eval)
+	var closeAllowed bool
+	updater := newUpdateHost(root, w.Dispatch, w.Eval, func() { closeAllowed = true; w.Destroy() })
 	defer func() { updater.Close() }()
 	w.SetSize(760, 640, webview.HintMin)
 	applyWindowIcons(uintptr(w.Window()))
@@ -178,9 +182,12 @@ func main() {
 	backupLocked := false
 	backupGeneration := 0
 	restoreNotice := false
-	uiReady, closeAllowed, closePending := false, false, false
+	uiReady, closePending := false, false
 	var closeAt time.Time
 	w.SetCloseHandler(func() bool {
+		if !closeAllowed && updater.IsInstalling() {
+			return false
+		}
 		if !uiReady || closeAllowed {
 			return true
 		}
@@ -211,6 +218,7 @@ func main() {
 		switch operation {
 		case "app-ready":
 			uiReady = true
+			confirmAppliedUpdate()
 			return true, nil
 		case "app-close-result":
 			closePending = false
@@ -294,7 +302,7 @@ func main() {
 				before, _ := catalog.Current()
 				updater.Close()
 				err := backups.Restore([]byte(request.Data), request.Expected)
-				updater = newUpdateHost(root, w.Dispatch, w.Eval)
+				updater = newUpdateHost(root, w.Dispatch, w.Eval, func() { closeAllowed = true; w.Destroy() })
 				if err == nil {
 					after, e := catalog.Load()
 					if e != nil {
@@ -327,7 +335,7 @@ func main() {
 				}
 			})
 			return true, nil
-		case "updates-status", "updates-check", "updates-preferences", "updates-download":
+		case "updates-status", "updates-check", "updates-preferences", "updates-download", "updates-cancel", "updates-install":
 			return updater.Handle(operation, payload)
 		case "live-load":
 			return liveStore.Load()

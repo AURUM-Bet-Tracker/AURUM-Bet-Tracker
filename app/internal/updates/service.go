@@ -1,5 +1,5 @@
-// Package updates checks public release metadata. It never handles journal data,
-// downloads executable bytes, installs updates, or accepts an arbitrary URL.
+// Package updates checks official release metadata and validates downloads and
+// installation plans. It never handles journal data or accepts arbitrary URLs.
 package updates
 
 import (
@@ -131,6 +131,8 @@ type Offer struct {
 	PublishedAt string `json:"publishedAt"`
 	DownloadURL string `json:"downloadURL"`
 	ReleaseURL  string `json:"releaseURL"`
+	Size        int64  `json:"size"`
+	Digest      string `json:"digest,omitempty"`
 }
 type Result struct {
 	Current   string `json:"current"`
@@ -157,22 +159,24 @@ type release struct {
 	Notes       string `json:"body"`
 	PublishedAt string `json:"published_at"`
 	Assets      []struct {
-		Name  string `json:"name"`
-		State string `json:"state"`
-		Size  int64  `json:"size"`
-		URL   string `json:"browser_download_url"`
+		Name   string `json:"name"`
+		State  string `json:"state"`
+		Size   int64  `json:"size"`
+		URL    string `json:"browser_download_url"`
+		Digest string `json:"digest"`
 	} `json:"assets"`
 }
 type Service struct {
-	mu            sync.Mutex
-	checkMu       sync.Mutex
-	current, path string
-	client        *http.Client
-	now           func() time.Time
-	state         state
-	endpoint      string
-	warning       string
-	lastGood      *Offer
+	mu             sync.Mutex
+	checkMu        sync.Mutex
+	current, path  string
+	client         *http.Client
+	downloadClient *http.Client
+	now            func() time.Time
+	state          state
+	endpoint       string
+	warning        string
+	lastGood       *Offer
 }
 
 func readState(path string) ([]byte, error) {
@@ -277,7 +281,7 @@ func selectOffer(data []byte, current string) (*Offer, error) {
 			if a.Name != AssetName || a.State != "uploaded" || a.Size <= 0 {
 				continue
 			}
-			o := &Offer{Version: r.Tag, Notes: r.Notes, PublishedAt: r.PublishedAt, DownloadURL: a.URL, ReleaseURL: releaseRoot + "tag/" + url.PathEscape(r.Tag)}
+			o := &Offer{Version: r.Tag, Notes: r.Notes, PublishedAt: r.PublishedAt, DownloadURL: a.URL, ReleaseURL: releaseRoot + "tag/" + url.PathEscape(r.Tag), Size: a.Size, Digest: a.Digest}
 			if validOffer(o) {
 				if len(o.Notes) > 60000 {
 					o.Notes = o.Notes[:60000]

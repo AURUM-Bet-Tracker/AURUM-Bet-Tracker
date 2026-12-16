@@ -6,10 +6,10 @@
 
 <p align="center"><strong>Kein AURUM-Konto &nbsp;·&nbsp; Kein Abo &nbsp;·&nbsp; Lokal gespeichert</strong></p>
 
-<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.13/AURUM.exe"><img src="assets/download-windows-de.svg" width="342" height="57" alt="AURUM.exe für Windows herunterladen"></a></p>
-<p align="center"><sub>v0.1.0-beta.13 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64 Bit &nbsp;·&nbsp; Ohne Setup</sub></p>
+<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.14/AURUM.exe"><img src="assets/download-windows-de.svg" width="342" height="57" alt="AURUM.exe für Windows herunterladen"></a></p>
+<p align="center"><sub>v0.1.0-beta.14 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64 Bit &nbsp;·&nbsp; Ohne Setup</sub></p>
 <p align="center"><sub>Unsignierte Beta · Windows kann eine SmartScreen-Warnung anzeigen. Lies vor dem Start die <a href="GUIDE.de.md#windows-meldungen-und-prüfsummen">Starthilfe</a>.</sub></p>
-<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.13/AURUM.exe">AURUM.exe herunterladen</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.13">Release &amp; SHA-256</a> &nbsp;·&nbsp; <a href="GUIDE.de.md">Erste Schritte</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues">Feedback</a></p>
+<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.14/AURUM.exe">AURUM.exe herunterladen</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.14">Release &amp; SHA-256</a> &nbsp;·&nbsp; <a href="GUIDE.de.md">Erste Schritte</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues">Feedback</a></p>
 
 ## Erfassen. Auswerten. Teilen.
 
@@ -18,7 +18,7 @@
 | **Wettjournal** | Einzelwetten und Kombis mit 2–20 Tipps erfassen. Mit „Speichern & nächste Wette“, Markt-Favoriten und Entwürfen schneller eintragen. Ergebnisse, Nettoprofit, Kalender und Profitverlauf prüfen. |
 | **[Player Prop Tracker](LIVE.md)** | Offene Basketball-Props mit manuellen +/−-Zählern, NBA-Namens-/Nummernvorschlägen und Jerseys in Teamfarben verfolgen. Eigene Props ergänzen, ohne das Journal zu verändern. |
 | **[Leiter-Planer](LEITER.md)** | Mit eigener Quote, anpassbaren Einzelquoten und Entnahme-Checkpoints planen. 1,30/1,50 sind optionale Startvorlagen. Der Fortschritt bleibt getrennt von der Wettstatistik. |
-| **Tippbilder & Studio** | Vor dem Ergebnis einen Tippschein oder danach ein Ergebnisbild mit Nettoprofit/-verlust exportieren. Quadratische Beiträge und 9:16-Rückblicke für deinen Kanal erstellen. |
+| **Statistik & Studio** | Netto-ROI, Profit, Trefferquote und Durchschnittsquote mit eigenen Filtern prüfen. Dieselbe Auswertung als quadratischen Beitrag oder 9:16-Story teilen und einzelne Tipp-/Ergebnisbilder exportieren. |
 | **Analysebereich** | Analyseseiten in umsortierbaren Tabs behalten und eigene Links mit Beschreibung ergänzen. Anbieter-Konten bleiben getrennt. |
 
 **Außerdem dabei:** durchsuchbare Wettmärkte, Filter, Einsatzfavoriten, Classic-/Court-Designs, Deutsch/Englisch, Währungen, Kalender-PNG/PDF, CSV und vollständige lokale JSON-Sicherungen. Spielerwerte und Wettergebnisse werden manuell eingetragen.
@@ -45,24 +45,22 @@
 
 ## Öffnen. Einrichten. Erste Wette erfassen.
 
-1. **[AURUM.exe herunterladen](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.13/AURUM.exe)** und auf deinem PC speichern.
+1. **[AURUM.exe herunterladen](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.14/AURUM.exe)** und auf deinem PC speichern.
 2. Öffnen und Sprache, Währung sowie Akzent wählen. Ein AURUM-Setup oder Konto brauchst du nicht.
 3. Eine Wette erfassen und später das Ergebnis eintragen. Zum Ausprobieren gibt es in den Einstellungen eine getrennte Demo mit Beispieldaten.
 
 **Voraussetzungen:** Windows 10/11 mit 64 Bit und Microsoft Edge WebView2 Runtime, die Microsoft-Komponente zur Darstellung der Oberfläche. **Öffentliche Beta · Derzeit unsigniert.** [Starthilfe und Windows-Meldungen](GUIDE.de.md#starten).
 
 <details>
-<summary><strong>Neu in Beta 13</strong></summary>
+<summary><strong>Neu in Beta 14</strong></summary>
 
-- **Direkt weitermachen:** „Speichern & nächste Wette“ öffnet nach bestätigter Speicherung eine frische Eingabe. Datum sowie Sport-/Marktkontext bleiben erhalten.
-- **Deine Märkte zuerst:** Favoriten per Stern setzen und zuletzt gespeicherte Märkte direkt oben finden – getrennt nach Sportart und Spiel-/Spielerwette.
-- **Entwürfe fortsetzen:** unvollständige Eingaben bleiben beim Schließen des Formulars oder einem App-Neustart lokal erhalten. Fortsetzen oder ausdrücklich verwerfen.
-- **Weniger Umwege:** Kombis per Tastatur erfassen und präzise Feldfehler bei Einzelwetten und Kombi-Tipps sehen. Die Erklärung steht direkt am betroffenen Feld.
-- **Klarer Speicherpfad:** `%LOCALAPPDATA%\AURUM-Bet-Tracker` mit automatischem Umzug des gesamten bisherigen Ordners.
-- **Ein vollständiges Backup:** Wetten, Player Props/Zähler, Leiter, Einstellungen, Analyseseiten sowie Eingabefavoriten/Entwürfe gemeinsam als JSON sichern. Website-Anmeldungen sind ausgenommen.
-- **Klare Abrechnung:** „Gewinn / Verlust selbst festlegen“ per Haken aktivieren, wenn etwa ein Cashout mit einem eigenen Nettobetrag eingetragen wird.
+- **Updates in AURUM:** offizielle Updates in der App herunterladen, Fortschritt sehen und mit „Jetzt neu starten“ installieren. Dateien werden vorab geprüft; ausstehende Entwürfe/Zähler werden zuerst gespeichert.
+- **Statistiken:** Nettoprofit, ROI, Trefferquote und Durchschnittsquote mit eigenen Zeitraum-/Sport-/Wetttypfiltern. Identische Auswahl im Studio teilen.
+- **Studio:** eindeutige Tages-/Wochen-/Monatswahl, letzte 7/30 Tage, Gesamtzeitraum und freie Bereiche. Neu ausgerichtete Quadrat-/Story-Vorlagen inklusive Statistikgrafik. Die 100%-Option entfällt.
+- **Schneller erfassen:** heutiges Datum sofort sichtbar, ohne ein Eingabefeld zu fokussieren – auch bei wiederholter Eingabe und „Speichern & nächste Wette“.
+- **Frühere Prüfung:** Updates laden parallel zum Start; verspätete Ergebnisse unterbrechen die Bedienung nicht.
 
-Die Berechnungen bleiben erhalten; der Datenordner zieht automatisch an den neuen Speicherort um. Ältere Journal-Sicherungen bleiben mit einem klaren Hinweis auf ihren Umfang einlesbar. Ergebnisse werden weiterhin manuell erfasst.
+**Beta 14 einmal manuell installieren.** Spätere Releases lassen sich in AURUM herunterladen und per ausdrücklich gewähltem Neustart installieren. Datenordner, Journalformat und Geldberechnungen bleiben erhalten. [Updatehilfe](UPDATES.md) · [Statistikdefinitionen](STATISTICS.md).
 
 </details>
 
@@ -75,7 +73,7 @@ Die Berechnungen bleiben erhalten; der Datenordner zieht automatisch an den neue
 
 **Eine Grafik aus deinem Journal.** Studio erstellt Kalender-, Profitkurven- oder Bilanzgrafiken für Tag, Woche oder Monat. Wähle einen quadratischen Beitrag oder eine 9:16-Story; Geldbeträge kannst du ausblenden.
 
-![AURUM Studio mit einer Grafik im Story-Format](assets/aurum-studio.png)
+Studio hat in Beta 14 ein neues Layout, eindeutige Zeitraumfelder und eine zusätzliche Statistikvorlage.
 
 Alle Screenshots verwenden dasselbe Beispieljournal. Sie zeigen die Software und sind keine Wettempfehlungen.
 
@@ -96,7 +94,7 @@ Die optionale Updateprüfung ruft öffentliche Versionsinformationen von GitHub 
 
 **Eine vollständige JSON-Sicherung** enthält Wetten, Player Props/Zähler, Leiter, Einstellungen, Analyseseiten sowie Eingabeentwürfe und Wettmarkt-Favoriten. Website-Anmeldungen und Browser-Sitzungen sind ausgenommen. In den Einstellungen exportieren und eine Kopie außerhalb des App-Ordners aufbewahren.
 
-**Update:** AURUM schließen und vor dem Austausch der EXE den bisherigen Datenordner sichern. Beim ersten Start verschiebt Beta 13 den gesamten Ordner `AURUM . Wettjournal` (oder das ältere `AURUM-Desktop`) nach `%LOCALAPPDATA%\AURUM-Bet-Tracker`. Dateien und Browserprofile ziehen gemeinsam um. Bei mehreren gefüllten Datenordnern hält die Migration an, ohne etwas zu überschreiben. Ab Beta 13 exportieren die Einstellungen die enthaltenen Bereiche als eine vollständige Sicherung; Website-Anmeldungen sind in dieser Backup-Datei ausgenommen. Private Testdaten bleiben getrennt. [Daten- und Updatehilfe](GUIDE.de.md#daten-und-updates).
+**Update:** Beta 14 einmal manuell installieren. Spätere Versionen direkt in AURUM herunterladen und mit „Jetzt neu starten“ installieren. Die Datei wird mit GitHubs SHA-256-Prüfsumme abgeglichen; die vorige EXE bleibt bis zum bestätigten Start erhalten. Vorher werden deine Daten gespeichert. [Updatehilfe](UPDATES.md).
 
 </details>
 

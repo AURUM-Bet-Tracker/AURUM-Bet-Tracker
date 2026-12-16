@@ -1,50 +1,36 @@
-Faster bet entry, resumable drafts and one complete backup.
+In-app updates, clearer statistics and a redesigned Studio.
 
 ## New and improved
 
-- **Save & next bet:** open a fresh entry after a confirmed save, retaining the date and sport/market context. Picks, lines, odds, results and manual settlements are cleared; stake follows your saved default.
-- **Favourite and recent markets:** use the star or F2 to manage favourites. Find up to five recently saved markets for each sport and match/player context.
-- **Resume or discard drafts:** unfinished single and accumulator entries are stored locally across restarts. Closing the form keeps the draft; Discard removes it. Old edit drafts cannot overwrite a record that changed in the meantime.
-- **Keyboard entry and precise errors:** Tab/Shift+Tab, arrows/Enter and Ctrl+Shift+Enter for another accumulator leg. Only the invalid input is marked red, with an inline explanation and focus on the affected field.
-- **Cleaner data path:** `%LOCALAPPDATA%\AURUM-Bet-Tracker` replaces the previous public folder names. The complete existing folder moves automatically before files are opened; multiple nonempty roots stop without merging or overwriting.
-- **One complete backup:** bets, Player Props/counters, ladders, settings, research bookmarks and entry preferences/drafts in one JSON file. Restore validates all included areas and keeps a local previous-state copy. Website logins/browser sessions are excluded. Older journal-only backups remain importable with a scope notice.
-- **Clearer manual settlement:** enable “Set profit / loss manually” and enter the actual net amount after deducting the stake. For example, 50 staked and 65 returned means +15. Zero is accepted; uncheck to use automatic calculation.
+- Download future updates directly in AURUM, with progress, cancellation and retry. Verify size, SHA-256 and Windows x64 file format before installation.
+- Choose Restart now after download. Pending drafts/counters are saved first; the previous EXE is retained until the new interface confirms startup. Failed replacement or launch can restore the old version.
+- New statistics popup: net profit, net ROI, win rate, average odds and supporting metrics, with independent period/sport/bet-type filters. Share that exact selection in Studio.
+- Rebuilt Studio period controls: day, week, month, last 7/30 days, all time and custom ranges. Updated square/story layouts and a dedicated statistics template. Removed the 100% preview option.
+- New bets start without selecting an input. Today’s date is immediately visible, including repeated entry and Save & next bet.
+- Update checks start alongside app loading; late results do not interrupt active use.
 
-Journal accounting is unchanged. Existing files move together to the new data folder. Results and Player Prop counters are still entered manually. Private test-build data stays separate.
+**Install Beta 14 manually once.** Beta 13 and earlier still open the browser for downloads. Starting with Beta 14, the next published version can be downloaded in AURUM and installed with Restart now.
 
-**Updating from Beta 12 or earlier:** fully close AURUM, keep a copy of your existing data folder (`AURUM . Wettjournal` or the older `AURUM-Desktop` under LocalAppData), then replace AURUM.exe. The first start migrates it automatically to `AURUM-Bet-Tracker`. After migration, keep using the new EXE. From Beta 13 onward, Settings can export all included areas in one complete backup. New complete backups require Beta 13 or later; keep a pre-update copy before downgrading.
+Your local data folder, journal format and cash calculations are preserved. Statistics are manually logged results, not independent verification.
 
-Windows 10/11 · 64-bit · WebView2 Runtime · No installer · v0.1.0-beta.13
-
-## Download verification
-
-AURUM.exe · SHA-256:
-
-```text
-1560ddb05ccdc82a03a1b34c242a0ebabe2c0bb9356efb485371917f809ca59e
-```
-
-SHA256SUMS.txt also covers the portable ZIP. A matching checksum confirms file identity, not proof of safety.
+Windows 10/11 · 64-bit · WebView2 Runtime · No installer
 
 <details>
 <summary>Deutsch</summary>
 
 ## Neu und verbessert
 
-- **Speichern & nächste Wette:** nach bestätigter Speicherung direkt eine frische Eingabe öffnen. Datum und Sport-/Marktkontext bleiben erhalten. Tipp, Linie, Quote, Ergebnis und manuelle Abrechnung werden zurückgesetzt; der Einsatz verwendet deine gespeicherte Voreinstellung.
-- **Favoriten und letzte Märkte:** Favoriten per Stern oder F2 verwalten. Bis zu fünf zuletzt gespeicherte Märkte je Sportart und Spiel-/Spielerwette direkt finden.
-- **Entwürfe fortsetzen oder verwerfen:** unvollständige Einzelwetten und Kombis bleiben über Neustarts lokal erhalten. Formular schließen bewahrt den Entwurf; Verwerfen entfernt ihn. Veraltete Bearbeitungsentwürfe überschreiben keine inzwischen geänderten Wetten.
-- **Tastatur und präzise Feldfehler:** Tab/Shift+Tab, Pfeile/Enter und Strg+Umschalt+Enter für einen weiteren Kombi-Tipp. Nur das ungültige Feld wird rot markiert, mit Erklärung direkt darunter und Fokus am betroffenen Feld.
-- **Klarer Datenpfad:** `%LOCALAPPDATA%\AURUM-Bet-Tracker` ersetzt die bisherigen öffentlichen Ordnernamen. Der gesamte vorhandene Ordner zieht vor dem Öffnen der Dateien automatisch um. Mehrere gefüllte Bestände werden nicht zusammengeführt oder überschrieben.
-- **Eine vollständige Sicherung:** Wetten, Player Props/Zähler, Leiter, Einstellungen, Analyseseiten und Eingabefavoriten/Entwürfe gemeinsam als JSON sichern. Beim Wiederherstellen werden alle enthaltenen Bereiche geprüft und der vorige Gesamtstand lokal gesichert. Website-Anmeldungen/Browser-Sitzungen sind ausgenommen. Ältere Journal-Sicherungen bleiben mit einem Hinweis auf ihren Umfang einlesbar.
-- **Klare manuelle Abrechnung:** „Gewinn / Verlust selbst festlegen“ aktivieren und den tatsächlichen Nettobetrag nach Einsatzabzug eintragen. Beispiel: 50 Einsatz und 65 Auszahlung ergeben +15. Auch 0 ist möglich; ohne Haken rechnet AURUM automatisch.
+- Zukünftige Updates direkt in AURUM herunterladen – mit Fortschritt, Abbrechen und Wiederholen. Größe, SHA-256 und Windows-x64-Dateiformat werden vor der Installation geprüft.
+- Nach dem Download „Jetzt neu starten“ wählen. Entwürfe/Zähler werden zuerst gespeichert; die vorige EXE bleibt bis zum bestätigten Start erhalten. Bei fehlgeschlagenem Austausch oder Start kann die alte Version wiederhergestellt werden.
+- Neues Statistikfenster: Nettoprofit, Netto-ROI, Trefferquote, Durchschnittsquote und Zusatzwerte mit eigenen Zeitraum-/Sport-/Wetttypfiltern. Identische Auswahl direkt im Studio teilen.
+- Neue Studio-Zeitraumwahl: Tag, Woche, Monat, letzte 7/30 Tage, Gesamtzeitraum und freie Bereiche. Überarbeitete Quadrat-/Story-Vorlagen und eigene Statistikgrafik. Die 100%-Option entfällt.
+- Neue Wetten ohne automatisch ausgewähltes Eingabefeld. Heutiges Datum sofort sichtbar, auch bei wiederholter Eingabe und „Speichern & nächste Wette“.
+- Updateprüfung parallel zum Appstart; verspätete Ergebnisse unterbrechen die Bedienung nicht.
 
-Die Berechnungen bleiben erhalten. Vorhandene Dateien ziehen gemeinsam an den neuen Speicherort um. Ergebnisse und Player-Prop-Zähler werden weiterhin manuell gepflegt. Private Testdaten bleiben getrennt.
+**Beta 14 einmal manuell installieren.** Beta 13 und älter öffnen Downloads noch im Browser. Ab Beta 14 kann die nächste veröffentlichte Version in AURUM heruntergeladen und mit „Jetzt neu starten“ installiert werden.
 
-**Update von Beta 12 oder älter:** AURUM vollständig schließen, den gesamten bisherigen Datenordner (`AURUM . Wettjournal` oder das ältere `AURUM-Desktop` unter LocalAppData) kopieren und AURUM.exe ersetzen. Beim ersten Start zieht er automatisch nach `AURUM-Bet-Tracker` um. Danach die neue EXE weiterverwenden. Ab Beta 13 lassen sich alle enthaltenen Bereiche gemeinsam über die Einstellungen sichern. Neue Gesamtsicherungen benötigen Beta 13 oder neuer; vor einem Downgrade einen Stand vor dem Update aufbewahren.
+Datenordner, Journalformat und Geldberechnungen bleiben erhalten. Die Statistik enthält manuell erfasste Werte, keinen unabhängigen Leistungsnachweis.
 
-Windows 10/11 · 64 Bit · WebView2 Runtime · Ohne Setup · v0.1.0-beta.13
-
-Die SHA-256-Prüfsumme steht oben; SHA256SUMS.txt enthält auch die portable ZIP. Eine passende Prüfsumme bestätigt die Dateigleichheit, nicht die Sicherheit.
+Windows 10/11 · 64 Bit · WebView2 Runtime · Ohne Setup
 
 </details>

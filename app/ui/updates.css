@@ -18,3 +18,6 @@
 #updates-status[data-state="warning"]{color:var(--accent)}
 @keyframes aurum-update-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#updates-check.is-checking::before{animation:none}#updates-status{transition:none}}
+
+[data-action=settings].has-update{position:relative}[data-action=settings].has-update::after{content:"";position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
+.update-transfer{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.update-transfer>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:var(--muted);line-height:1.6}.update-transfer strong{color:var(--accent);font-variant-numeric:tabular-nums}.update-meter{height:5px;border-radius:20px;overflow:hidden;background:var(--line);margin-top:12px}.update-meter>span{display:block;width:0;height:100%;border-radius:inherit;background:var(--accent);transition:width .12s linear}.update-installing>header,.update-installing>main{pointer-events:none;user-select:none}.update-actions .btn.primary{min-width:170px}.update-dialog #update-error{overflow-wrap:anywhere;white-space:normal}

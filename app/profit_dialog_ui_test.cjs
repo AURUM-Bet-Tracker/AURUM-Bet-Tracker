@@ -5,7 +5,7 @@ async function main(){
  await until(()=>app.$('#global-stats').children.length===5);
  const dialog=app.$('#profit-chart-dialog'),toggle=app.$('#profit-chart-toggle');
  assert.equal(dialog.open,false);assert.equal(app.$('#tracker-view #profit-chart'),null);assert.equal(app.$('#profit-chart summary'),null);
- assert.deepEqual(Array.from(app.$('.tracker-secondary-actions').children,n=>n.id),['studio-toggle','profit-chart-toggle','calendar-toggle']);
+ assert.deepEqual(Array.from(app.$('.tracker-secondary-actions').children,n=>n.id),['statistics-toggle','studio-toggle','profit-chart-toggle','calendar-toggle']);
  assert.equal(toggle.getAttribute('aria-haspopup'),'dialog');assert.equal(toggle.getAttribute('aria-controls'),dialog.id);
  const raw=disk.data,writes=app.writes();
  app.click('#profit-chart-toggle');assert.equal(dialog.open,true);assert.match(app.$('#profit-chart-total').textContent,/8,75.*\$/);

@@ -32,7 +32,7 @@
       editorLegs=b.legs.slice(0,2).map(l=>{const fresh=blankLeg();fresh.sport=editableSport(l.sport);fresh.eventDraft.kind=Core.eventParts(l).kind;fresh.market=Core.marketForSport(fresh.sport,l.market,fresh.eventDraft.kind);fresh.side=Core.marketRule(fresh.market).choice?'none':'over';fresh.selection=draftSelection(fresh);return fresh;});
     }
     $('bet-profit-custom').checked=false;$('bet-profit-override').value='';$('bet-status').value='pending';$('bet-odds').value='';renderLegs();setEditorType(b.type==='combo'?'combo':'single');structuredSelection();preview();DateFields.refresh();SelectMenus.refresh();
-    editorBaseline=draftSignature(captureEntryDraft(true));focusEntrySubject();
+    editorBaseline=draftSignature(captureEntryDraft(true));$('bet-editor-title').focus({preventScroll:true});
   }
   function entryFieldError(message,field){const error=new Error(message);error.field=field;return error;}
   function legProblem(leg){

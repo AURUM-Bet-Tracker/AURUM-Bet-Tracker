@@ -18,6 +18,7 @@
       call('updates-check',JSON.stringify({requestId,manual:!!manual})).catch(error=>{finish();reject(error);});
     });
   }
+  function updateTransfer(operation,channel,onProgress,timeout){const requestId='transfer_'+(++updateSequence);return new Promise((resolve,reject)=>{const finish=()=>{clearTimeout(timer);window.removeEventListener(channel,listener);};const listener=e=>{const d=e.detail||{};if(d.requestId!==requestId)return;if(d.state==='downloading'){onProgress?.(d);return;}finish();if(d.error&&d.state!=='cancelled')reject(new Error(d.error));else resolve(d);};const timer=setTimeout(()=>{finish();if(operation==='updates-download')call('updates-cancel').catch(()=>{});reject(new Error('Update-Vorgang hat zu lange gedauert. Bitte erneut versuchen.'));},timeout);window.addEventListener(channel,listener);call(operation,JSON.stringify({requestId})).catch(e=>{finish();reject(e);});});}
   const analysisResult=event=>{
     const detail=event.detail||{},pending=requests.get(detail.requestId);if(!pending)return;
     const channel=pending.operation==='analysis-close'?'close':pending.operation==='analysis-catalog-save'?'catalog':'open';
@@ -48,7 +49,7 @@
     entryLoad:async()=>{const r=await call('entry-load');entryRevision=r.revision;return r;},
     entrySave:async data=>{const r=await call('entry-save',JSON.stringify({data,expected:entryRevision}));entryRevision=r.revision;return r;},
     backupCreate:()=>call('backup-create'),backupInspect:data=>call('backup-inspect',data),backupRestore,backupPrevious:()=>call('backup-previous'),backupReload:()=>call('backup-reload'),
-    updatesCheck,updatesStatus:()=>call('updates-status'),updatesPreferences:value=>call('updates-preferences',JSON.stringify(value)),updatesDownload:()=>call('updates-download'),
+    updatesCheck,updatesStatus:()=>call('updates-status'),updatesPreferences:value=>call('updates-preferences',JSON.stringify(value)),updatesDownload:onProgress=>updateTransfer('updates-download','aurum-update-transfer',onProgress,660000),updatesCancel:()=>call('updates-cancel'),updatesInstall:()=>updateTransfer('updates-install','aurum-update-install',null,30000),
     liveLoad:async()=>{const result=await call('live-load');liveRevision=result.revision;return result;},
     liveSave:async(data,recover=false)=>{const result=await call('live-save',JSON.stringify({data,expected:liveRevision,recover}));liveRevision=result.revision;return result;},
     ladderLoad:async()=>{const result=await call('ladder-load');ladderRevision=result.revision;return result;},

@@ -7,7 +7,7 @@ Jede Wette. Jedes Ergebnis.
 
 Windows 10/11 · 64 Bit · Deutsch / English · Kostenlos · Open Source (MIT)
 
-**Version v0.1.0-beta.13** · [Versionshinweise](../RELEASE_NOTES.md)
+**Version v0.1.0-beta.14** · [Versionshinweise](../RELEASE_NOTES.md)
 
 AURUM ist ein lokales Wettjournal für Einzel- und Kombiwetten. Erfasse deine Tipps, behalte die Bilanz im Blick und sieh im Kalender, wie sich Tage, Monate und dein Jahr entwickelt haben.
 
@@ -77,9 +77,9 @@ Die Beispiele zeigen die englische Programmoberfläche, keine Windows-Sicherheit
 
 ### Windows-Meldungen und Prüfsummen
 
-AURUM Beta 13 ist **nicht digital signiert**. SmartScreen kann bei wenig verbreiteten Dateien oder noch unbekannten Herausgebern warnen. Eine solche Warnung allein entscheidet nicht, ob eine Datei sicher ist. [Erklärung von Microsoft](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).
+AURUM Beta 14 ist **nicht digital signiert**. SmartScreen kann bei wenig verbreiteten Dateien oder noch unbekannten Herausgebern warnen. Eine solche Warnung allein entscheidet nicht, ob eine Datei sicher ist. [Erklärung von Microsoft](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).
 
-1. **AURUM.exe** aus dem [offiziellen Beta-13-Release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.13) herunterladen. Repository und Version vor dem Öffnen prüfen.
+1. **AURUM.exe** aus dem [offiziellen Beta-14-Release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.14) herunterladen. Repository und Version vor dem Öffnen prüfen.
 2. Zeigt Windows eine Warnung wegen einer unbekannten App, öffnet **Weitere Informationen** die Dateidetails. Wenn du die Quelle geprüft hast und fortfahren möchtest, ist gegebenenfalls **Trotzdem ausführen** verfügbar. Sicherheitssoftware nicht deaktivieren.
 3. Nennt ein Virenscanner eine konkrete Bedrohung, zunächst stoppen und [die genaue Erkennung melden](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues), statt einen reinen Bekanntheits-Hinweis anzunehmen.
 
@@ -91,10 +91,10 @@ Im Release liegt **SHA256SUMS.txt**. Im Ordner mit der heruntergeladenen Datei P
 Get-FileHash .\AURUM.exe -Algorithm SHA256
 ```
 
-Den vollständigen Hash mit der Release-Prüfsumme vergleichen. Für **v0.1.0-beta.13 / AURUM.exe** lautet er:
+Den vollständigen Hash mit der Release-Prüfsumme vergleichen. Für **v0.1.0-beta.14 / AURUM.exe** lautet er:
 
 ```text
-1560ddb05ccdc82a03a1b34c242a0ebabe2c0bb9356efb485371917f809ca59e
+3e906374f5772c08c30ea18dccfd0cf11fef3a7d189abcb3bb81b153bbf2ace5
 ```
 
 Ein passender Hash bestätigt, dass die Datei den veröffentlichten Bytes entspricht. Er ist keine digitale Signatur und kein Nachweis von Schadsoftwarefreiheit. Bei einer Abweichung die Datei nicht starten, sondern erneut aus dem offiziellen Release herunterladen.
@@ -164,12 +164,7 @@ Akzentfarbe. Reduzierte Bewegung wird berücksichtigt. Einstellungen,
 Profitverlauf und Studio schließen auch per Klick außerhalb; eine offene
 Auswahlliste wird zuerst geschlossen. Die bisherigen Berechnungen bleiben erhalten.
 
-Die Einstellungen bieten eine optionale Startprüfung und eine manuelle Prüfung
-auf neue Versionen. Patchnotes erscheinen direkt in AURUM. Der Download öffnet
-die offizielle GitHub-Datei im Browser; vor dem Austausch der EXE AURUM schließen.
-Es gibt keine automatische Installation. Die Prüfung überträgt keine Wetten.
-Beta 9 und ältere Versionen müssen einmal manuell aktualisiert werden, damit
-künftige Updatehinweise erscheinen können.
+Die Einstellungen bieten eine optionale Startprüfung und eine manuelle Prüfung. Ab Beta 14 erfolgen Download und Installation per Neustart in AURUM. Beta 13 und älter öffnen Downloads noch im Browser. Beta 14 einmal manuell installieren. [Updateablauf](UPDATES.md).
 
 
 ## Updateprüfung nach der Kontoumbenennung
@@ -178,10 +173,7 @@ Beta 11 und neuer verwenden direkt das aktuelle GitHub-Repository. Alte
 Update-Metadaten werden beim ersten Start erneuert; Einstellung zur Startprüfung
 und übersprungene Versionen bleiben erhalten. Beta 13 behält diese Korrektur.
 
-Beta 11 und Beta 12 können dieses Release über die Updateprüfung anbieten. **Beta 10 und ältere
-Versionen müssen die aktuelle Version einmal manuell herunterladen.** AURUM
-schließen und die EXE ersetzen. Downloads öffnen den Browser; die Installation
-bleibt manuell.
+Beta 13 und älter können Beta 14 anbieten, öffnen zum Download aber noch den Browser. Beta 14 einmal manuell installieren; spätere Releases lassen sich über die integrierte Updatefunktion installieren.
 
 ## Schneller erfassen und Entwürfe in Beta 13
 
@@ -202,3 +194,9 @@ Fortsetzen oder Verwerfen erscheint oberhalb des Formularbereichs. Erst Speicher
 macht daraus eine Journal-Wette. Ein veralteter Bearbeitungsentwurf überschreibt
 keinen inzwischen geänderten Datensatz. Siehe [Eingabehilfe](ENTRY_WORKFLOW.md)
 und [Gesamtsicherung](BACKUP.md) für Umfang und Wiederherstellung.
+
+## Beta 14: Statistiken und Studio
+
+Statistiken bieten eigene Zeitraum-, Sport- und Wetttypfilter. Im Studio teilen übernimmt die identische Auswahl. Neue Zeitraumfelder, sofortige Vorschau und Statistikvorlage. [Definitionen](STATISTICS.md). Neue Wetten zeigen heute, ohne ein Feld auszuwählen.
+
+Spätere Updates: Update herunterladen, dann Jetzt neu starten. Der Programmordner muss beschreibbar sein; vorher muss das Speichern gelingen. [Ablauf und Rücksetzung](UPDATES.md).

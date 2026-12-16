@@ -70,7 +70,7 @@ const DateFields=(()=>{
   function sync(entry){
     const {source,input,button}=entry;
     if(source.value!==entry.last){entry.draft=false;input.value=display(source.value,entry.month);entry.last=source.value;}
-    else if(!entry.draft&&entry.language!==I18n.language)input.value=display(source.value,entry.month);
+    else if(!entry.draft&&(entry.language!==I18n.language||document.activeElement!==input&&input.value!==display(source.value,entry.month)))input.value=display(source.value,entry.month);
     entry.language=I18n.language;input.placeholder=entry.month?(I18n.language==='en'?'MM/YYYY':'MM.JJJJ'):I18n.language==='en'?'DD/MM/YYYY':'TT.MM.JJJJ';
     if(input.disabled!==source.disabled)input.disabled=source.disabled;if(button.disabled!==(source.disabled||source.readOnly))button.disabled=source.disabled||source.readOnly;if(input.readOnly!==source.readOnly)input.readOnly=source.readOnly;
     const label=source.getAttribute('aria-label')||Array.from(source.labels||[],l=>l.textContent.trim()).join(' ')||I18n.t(entry.month?'Monat wählen':'Datum wählen');attr(input,'aria-label',label);attr(input,'aria-describedby',source.getAttribute('aria-describedby'));attr(button,'aria-label',I18n.t(entry.month?'Monat wählen':'Datum wählen'));
@@ -86,6 +86,9 @@ const DateFields=(()=>{
     input.addEventListener('blur',()=>{if(!entry.draft)input.value=display(source.value,entry.month);else{source.dispatchEvent(new Event('input',{bubbles:true}));source.dispatchEvent(new Event('change',{bubbles:true}));}});sync(entry);
   }
   function refresh(){for(const [source,entry]of entries)if(!source.isConnected){if(active?.entry===entry)close({instant:true});entries.delete(source);}for(const source of document.querySelectorAll('input[type="date"],input[type="month"]'))if(!entries.has(source))enhance(source);for(const entry of entries.values())sync(entry);}
+  // Native form.reset() also clears the visible proxy input. Sync after default reset
+  // and after the caller has set today's date, even when the ISO model is unchanged.
+  document.addEventListener('reset',()=>queueMicrotask(refresh),true);
   document.addEventListener('pointerdown',event=>{if(active&&!active.node.contains(event.target)&&!active.entry.wrapper.contains(event.target))close();},true);
   document.addEventListener('focusin',event=>{if(active&&!active.node.contains(event.target)&&!active.entry.wrapper.contains(event.target))close();});
   document.addEventListener('keydown',event=>{if(active&&event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();close({focus:true});}},true);

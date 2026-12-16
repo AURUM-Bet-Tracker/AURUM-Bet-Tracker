@@ -1,7 +1,7 @@
 # AURUM release workflow
 
-Verified public baseline: **v0.1.0-beta.12**, checked on 15 December 2026.
-Prepared version: **v0.1.0-beta.13**. The owner uploads manually. This preparation
+Verified public baseline: **v0.1.0-beta.13**, checked on 16 December 2026.
+Prepared version: **v0.1.0-beta.14**. The owner uploads manually. This preparation
 must not mutate GitHub, older releases, test profiles or the discontinued website.
 
 ## Upload package
@@ -17,9 +17,9 @@ must not mutate GitHub, older releases, test profiles or the discontinued websit
 ## Publish
 
 1. Fetch/pull the current main branch, then copy `GitHub/` contents into the
-   checkout. Commit and push with `Release v0.1.0-beta.13`.
-2. Create a new GitHub release, using a new tag **v0.1.0-beta.13** targeting main.
-   Title: **AURUM v0.1.0-beta.13**. Mark it as a pre-release.
+   checkout. Commit and push with `Release v0.1.0-beta.14`.
+2. Create a new GitHub release, using a new tag **v0.1.0-beta.14** targeting main.
+   Title: **AURUM v0.1.0-beta.14**. Mark it as a pre-release.
 3. Paste RELEASE_NOTES.md and attach the three files from `Release/`.
 4. Publish the release, then check the English/German download buttons and asset
    hashes. The readmes pin the new beta asset, so publish immediately after the
@@ -48,3 +48,5 @@ use licenses/; the portable archive retains Lizenzen/ next to AURUM.exe.
 Source and final readme/download version live in a single repository-update
 folder. Do not prepare duplicate after-release readme folders. Preserve historical
 assets and do not enable GitHub Pages as part of this app release.
+
+Beta 14 is installed manually once. Future official AURUM.exe assets must expose size and a valid SHA-256 digest in the GitHub API. Upload assets completely before publication. No website deployment. See [UPDATES.md](UPDATES.md).

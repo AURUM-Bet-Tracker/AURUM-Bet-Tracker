@@ -586,3 +586,5 @@ dialog[open] { animation: aurum-dialog 180ms var(--ease); }
 #bet-form .entry-invalid-control,#bet-form input[aria-invalid="true"],#bet-form .select-trigger[aria-invalid="true"]{border-color:var(--red,#ee8b9b)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--red,#ee8b9b) 18%,transparent)!important}
 #bet-form .segmented.entry-invalid-control{outline:1px solid var(--red,#ee8b9b);outline-offset:1px;border-radius:9px}
 .entry-field-error{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--red,#ee8b9b);overflow-wrap:anywhere;white-space:normal}
+
+#bet-editor-title:focus{outline:none}

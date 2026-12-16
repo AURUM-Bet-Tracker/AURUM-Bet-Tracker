@@ -10,6 +10,9 @@ function boot(disk,options={}){
  const console=new VirtualConsole();console.on('jsdomError',e=>errors.push(String(e)));
  const snapshot=()=>({...disk,folder:'C:\\Users\\Test\\AppData\\Local\\AURUM-Bet-Tracker\\Daten',file:'C:\\Users\\Test\\AppData\\Local\\AURUM-Bet-Tracker\\Daten\\journal.json'});
  const dom=new JSDOM(html,{url:'https://aurum.local.test/',runScripts:'dangerously',virtualConsole:console,pretendToBeVisual:true,beforeParse(w){
+  // A destroyed browser realm must not run pending animation/timer callbacks.
+  let disposed=false;const closeWindow=w.close.bind(w);w.close=()=>{disposed=true;closeWindow();};
+  for(const name of ['setTimeout','setInterval','requestAnimationFrame','queueMicrotask']){const schedule=w[name].bind(w);w[name]=(handler,...args)=>{if(disposed)return 0;return schedule(typeof handler==='function'?function(...values){if(!disposed)handler.apply(w,values);}:handler,...args);};}
   w.Blob=Blob;w.TextEncoder=TextEncoder;w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};
   w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};w.HTMLDialogElement.prototype.close=function(){this.open=false;};
   Object.defineProperty(w,'localStorage',{get(){localReads++;throw new Error('Browser storage is unavailable');}});

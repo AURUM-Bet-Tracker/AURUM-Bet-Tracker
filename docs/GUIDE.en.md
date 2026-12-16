@@ -7,7 +7,7 @@ Every bet. Every result.
 
 Windows 10/11 · 64-bit · Deutsch / English · Free · Open source (MIT)
 
-**Version v0.1.0-beta.13** · [Release notes](../RELEASE_NOTES.md)
+**Version v0.1.0-beta.14** · [Release notes](../RELEASE_NOTES.md)
 
 AURUM is a local journal for singles and accumulators. Record your selections, review your results and use the calendar to see how individual days, months and the year have developed.
 
@@ -76,9 +76,9 @@ These are example screens from the app interface, not Windows security dialogs.
 
 ### Windows messages and checksums
 
-AURUM Beta 13 is **unsigned**. SmartScreen can warn when an app has little download or publisher reputation. That warning alone does not determine whether a file is safe. [Microsoft’s explanation](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).
+AURUM Beta 14 is **unsigned**. SmartScreen can warn when an app has little download or publisher reputation. That warning alone does not determine whether a file is safe. [Microsoft’s explanation](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).
 
-1. Download **AURUM.exe** from the [official Beta 13 release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.13). Check the repository and version before opening it.
+1. Download **AURUM.exe** from the [official Beta 14 release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.14). Check the repository and version before opening it.
 2. If Windows shows an unrecognised-app warning, choose **More info** to inspect the file details. If you have checked where the download came from, trust it and choose to proceed, **Run anyway** may be available. Do not disable your security software.
 3. If antivirus software names a specific threat, stop and [report the exact detection](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues) rather than assuming it is a reputation warning.
 
@@ -90,10 +90,10 @@ The release includes **SHA256SUMS.txt**. In the folder containing your download,
 Get-FileHash .\AURUM.exe -Algorithm SHA256
 ```
 
-Compare the entire hash with the release checksum. For **v0.1.0-beta.13 / AURUM.exe**, it is:
+Compare the entire hash with the release checksum. For **v0.1.0-beta.14 / AURUM.exe**, it is:
 
 ```text
-1560ddb05ccdc82a03a1b34c242a0ebabe2c0bb9356efb485371917f809ca59e
+3e906374f5772c08c30ea18dccfd0cf11fef3a7d189abcb3bb81b153bbf2ace5
 ```
 
 A matching hash confirms that your file has the published bytes. It is not a digital signature or a malware-free certificate. If the hash differs, do not run that file; download it again from the official release.
@@ -158,11 +158,7 @@ Theme transitions respect reduced-motion preferences. Settings, Profit chart
 and Studio also close with a click outside; an open selection menu is dismissed
 first. The journal and exports retain their existing accounting.
 
-Settings offers an optional startup update check and a manual check. New-version
-notes can be read in AURUM; downloading opens the official GitHub file in your
-browser. Close AURUM before replacing the EXE. This is not an automatic installer.
-The check sends no journal records. Beta 9 and earlier must be updated manually
-once before they can show future update notices.
+Settings offers optional automatic and manual update checks. In Beta 14, downloads and restart installation happen inside AURUM. Earlier versions still open the browser. Install Beta 14 manually once. [Update guide](UPDATES.md).
 
 
 ## Update checks after the account rename
@@ -171,9 +167,7 @@ Beta 11 and later use the current GitHub repository directly. On the first run,
 old update metadata is refreshed while automatic-check and skip preferences are
 retained. Beta 13 keeps that correction.
 
-Beta 11 and Beta 12 can offer this release through its update check. **Beta 10 and earlier
-need a manual download of the current version once.** Close AURUM and replace
-the executable. Downloads open your browser; installation remains manual.
+Beta 13 and earlier can offer Beta 14, but still use a browser download and manual replacement. Install Beta 14 manually once; later releases can use the integrated updater.
 
 ## Faster entry and drafts in Beta 13
 
@@ -192,3 +186,9 @@ Closing an unfinished entry preserves a local draft. Resume or Discard appears
 above the entry area. Nothing becomes a journal bet until you save it. A changed
 source record cannot be overwritten by an old edit draft. See [entry details](ENTRY_WORKFLOW.md)
 and [complete backup details](BACKUP.md) for included data and restore behaviour.
+
+## Beta 14 statistics and Studio
+
+The Statistics button has independent periods and sport/bet-type filters. Share in Studio keeps that selection. Studio offers explicit date controls, immediate previews and a statistics template. [Definitions](STATISTICS.md). New bets show today without selecting an input.
+
+For later updates choose Download update, then Restart now. The program folder must be writable. Saving must succeed before restart. [Full flow and recovery](UPDATES.md).

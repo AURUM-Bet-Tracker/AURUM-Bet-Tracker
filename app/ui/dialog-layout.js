@@ -1,12 +1,12 @@
 /* Only a genuine backdrop click dismisses these read-only/settings dialogs.
    Trigger their existing close controls so focus/scroll cleanup stays identical. */
 (()=>{
- for(const [id,closeSelector] of [['settings-dialog','[data-close="settings-dialog"]'],['profit-chart-dialog','[data-action="profit-close"]'],['studio-dialog','[data-studio-action="close"]']]){
+ for(const [id,closeSelector] of [['settings-dialog','[data-close="settings-dialog"]'],['profit-chart-dialog','[data-action="profit-close"]'],['studio-dialog','[data-studio-action="close"]'],['statistics-dialog','[data-statistics="close"]']]){
   const dialog=document.getElementById(id);if(!dialog)continue;let gesture=null;
   const outside=e=>{const r=dialog.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};
   function blocked(){
    if(!dialog.open||document.body.classList.contains('is-saving'))return true;
-   if(id==='studio-dialog'&&document.getElementById('studio-export')?.disabled)return true;
+   if(id==='studio-dialog'&&document.getElementById('studio-export')?.getAttribute('aria-busy')==='true')return true;
    if([...document.querySelectorAll('dialog[open]')].some(node=>node!==dialog))return true;
    try{if(document.querySelector('[popover]:popover-open:not(.is-closing)'))return true;}catch{}
    return !!document.querySelector('.select-menu:not(.is-closing),.date-picker:not(.is-closing),.context-menu:not(.is-closing)');

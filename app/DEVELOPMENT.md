@@ -1,6 +1,10 @@
-# Current release: AURUM v0.1.0-beta.12
+# Prepared release: AURUM v0.1.0-beta.14
 
-This source matches the Beta 12 executable. The shared market catalogue and its
+This source prepares Beta 14; publication remains with the owner. Install Beta 14
+manually once, then use its integrated updater for subsequent official releases.
+Statistics and Studio share the same report engine; restart is blocked when
+Player Props, Ladder or entry persistence fails. A real Windows/WebView2 update
+and restart still needs a smoke test before publication. The shared market catalogue and its
 native/browser validation are documented in [MARKET_CATALOG.md](MARKET_CATALOG.md).
 The current Ladder workflow is in [docs/LEITER.md](../docs/LEITER.md): presets are
 shortcuts, arbitrary odds are supported, and manual export/import controls have
@@ -62,6 +66,11 @@ node analysis_manager_ui_test.cjs
 node tab_motion_test.cjs
 node examples_ui_test.cjs
 node bridge_test.cjs
+node statistics_core_test.cjs
+node studio_core_test.cjs
+node studio_ui_test.cjs
+node update_workflow_ui_test.cjs
+node beta14_browser_test.cjs
 CGO_ENABLED=0 go test github.com/jchv/go-webview2/internal/ownership ./internal/...
 ```
 

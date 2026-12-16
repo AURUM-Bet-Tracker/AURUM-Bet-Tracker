@@ -1,6 +1,7 @@
 (async () => {
   'use strict';
   const native = window.aurumDesktop || null;
+  const updateUI=AurumUpdates.create({native,deferPresentation:true,beforeRestart:prepareUpdateRestart});
   let nativeSnapshot = null, saving = false, tipExportBusy = false, lastBackupAt = '';
   let disabledControls = [];
   const $ = id => document.getElementById(id);
@@ -54,7 +55,7 @@
   const themeCarousel=ThemeCarousel.create({viewport:$('theme-palette'),previous:$('theme-previous'),next:$('theme-next')});
   $('settings-dialog').addEventListener('close',()=>themeCarousel.stop());
   const blank = () => ({app:'AURUM',version:Core.schemaVersion,bets:[],currency:'EUR',accent:'gold',language:'de',updatedAt:null});
-  let studio=null,ladderUI=null,liveUI=null,rosterUI=null,entryFlow=null;
+  let studio=null,ladderUI=null,liveUI=null,rosterUI=null,entryFlow=null,statisticsUI=null;
  let editorBaseline="",editorNewId="",entryJustSaved=false;
   let firstLaunch = false;
   let state = blank(), demoState = null, isDemo = false, corrupt = false, pageLimit = 100;
@@ -581,6 +582,7 @@
     if(!$('bet-editor').classList.contains('hidden'))preview();
     $('demo-banner').classList.toggle('hidden',!isDemo);
     studio?.refresh();
+    statisticsUI?.refresh();
     ladderUI?.refresh();
     liveUI?.refresh();
     rosterUI?.refresh();
@@ -795,13 +797,12 @@
     if(useModal) {
       $('bet-edit-host').append($('bet-editor'));$('bet-editor').classList.remove('hidden');
       document.body.classList.add('has-edit-dialog');$('bet-edit-dialog').showModal();
-      $('bet-date').focus({preventScroll:true});
+      (b?$('bet-date'):$('bet-editor-title')).focus({preventScroll:true});
       window.scrollTo({left:returnPosition.x,top:returnPosition.y,behavior:'instant'});
     } else {
       $('inline-editor-host').append($('bet-editor'));showView('tracker');$('bet-editor').classList.remove('hidden');
       $('bet-editor').scrollIntoView({behavior:scrollBehavior(),block:'start'});
-      const openingFocus=document.activeElement;
-      setTimeout(()=>{if(!editorModal&&!$('bet-editor').classList.contains('hidden')&&document.activeElement===openingFocus)$('bet-date').focus({preventScroll:true});},50);
+      $('bet-editor-title').focus({preventScroll:true});
     }
     entryFlow?.refresh();
   }
@@ -1311,15 +1312,21 @@
   const onboarding=Onboarding.create({Core,I18n,getState:active,save:options=>commit({...active(),...options}),restore:render,onStart:openBet,onDemo:demoEnter});
   analysisUI=Analysis.create({native,icon,toast});
   studio=AurumStudio.create({getState:active,download,toast,today,prefix,isDemo:()=>isDemo});
+  statisticsUI=AurumStatisticsUI.create({getState:active,openStudio:options=>studio.open(options),today});
   rosterUI=AurumRoster.create({eligible:node=>{if(node.id==='live-prop-player')return true;if(node.id==='bet-event')return $('bet-type').value!=='combo'&&eventDraft?.kind==='player'&&Core.isBasketball($('bet-sport').value);if(node.dataset.legField!=='event')return false;const leg=editorLegs.find(x=>x.id===node.closest('[data-leg-id]')?.dataset.legId);return !!leg&&leg.eventDraft.kind==='player'&&Core.isBasketball(leg.sport);}});
   liveUI=AurumLive.create({native,getBets:()=>bets(),getPrefs:()=>active(),isDemo:()=>isDemo,download,toast,confirm:confirmAction});
   ladderUI=AurumLadder.create({native,download,toast,confirm:confirmAction,getPrefs:()=>active(),isDemo:()=>isDemo});
   UIChrome.configure({toast});hydrateIcons();render();showView('tracker');
   if(firstLaunch&&!corrupt)onboarding.open();
   DesignThemes.create({getState:active,save:next=>commit(next,{present:DesignThemes.transition})});
-  AurumUpdates.create({native});
+  updateUI?.ready?.();
   if(native&&nativeSnapshot){const element=$('native-data-path');if(element)element.textContent=nativeSnapshot.file;}
   if(nativeSnapshot?.restored)toast('Gesamtsicherung vollständig wiederhergestellt.');
+  async function prepareUpdateRestart(){
+    if(saving||tipExportBusy||analysisUI?.backupReady&&!analysisUI.backupReady())throw Error('Bitte den laufenden Speichervorgang abwarten.');
+    await Promise.all([liveUI.prepareBackup(true),ladderUI.prepareBackup(true)]);
+    if(!await entryFlow.flush())throw Error('Entwurf nicht gespeichert. Bitte erneut versuchen.');
+  }
   window.addEventListener('aurum-app-close',async()=>{
     try{
       if(saving||tipExportBusy||analysisUI?.backupReady&&!analysisUI.backupReady())throw Error('Bitte den laufenden Speichervorgang abwarten.');

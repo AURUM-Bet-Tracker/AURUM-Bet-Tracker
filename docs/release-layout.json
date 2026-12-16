@@ -2,7 +2,7 @@
   "project": "AURUM",
   "repository": "LowkeyPicks/AURUM-Bet-Tracker",
   "recordedOn": "2026-12-16",
-  "lastVerifiedRelease": "v0.1.0-beta.12",
+  "lastVerifiedRelease": "v0.1.0-beta.13",
   "repositoryPaths": {
     "appSource": "app",
     "readmeEnglish": "README.md",
@@ -73,8 +73,8 @@
     "downloadButton": {
       "assetEN": "docs/assets/download-windows-en.svg",
       "assetDE": "docs/assets/download-windows-de.svg",
-      "directExeUrl": "https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.13/AURUM.exe",
-      "release": "v0.1.0-beta.13",
+      "directExeUrl": "https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.14/AURUM.exe",
+      "release": "v0.1.0-beta.14",
       "pinPrereleaseAsset": true,
       "visibleTextFallback": true,
       "publishReleaseImmediatelyAfterRepoUpdate": true
@@ -101,9 +101,9 @@
       "titlePreviewPreparedIn": "v0.1.0-beta.6"
     }
   },
-  "preparedRelease": "v0.1.0-beta.13",
+  "preparedRelease": "v0.1.0-beta.14",
   "preparedReleasePublished": false,
-  "publicationStatus": "beta13-prepared-owner-publishes",
+  "publicationStatus": "beta14-prepared-owner-publishes",
   "deliveryPolicy": {
     "minimalUploadOnly": true,
     "folderDepthBeforeActualUploadPaths": 1,
@@ -122,21 +122,19 @@
     "doNotDeleteTrackedFilesRemotelyWithoutScope": "Do not mutate GitHub as part of packaging."
   },
   "preparedChanges": [
-    "Save & next bet",
-    "Sport/context favourite and recent markets",
-    "Local resume/discard entry drafts",
-    "Keyboard accumulator input and exact-field errors",
-    "One complete backup with validated restore and recovery",
-    "Explicit manual net settlement",
-    "Clean data directory with atomic whole-folder migration from both previous public roots"
+    "Statistics popup and Studio sharing",
+    "Clear Studio periods and aligned exports",
+    "Visible today without input focus",
+    "Earlier update checks",
+    "Verified in-app download and explicit restart installation"
   ],
   "runtimeLicenseFolder": "Lizenzen",
   "sourceLicenseFolder": "licenses",
   "checksums": {
     "algorithm": "SHA-256",
     "asset": "AURUM.exe",
-    "version": "v0.1.0-beta.13",
-    "sha256": "1560ddb05ccdc82a03a1b34c242a0ebabe2c0bb9356efb485371917f809ca59e",
+    "version": "v0.1.0-beta.14",
+    "sha256": "3e906374f5772c08c30ea18dccfd0cf11fef3a7d189abcb3bb81b153bbf2ace5",
     "verifiedAgainstPublishedGitHubDigest": false,
     "meaning": "Computed from final release assets; file identity, not proof of safety",
     "publishWithEachRelease": true
@@ -153,7 +151,13 @@
     "legacyCacheMetadataReset": true,
     "preferencesAndSkipPreserved": true,
     "unexpectedRedirectsRejected": true,
-    "beta10NeedsOneManualUpdate": true
+    "beta10NeedsOneManualUpdate": true,
+    "inAppDownload": true,
+    "installOnExplicitRestart": true,
+    "firstUpdaterRelease": "v0.1.0-beta.14",
+    "firstInstallManual": true,
+    "assetDigestRequired": true,
+    "oldExeRetainedUntilUIReady": true
   },
   "queuedPreparationsIncluded": [
     "Save & next bet",

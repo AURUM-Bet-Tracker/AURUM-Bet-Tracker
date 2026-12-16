@@ -1,91 +1,19 @@
-# AURUM update checks · Beta 13
+# Updates in AURUM · Beta 14
 
-Prepared for v0.1.0-beta.13 on 15 December 2026. Publication is performed by the owner.
+## English
 
-## Behaviour
+Install Beta 14 manually once. Later updates download in AURUM and install after an explicit Restart now. The official release must include an uploaded asset named exactly **AURUM.exe** in **LowkeyPicks/AURUM-Bet-Tracker**, with size and a valid `sha256:` digest in GitHub’s API. Upload assets completely before publishing. Missing or invalid digests block installation. A matching checksum confirms file identity, not malware-free code or a publisher signature. The app remains unsigned.
 
-- Automatic checking is enabled by default and can be disabled in Settings.
-- Two seconds after the journal UI starts, the Windows host requests public
-  release metadata from the fixed official GitHub repository. The network work
-  runs outside the WebView callback. The journal and editor remain usable.
-- Checks are limited to one network attempt per minute across restarts. Recent
-  successful metadata is reused. ETags allow unchanged replies to return 304.
-- Public beta releases are included. Numeric version comparison makes beta.10
-  newer than beta.9; release-list ordering and GitHub's full-release-only latest
-  shortcut are not used to determine the newest beta.
-- Only a published, newer semantic version with an uploaded, nonempty asset
-  named AURUM.exe and its exact official GitHub asset URL can be offered.
-- Automatic notifications wait until onboarding, dialogs and bet entry close.
-  They also wait while the user is typing. The manual check can open the update
-  from Settings. Closing/Later dismisses it for the running session. Skip version
-  persists; a manual check can display a skipped version again. A higher version
-  is not skipped by an older skip preference.
-- EN/DE release notes are selected from the existing English-first / Deutsch
-  details format. Notes are rendered with text nodes and a small set of local
-  headings/lists; remote HTML, scripts, images and links are never executed.
-- Download opens the validated official AURUM.exe URL in the user's browser.
-  AURUM neither downloads bytes itself nor executes, installs or overwrites the
-  executable. Export a complete backup in Beta 13 or later, close AURUM and replace the EXE manually.
-- Offline, rate-limited and malformed responses do not block journal use.
-  Settings shows the result; automatic network failure does not open a popup.
-  Timeout is eight seconds. Exiting cancels pending requests.
+The downloader accepts only the official release URL and HTTPS redirects to GitHub’s release asset hosts. It enforces metadata size, a 256 MiB ceiling, exact SHA-256, Windows x64 GUI format and rejects DLLs. Partial files are removed. A verified cached file can be reused. No journal contents or credentials are sent. Downloads start only on a click and support progress, cancellation and retry.
 
-## Local storage and privacy
+Before restart, journal writes must finish and draft/counter saves must succeed. A helper copy uses an OS process handle to wait for the old process to exit, verifies the unchanged original and the new file again, preserves the old EXE, swaps files within the application folder and relaunches. Failed swaps or immediate launch failure restore/restart the original when possible. A running new process is not force-killed merely because startup acknowledgement is slow; the old EXE is kept. The helper waits for the new UI’s app-ready acknowledgement before removing the old copy. The program folder must be writable. No elevation or shell script is used.
 
-Update preferences/cache are separate from bets, Player Props and ladders:
+The payload updates AURUM.exe; this release’s runtime license notices are unchanged. Future releases that change required runtime notices must arrange their distribution before publication. Download/helper cache files are not included in journal backups.
 
-```text
-%LOCALAPPDATA%\AURUM-Bet-Tracker\Updates\preferences.json
-```
+## Deutsch
 
-This file contains automatic-check preference, skipped release, request times,
-ETag and cached public release metadata. No journal records, profile paths,
-credentials, machine identifiers or analytics are sent. The request sends a
-normal GitHub API GET, including an AURUM/version User-Agent. As with other
-internet requests, GitHub can see the connection's IP address. No GitHub token,
-login or developer API key is embedded. The journal file format/path are unchanged.
-The browser-only HTML does not perform native update checks.
+**Beta 14 einmal manuell installieren.** Ab dieser Version zukünftige Updates in AURUM herunterladen und per „Jetzt neu starten“ installieren. Vor dem Schließen werden die Daten gespeichert. Scheitert das Speichern, bleibt die App geöffnet. Größe, SHA-256 und Windows-x64-Dateiformat werden vorab geprüft. Der Helfer wartet auf das tatsächliche Prozessende und bewahrt die bisherige EXE. Bei fehlgeschlagenem Austausch/Start wird sie soweit möglich wiederhergestellt. Erst nach Startbestätigung der neuen Oberfläche wird die vorherige EXE entfernt. Bei langsamer Startbestätigung wird kein laufendes neues Programm erzwungen beendet.
 
-## Publishing later
+Der Programmordner muss beschreibbar sein. Bei Fehlern sind Wiederholen und der manuelle Download möglich. Daten bleiben im bestehenden lokalen Ordner. Passende Prüfsummen belegen Dateigleichheit, keine Virenfreiheit oder digitale Herausgebersignatur.
 
-Old EXEs cannot receive this new behaviour retroactively: users must install a
-build containing it once. The prepared package contains the final Beta 13 version, matching executable,
-source, README links and release notes. Follow the existing release workflow. The exact release asset
-must be called AURUM.exe. A draft, a tag with no release, a different product's
-EXE, or an unfinished upload is not an update notification.
-
-## Verification
-
-Native tests cover semantic versions, asset/URL validation, cache, ETag, skip,
-manual checks, auto-off, restart, network errors, rate limits, oversized data,
-timeout/cancellation, redirects, preferences and journal isolation. Browser
-integration exercises the actual native bridge contract and safe DE/EN notes,
-queued notification while entering a bet, manual actions and responsive layouts.
-Actual execution on Windows remains a manual acceptance step.
-
-
-## Manual check feedback
-
-Manual checks immediately show a short spinner and Checking label. The feedback
-is visible for at least 450 ms; the request starts at once, so requests that take
-longer receive no additional artificial delay. Only a successful current-version
-response produces a green checkmark and an up-to-date confirmation. Network
-errors and rate limits keep their own messages. The button width stays stable,
-repeated clicks are disabled while checking, and reduced-motion preferences are
-respected. Automatic checks have no artificial delay. Both languages are supported.
-
-
-## Beta 11 repository correction
-
-The fixed metadata endpoint is
-https://api.github.com/repos/LowkeyPicks/AURUM-Bet-Tracker/releases?per_page=30.
-Official offers must use the exact corresponding GitHub release asset path.
-The client continues to reject redirects; it no longer needs the old account's
-redirect. The previous address is not accepted as a download source.
-
-The update-preference file now records its repository scope. On loading an
-unscoped Beta 10 file or a different scope, only cached metadata, ETag and request
-timestamps are cleared. Enabled/disabled and a valid skipped version remain.
-No startup write is forced. The next check/preference save records the scope;
-subsequent restarts reuse only matching cache. Journal, Live and ladder files
-are never read or changed by this migration. Beta 10 needs one manual update.
+Source: [GitHub release asset metadata](https://docs.github.com/en/rest/releases/assets) documents asset size, digest and official download URLs. The checker compares semantic versions, including pre-releases, instead of relying on the latest-release alias.
