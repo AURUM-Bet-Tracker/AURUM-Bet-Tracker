@@ -54,7 +54,7 @@
   const id = () => globalThis.crypto?.randomUUID ? crypto.randomUUID() : 'bet_' + Date.now().toString(36) + Math.random().toString(36).slice(2,12);
   const themeCarousel=ThemeCarousel.create({viewport:$('theme-palette'),previous:$('theme-previous'),next:$('theme-next')});
   $('settings-dialog').addEventListener('close',()=>themeCarousel.stop());
-  const blank = () => ({app:'AURUM',version:Core.schemaVersion,bets:[],currency:'EUR',accent:'gold',language:'de',updatedAt:null});
+  const blank = () => ({app:'AURUM',version:Core.schemaVersion,bets:[],currency:'EUR',accent:'gold',language:'en',updatedAt:null});
   let studio=null,ladderUI=null,liveUI=null,rosterUI=null,entryFlow=null,statisticsUI=null;
  let editorBaseline="",editorNewId="",entryJustSaved=false;
   let firstLaunch = false;
@@ -91,8 +91,8 @@
     document.querySelector('.profit-range-reset').classList.toggle('hidden',mode==='all');
     const fields=mode==='month'?['profit-filter-month']:mode==='year'?['profit-filter-year']:mode==='custom'?['profit-filter-from','profit-filter-to']:['profit-filter-scope'];
     for(const name of ['scope','month','year','from','to'])$('profit-filter-'+name).setAttribute('aria-invalid',String(!!range.error&&fields.includes('profit-filter-'+name)));
-    const selected=range.error?[]:bets().filter(b=>(!range.from||b.date>=range.from)&&(!range.to||b.date<=range.to));
-    profitChart.render(selected,range,rangeLabel(range));
+    const selected=range.error?[]:reportBets().filter(b=>(!range.from||b.date>=range.from)&&(!range.to||b.date<=range.to));
+    profitChart.render(selected,range,rangeLabel(range)+' · '+I18n.t('Wettdatum'));
     $('profit-filter-error').textContent=I18n.t(range.error);$('profit-filter-error').classList.toggle('hidden',!range.error);
     if(range.error){$('profit-chart-empty').classList.add('hidden');$('profit-chart-total').textContent='—';$('profit-chart-total').className='num';}
   }
@@ -135,7 +135,7 @@
     $('global-stats').classList.toggle('hidden',!tracker);
     if(!tracker) Array.from(statTransitions.keys()).forEach(stopStatTransition);
     $('tracker-actions').classList.toggle('hidden',!tracker);
-    $('page-title').textContent = currentView==='live' ? 'Player Prop Tracker' : currentView==='ladder' ? 'Leiter' : analysis ? 'Analysen' : calendar ? 'Kalender' : 'AURUM - Dein Tracker';
+    $('page-title').textContent = currentView==='live' ? 'Player Prop Tracker' : currentView==='ladder' ? 'Leiter' : analysis ? 'Recherche' : calendar ? 'Kalender' : 'AURUM - Dein Tracker';
     $('page-subtitle').textContent = currentView==='live' ? 'Deine Spieler. Dein Zwischenstand.' : currentView==='ladder' ? 'Dein Plan. Schritt für Schritt.' : analysis ? 'Deine Tools. Ein Klick entfernt.' : calendar ? 'Klicke auf den Tag um die Wetten zu sehen' : 'Jede Wette. Jedes Ergebnis';
     const selectedAction=currentView==='live'?'view-live':currentView==='ladder'?'view-ladder':analysis?'view-analysis':calendar?'view-calendar':'view-tracker';
     document.querySelectorAll('.navigation a').forEach(link=>{
@@ -225,6 +225,9 @@
   }
   const active = () => isDemo ? demoState : state;
   const bets = () => active().bets;
+  let confirmedRestKey='',lastProfitMode='net';
+  const restSignature=()=>JSON.stringify([editorLegs.map(l=>[l.id,l.odds,l.status]),$('combo-odds-mode').value,$('bet-odds').value,$('combo-rest-odds').value]);
+  const reportBets = () => bets();
   const prefix = () => `${view.year}-${pad(view.month + 1)}`;
   const monthName = () => `${months[view.month]} ${view.year}`;
   const dateLabel = value => new Intl.DateTimeFormat(I18n.locale(),{weekday:'short',day:'numeric',month:'long'}).format(new Date(value + 'T12:00:00'));
@@ -337,7 +340,7 @@
     host.querySelectorAll('.stat-value:not(.stat-value-previous)').forEach((node,index)=>updateStat(node,items[index].target,items[index].format,index===3?profitClass(s.profit):''));
   }
   function renderCalendar() {
-    const p = prefix(), s = Core.monthStats(bets(),p), daily = Core.days(bets());
+    const p = prefix(), s = Core.monthStats(reportBets(),p), daily = Core.days(reportBets());
     $('month-label').textContent = monthName();
     $('calendar-month').innerHTML = esc(monthName()) + '<small>Deine Monatsbilanz' + (isDemo ? ' · DEMO' : '') + '</small>';
     $('month-stats').innerHTML = `<div class="month-stat"><div class="month-stat-label">Monatsprofit</div><div class="month-stat-value num ${profitClass(s.profit)}">${money(s.profit,true)}</div></div><div class="month-stat"><div class="month-stat-label">Gewinntage</div><div class="month-stat-value num month-stat-ratio"><span>${s.winningDays}</span><span class="month-stat-divider"> / </span><span>${s.decidedDays}</span></div></div><div class="month-stat"><div class="month-stat-label">Bilanz · W–L–P</div><div class="month-stat-value num">${s.won}<span class="muted"> – </span>${s.lost}<span class="muted"> – </span><span class="gold">${s.pending}</span><small>${s.void ? ' · ' + s.void + ' storniert' : ''}</small></div></div>`;
@@ -358,7 +361,7 @@
     }
     $('days-grid').innerHTML = html;
     $('year-label').textContent = view.year;
-    const yearBets = bets().filter(b => b.date.startsWith(view.year + '-')), year = Core.stats(yearBets);
+    const yearBets = reportBets().filter(b => b.date.startsWith(view.year + '-')), year = Core.stats(yearBets);
     $('annual-total').innerHTML = `Jahresprofit <strong class="num ${profitClass(year.profit)}">${money(year.profit,true)}</strong>`;
     $('months-grid').innerHTML = months.map((name,index) => {
       const m = Core.monthStats(yearBets,`${view.year}-${pad(index+1)}`);
@@ -381,8 +384,8 @@
   function filteredBets(range=trackerRange()) {
     if(range.error)return [];
     const query = effectiveSearch().toLocaleLowerCase('de-DE');
-    return bets().filter(b => (!range.from || b.date>=range.from) && (!range.to || b.date<=range.to) &&
-      ($('filter-status').value==='all' || b.status===$('filter-status').value) && ($('filter-sport').value==='all' || (b.type!=='combo'&&Core.sportLabel(b.sport)===$('filter-sport').value) || b.legs?.some(leg=>Core.sportLabel(leg.sport)===$('filter-sport').value)) &&
+    return reportBets().filter(b => (!range.from || b.date>=range.from) && (!range.to || b.date<=range.to) &&
+      ($('filter-status').value==='all' || b.status===$('filter-status').value) && Core.matchesSport(b,$('filter-sport').value) &&
       (!query || `${b.event} ${b.selection} ${Core.selectionLabel(b)} ${Core.marketLabel(b.market||'')} ${Core.sportLabel(b.sport)} ${I18n.t(Core.sportLabel(b.sport))} ${I18n.t(Core.marketLabel(b.market||''))} ${b.bookmaker} ${b.notes} ${(b.legs||[]).map(leg=>leg.event+' '+leg.selection+' '+Core.selectionLabel(leg)+' '+Core.marketLabel(leg.market)+' '+I18n.t(Core.sportLabel(leg.sport))+' '+I18n.t(Core.marketLabel(leg.market))).join(' ')}`.toLocaleLowerCase('de-DE').includes(query)))
       .sort((a,b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
   }
@@ -441,7 +444,7 @@
       const control=leg.status==='pending'&&bet.settlementMode==='auto'
         ? `<div class="quick-results" role="group" aria-label="Ergebnis für ${esc(leg.event)}">${[['won','win','W'],['lost','loss','L'],['void','push','S']].map(([value,style,label])=>`<button class="quick-result ${style}" data-action="leg-settle" data-id="${esc(bet.id)}" data-leg="${esc(leg.id)}" data-result="${value}" aria-label="${esc(leg.event)}: ${labels[value]}">${label}</button>`).join('')}</div>`
         : `<span class="result-badge ${leg.status}">${labels[leg.status]}</span>`;
-      return `<div class="combo-leg-row" data-leg="${esc(leg.id)}"><span class="leg-index">${index+1}</span><div class="leg-sport" title="${esc(Core.sportLabel(leg.sport))}">${icon(symbol)}</div><div class="combo-leg-main"><strong>${esc(leg.event)}</strong><span>${esc(p.subtitle)}</span></div><div class="bet-pick${p.straight?' chosen-pick':''}${p.missing?' pick-missing':''}">${marker}<span>${esc(p.pick)}</span></div><span class="num leg-quote" title="Einzelquote">${esc(String(leg.odds).replace('.',I18n.decimalSeparator()))}</span><div class="bet-status">${control}</div></div>`;
+      return `<div class="combo-leg-row" data-leg="${esc(leg.id)}"><span class="leg-index">${index+1}</span><div class="leg-sport" title="${esc(Core.sportLabel(leg.sport))}">${icon(symbol)}</div><div class="combo-leg-main"><strong>${esc(leg.event)}</strong><span>${esc(p.subtitle)}</span></div><div class="bet-pick${p.straight?' chosen-pick':''}${p.missing?' pick-missing':''}">${marker}<span>${esc(p.pick)}</span></div><span class="num leg-quote" title="Einzelquote">${esc(I18n.odds(leg.odds))}</span><div class="bet-status">${control}</div></div>`;
     }).join('');
     const warning=bet.oddsMode==='manual'&&bet.legs.some(leg=>leg.status==='void')?'Storno: Prüfe die endgültige Gesamtquote beim Buchmacher und passe sie bei Bedarf über Bearbeiten an.':bet.settlementMode==='cashout'?'Eigene Abrechnung · der eingetragene Nettobetrag bestimmt die Scheinbilanz.':'Ein Einsatz für den ganzen Schein · Ergebnisse über Bearbeiten korrigieren.';
     return `<div id="${esc(domId)}" class="combo-details">${rows}<p class="combo-detail-note">${esc(warning)}</p></div>`;
@@ -466,7 +469,7 @@
       return;
     }
     try {
-      const next=Core.validateBet({...previous,legs:previous.legs.map(l=>l.id===legId?{...l,status:value}:l)});
+      let next=Core.validateBet({...previous,legs:previous.legs.map(l=>l.id===legId?{...l,status:value}:l)});next=Core.validateBet({...next,settledDate:next.status==='pending'?undefined:previous.settledDate});
       expandedCombos.add(parentId);
       if(await commit({...active(),bets:bets().map(b=>b.id===parentId?next:b)})) {
         syncEditorLeg(next,legId);
@@ -474,7 +477,7 @@
           if(wasDemo!==isDemo)return toast('Bitte zum gleichen Journal zurückkehren.');
           const current=bets().find(b=>b.id===parentId),currentLeg=current?.legs?.find(l=>l.id===legId);
           if(current?.type!=='combo'||current.settlementMode!=='auto'||currentLeg?.status!==value)return toast('Der Schein wurde inzwischen geändert. Bitte Bearbeiten verwenden.');
-          const restored=Core.validateBet({...current,legs:current.legs.map(l=>l.id===legId?{...l,status:leg.status}:l)});
+          const restored=Core.validateBet({...current,settledDate:previous.settledDate,legs:current.legs.map(l=>l.id===legId?{...l,status:leg.status}:l)});
           if(await commit({...active(),bets:bets().map(b=>b.id===parentId?restored:b)}))syncEditorLeg(restored,legId);
         });
       }
@@ -509,11 +512,11 @@
       const presentation = combo ? {side:'none',pick:`${b.legs.length} Tipps`,subtitle:`Kombi · ${b.legs.filter(leg=>leg.status!=='pending').length}/${b.legs.length} entschieden${b.settlementMode==='cashout'?' · Eigene Abrechnung':''}`} : betPresentation(b);
       const selectionMarkup=combo?`<button class="combo-expand" data-action="combo-toggle" data-id="${esc(b.id)}" aria-expanded="${expandedCombos.has(b.id)}" aria-controls="combo-details-${esc(b.id)}">${esc(presentation.pick)}${icon(expandedCombos.has(b.id)?'chevronDown':'chevronRight')}</button>`:null;
       const marker = presentation.side !== 'none' ? `<svg class="pick-marker ${presentation.side}" viewBox="0 0 12 12" aria-hidden="true"><path d="${presentation.side === 'over' ? 'M6 2 11 10H1Z' : 'M1 2h10L6 10Z'}"/></svg>` : '';
-      const odds = new Intl.NumberFormat(I18n.locale(),{minimumFractionDigits:2,maximumFractionDigits:4}).format(Number(b.odds));
+      const odds = I18n.odds(b.odds);
       const resultControl = b.status === 'pending' && !combo
         ? `<div class="quick-results" role="group" aria-label="Ergebnis für ${esc(b.event)}"><button class="quick-result win" data-action="settle-won" data-id="${esc(b.id)}" title="Als gewonnen markieren" aria-label="${esc(b.event)} als gewonnen markieren">W</button><button class="quick-result loss" data-action="settle-lost" data-id="${esc(b.id)}" title="Als verloren markieren" aria-label="${esc(b.event)} als verloren markieren">L</button><button class="quick-result push" data-action="settle-void" data-id="${esc(b.id)}" title="Push / Einsatz zurück" aria-label="${esc(b.event)} als Push markieren">S</button></div>`
         : `<span class="result-badge ${b.status}" title="Ergebnis über Bearbeiten ändern">${labels[b.status]}</span>`;
-      html += `<article class="bet-row" data-id="${esc(b.id)}" aria-label="${esc(b.event)}"><div class="sport-icon" title="${esc(Core.sportLabel(b.sport))}" role="img" aria-label="${esc(Core.sportLabel(b.sport))}">${icon(symbol)}</div><div class="bet-main"><button class="bet-title" data-action="tip-preview" data-id="${esc(b.id)}" title="Wettschein-Vorschau öffnen" aria-haspopup="dialog">${esc(b.event)}</button><div class="bet-desc" title="${esc(Core.selectionLabel(b) + (b.notes?' · '+b.notes:''))}">${esc(combo?I18n.t(presentation.subtitle):presentation.subtitle)}</div></div><div class="bet-pick${presentation.straight?' chosen-pick':''}${presentation.missing?' pick-missing':''}" title="${esc(presentation.pick)}" aria-label="Wettauswahl: ${esc(presentation.pick)}">${selectionMarkup||marker+'<span>'+esc(presentation.pick)+'</span>'}</div><div class="bet-odds bet-number num" title="Quote" aria-label="Quote ${esc(odds)}">${odds}</div><div class="bet-stake bet-number num" title="Einsatz" aria-label="Einsatz ${esc(money(b.stakeCents))}">${money(b.stakeCents)}</div><div class="bet-status" aria-label="Ergebnis: ${labels[b.status]}">${resultControl}</div><div class="bet-profit bet-number num ${potential!==null?'is-potential':profitClass(profit)}" title="${potential!==null?'Möglicher Nettogewinn':'Profit / Verlust'}" aria-label="${potential!==null?I18n.t('Möglicher Nettogewinn')+': '+esc(money(potential,true)):I18n.t('Profit / Verlust')+' '+esc(money(profit,true))}">${potential!==null?'<span class="potential-profit-amount" data-user-text>'+esc(money(potential,true))+'</span><small class="potential-profit-label">Möglich</small>':money(profit,true)}${Number.isSafeInteger(b.profitOverrideCents)?'<span class="manual-marker" title="Manuell eingetragener Nettoprofit">*</span>':''}</div><div class="bet-actions"><button class="icon-btn" data-action="edit" data-id="${esc(b.id)}" title="Bearbeiten" aria-label="${esc(b.event)} bearbeiten">${icon('edit')}</button><button class="icon-btn delete" data-action="delete" data-id="${esc(b.id)}" title="Löschen" aria-label="${esc(b.event)} löschen">${icon('trash')}</button><button class="icon-btn tip-export" data-action="tip-image" data-id="${esc(b.id)}" title="${b.status==='pending'?'Tippbild speichern':'Ergebnisbild speichern'}" aria-label="${esc(b.event)}: ${I18n.t(b.status==='pending'?'Tippbild speichern':'Ergebnisbild speichern')}" aria-busy="${tipExportBusy}" ${tipExportBusy?'disabled':''}>${icon('share')}</button></div></article>`;
+      html += `<article class="bet-row" data-id="${esc(b.id)}" aria-label="${esc(b.event)}"><div class="sport-icon" title="${esc(Core.sportLabel(b.sport))}" role="img" aria-label="${esc(Core.sportLabel(b.sport))}">${icon(symbol)}</div><div class="bet-main"><button class="bet-title" data-action="tip-preview" data-id="${esc(b.id)}" title="Wettschein-Vorschau öffnen" aria-haspopup="dialog">${esc(b.event)}</button><div class="bet-desc" title="${esc(Core.selectionLabel(b) + (b.notes?' · '+b.notes:''))}">${esc(combo?I18n.t(presentation.subtitle):presentation.subtitle)+(b.settlementReason==='cashout'?' · Cashout':'')}</div></div><div class="bet-pick${presentation.straight?' chosen-pick':''}${presentation.missing?' pick-missing':''}" title="${esc(presentation.pick)}" aria-label="Wettauswahl: ${esc(presentation.pick)}">${selectionMarkup||marker+'<span>'+esc(presentation.pick)+'</span>'}</div><div class="bet-odds bet-number num" title="Quote" aria-label="Quote ${esc(odds)}">${odds}</div><div class="bet-stake bet-number num" title="Einsatz" aria-label="Einsatz ${esc(money(b.stakeCents))}">${money(b.stakeCents)}</div><div class="bet-status" aria-label="Ergebnis: ${labels[b.status]}">${resultControl}</div><div class="bet-profit bet-number num ${potential!==null?'is-potential':profitClass(profit)}" title="${potential!==null?'Möglicher Nettogewinn':'Profit / Verlust'}" aria-label="${potential!==null?I18n.t('Möglicher Nettogewinn')+': '+esc(money(potential,true)):I18n.t('Profit / Verlust')+' '+esc(money(profit,true))}">${potential!==null?'<span class="potential-profit-amount" data-user-text>'+esc(money(potential,true))+'</span><small class="potential-profit-label">Möglich</small>':money(profit,true)}${Number.isSafeInteger(b.profitOverrideCents)?'<span class="manual-marker" title="Manuell eingetragener Nettoprofit">*</span>':''}</div><div class="bet-actions"><button class="icon-btn" data-action="edit" data-id="${esc(b.id)}" title="Bearbeiten" aria-label="${esc(b.event)} bearbeiten">${icon('edit')}</button><button class="icon-btn" data-action="duplicate" data-id="${esc(b.id)}" title="Als neue Wette kopieren" aria-label="Als neue Wette kopieren">${icon('plus')}</button><button class="icon-btn delete" data-action="delete" data-id="${esc(b.id)}" title="Löschen" aria-label="${esc(b.event)} löschen">${icon('trash')}</button><button class="icon-btn tip-export" data-action="tip-image" data-id="${esc(b.id)}" title="${b.status==='pending'?'Tippbild speichern':'Ergebnisbild speichern'}" aria-label="${esc(b.event)}: ${I18n.t(b.status==='pending'?'Tippbild speichern':'Ergebnisbild speichern')}" aria-busy="${tipExportBusy}" ${tipExportBusy?'disabled':''}>${icon('share')}</button></div></article>`;
     if(combo) html += comboDetails(b)+'</div>';
     }
     if(last) html += '</section>';
@@ -564,6 +567,7 @@
     renderStakeFavoritesSummary();
     $('calendar-currency-note').textContent=I18n.t('Wähle einen Tag, um seine Wetten zu sehen.')+' '+I18n.t('Währung:')+' '+I18n.currency+' · '+I18n.t('Zuordnung nach Datum.');
   }
+  $('settings-odds-format').addEventListener('change',async()=>{if(!saving)await commit({...active(),oddsFormat:$('settings-odds-format').value});});
   $('settings-currency').addEventListener('change',async()=>{
     const currency=$('settings-currency').value;
     if(!saving&&Core.isCurrency(currency)&&currency!==(active().currency||'EUR'))await commit({...active(),currency});
@@ -571,7 +575,7 @@
   });
   function render() {
     entryFlow?.refresh();
-    I18n.setCurrency(active().currency||'EUR');
+    I18n.setCurrency(active().currency||'EUR');I18n.setOddsFormat(active().oddsFormat);$('settings-odds-format').value=active().oddsFormat||'decimal';
     const changedLanguage=I18n.setLanguage(active().language||'de');
     const monthFormat=new Intl.DateTimeFormat(I18n.locale(),{month:'long'}),shortFormat=new Intl.DateTimeFormat(I18n.locale(),{month:'short'});
     months=Array.from({length:12},(_,i)=>monthFormat.format(new Date(2026,i,15)));
@@ -591,7 +595,7 @@
     else if(saving)$('save-badge').innerHTML='<span class="gold">Wird gespeichert …</span>';
     else if(!corrupt && $('storage-error').classList.contains('hidden')) $('save-badge').innerHTML='<i class="save-dot"></i><span>In Datendatei gespeichert</span>';
     try {const stamp=native?lastBackupAt:localStorage.getItem(BACKUP_AT);$('backup-note').textContent=stamp?'Letzte vollständige Sicherung: '+new Date(stamp).toLocaleString(I18n.locale()):'Noch keine vollständige Sicherung gespeichert.';} catch {}
-    I18n.localize();SelectMenus.refresh();UIChrome.refresh();
+    I18n.localize();SelectMenus.refresh();UIChrome.refresh();AurumOddsInputs.refresh();
   }
   function initEventDraft(record) {
     const parts=record?Core.eventParts(record):{kind:'match',home:'',away:''};
@@ -685,7 +689,7 @@
   }
   function comboEditorPrecision() {
     // Retain historical 4-decimal slips unless their quote factors are edited.
-    if(!$('bet-id').value||editorSource?.type!=='combo'||editorSource.oddsMode!=='auto')return 2;
+    if(editorSource?.type!=='combo'||editorSource.oddsMode!=='auto')return 2;
     if(editorSource.oddsPrecision===2)return 2;
     const unchanged=editorLegs.length===editorSource.legs.length&&editorLegs.every(leg=>{
       const before=editorSource.legs.find(item=>item.id===leg.id);
@@ -698,12 +702,15 @@
   }
   function comboFromEditor(forPreview=false) {
     const cashout=$('combo-settlement').value==='cashout';
+    const partial=$('combo-odds-mode').value==='manual'&&editorLegs.some(l=>l.status==='void')&&editorLegs.some(l=>l.status!=='void')&&!cashout;
+    if(partial&&!forPreview&&(!$('combo-rest-confirm').checked||confirmedRestKey!==restSignature()))throw entryFieldError('Bitte die Restquote ausdrücklich bestätigen.','restOdds');
+    if(partial&&!AurumOdds.canonical($('combo-rest-odds').value))throw entryFieldError('Bitte die abgerechnete Restquote eingeben.','restOdds');
     const manual=manualProfitValue();
     for(const leg of editorLegs) {const error=legProblem(leg);if(error)throw error;}
     return Core.validateBet({type:'combo',id:$('bet-id').value||'draft_combo',date:$('bet-date').value||(forPreview?today:''),
       event:$('bet-event').value,stakeCents:Core.decimal($('bet-stake').value)||(forPreview?1:null),
       legs:editorLegs.map(leg=>({...legFromDraft(leg),line:String(leg.line).replace(',','.'),odds:leg.odds})),
-      oddsPrecision:comboEditorPrecision(),oddsMode:$('combo-odds-mode').value,manualOdds:$('combo-odds-mode').value==='manual'?$('bet-odds').value:'',
+      oddsPrecision:comboEditorPrecision(),oddsMode:$('combo-odds-mode').value,manualOdds:$('combo-odds-mode').value==='manual'?(partial?$('combo-rest-odds').value:$('bet-odds').value):'',
       settlementMode:$('combo-settlement').value,status:$('bet-status').value,profitOverrideCents:cashout?manual:null,
       notes:editorSource?.notes||'',bookmaker:editorSource?.bookmaker||'',createdAt:editorSource?.createdAt||new Date().toISOString()});
   }
@@ -770,16 +777,16 @@
     const returnPosition=useModal?{x:window.scrollX||0,y:window.scrollY||0,focus:document.activeElement,id:b.id}:null;
     if(editorModal)closeEditor();
     editorModal=useModal;editorReturn=returnPosition;
-    $('bet-form').reset(); $('bet-id').value=b?b.id:'';
+    $('bet-form').reset();lastProfitMode='net';$('combo-rest-odds').value='';$('combo-rest-confirm').checked=false;confirmedRestKey='';$('bet-id').value=b?b.id:'';
     editorNewId=b?'':id();
-    editorSource=b; editorSelectionDirty=!b;editorSportDirty=false;eventDraft=initEventDraft(b?.type==='combo'?null:b);comboNameDraft=b?.type==='combo'?b.event:'';
+    editorSource=b; editorSelectionDirty=!b;editorSportDirty=false;eventDraft=initEventDraft(b?.type==='combo'?null:b);if(!b&&active().entryDefaults)eventDraft.kind=active().entryDefaults.kind;comboNameDraft=b?.type==='combo'?b.event:'';
     editorLegs=b?.type==='combo'?b.legs.map(leg=>prepareLeg({...leg,choice:Core.chosenTip(leg),id:leg.id,status:leg.status})):[];
     $('combo-odds-mode').value=b?.type==='combo'?b.oddsMode:'auto';
     $('combo-settlement').value=b?.type==='combo'?b.settlementMode:'auto';
     $('bet-date').value=b?b.date:(view.day||today);
-    $('bet-sport').value=b?.type==='combo'?editableSport(b.legs[0]?.sport):editableSport(b?.sport||'Fußball'); $('bet-event').value=b?.event||''; $('bet-selection').value=b?.selection||'';
+    $('bet-sport').value=b?.type==='combo'?editableSport(b.legs[0]?.sport):editableSport(b?.sport||active().entryDefaults?.sport||'Fußball'); $('bet-event').value=b?.event||''; $('bet-selection').value=b?.selection||'';
     $('bet-stake').value=b?(b.stakeCents/100).toFixed(2).replace('.',I18n.decimalSeparator()):Number.isSafeInteger(active().defaultStakeCents)?(active().defaultStakeCents/100).toFixed(2).replace('.',I18n.decimalSeparator()):''; $('bet-odds').value=b?String(b.type==='combo'&&b.oddsMode==='manual'?b.manualOdds:b.odds).replace('.',I18n.decimalSeparator()):'';
-    $('bet-status').value=b?.status||'pending';
+    $('bet-status').value=b?.status||'pending';if(b?.type==='combo'&&b.oddsMode==='manual'&&b.legs.some(l=>l.status==='void'))$('combo-rest-odds').value=b.manualOdds;if(b?.type==='combo'&&b.oddsMode==='manual'){if(b.bookedOdds)$('bet-odds').value=b.bookedOdds;else if(b.legs.some(l=>l.status==='void')&&b.legs.some(l=>l.status!=='void'))$('bet-odds').value='';}$('bet-settlement-reason').value=b?.settlementReason||'adjustment';
     configureMarkets($('bet-sport').value,b?.market||'',!!b);
     $('bet-pick').value=b?Core.chosenTip({...b,market:b.market||$('bet-market').value}):'';
     $('bet-side').value=b?.side||'none'; $('bet-line').value=String(b?.line||'').replace('.',I18n.decimalSeparator());
@@ -804,7 +811,7 @@
       $('bet-editor').scrollIntoView({behavior:scrollBehavior(),block:'start'});
       $('bet-editor-title').focus({preventScroll:true});
     }
-    entryFlow?.refresh();
+    entryFlow?.refresh();AurumOddsInputs.refresh();
   }
   /*__ENTRY_WORKFLOW_HOOKS__*/
   function profitControls(){
@@ -819,12 +826,12 @@
     if(!['won','lost'].includes($('bet-status').value))throw entryFieldError('Für einen eigenen Gewinn-/Verlustbetrag zuerst „Gewonnen“ oder „Verloren“ wählen.','status');
     const raw=$('bet-profit-override').value.trim();
     if(!raw)throw entryFieldError('Bitte den tatsächlichen Gewinn oder Verlust eingeben. Für einen ausgeglichenen Betrag 0 eintragen.','profit');
-    const value=Core.signedDecimal(raw);
+    let value=Core.signedDecimal(raw);if($('bet-profit-input-mode').value==='payout'){const stake=Core.decimal($('bet-stake').value);if(value===null||value<0||stake===null)throw entryFieldError('Bitte eine gültige Auszahlung eingeben.','profit');value-=stake;}
     if(value===null)throw entryFieldError('Bitte Gewinn oder Verlust mit maximal 2 Nachkommastellen eingeben.','profit');
     return value;
   }
-  function preview() {
-    $('bet-profit-override').placeholder=$('bet-status').value==='won'?'Nettoprofit, z. B. 10,00':$('bet-status').value==='lost'?'Nettoprofit, z. B. −10,00':'Nettoprofit nach Einsatz';
+  function preview() {queueMicrotask(refreshSettlementFields);
+    $('bet-profit-override').placeholder=$('bet-profit-input-mode').value==='payout'?'Erhaltene Auszahlung':$('bet-status').value==='won'?'Nettoprofit, z. B. 10,00':$('bet-status').value==='lost'?'Nettoprofit, z. B. −10,00':'Nettoprofit nach Einsatz';
     if($('bet-type').value==='combo')return previewCombo();
     document.querySelectorAll('[data-form-status]').forEach(button=>button.disabled=false);
     const stake=Core.decimal($('bet-stake').value), odds=Core.decimal($('bet-odds').value,4), status=$('bet-status').value;
@@ -855,9 +862,10 @@
         b=singleFromEditor();
         if(existing?.type==='combo'&&!await confirmAction('Kombi in Einzelwette umwandeln?','Die einzelnen Tipps werden aus diesem Schein entfernt. Eine Sicherung des bisherigen Stands bleibt erhalten.'))return;
       }
+      b=finalizeSettlement(b,existing);
       const nextBets=existing?bets().map(item=>item.id===b.id?b:item):[...bets(),b];
       const nextView={year:Number(b.date.slice(0,4)),month:Number(b.date.slice(5,7))-1,day:null};
-      if(await commit({...active(),bets:nextBets})) {
+      if(await commit({...active(),bets:nextBets,entryDefaults:{sport:editableSport((b.type==='combo'?b.legs[0]:b).sport),kind:Core.eventParts(b.type==='combo'?b.legs[0]:b).kind}})) {
         entryFlow?.saved(b);entryJustSaved=true;
         try{if(!wasModal){view=nextView;pageLimit=100;render();}closeEditor();}finally{entryJustSaved=false;}
         if(nextRequested)openNextEntry(b);
@@ -866,6 +874,29 @@
       else showFormError('Die Wette konnte nicht gespeichert werden. Bitte den Speicherhinweis beachten.');
     } catch(error) {showFormError(error.message,error);}
   });
+  function finalizeSettlement(b,previous){
+    b={...b};
+    if(b.status==='pending')delete b.settledDate;
+    else if(previous?.settledDate)b.settledDate=previous.settledDate;
+    if(b.type==='combo'){
+      let original='';
+      if(b.oddsMode==='manual'){
+        const raw=$('bet-odds').value.trim();
+        if(raw){original=AurumOdds.canonical(raw);if(!original)throw entryFieldError('Ungültige gebuchte Quote.','odds');}
+        if(previous?.legs?.every(l=>l.status==='void')&&!previous.bookedOdds&&Number(original)===Number(previous.manualOdds))original='';
+      }else{
+        const same=previous?.oddsMode==='auto'&&b.legs.length===previous.legs.length&&b.legs.every((l,i)=>Number(l.odds)===Number(previous.legs[i].odds));
+        if(same&&previous.bookedOdds)original=previous.bookedOdds;
+        else try{original=Core.comboOdds(b.legs.map(l=>({...l,status:'won'})),'auto','',b.oddsPrecision||4);}catch{original='';}
+      }
+      if(original)b.bookedOdds=original;else delete b.bookedOdds;
+    }
+    if(b.profitOverrideCents!==null&&b.profitOverrideCents!==undefined)b.settlementReason=$('bet-settlement-reason').value;
+    return Core.validateBet(b);
+  }
+  function refreshSettlementFields(){if(!window.document?.documentElement)return;if($('combo-rest-confirm').checked&&confirmedRestKey!==restSignature()){$('combo-rest-confirm').checked=false;confirmedRestKey='';}const rest=$('bet-type').value==='combo'&&$('combo-odds-mode').value==='manual'&&editorLegs.some(l=>l.status==='void')&&editorLegs.some(l=>l.status!=='void')&&!$('bet-profit-custom').checked;$('combo-rest-price-field').classList.toggle('hidden',!rest);if($('bet-type').value==='combo')$('bet-odds-label').textContent=rest?'Gebuchte Gesamtquote (optional)':'Gesamtquote';DateFields.refresh();AurumOddsInputs.refresh();}
+  function duplicateBet(betId){const source=bets().find(b=>b.id===betId);if(!source)return;openBet(betId);$('bet-id').value='';editorNewId=id();editorSource={...source,status:'pending',profitOverrideCents:null,settledDate:undefined,settlementReason:undefined};$('bet-date').value=today;$('bet-status').value='pending';$('bet-profit-custom').checked=false;$('bet-profit-override').value='';if(source.type==='combo'){editorLegs=editorLegs.map(l=>({...l,id:id(),status:'pending'}));editorSource={...editorSource,legs:editorLegs.map(legFromDraft),settlementMode:'auto'};$('combo-settlement').value='auto';if(source.oddsMode==='manual')$('bet-odds').value=source.bookedOdds||source.manualOdds;}renderLegs();preview();$('bet-editor-title').textContent='Wette kopieren';$('modal-delete').classList.add('hidden');$('bet-save-next').classList.remove('hidden');DateFields.refresh();SelectMenus.refresh();editorBaseline=draftSignature(captureEntryDraft(true));}
+  function openPropBet(row){if(!row.manual){openBet(row.betId);if(row.combo)focusLeg(row.itemId);else $('bet-editor').querySelector('.entry-result').scrollIntoView({block:'nearest'});return;}openBet();const player=row.name+(row.jersey?' #'+row.jersey:'');eventDraft={...initEventDraft(null),kind:'player',player,dirty:true};$('bet-sport').value='Basketball';$('bet-date').value=row.date;configureMarkets('Basketball',row.marketKey||row.market);applyMarketRules(true);$('bet-event').value=player;$('bet-side').value=row.side;$('bet-line').value=row.line;structuredSelection();preview();DateFields.refresh();SelectMenus.refresh();}
   function singleFromEditor(){
     const editId=$('bet-id').value,existing=bets().find(b=>b.id===editId);
         const keepSelection=editorSource&&!editorSelectionDirty&&editorSource.type!=='combo';
@@ -886,7 +917,9 @@
     if(markEntryErrors(problem)){$('form-error').textContent='';return;}
     if(editorModal){const body=$('bet-editor').querySelector('.entry-body');body.scrollTop=body.scrollHeight;}
   }
-  for(const name of ['bet-stake','bet-odds','bet-status','bet-profit-override']) $(name).addEventListener('input',preview);
+  $('combo-rest-confirm').addEventListener('input',()=>{confirmedRestKey=$('combo-rest-confirm').checked?restSignature():'';});
+  for(const name of ['bet-stake','bet-odds','bet-status','bet-profit-override','bet-profit-input-mode','bet-settlement-reason','combo-rest-odds','combo-rest-confirm']) $(name).addEventListener('input',preview);
+  $('bet-profit-input-mode').addEventListener('change',()=>{const next=$('bet-profit-input-mode').value,amount=Core.signedDecimal($('bet-profit-override').value),stake=Core.decimal($('bet-stake').value);if(next!==lastProfitMode&&amount!==null&&stake!==null){const value=next==='payout'?amount+stake:amount-stake;if(next==='payout'&&value<0){$('bet-profit-input-mode').value=lastProfitMode;toast('Diese Netto-Abrechnung kann nicht als positive Auszahlung dargestellt werden.');SelectMenus.refresh();return;}$('bet-profit-override').value=(value/100).toFixed(2).replace('.',I18n.decimalSeparator());}lastProfitMode=next;preview();});
   $('bet-profit-custom').addEventListener('change',preview);
   $('bet-line').addEventListener('input',structuredSelection);
   $('bet-pick').addEventListener('input',structuredSelection);
@@ -921,7 +954,7 @@
       toast(`Ergebnis gespeichert: ${labels[value]}.`,async()=>{
         if(wasDemo!==isDemo)return toast('Bitte zuerst zum gleichen Journal zurückkehren.');
         const current=bets().find(b=>b.id===betId);if(!current)return;
-        if(await commit({...active(),bets:bets().map(b=>b.id===betId?{...b,status:previous.status,profitOverrideCents:previous.profitOverrideCents??null}:b)}))syncEditorResult(betId,previous.status,previous.profitOverrideCents??null);
+        if(await commit({...active(),bets:bets().map(b=>b.id===betId?{...b,status:previous.status,settledDate:previous.settledDate,profitOverrideCents:previous.profitOverrideCents??null}:b)}))syncEditorResult(betId,previous.status,previous.profitOverrideCents??null);
       });
     }else renderList();
   }
@@ -969,7 +1002,7 @@
       {id:'demo_combo_a',sport:'Fußball',event:'Hertha BSC - Bayern München',market:'Sieger',selection:'Hertha BSC',side:'none',line:'',odds:'1.35',status:'won'},
       {id:'demo_combo_b',sport:'NBA',event:'Tatum',market:'Punkte',selection:'Über 15,5 Punkte',side:'over',line:'15.5',odds:'1.65',status:'pending'}
     ]}));
-    return {...blank(),bets:items,accent:state.accent,...(state.designTheme?{designTheme:state.designTheme}:{}),...(state.designAccents?{designAccents:state.designAccents}:{}),language:state.language,currency:state.currency||'EUR',...(state.stakePresetsCents!==undefined?{stakePresetsCents:[...state.stakePresetsCents]}:{})};
+    return {...blank(),bets:items,accent:state.accent,...(state.designTheme?{designTheme:state.designTheme}:{}),...(state.designAccents?{designAccents:state.designAccents}:{}),language:state.language,oddsFormat:state.oddsFormat||'decimal',currency:state.currency||'EUR',...(state.stakePresetsCents!==undefined?{stakePresetsCents:[...state.stakePresetsCents]}:{})};
   }
   function demoEnter() {
     if(isDemo)return;
@@ -1138,7 +1171,7 @@
     }catch(error){toast('Wiederherstellung nicht möglich: '+error.message);}
   }
   async function exportCSV(all=false) {
-    try{const selected=all?bets():bets().filter(b=>b.date.startsWith(prefix()));const saved=await download(new Blob([Core.csv([...selected].sort((a,b)=>a.date.localeCompare(b.date)),{language:I18n.language,translate:I18n.t,currency:I18n.currency})],{type:'text/csv;charset=utf-8'}),filename('csv',all));toast(saved?`${selected.length} Wetten als CSV gespeichert.`:'Export abgebrochen.');}
+    try{const ids=new Set(reportBets().filter(b=>b.date.startsWith(prefix())).map(b=>b.id));const selected=all?bets():bets().filter(b=>ids.has(b.id));const saved=await download(new Blob([Core.csv([...selected].sort((a,b)=>a.date.localeCompare(b.date)),{language:I18n.language,translate:I18n.t,currency:I18n.currency})],{type:'text/csv;charset=utf-8'}),filename('csv',all));toast(saved?`${selected.length} Wetten als CSV gespeichert.`:'Export abgebrochen.');}
     catch(error){toast('Export nicht gespeichert: '+String(error?.message||error));}
   }
 
@@ -1158,11 +1191,11 @@
     text('A U R U M',margin+60,67,22,'#f2f4f8',600);text('DEIN WETTJOURNAL',margin+61,88,10,muted,500);
     text(isDemo?'DEMO · BEISPIELDATEN':'DEINE MONATSBILANZ',W-margin,72,16,accent,500,'right');
     text(monthName(),margin,160,43,'#f2f4f8',600);text('Jede Wette an einem Ort. Jeder Tag im Blick.',margin,197,18,muted);
-    const s=Core.monthStats(bets(),prefix()),boxW=(W-margin*2-32)/3;
+    const s=Core.monthStats(reportBets(),prefix()),boxW=(W-margin*2-32)/3;
     const metric=(index,label,value,tint='#f2f4f8',sub='')=>{const x=margin+index*(boxW+16);rr(x,230,boxW,109,12,'#141922','#2b3341');text(label,x+23,262,13,muted,500);text(value,x+23,307,31,tint,600);if(sub)text(sub,x+boxW-22,306,14,muted,400,'right');};
     metric(0,'MONATSPROFIT',money(s.profit,true),color(s.profit));metric(1,'GEWINNTAGE',`${s.winningDays} / ${s.decidedDays}`,'#f2f4f8');metric(2,'BILANZ · W–L–P',`${s.won} – ${s.lost} – ${s.pending}`,'#f2f4f8',s.void?`${s.void} storniert`:'');
     ['MONTAG','DIENSTAG','MITTWOCH','DONNERSTAG','FREITAG','SAMSTAG','SONNTAG'].forEach((day,index)=>text(day,margin+index*(cellW+gap)+cellW/2,gridTop-17,12,muted,500,'center'));
-    const daily=Core.days(bets());
+    const daily=Core.days(reportBets());
     for(let day=1;day<=count;day++) {
       const idx=offset+day-1,x=margin+(idx%7)*(cellW+gap),y=gridTop+Math.floor(idx/7)*(cellH+gap),date=prefix()+'-'+pad(day),d=daily[date];
       const bg=d?.profit>0?'#142b23':d?.profit<0?'#2d1d23':d?.pending?'#242117':'#11161e';
@@ -1175,12 +1208,12 @@
         text(`${d.won}W · ${d.lost}L · ${d.pending}P${d.void?' · '+d.void+'S':''}`,x+16,y+105,13,muted);
       }else text('—',x+16,y+80,24,'#465367');
     }
-    const yStats=Core.stats(bets().filter(b=>b.date.startsWith(view.year+'-')));
+    const yStats=Core.stats(reportBets().filter(b=>b.date.startsWith(view.year+'-')));
     text('JAHRESÜBERSICHT '+view.year,margin,annualTop,14,muted,600);
     text('Jahresprofit '+money(yStats.profit,true),W-margin,annualTop,22,color(yStats.profit),600,'right');
     const smallGap=8,smallW=(W-margin*2-11*smallGap)/12;
     for(let index=0;index<12;index++) {
-      const m=Core.monthStats(bets(),`${view.year}-${pad(index+1)}`),x=margin+index*(smallW+smallGap),y=annualTop+20;
+      const m=Core.monthStats(reportBets(),`${view.year}-${pad(index+1)}`),x=margin+index*(smallW+smallGap),y=annualTop+20;
       rr(x,y,smallW,84,8,index===view.month?accent+'18':'#141922',index===view.month?accent:'#2b3341');text(shortMonths[index].toLocaleUpperCase(I18n.locale()),x+11,y+23,11,muted,500);
       const label=m.total?money(m.profit,true):'—';text(label,x+11,y+50,fit(label,smallW-20,16),color(m.profit),600);if(m.total)text(`${m.won}W · ${m.lost}L · ${m.pending}P`,x+11,y+69,9,muted);
     }
@@ -1242,6 +1275,7 @@
       case 'leg-remove':if(editorLegs.length>2){const at=editorLegs.findIndex(leg=>leg.id===button.dataset.leg);editorLegs=editorLegs.filter(leg=>leg.id!==button.dataset.leg);renderLegs();preview();focusLeg(editorLegs[Math.min(at,editorLegs.length-1)].id);}break;
       case 'combo-toggle':if(expandedCombos.has(button.dataset.id))expandedCombos.delete(button.dataset.id);else expandedCombos.add(button.dataset.id);renderList();break;
       case 'leg-settle':await settleLeg(button.dataset.id,button.dataset.leg,button.dataset.result);break;
+      case 'duplicate':duplicateBet(button.dataset.id);break;
       case 'settle-won':await settleBet(button.dataset.id,'won');break;
       case 'settle-lost':await settleBet(button.dataset.id,'lost');break;
       case 'settle-void':await settleBet(button.dataset.id,'void');break;
@@ -1314,8 +1348,9 @@
   studio=AurumStudio.create({getState:active,download,toast,today,prefix,isDemo:()=>isDemo});
   statisticsUI=AurumStatisticsUI.create({getState:active,openStudio:options=>studio.open(options),today});
   rosterUI=AurumRoster.create({eligible:node=>{if(node.id==='live-prop-player')return true;if(node.id==='bet-event')return $('bet-type').value!=='combo'&&eventDraft?.kind==='player'&&Core.isBasketball($('bet-sport').value);if(node.dataset.legField!=='event')return false;const leg=editorLegs.find(x=>x.id===node.closest('[data-leg-id]')?.dataset.legId);return !!leg&&leg.eventDraft.kind==='player'&&Core.isBasketball(leg.sport);}});
-  liveUI=AurumLive.create({native,getBets:()=>bets(),getPrefs:()=>active(),isDemo:()=>isDemo,download,toast,confirm:confirmAction});
+  liveUI=AurumLive.create({openBet:openPropBet,native,getBets:()=>bets(),getPrefs:()=>active(),isDemo:()=>isDemo,download,toast,confirm:confirmAction});
   ladderUI=AurumLadder.create({native,download,toast,confirm:confirmAction,getPrefs:()=>active(),isDemo:()=>isDemo});
+  AurumCSVImport.create({getState:active,commit,toast,isDemo:()=>isDemo,onImported:()=>{resetFilters(false);render();}});
   UIChrome.configure({toast});hydrateIcons();render();showView('tracker');
   if(firstLaunch&&!corrupt)onboarding.open();
   DesignThemes.create({getState:active,save:next=>commit(next,{present:DesignThemes.transition})});

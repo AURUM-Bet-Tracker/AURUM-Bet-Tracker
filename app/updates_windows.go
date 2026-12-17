@@ -50,6 +50,25 @@ func requestID(payload string) (string, error) {
 	return r.RequestID, nil
 }
 func (h *updateHost) Handle(operation, payload string) (any, error) {
+	if TestBuild == "1" {
+		result := updates.Result{Current: Version, Enabled: false, Status: "disabled"}
+		switch operation {
+		case "updates-status":
+			return map[string]any{"current": Version, "enabled": false, "status": "disabled", "testBuild": true}, nil
+		case "updates-preferences":
+			return result, nil
+		case "updates-check":
+			id, err := requestID(payload)
+			if err != nil {
+				return nil, err
+			}
+			h.emit("aurum-updates-result", map[string]any{"requestId": id, "result": result})
+			return true, nil
+		default:
+			return nil, errors.New("Öffentliche Updates sind in dieser isolierten Testversion deaktiviert.")
+		}
+	}
+
 	switch operation {
 	case "updates-status":
 		return h.service.Status(), nil

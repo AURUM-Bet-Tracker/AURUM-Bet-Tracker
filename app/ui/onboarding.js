@@ -2,7 +2,7 @@
 const Onboarding=(()=>{
   function create({Core,I18n,getState,save,restore,onStart,onDemo}) {
     const $=id=>document.getElementById(id),dialog=$('onboarding-dialog');
-    let step=0,busy=false,accent='gold',originLanguage='de';
+    let step=0,busy=false,accent='gold',originLanguage='en';
     const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     function theme() {
       const current=Core.themes.find(t=>t.id===accent)||Core.themes[0];
@@ -22,7 +22,10 @@ const Onboarding=(()=>{
       const valid=Core.isCurrency($('setup-currency').value);
       $('setup-error').textContent=valid?'':'Bitte eine unterstützte Währung wählen.';
       if(!valid){I18n.localize(dialog);$('setup-currency').focus();}
-      return valid;
+      if(!valid)return false;
+      const validOdds=['decimal','american'].includes($('setup-odds-format').value);
+      if(!validOdds){$('setup-error').textContent='Bitte ein gültiges Quotenformat wählen.';I18n.localize(dialog);$('setup-odds-format').focus();}
+      return validOdds;
     }
     function close() {
       if(busy)return;
@@ -31,7 +34,7 @@ const Onboarding=(()=>{
     function setBusy(value) {busy=value;dialog.setAttribute('aria-busy',String(value));dialog.querySelectorAll('button,input,select').forEach(node=>node.disabled=value);}
     async function finish(action) {
       if(busy||!validate())return;
-      const options={language:$('setup-language').value,accent,currency:$('setup-currency').value};
+      const options={language:$('setup-language').value,accent,currency:$('setup-currency').value,oddsFormat:$('setup-odds-format').value};
       setBusy(true);let ok=false;
       try {ok=await save(options);if(!ok)throw new Error('Die Einrichtung konnte nicht gespeichert werden. Bitte erneut versuchen.');}
       catch(error){$('setup-error').textContent=error.message;I18n.localize(dialog);}
@@ -42,8 +45,9 @@ const Onboarding=(()=>{
     }
     function open() {
       if(busy||dialog.open)return;
-      const state=getState();originLanguage=state.language||'de';accent=state.accent||'gold';
-      $('setup-language').value=originLanguage;
+      const state=getState();originLanguage=state.language||'en';accent=state.accent||'gold';
+      $('setup-language').value=originLanguage;I18n.setLanguage(originLanguage);
+      $('setup-odds-format').value=state.oddsFormat==='american'?'american':'decimal';
       $('setup-currency').innerHTML=Core.currencies.map(item=>`<option value="${esc(item.code)}">${esc(item.code)} · ${esc(item.label)}</option>`).join('');
       $('setup-currency').value=state.currency||'EUR';
       $('setup-themes').innerHTML=Core.themes.map(t=>`<button type="button" class="theme-choice" data-setup-theme="${esc(t.id)}" style="--swatch:${esc(t.color)}" aria-pressed="false"><i></i>${esc(t.label)}</button>`).join('');

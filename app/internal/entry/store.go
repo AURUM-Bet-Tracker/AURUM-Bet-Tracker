@@ -82,7 +82,7 @@ var sports = map[string]bool{"Fußball": true, "Basketball": true, "Handball": t
 var fields = map[string]bool{}
 
 func init() {
-	for _, s := range []string{"bet-id", "bet-type", "bet-date", "bet-sport", "bet-event", "bet-home-team", "bet-away-team", "bet-selection", "bet-market", "bet-pick", "bet-side", "bet-line", "bet-odds", "bet-stake", "bet-status", "bet-profit-override", "combo-odds-mode", "combo-settlement"} {
+	for _, s := range []string{"bet-id", "bet-type", "bet-date", "bet-sport", "bet-event", "bet-home-team", "bet-away-team", "bet-selection", "bet-market", "bet-pick", "bet-side", "bet-line", "bet-odds", "bet-stake", "bet-status", "bet-profit-override", "bet-settled-date", "bet-profit-input-mode", "bet-settlement-reason", "combo-rest-odds", "combo-odds-mode", "combo-settlement"} {
 		fields[s] = true
 	}
 }

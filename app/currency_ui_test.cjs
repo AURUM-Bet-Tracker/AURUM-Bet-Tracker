@@ -14,7 +14,7 @@ async function main(){
  assert.deepEqual(Array.from(app.d.querySelectorAll('[data-stake]'),b=>Number(b.dataset.stake)),[5,10,15,20,25,50,100,250,500]);
  app.click('#profit-chart-toggle');app.click('[data-action="profit-close"]');app.click('[data-action="settings"]');
  app.change('#settings-currency','USD');assert.match(app.$('.bet-stake').textContent,/€/,'Display must wait for file ACK');
- await until(()=>!app.d.body.classList.contains('is-saving'));assert.equal(app.saved().currency,'USD');assert.equal(app.saved().version,5);assert.deepEqual(app.saved().bets,before);
+ await until(()=>!app.d.body.classList.contains('is-saving'));assert.equal(app.saved().currency,'USD');assert.equal(app.saved().version,6);assert.deepEqual(app.saved().bets,before);
  assert.match(app.$('.bet-stake').textContent,/\$/);assert.match(app.$('#profit-chart-total').textContent,/\$/);assert.match(app.$('#profit-chart-note').textContent,/\$/);
  assert.match(app.$('#profit-chart-svg .chart-grid').textContent,/\$/);assert.match(app.$('#days-grid [data-date="2026-12-07"]').textContent,/\$/);
  assert.match(app.$('#calendar-currency-note').textContent,/USD/);assert.match(app.$('#annual-total').textContent,/\$/);
@@ -37,7 +37,7 @@ async function main(){
  app.click('[data-action="settings"]');app.change('#settings-currency','CHF');await until(()=>!app.d.body.classList.contains('is-saving'));
  assert.equal(app.$('#bet-event').value,'Draft stays');assert.equal(app.$('#bet-stake').value,'12.50');assert.match(app.$('#preview-profit').textContent,/CHF/);
  app.click('#settings-dialog [data-close="settings-dialog"]');app.click('#bet-editor [data-action="editor-close"]');
- app.click('[data-action="export-all-csv"]');await until(()=>app.exports.length===2);const csv=app.exports[1].data.toString();assert.match(csv,/Stake_CHF/);assert.match(csv,/Profit_override_CHF/);assert.match(csv,/Currency/);assert.doesNotMatch(csv,/_EUR/);assert.match(csv,/;CHF\r?\n/);
+ app.click('[data-action="export-all-csv"]');await until(()=>app.exports.length===2);const csv=app.exports[1].data.toString();assert.match(csv,/Stake_CHF/);assert.match(csv,/Profit_override_CHF/);assert.match(csv,/Currency/);assert.doesNotMatch(csv,/_EUR/);const parsedCSV=require('./ui/csv-core.js').parse(csv);const currencyIndex=parsedCSV.header.indexOf('Currency');assert.ok(currencyIndex>=0);assert.ok(parsedCSV.rows.every(row=>row.cells[currencyIndex]==='CHF'));
  app.click('#calendar-toggle');app.click('[data-action="export-png"]');await until(()=>app.exports.length===3);app.click('[data-action="export-pdf"]');await until(()=>app.exports.length===4);
  assert.ok(canvas.some(value=>value.includes('CHF')));assert.ok(canvas.some(value=>value.includes('Profit / loss by recorded date')));assert.equal(canvas.some(value=>/€|Euro/.test(value)),false);
  // A foreign-currency merge is rejected; explicit restore adopts its currency.

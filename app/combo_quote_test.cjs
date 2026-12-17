@@ -9,7 +9,7 @@ for(const [factors,expected] of [[['1.15','1.15'],'1.32'],[['1.125','1'],'1.13']
 }
 const old=slip([leg('a','1.15'),leg('b','1.15')]);assert.equal(old.odds,'1.3225');assert.equal(Core.profit(old),3225);assert.equal(old.oddsPrecision,undefined);
 for(const version of [2,3,4]){
- const raw={app:'AURUM',version,currency:'EUR',bets:[old]};const after=Core.validateBackup(raw);assert.equal(after.version,5);assert.deepEqual(after.bets,[old]);assert.equal(Core.profit(after.bets[0]),3225);
+ const raw={app:'AURUM',version,currency:'EUR',bets:[old]};const after=Core.validateBackup(raw);assert.equal(after.version,6);assert.deepEqual(after.bets,[old]);assert.equal(Core.profit(after.bets[0]),3225);
 }
 const precise=slip([leg('a','1.15'),leg('b','1.15')],{oddsPrecision:2});assert.equal(Core.profit(precise),3200);
 assert.deepEqual(Core.validateBackup({app:'AURUM',version:5,currency:'USD',bets:[precise]}).bets,[precise]);

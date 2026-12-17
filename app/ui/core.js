@@ -123,11 +123,12 @@ const Core = (() => {
     const profitOverrideCents = raw.profitOverrideCents ?? null;
     if (profitOverrideCents !== null && (!Number.isSafeInteger(profitOverrideCents) || Math.abs(profitOverrideCents) > 100000000000)) throw fieldError('Die manuelle Profitangabe ist ungültig.','profit');
     if (profitOverrideCents !== null && !['won','lost'].includes(raw.status)) throw fieldError('Manueller Profit ist nur bei gewonnenen oder verlorenen Wetten möglich.','status');
-    return { ...metadata, type: 'single', id: raw.id, date: raw.date, event, selection, sport: raw.sport, status: raw.status,
+    const extra={};if(raw.settledDate){if(!validDate(raw.settledDate)||raw.status==='pending')throw fieldError('Bitte ein gültiges Abrechnungsdatum wählen.','settledDate');extra.settledDate=raw.settledDate;}if(raw.bookedOdds!==undefined&&raw.bookedOdds!==''){if(decimal(raw.bookedOdds,4)===null||Number(raw.bookedOdds)<1||Number(raw.bookedOdds)>1000)throw fieldError('Ungültige gebuchte Quote.','odds');extra.bookedOdds=String(Number(raw.bookedOdds));}if(raw.settlementReason!==undefined){if(!['adjustment','cashout'].includes(raw.settlementReason))throw fieldError('Ungültiger Abrechnungsgrund.','profit');if(!['won','lost'].includes(raw.status)||!Number.isSafeInteger(profitOverrideCents))throw fieldError('Abrechnungsgrund benötigt eine manuelle W/L-Abrechnung.','profit');if(raw.settlementReason==='cashout'&&(profitOverrideCents < -stake || profitOverrideCents>0&&raw.status!=='won'||profitOverrideCents<0&&raw.status!=='lost'))throw fieldError('Cashout-Ergebnis muss zum Nettobetrag passen.','status');extra.settlementReason=raw.settlementReason;}
+    return { ...extra, ...metadata, type: 'single', id: raw.id, date: raw.date, event, selection, sport: raw.sport, status: raw.status,
       stakeCents: stake, odds: String(odds / 10000), bookmaker, notes, market, side, line, profitOverrideCents,
       createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : new Date().toISOString() };
   }
-  const schemaVersion = 5, maxLegs = 20;
+  const schemaVersion = 6, maxLegs = 20;
   // The concrete pick stays in the existing selection string: older versions
   // can retain it without understanding a new field or schema.
   function chosenTip(bet) {
@@ -219,6 +220,10 @@ const Core = (() => {
   function potentialProfit(bet) {
     return bet.status==='pending' ? profit({...bet,status:'won',profitOverrideCents:null}) : null;
   }
+  function betSport(b){if(b.type!=='combo')return sportLabel(b.sport);const groups=[...new Set(b.legs.map(l=>sportLabel(l.sport)))];return groups.length===1?groups[0]:'Gemischte Kombi';}
+  const matchesSport=(b,sport)=>sport==='all'||sport==='Kombi'&&b.type==='combo'||betSport(b)===sport;
+  // Historical test metadata is readable, but reporting always uses the bet date.
+  function reportingBets(bets){return bets;}
   function stats(bets) {
     const result = { total: bets.length, won: 0, lost: 0, pending: 0, void: 0, profit: 0, stake: 0, settledStake: 0, pendingStake: 0, winrate: null, roi: null };
     for (const bet of bets) {
@@ -278,7 +283,7 @@ const Core = (() => {
     return [...grouped.values()].sort((a,b)=>a.date.localeCompare(b.date)).map(day=>({...day,total:total+=day.profit}));
   }
   function validateBackup(input) {
-    if (!input || input.app !== 'AURUM' || ![1,2,3,4,schemaVersion].includes(input.version) || !Array.isArray(input.bets)) throw new Error('Dies ist keine unterstützte AURUM-Sicherung.');
+    if (!input || input.app !== 'AURUM' || ![1,2,3,4,5,schemaVersion].includes(input.version) || !Array.isArray(input.bets)) throw new Error('Dies ist keine unterstützte AURUM-Sicherung.');
     if(input.stakePresetsCents!==undefined&&!validStakePresets(input.stakePresetsCents))throw new Error('Ungültige Einsatzfavoriten in der Sicherung.');
     const currency=input.currency??(input.version<4?'EUR':null);
     if(!isCurrency(currency)||(input.version<4&&currency!=='EUR'))throw new Error('Die Sicherung enthält keine gültige Journalwährung.');
@@ -289,7 +294,7 @@ const Core = (() => {
     const ids = new Set(bets.map(bet => bet.id));
     if (ids.size !== bets.length) throw new Error('Die Sicherung enthält doppelte Wett-IDs.');
     const designPrefs={};if(input.designTheme!==undefined)designPrefs.designTheme=designThemes.some(t=>t.id===input.designTheme)?input.designTheme:'classic';if(input.designAccents&&typeof input.designAccents==='object'&&!Array.isArray(input.designAccents))designPrefs.designAccents=Object.fromEntries(designThemes.filter(t=>themes.some(a=>a.id===input.designAccents[t.id])).map(t=>[t.id,input.designAccents[t.id]]));
-    return { app: 'AURUM', version: schemaVersion, currency, bets, ...designPrefs, ...(input.stakePresetsCents!==undefined?{stakePresetsCents:[...input.stakePresetsCents]}:{}), ...(Number.isSafeInteger(input.defaultStakeCents)&&input.defaultStakeCents>=1&&input.defaultStakeCents<=100000000?{defaultStakeCents:input.defaultStakeCents}:{}), accent: themes.some(theme=>theme.id===input.accent)?input.accent:'gold', language:input.language==='en'?'en':'de', updatedAt: new Date().toISOString() };
+    return { app: 'AURUM', version: schemaVersion, currency, bets, oddsFormat:input.oddsFormat==='american'?'american':'decimal', dateBasis:'bet', ...(input.entryDefaults&&sportOptions.includes(input.entryDefaults.sport)&&['match','player'].includes(input.entryDefaults.kind)?{entryDefaults:{sport:input.entryDefaults.sport,kind:input.entryDefaults.kind}}:{}), ...designPrefs, ...(input.stakePresetsCents!==undefined?{stakePresetsCents:[...input.stakePresetsCents]}:{}), ...(Number.isSafeInteger(input.defaultStakeCents)&&input.defaultStakeCents>=1&&input.defaultStakeCents<=100000000?{defaultStakeCents:input.defaultStakeCents}:{}), accent: themes.some(theme=>theme.id===input.accent)?input.accent:'gold', language:input.language==='en'?'en':'de', updatedAt: new Date().toISOString() };
   }
   function csv(bets, options={}) {
     const currency=options.currency??'EUR';
@@ -311,9 +316,9 @@ const Core = (() => {
     headers.push('Wettmarkt','Richtung','Linie','Manueller_Profit_EUR','Wetttyp','Kombi_Tipps_JSON','Quotenmodus','Manuelle_Gesamtquote','Abrechnung');
     const englishHeaders=['ID','Date','Sport','Event','Selection','Bookmaker','Stake_EUR','Decimal_odds','Result','Profit_EUR','Notes','Market','Direction','Line','Profit_override_EUR','Bet_type','Combo_legs_JSON','Odds_mode','Manual_total_odds','Settlement'];
     const currencyHeaders=(english?englishHeaders:headers).map(value=>value.replace(/_EUR$/,'_'+currency));
-    currencyHeaders.push(english?'Currency':'Währung');rows.forEach(row=>row.push(currency));
+    currencyHeaders.push(english?'Currency':'Währung','Booked_odds','Settlement_reason');rows.forEach((row,i)=>row.push(currency,bets[i].bookedOdds||'',bets[i].settlementReason||''));
     return '\uFEFF' + [currencyHeaders, ...rows].map(row => row.join(';')).join('\r\n');
   }
-  return { designThemes, marketRule, validMarketChoice, playerMarkets, eventMetadata, eventParts, defaultStakePresetsCents, validStakePresets, themes, currencies, isCurrency, sportOptions, sportLabel, isBasketball, marketLabel, selectionLabel, marketsFor, marketForSport, schemaVersion, maxLegs, chosenTip, handicapLine, pickSelection, comboOdds, comboStatus, validateLeg, statuses, sports, decimal, signedDecimal, validDate, validateBet, validateBackup, profit, potentialProfit, stats, days, monthStats, rangeBounds, profitSeries, csv };
+  return { betSport, matchesSport, reportingBets, designThemes, marketRule, validMarketChoice, playerMarkets, eventMetadata, eventParts, defaultStakePresetsCents, validStakePresets, themes, currencies, isCurrency, sportOptions, sportLabel, isBasketball, marketLabel, selectionLabel, marketsFor, marketForSport, schemaVersion, maxLegs, chosenTip, handicapLine, pickSelection, comboOdds, comboStatus, validateLeg, statuses, sports, decimal, signedDecimal, validDate, validateBet, validateBackup, profit, potentialProfit, stats, days, monthStats, rangeBounds, profitSeries, csv };
 })();
 if (typeof module !== 'undefined') module.exports = Core;

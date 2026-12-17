@@ -34,13 +34,14 @@ async function main(){
   expect(app,['6','3 – 1','75 %','+3,00 €','1']);assert.equal(animations.length,0);
   const firstCard=app.$('#global-stats .stat');
   app.change('#filter-sport','Basketball');
-  expect(app,['2','1 – 0','100 %','+8,00 €','1']);
+  expect(app,['1','0 – 0','—','0,00 €','1']);
   assert.equal(app.$('#global-stats .stat'),firstCard,'Cards remain in place');
   assert.ok(app.d.querySelectorAll('[data-stat-counter]').length>0);
   for(const node of app.d.querySelectorAll('.stat-value-previous'))assert.equal(node.getAttribute('aria-hidden'),'true');
   assert.equal(app.$('.bet-row[data-id="NBA-Spieler"] .bet-desc').textContent,'PTS+REB+AST');
+  app.change('#filter-sport','Gemischte Kombi');expect(app,['1','1 – 0','100 %','+8,00 €','0']);
   app.click('[data-action="combo-toggle"][data-id="Mixed-Kombi"]');
-  assert.equal(app.$('.combo-leg-main span').textContent,'PTS+REB+AST');
+  assert.equal(app.$('.combo-leg-main span').textContent,'PTS+REB+AST');app.change('#filter-sport','Basketball');
   // Rapid changes cancel outgoing animations and retain only one old layer/card.
   const oldLayers=Array.from(app.d.querySelectorAll('[data-stat-counter]'));app.change('#filter-status','pending');
   expect(app,['1','0 – 0','—','0,00 €','1']);
@@ -52,8 +53,8 @@ async function main(){
   app.fill('#search','PRA');expect(app,['2','1 – 0','100 %','+8,00 €','1']);
   app.fill('#search','');app.change('#filter-status','lost');expect(app,['1','0 – 1','0 %','-20,00 €','0']);
   app.change('#filter-status','void');expect(app,['1','0 – 0','—','0,00 €','0']);
-  app.change('#filter-status','all');app.change('#filter-sport','Fußball');expect(app,['4','3 – 1','75 %','+3,00 €','0']);
-  app.change('#filter-scope','month');expect(app,['3','2 – 1','66,7 %','-7,00 €','0']);
+  app.change('#filter-status','all');app.change('#filter-sport','Fußball');expect(app,['3','2 – 1','66,7 %','-5,00 €','0']);
+  app.change('#filter-scope','month');expect(app,['2','1 – 1','50 %','-15,00 €','0']);
   app.change('#filter-sport','all');expect(app,['5','2 – 1','66,7 %','-7,00 €','1']);
   // Calendar keeps the complete month, regardless of the tracker filters.
   app.change('#filter-status','lost');app.click('#calendar-toggle');
@@ -108,13 +109,13 @@ async function checkFilterChips(){
  app.click(chip('scope'));assert.deepEqual(snapshot(),['','all','all','all','','']);assert.equal(values(app)[0],'6');assert.ok(host().classList.contains('hidden'));assert.equal(app.d.activeElement,app.$('#filter-scope-control'));
  assert.equal(app.$('#profit-filter-scope').value,'30d');assert.equal(app.$('#profit-chart-total').textContent,chartTotal);
  app.change('#filter-sport','Basketball');app.change('#filter-scope','month');assert.equal(app.$(chip('scope')+' .filter-chip-label').textContent,'Dezember 2026');
- app.click('#calendar-toggle');app.click('[data-action="day"][data-date="2026-12-07"]');assert.deepEqual(chips(),['sport','day']);assert.match(app.$('#selected-day-chip').textContent,/7.*Dez.*2026/);assert.equal(values(app)[0],'2');
+ app.click('#calendar-toggle');app.click('[data-action="day"][data-date="2026-12-07"]');assert.deepEqual(chips(),['sport','day']);assert.match(app.$('#selected-day-chip').textContent,/7.*Dez.*2026/);assert.equal(values(app)[0],'1');
  app.click(chip('day'));assert.deepEqual(chips(),['sport','scope']);assert.equal(app.$('#filter-sport').value,'Basketball');assert.equal(app.$('#filter-scope').value,'month');assert.equal(app.$('.day.selected'),null);
  app.change('#filter-scope','year');assert.equal(app.$(chip('scope')+' .filter-chip-label').textContent,'2026');
  app.click('#calendar-toggle');app.click('[data-action="year-prev"]');app.click('.navigation [data-action="view-tracker"]');assert.equal(app.$(chip('scope')+' .filter-chip-label').textContent,'2026','This-year chip follows its effective range, not the browsed calendar year');app.click('[data-action="year-next"]');
  app.change('#filter-scope','custom');app.change('#filter-from','2026-12-07');app.change('#filter-to','2026-12-08');assert.match(app.$(chip('scope')).textContent,/07\.12\.2026.*08\.12\.2026/);
  app.change('#filter-from','2026-12-09');assert.match(app.$(chip('scope')).textContent,/Bitte prüfen/);assert.equal(values(app)[0],'0');
- app.click(chip('scope'));assert.deepEqual(snapshot(),['','Basketball','all','all','','']);assert.ok(app.$('#range-error').classList.contains('hidden'));assert.equal(values(app)[0],'2');
+ app.click(chip('scope'));assert.deepEqual(snapshot(),['','Basketball','all','all','','']);assert.ok(app.$('#range-error').classList.contains('hidden'));assert.equal(values(app)[0],'1');
  assert.equal(app.writes(),writes);assert.equal(data.data,raw);
  const literal='Gewonnen <img src=x onerror="alert(1)"> & Tennis';app.fill('#search',literal);assert.equal(app.$(chip('search')+' .filter-chip-label').textContent,'Suche: '+literal);assert.equal(host().querySelector('img'),null);
  app.click('#language-en');await until(()=>!app.d.body.classList.contains('is-saving'));

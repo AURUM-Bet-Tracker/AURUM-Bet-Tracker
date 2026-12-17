@@ -1,4 +1,4 @@
-AURUM Desktop 4.0.0 — Third-party notices
+AURUM v0.1.0-beta.15 — Third-party notices
 
 The application uses the following third-party components. go-webview2 includes
 local AURUM modifications; see VENDOR_PATCHES.md. All original licenses follow.

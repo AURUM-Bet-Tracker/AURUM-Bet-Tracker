@@ -2,9 +2,9 @@ const assert=require('node:assert/strict');
 const {boot,until,delay,legacy}=require('./ui_test.cjs');
 async function main(){
  const disk={data:'',revision:'',recovery:''};let app=boot(disk);await until(()=>app.$('#onboarding-dialog').open);
- assert.equal(app.writes(),0);assert.equal(app.$('#setup-stake'),null);assert.equal(app.$('#setup-currency').value,'EUR');
+ assert.equal(app.writes(),0);assert.equal(app.$('#setup-language').value,'en');assert.equal(app.$('#setup-odds-format').value,'decimal');assert.equal(app.$('#setup-stake'),null);assert.equal(app.$('#setup-currency').value,'EUR');
  assert.ok(app.$('#setup-next').classList.contains('primary'));assert.ok(app.$('#setup-tracker').classList.contains('hidden'));
- app.change('#setup-language','en');app.click('[data-setup-theme="blue"]');app.change('#setup-currency','USD');
+ app.change('#setup-language','en');app.change('#setup-odds-format','american');app.click('[data-setup-theme="blue"]');app.change('#setup-currency','USD');
  assert.equal(app.$('#onboarding-title').textContent,'Welcome to AURUM');assert.match(app.$('#setup-currency').textContent,/British pound/);
  app.change('#setup-currency','XYZ');app.click('#setup-next');assert.equal(app.$('#setup-guide').classList.contains('hidden'),true);assert.match(app.$('#setup-error').textContent,/supported currency/);
  app.change('#setup-currency','USD');app.click('#setup-next');assert.equal(app.$('#setup-guide').classList.contains('hidden'),false);assert.equal(app.writes(),0);
@@ -13,7 +13,7 @@ async function main(){
  app.fail(true);app.click('#setup-tracker');assert.equal(app.$('#onboarding-dialog').getAttribute('aria-busy'),'true');await until(()=>!app.d.body.classList.contains('is-saving'));
  assert.equal(disk.data,'');assert.equal(app.$('#onboarding-dialog').open,true);assert.match(app.$('#setup-error').textContent,/could not be saved/);
  app.fail(false);app.click('#setup-tracker');await until(()=>!app.$('#onboarding-dialog').open);
- assert.equal(app.saved().language,'en');assert.equal(app.saved().accent,'blue');assert.equal(app.saved().currency,'USD');assert.equal(app.saved().version,5);assert.equal(app.saved().bets.length,0);
+ assert.equal(app.saved().language,'en');assert.equal(app.saved().oddsFormat,'american');assert.equal(app.saved().accent,'blue');assert.equal(app.saved().currency,'USD');assert.equal(app.saved().version,6);assert.equal(app.saved().bets.length,0);
  assert.ok(app.$('#bet-editor').classList.contains('hidden'),'Tracker is primary and does not open a bet');
  assert.equal(app.$('#page-title').textContent,'AURUM - Your Tracker');
  app.click('.tracker-actions [data-action="add"]');assert.equal(app.$('label[for="bet-stake"]').textContent,'Stake (USD)');assert.equal(app.$('#bet-stake').value,'');
@@ -23,12 +23,12 @@ async function main(){
  const old={data:JSON.stringify({app:'AURUM',version:1,accent:'gold',bets:[legacy]}),revision:'1'};
  app=boot(old);await until(()=>app.$('#global-stats').children.length===5);assert.equal(app.$('#onboarding-dialog').open,false);assert.equal(app.writes(),0);assert.equal(app.$('[data-action="setup"]'),null);assert.equal(app.saved().bets[0].stakeCents,2500);app.w.close();
  // First launch still supports preview/cancel and the secondary new-bet/demo actions.
- const cancel={data:'',revision:''};app=boot(cancel);await until(()=>app.$('#onboarding-dialog').open);app.change('#setup-language','en');app.change('#setup-currency','GBP');app.click('[data-onboarding="close"]');await delay(5);assert.equal(app.d.documentElement.lang,'de');assert.equal(app.writes(),0);app.w.close();
+ const cancel={data:'',revision:''};app=boot(cancel);await until(()=>app.$('#onboarding-dialog').open);app.change('#setup-language','en');app.change('#setup-currency','GBP');app.click('[data-onboarding="close"]');await delay(5);assert.equal(app.d.documentElement.lang,'en');assert.equal(app.writes(),0);app.w.close();
  const demo={data:'',revision:''};app=boot(demo);await until(()=>app.$('#onboarding-dialog').open);app.change('#setup-currency','GBP');app.click('#setup-next');app.click('#setup-demo');await until(()=>!app.$('#demo-banner').classList.contains('hidden'));
  assert.equal(app.saved().bets.length,0);assert.equal(app.saved().currency,'GBP');assert.match(app.$('#global-stats').textContent,/£/);app.click('#demo-banner [data-action="demo-exit"]');assert.equal(app.saved().bets.length,0);assert.equal(app.errors.length,0,app.errors.join('\n'));app.w.close();
- app=boot({data:'',revision:''});await until(()=>app.$('#onboarding-dialog').open);app.click('#setup-next');assert.equal(app.$('#setup-next').textContent,'Erste Wette hinzufügen');app.click('#setup-next');await until(()=>!app.$('#onboarding-dialog').open);assert.equal(app.$('#bet-editor').classList.contains('hidden'),false);assert.equal(app.errors.length,0,app.errors.join('\n'));app.w.close();
+ app=boot({data:'',revision:''});await until(()=>app.$('#onboarding-dialog').open);app.click('#setup-next');assert.equal(app.$('#setup-next').textContent,'Add first bet');app.click('#setup-next');await until(()=>!app.$('#onboarding-dialog').open);assert.equal(app.$('#bet-editor').classList.contains('hidden'),false);assert.equal(app.errors.length,0,app.errors.join('\n'));app.w.close();
  app=boot({data:'broken-json',revision:'1'});await until(()=>!app.$('#storage-error').classList.contains('hidden'));assert.equal(app.$('#onboarding-dialog').open,false);assert.equal(app.writes(),0);app.w.close();
- const pending={data:'',revision:''};app=boot(pending);await until(()=>app.$('#onboarding-dialog').open);app.change('#setup-language','en');app.click('#setup-back');assert.equal(app.writes(),0);assert.equal(app.d.documentElement.lang,'de');app.w.close();
+ const pending={data:'',revision:''};app=boot(pending);await until(()=>app.$('#onboarding-dialog').open);app.change('#setup-language','en');app.click('#setup-back');assert.equal(app.writes(),0);assert.equal(app.d.documentElement.lang,'en');app.w.close();
  app=boot(pending);await until(()=>app.$('#onboarding-dialog').open);assert.equal(app.$('#setup-currency').value,'EUR');assert.equal(app.writes(),0);app.w.close();
  console.log('PASS: first-run setup DE/EN, tracker primary/rightmost vs secondary new bet, step-back classes, validation/cancel/ACK/failure/retry, restart, removed settings introduction, old/corrupt journals and demo isolation.');
 }

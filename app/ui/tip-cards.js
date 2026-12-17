@@ -1,20 +1,20 @@
 /* Per-bet PNG cards. Read-only snapshots; financial values come from Core. */
 const AurumTipCards=(()=>{
  const art=()=>typeof AurumPlayerArt!=='undefined'?AurumPlayerArt:require('./player-art.js');
- const words=['Tipp','Ergebnis','Ausstehend','Gewonnen','Verloren','Storniert','Datum','Quote','Gesamtquote','Einsatz','Nettoprofit','Nettoverlust','Profit / Verlust','Kombiwette','Tipps','Auswahl','Cashout','Manuell eingetragener Nettoprofit','DEMO · BEISPIELDATEN','Offener Tipp','Erfasst in AURUM','Bild konnte nicht erstellt werden.','Bitte die konkrete Wettauswahl über Bearbeiten ergänzen.'];
+ const words=['Tipp','Ergebnis','Ausstehend','Gewonnen','Verloren','Storniert','Datum','Quote','Gesamtquote','Einsatz','Nettoprofit','Nettoverlust','Profit / Verlust','Kombiwette','Tipps','Auswahl','Cashout','Manuell eingetragener Nettoprofit','DEMO · BEISPIELDATEN','Offener Tipp','Erfasst in AURUM','Bild konnte nicht erstellt werden.','Bitte die konkrete Wettauswahl über Bearbeiten ergänzen.','Gebuchte Quote','Abgerechnete Quote'];
  function snapshot(bet,{playerBadge,describe,translate=s=>s,language='de',currency='EUR',accent='#e5c27c',demo=false}={}){
   if(!bet||!Core.validDate(bet.date)||!Core.statuses.includes(bet.status))throw Error('Ungültiger Wettdatensatz.');
   const combo=bet.type==='combo',labels=Object.fromEntries(words.map(s=>[s,translate(s)]));
   function pick(item){const p=describe(item);if(p.missing)throw Error('Bitte die konkrete Wettauswahl über Bearbeiten ergänzen.');const selection=p.side!=='none'?translate(p.pick):p.pick;const legacyMarket=Core.selectionLabel(item).replace(/^(über|over|unter|under)\s+[+−-]?\d+(?:[.,]\d+)?\s*/i,'').trim();const market=item.market?translate(Core.marketLabel(item.market)):(p.side!=='none'?translate(legacyMarket):(p.subtitle!==p.pick?translate(p.subtitle):''));const subject=Core.eventParts(item),raw=Core.isBasketball(item.sport)&&subject.kind==='player'?(playerBadge?.(item)||art().parse(item.event)):null,badge=raw?Object.freeze({name:String(raw.name||item.event),number:/^\d{0,2}$/.test(raw.number||'')?String(raw.number||''):''}):null;return Object.freeze({badge,subject:Object.freeze(subject),event:String(item.event),selection:String(selection),market:String(market),side:p.side,status:item.status,odds:String(item.odds)});}
   const parts=combo?bet.legs.map(pick):[pick(bet)];
-  const model={event:String(bet.event),date:bet.date,status:bet.status,combo,parts:Object.freeze(parts),odds:String(bet.odds),stakeCents:bet.stakeCents,profitCents:Core.profit(bet),manual:Number.isSafeInteger(bet.profitOverrideCents),cashout:bet.settlementMode==='cashout',language:language==='en'?'en':'de',currency:Core.isCurrency(currency)?currency:'EUR',accent:/^#[a-f0-9]{6}$/i.test(accent)?accent:'#e5c27c',demo:!!demo,labels:Object.freeze(labels)};
+  const model={bookedOdds:bet.bookedOdds||'',oddsFormat:typeof I18n!=='undefined'?I18n.oddsFormat:'decimal',event:String(bet.event),date:bet.date,status:bet.status,combo,parts:Object.freeze(parts),odds:String(bet.odds),stakeCents:bet.stakeCents,profitCents:Core.profit(bet),manual:Number.isSafeInteger(bet.profitOverrideCents),cashout:bet.settlementReason==='cashout'||!bet.settlementReason&&bet.settlementMode==='cashout',language:language==='en'?'en':'de',currency:Core.isCurrency(currency)?currency:'EUR',accent:/^#[a-f0-9]{6}$/i.test(accent)?accent:'#e5c27c',demo:!!demo,labels:Object.freeze(labels)};
   return Object.freeze(model);
  }
  function paint(canvas,m){
   const W=1200,pad=80,inner=W-pad*2,settled=m.status!=='pending',green='#74dfb4',red='#f397a4',yellow='#eed18d',white='#f3f5f7',muted='#a3afbf',bg='#0d1015',panel='#171c24',border='#2d3542',statusColor=m.status==='won'?green:m.status==='lost'?red:m.status==='void'?'#b9c9de':m.accent,profitColor=m.profitCents>0?green:m.profitCents<0?red:white;
   const c=canvas.getContext('2d');if(!c)throw Error('Bild konnte nicht erstellt werden.');
   const font='"AURUM Card",sans-serif',locale=m.language==='en'?'en-GB':'de-DE',t=s=>m.labels[s]||s;
-  const number=(n,o={})=>new Intl.NumberFormat(locale,o).format(n),money=(n,signed=false)=>(signed&&n>0?'+':'')+new Intl.NumberFormat(locale,{style:'currency',currency:m.currency}).format(n/100),odds=n=>number(Number(n),{minimumFractionDigits:2,maximumFractionDigits:4});
+  const number=(n,o={})=>new Intl.NumberFormat(locale,o).format(n),money=(n,signed=false)=>(signed&&n>0?'+':'')+new Intl.NumberFormat(locale,{style:'currency',currency:m.currency}).format(n/100),odds=n=>m.oddsFormat==='american'?AurumOdds.format(n,'american'):number(Number(n),{minimumFractionDigits:2,maximumFractionDigits:4});
   const setfont=(size,weight=500)=>c.font=`${weight} ${size}px ${font}`;
   const graphemes=s=>typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter(locale,{granularity:'grapheme'}).segment(s),p=>p.segment):Array.from(s);
   function wrap(value,width){const lines=[];let line='';for(const word of String(value).trim().split(/\s+/u)){if(c.measureText(word).width>width){if(line){lines.push(line);line='';}for(const char of graphemes(word)){if(line&&c.measureText(line+char).width>width){lines.push(line);line='';}line+=char;}}else{if(line&&c.measureText(line+' '+word).width>width){lines.push(line);line='';}line+=(line?' ':'')+word;}}if(line)lines.push(line);return lines.length?lines:[''];}
@@ -48,7 +48,7 @@ const AurumTipCards=(()=>{
   const pickGroupH=x=>(x.p.market.trim()?x.market.height+16:0)+x.pick.height;
   const rowHeight=x=>Math.max(214,26+x.title.height+24+pickGroupH(x)+32);
   const singlePickH=Math.max(190,partLayouts[0].pick.height+2*((partLayouts[0].p.market.trim()?partLayouts[0].market.height+16:0)+28)),mainH=m.combo?108:m.parts[0].badge?238:128,listH=m.combo?partLayouts.reduce((n,x)=>n+rowHeight(x)+18,0)-18:singlePickH;
-  const mainY=settled?610:314,selectionY=mainY+mainH+40,metricsY=selectionY+listH+54,H=Math.ceil(Math.max(settled?1440:1120,metricsY+310));canvas.width=W;canvas.height=H;
+  const mainY=settled?610:314,selectionY=mainY+mainH+40,metricsY=selectionY+listH+54,H=Math.ceil(Math.max(settled?1440:1120,metricsY+310+((m.bookedOdds&&Number(m.bookedOdds)!==Number(m.odds))?70:0)));canvas.width=W;canvas.height=H;
   const text=(s,x,y,size,color=white,weight=500,align='left')=>{setfont(size,weight);c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic';c.fillText(String(s),x,y);};
   const rect=(x,y,w,h,fill,stroke,r=18)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.lineWidth=1;c.strokeStyle=stroke;c.stroke();}};
   const line=(x,y,x2,y2,color=border,w=1)=>{c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=w;c.stroke();};
@@ -92,13 +92,14 @@ const AurumTipCards=(()=>{
    centeredPick(x,W/2,contentTop+(contentBottom-contentTop-pickGroupH(x))/2);
    const value=odds(p.odds),size=fit(value,142,44,20,600),valueBlock=measured([value],size,600);
    text(value,W-pad-28,y+h/2+(valueBlock.ascent-valueBlock.descent)/2,size,white,600,'right');
-   if(settled){const letter={won:'W',lost:'L',pending:'P',void:m.language==='en'?'V':'S'}[p.status];text(letter,W-pad-28,y+h-22,20,p.status==='won'?green:p.status==='lost'?red:p.status==='pending'?yellow:muted,650,'right');}
+   if(settled){const letter=t({won:'Gewonnen',lost:'Verloren',pending:'Ausstehend',void:'Storniert'}[p.status]);text(letter,W-pad-28,y+h-22,20,p.status==='won'?green:p.status==='lost'?red:p.status==='pending'?yellow:muted,650,'right');}
    y+=h+18;
   });}
   else{const x=partLayouts[0];rect(pad,selectionY,inner,listH,panel,border,18);c.fillStyle=m.accent;c.fillRect(pad,selectionY+26,4,listH-52);centeredPick(x,W/2,selectionY+(listH-x.pick.height)/2-(x.p.market.trim()?x.market.height+16:0));}
   line(pad,metricsY,W-pad,metricsY);const cellW=(inner-32)/2;
-  text(t(m.combo?'Gesamtquote':'Quote').toLocaleUpperCase(locale),pad,metricsY+56,21,muted,500);text(t('Einsatz').toLocaleUpperCase(locale),pad+cellW+32,metricsY+56,21,muted,500);
+  text(t(m.combo?(settled?'Abgerechnete Quote':'Gesamtquote'):'Quote').toLocaleUpperCase(locale),pad,metricsY+56,21,muted,500);text(t('Einsatz').toLocaleUpperCase(locale),pad+cellW+32,metricsY+56,21,muted,500);
   text(odds(m.odds),pad,metricsY+147,fit(odds(m.odds),cellW-20,75,38),white,650);const stake=money(m.stakeCents);text(stake,pad+cellW+32,metricsY+147,fit(stake,cellW-20,65,32),white,650);
+  if(m.bookedOdds&&Number(m.bookedOdds)!==Number(m.odds))text(t('Gebuchte Quote')+': '+odds(m.bookedOdds),pad,metricsY+202,22,muted,500);
   const footer=H-79;line(pad,footer-34,W-pad,footer-34);text(t(m.demo?'DEMO · BEISPIELDATEN':'Erfasst in AURUM'),pad,footer,20,muted,500);text('AURUM',W-pad,footer,22,m.accent,650,'right');
   canvas.dataset.kind=settled?'result':'tip';canvas.dataset.profit=String(m.profitCents);return canvas;
  }

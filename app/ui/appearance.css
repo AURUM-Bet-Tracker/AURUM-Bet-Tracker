@@ -244,7 +244,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); backgro
 .bet-day-group .bet-day-title span { display: inline; font-size: 12px; }
 .bet-day-profit { font-size: 17px; font-weight: 650; white-space: nowrap; }
 .bet-row {
-  grid-template-columns: 42px minmax(160px,1fr) minmax(105px,.6fr) 64px 90px 112px 110px 110px;
+  grid-template-columns: 42px minmax(160px,1fr) minmax(105px,.6fr) 64px 90px 112px 110px 146px;
   grid-template-areas: "sport main pick odds stake status profit actions";
   gap: 13px;
   padding: 18px 20px;
@@ -349,7 +349,7 @@ dialog[open] { animation: aurum-dialog 180ms var(--ease); }
 }
 @media (max-width: 1150px) {
   .bet-row {
-    grid-template-columns: 42px minmax(150px,1fr) minmax(112px,.7fr) 96px 110px;
+    grid-template-columns: 42px minmax(150px,1fr) minmax(112px,.7fr) 96px 146px;
     grid-template-areas: "sport main pick odds stake" "sport main status profit actions";
     gap: 12px;
   }

@@ -34,7 +34,7 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-const Version = "0.1.0-beta.14"
+const Version = "0.1.0-beta.15"
 const runtimeDownload = "https://developer.microsoft.com/microsoft-edge/webview2/"
 
 //go:embed ui.html
@@ -70,7 +70,7 @@ func main() {
 	// opening or moving data so an older running version cannot race migration.
 	instanceName := "Local\\AURUM.Desktop.Journal"
 	if TestBuild == "1" {
-		instanceName += ".StatisticsTest"
+		instanceName += ".Beta15Test"
 	}
 	lockName, _ := windows.UTF16PtrFromString(instanceName)
 	lock, err := windows.CreateMutex(nil, false, lockName)
@@ -87,7 +87,7 @@ func main() {
 	}
 	var home datahome.Home
 	if TestBuild == "1" {
-		home.Dir = filepath.Join(base, "AURUM Testlabor Statistik")
+		home.Dir = filepath.Join(base, "AURUM Testlabor Beta15")
 		err = os.MkdirAll(home.Dir, 0700)
 	} else {
 		home, err = datahome.Resolve(base)
@@ -601,6 +601,9 @@ func main() {
 	tokenJSON, _ := json.Marshal(secret)
 	bootstrap := strings.Replace(nativeBridgeJS, "/*__SESSION_TOKEN__*/\"\"", string(tokenJSON), 1)
 	html := strings.Replace(applicationHTML, "/*__NATIVE_BOOTSTRAP__*/", bootstrap, 1)
+	if TestBuild == "1" {
+		html = strings.Replace(html, "<body>", `<body><p class="test-build-note">AURUM Test 1 · Eigener Datenordner · Öffentliches Journal bleibt unverändert</p>`, 1)
+	}
 	reloadUI = func() { uiReady = false; w.SetHtml(html) }
 	w.SetHtml(html)
 	w.Run()

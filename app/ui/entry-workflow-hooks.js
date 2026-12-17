@@ -1,5 +1,5 @@
   // Scoped entry helpers; these functions share the editor's existing model.
-  const entryDraftFields=['bet-id','bet-type','bet-date','bet-sport','bet-event','bet-home-team','bet-away-team','bet-selection','bet-market','bet-pick','bet-side','bet-line','bet-odds','bet-stake','bet-status','bet-profit-override','combo-odds-mode','combo-settlement'];
+  const entryDraftFields=['bet-id','bet-type','bet-date','bet-sport','bet-event','bet-home-team','bet-away-team','bet-selection','bet-market','bet-pick','bet-side','bet-line','bet-odds','bet-stake','bet-status','bet-profit-override','bet-profit-input-mode','bet-settlement-reason','combo-rest-odds','combo-odds-mode','combo-settlement'];
   function cleanSubject(d){return {kind:d?.kind||'match',home:d?.home||'',away:d?.away||'',player:d?.player||'',dirty:!!d?.dirty,...(d?.marketDrafts?{marketDrafts:Object.fromEntries(Object.entries(d.marketDrafts).map(([k,v])=>[k,{market:v.market||'',choice:v.choice||'',line:v.line||'',side:v.side||'none'}]))}:{})};}
   function draftSignature(d){return JSON.stringify(d?{...d,savedAt:''}:null);}
   function captureEntryDraft(force=false){
@@ -10,16 +10,17 @@
   }
   function restoreEntryDraft(d){
     openBet(d.fields['bet-id']||undefined);
+    if(!d.fields['bet-id']&&d.source)editorSource=Core.validateBet(JSON.parse(d.source));
     editorNewId=d.newID||editorNewId;
     eventDraft={...eventDraft,...d.eventDraft};editorLegs=d.legs.map(l=>{const before=editorSource?.type==='combo'?editorSource.legs.find(x=>x.id===l.id):null;return {...l,eventDraft:{...initEventDraft(before),...l.eventDraft}};});
     comboNameDraft=d.comboName;editorSelectionDirty=d.selectionDirty;editorSportDirty=d.sportDirty;
-    for(const name of entryDraftFields)if(!['bet-market','bet-type'].includes(name))$(name).value=d.fields[name]??'';
+    for(const name of entryDraftFields)if(!['bet-market','bet-type'].includes(name))$(name).value=d.fields[name]??({'bet-profit-input-mode':'net','bet-settlement-reason':'adjustment'}[name]||'');
     configureMarkets($('bet-sport').value,d.fields['bet-market'],!!editorSource);
     $('bet-market').value=d.fields['bet-market'];$('bet-profit-custom').checked=!!d.profitCustom;
     renderLegs();setEditorType(d.fields['bet-type']);
     // Rule setup must not replace an unfinished pick/line or a signed amount.
-    for(const name of ['bet-pick','bet-line','bet-side','bet-odds','bet-stake','bet-profit-override'])$(name).value=d.fields[name]??'';
-    $('bet-status').value=d.fields['bet-status']||'pending';structuredSelection();preview();DateFields.refresh();SelectMenus.refresh();refreshEntryKeyboard();
+    for(const name of ['bet-pick','bet-line','bet-side','bet-odds','bet-stake','bet-profit-override'])$(name).value=d.fields[name]??({'bet-profit-input-mode':'net','bet-settlement-reason':'adjustment'}[name]||'');
+    $('bet-status').value=d.fields['bet-status']||'pending';lastProfitMode=$('bet-profit-input-mode').value||'net';structuredSelection();preview();DateFields.refresh();SelectMenus.refresh();refreshEntryKeyboard();
     clearEntryErrors();focusEntrySubject();toast('Entwurf fortgesetzt.');
   }
   function focusEntrySubject(){const target=$('bet-type').value==='combo'?$('bet-event'):eventDraft.kind==='match'?$('bet-home-team'):$('bet-event');target.focus({preventScroll:true});}
@@ -51,10 +52,10 @@
   function errorFieldId(error){
     if(!error?.field)return '';
     if(error.legId){const field={selection:'choice',kind:'kind'}[error.field]||error.field;return 'leg-'+error.legId+'-'+field;}
-    return {date:'bet-date',home:'bet-home-team',away:'bet-away-team',event:'bet-event',selection:'bet-pick',sport:'bet-sport',market:'bet-market',line:'bet-line',odds:'bet-odds',stake:'bet-stake',side:'bet-side',status:'bet-status',profit:'bet-profit-override',kind:'event-kind-label'}[error.field]||'';
+    return {date:'bet-date',home:'bet-home-team',away:'bet-away-team',event:'bet-event',selection:'bet-pick',sport:'bet-sport',market:'bet-market',line:'bet-line',odds:'bet-odds',stake:'bet-stake',side:'bet-side',status:'bet-status',profit:'bet-profit-override',restOdds:'combo-rest-odds',kind:'event-kind-label'}[error.field]||'';
   }
   function fieldProxy(id){
-    const source=$(id);if(!source)return null;
+    const source=$(id);if(!source)return null;if(source.id.includes('odds'))return AurumOddsInputs.focus(source);
     if(id==='bet-status')return $('bet-form').querySelector('.result-options');
     if(id==='bet-side')return $('bet-form').querySelector('.side-options');
     if(id==='bet-pick'&&!$('bet-choice-controls').classList.contains('hidden'))return $('bet-choice-controls');
@@ -69,7 +70,7 @@
   }
   function markEntryErrors(error,{focus=true}={}){
     const id=errorFieldId(error),source=$(id),proxy=fieldProxy(id);if(!source||!proxy)return false;
-    markedEntryError=error;const messageId=id+'-error';
+    if(source.value?.startsWith('US!'))error.message='Bitte eine gültige amerikanische Quote eingeben, z. B. −110 oder +150.';markedEntryError=error;const messageId=id+'-error';
     const note=document.createElement('p');note.id=messageId;note.className='entry-field-error';note.setAttribute('role','alert');note.textContent=I18n.t(error.message);
     const host=proxy.closest('.select-field,.date-field')||proxy;host.after(note);
     for(const node of new Set([source,proxy])){entryErrorDescriptions.set(node,node.getAttribute('aria-describedby'));node.setAttribute('aria-invalid','true');node.classList.add('entry-invalid-control');node.setAttribute('aria-describedby',[node.getAttribute('aria-describedby'),messageId].filter(Boolean).join(' '));}

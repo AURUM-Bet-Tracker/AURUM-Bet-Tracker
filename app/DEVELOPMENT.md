@@ -1,24 +1,23 @@
-# Prepared release: AURUM v0.1.0-beta.14
+# Prepared release: AURUM v0.1.0-beta.15
 
-This source prepares Beta 14; publication remains with the owner. Install Beta 14
-manually once, then use its integrated updater for subsequent official releases.
-Statistics and Studio share the same report engine; restart is blocked when
-Player Props, Ladder or entry persistence fails. A real Windows/WebView2 update
-and restart still needs a smoke test before publication. The shared market catalogue and its
-native/browser validation are documented in [MARKET_CATALOG.md](MARKET_CATALOG.md).
-The current Ladder workflow is in [docs/LEITER.md](../docs/LEITER.md): presets are
-shortcuts, arbitrary odds are supported, and manual export/import controls have
-been removed while automatic local snapshots remain. Older sections below are
-development history, not current UI instructions.
+The owner uploads manually. The production build uses the normal public profile and public updater. Do not pass `-X main.TestBuild=1` for the published EXE. The private test profile remains separate. See [compatibility](../docs/COMPATIBILITY.md), [CSV support](../docs/CSV_IMPORT.md) and [release workflow](../docs/RELEASE_WORKFLOW.md).
 
-Build the embedded UI with `python build_ui.py` and Windows resources with
-`python resource.py`, then build Windows amd64 with the existing vendored Go
-command below. The embedded UI and main_windows.go must carry the same version.
-The final binary is a normal unsigned Windows GUI executable, without an installer
-or executable packer. Browser tests simulate the native host; Windows cross-build
-checks do not replace an actual Windows/WebView2 launch test.
+Rebuild UI/resources together, then build Windows amd64 with the vendored Go toolchain:
+
+```text
+python build_ui.py
+python resource.py
+CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -buildvcs=false -mod=vendor -trimpath -ldflags "-H=windowsgui -s -w" -o AURUM.exe .
+```
+
+The test writes schema 6 and reads 1–6. Booked/settled odds and cashout reasons are validated by both engines. Entry and reports use only the bet date. Optional private-test date metadata is preserved without affecting reports. First-run setup starts in English and saves the chosen odds format; existing saved languages remain unchanged.
+
+Focused checks include native internal packages, exact decimal/US prices, CSV parsing/atomic imports, first-run setup, bet copying/partial voids, full backups and responsive layouts in Chromium. Browser tests simulate the native host. A real Windows/WebView2 launch and updater/restart cycle still require practical acceptance; a cross-build is not that acceptance.
 
 ## Development history
+
+The following sections document earlier releases and private experiments, including superseded UI/schema descriptions and historical build commands.
+
 
 # AURUM Desktop v0.1.0-beta.7
 
@@ -33,7 +32,7 @@ HTML after frontend edits and resources after manifest/icon changes:
 ```text
 python build_ui.py
 python resource.py
-go build -buildvcs=false -mod=vendor -trimpath -ldflags "-H=windowsgui -s -w" -o AURUM.exe .
+go build -buildvcs=false -mod=vendor -trimpath -ldflags "-H=windowsgui -s -w -X main.TestBuild=1" -o AURUM.exe .
 ```
 
 The included resource.py rebuilds the amd64 COFF icon/manifest resource without external dependencies. Linux cross-builds set
@@ -70,7 +69,12 @@ node statistics_core_test.cjs
 node studio_core_test.cjs
 node studio_ui_test.cjs
 node update_workflow_ui_test.cjs
-node beta14_browser_test.cjs
+node beta15_core_test.cjs
+node csv_import_test.cjs
+node beta15_browser_test.cjs
+node beta15_regression_browser_test.cjs
+node entry_workflow_browser_test.cjs
+node complete_backup_browser_test.cjs
 CGO_ENABLED=0 go test github.com/jchv/go-webview2/internal/ownership ./internal/...
 ```
 

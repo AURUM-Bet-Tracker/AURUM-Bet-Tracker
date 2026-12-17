@@ -16,7 +16,7 @@ async function main(){
  app.fill('#bet-date','2026-12-08');app.fill('#bet-event','Two decimal combo');app.fill('#bet-stake','100');
  app.fill(f(0,'event'),'Tatum');app.fill(f(0,'line'),'15,5');app.fill(f(1,'event'),'Hertha BSC - Bayern München');app.fill(f(1,'choice'),'Hertha BSC');
  app.click('#bet-form button[type=submit]');await until(()=>!app.d.body.classList.contains('is-saving'));assert.equal(app.$('#form-error').textContent,'');
- const record=app.saved().bets[0];assert.equal(record.odds,'1.32');assert.equal(record.oddsPrecision,2);assert.equal(app.saved().version,5);assert.equal(Core.profit({...record,status:'won'}),3200);
+ const record=app.saved().bets[0];assert.equal(record.odds,'1.32');assert.equal(record.oddsPrecision,2);assert.equal(app.saved().version,6);assert.equal(Core.profit({...record,status:'won'}),3200);
  app.click('.bet-actions [data-action="edit"]');assert.equal(app.$('#bet-odds').value,'1,32');app.fill(f(1,'choice'),'');assert.equal(app.$('#bet-odds').value,'1,32');
  app.fill(f(1,'choice'),'Hertha BSC');app.fill(f(1,'odds'),'1,2');assert.equal(app.$('#bet-odds').value,'1,38');
  app.fail(true);app.click('#bet-form button[type=submit]');await until(()=>!app.d.body.classList.contains('is-saving'));assert.equal(app.saved().bets[0].odds,'1.32');assert.equal(app.$('#bet-odds').value,'1,38');app.fail(false);

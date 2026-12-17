@@ -6,22 +6,24 @@
 
 <p align="center"><strong>No AURUM account &nbsp;·&nbsp; No subscription &nbsp;·&nbsp; Stored locally</strong></p>
 
-<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.14/AURUM.exe"><img src="docs/assets/download-windows-en.svg" width="300" height="57" alt="Download AURUM.exe for Windows"></a></p>
-<p align="center"><sub>v0.1.0-beta.14 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64-bit &nbsp;·&nbsp; No installer</sub></p>
+<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.15/AURUM.exe"><img src="docs/assets/download-windows-en.svg" width="300" height="57" alt="Download AURUM.exe for Windows"></a></p>
+<p align="center"><sub>v0.1.0-beta.15 &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; 64-bit &nbsp;·&nbsp; No installer</sub></p>
 <p align="center"><sub>Unsigned beta · Windows may show a SmartScreen warning. <a href="docs/GUIDE.en.md#windows-messages-and-checksums">Read the startup guidance</a> before continuing.</sub></p>
-<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.14/AURUM.exe">Download AURUM.exe</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.14">Release &amp; SHA-256</a> &nbsp;·&nbsp; <a href="docs/GUIDE.en.md">Getting started</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues">Feedback</a></p>
+<p align="center"><a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.15/AURUM.exe">Download AURUM.exe</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.15">Release &amp; SHA-256</a> &nbsp;·&nbsp; <a href="docs/GUIDE.en.md">Getting started</a> &nbsp;·&nbsp; <a href="https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues">Feedback</a></p>
+
+> **Before updating:** export a complete backup. Beta 15 reads existing journals; new saves use format 6 and cannot be opened in Beta 14 or older. Keep your original backup. [Compatibility](docs/COMPATIBILITY.md).
 
 ## Record. Review. Share.
 
 | Tool | What it does for you |
 | :--- | :--- |
 | **Bet journal** | Log singles and accumulators with 2–20 legs. Save & next bet, favourite markets and resumable drafts make repeated entry easier. Review results, net profit, your calendar and an interactive profit curve. |
-| **[Player Prop Tracker](docs/LIVE.md)** | Follow open basketball props with manual +/− counters, NBA name/number suggestions and team-coloured jerseys. Add tracker-only props without changing your journal. |
+| **[Player Prop Tracker](docs/LIVE.md)** | Follow open basketball props with manual +/− counters, NBA name/number suggestions and team-coloured jerseys. Open the linked journal bet directly, or prefill a new bet from a tracker-only prop. |
 | **[Ladder Planner](docs/LEITER.md)** | Plan with your own odds, editable stage odds and set-aside checkpoints. 1.30/1.50 templates are optional starting points. Progress stays separate from journal statistics. |
 | **Statistics & Studio** | Review net ROI, profit, win rate and average odds with independent filters. Share that exact report as a square post or 9:16 story, or export individual pick/result cards. |
 | **Research workspace** | Keep your analysis sites in reorderable tabs and add personal links with descriptions. Provider accounts remain separate. |
 
-**Also included:** searchable sport-specific markets, filters, stake favourites, Classic/Court designs, English/German, currencies, calendar PNG/PDF, CSV and complete local JSON backups. Player counters and bet results are entered manually.
+**Also included:** searchable sport-specific markets, consistent sport filters, copy as a new bet, decimal/American odds, stake favourites, Classic/Court designs, English/German, currencies, calendar PNG/PDF, [CSV import with preview](docs/CSV_IMPORT.md) and complete local JSON backups. First-run setup starts in English and includes odds selection. Player counters and bet results are entered manually.
 
 [![AURUM Bet Tracker: individual bets, daily records and filtered totals](docs/assets/aurum-overview.png)](docs/assets/aurum-overview.png)
 
@@ -45,7 +47,7 @@
 
 ## Open the app. Make your first entry.
 
-1. **[Download AURUM.exe](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.14/AURUM.exe)** and save it on your PC.
+1. **[Download AURUM.exe](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/download/v0.1.0-beta.15/AURUM.exe)** and save it on your PC.
 2. Open it, then choose your language, currency and accent. No AURUM setup or account is required.
 3. Add a bet and enter its result when settled. A separate demo in Settings lets you explore with sample data.
 

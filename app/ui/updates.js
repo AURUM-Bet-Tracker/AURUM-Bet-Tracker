@@ -19,7 +19,7 @@ const AurumUpdates=(()=>{
  document.addEventListener('pointerdown',e=>{if(phase==='installing'){e.preventDefault();e.stopImmediatePropagation();return;}if(e.isTrusted&&!dialog.contains(e.target))autoTouched=true;},true);document.addEventListener('keydown',e=>{if(phase==='installing'){e.preventDefault();e.stopImmediatePropagation();return;}if(e.isTrusted&&!dialog.contains(e.target))autoTouched=true;},true);
  new MutationObserver(records=>{if(records.some(r=>r.attributeName==='lang')){paintCheck();if(statusKey)message(statusKey,statusKind);if(dialog.open)paintOffer();}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  if(!supported){check.disabled=true;toggle.disabled=true;message('Die Updateprüfung ist in der Windows-App verfügbar.');return{check:checkUpdates,ready};}
- native.updatesStatus().then(result=>{current=result.current;toggle.checked=result.enabled!==false;message(toggle.checked?'Updates werden beim Start im Hintergrund geprüft.':'Automatische Updateprüfung ist ausgeschaltet.');if(toggle.checked)checkUpdates(false);}).catch(()=>message('Update-Einstellung konnte nicht geladen werden.'));
+ native.updatesStatus().then(result=>{current=result.current;if(result.testBuild){check.disabled=true;toggle.disabled=true;toggle.checked=false;message('Öffentliche Updates sind in dieser isolierten Testversion deaktiviert.');return;}toggle.checked=result.enabled!==false;message(toggle.checked?'Updates werden beim Start im Hintergrund geprüft.':'Automatische Updateprüfung ist ausgeschaltet.');if(toggle.checked)checkUpdates(false);}).catch(()=>message('Update-Einstellung konnte nicht geladen werden.'));
  return{check:checkUpdates,ready};
  }
  return{create,notesLanguage,renderNotes};

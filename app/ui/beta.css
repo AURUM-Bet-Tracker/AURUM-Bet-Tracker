@@ -42,7 +42,7 @@ dialog { max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior:
 .setup-progress li > span { width: 25px; height: 25px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
 .setup-progress li[aria-current] { color: var(--accent); }.setup-progress li[aria-current] > span { background: var(--accentSoft); border-color: var(--accent); }
 .setup-intro { color: var(--muted); margin: 0 0 22px; font-size: 13px; }
-.setup-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.setup-fields { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
 .setup-fields > div { min-width: 0; }
 .setup-accent { border: 0; padding: 0; margin: 22px 0; min-width: 0; }
 .setup-accent legend { font-size: 12px; font-weight: 600; margin-bottom: 12px; }
@@ -57,7 +57,7 @@ dialog { max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior:
 #setup-guide-title { margin: 0; font-size: 19px; font-weight: 550; }
 #setup-guide-title:focus { outline: none; }
 @media (max-width: 760px) {
-  .bet-row { grid-template-columns: 36px minmax(0,1fr) minmax(92px,.75fr) 80px 102px; gap: 10px; padding: 16px 14px; }
+  .bet-row { grid-template-columns: 36px minmax(0,1fr) minmax(92px,.75fr) 80px 138px; gap: 10px; padding: 16px 14px; }
   .bet-row .sport-icon { width: 36px; height: 36px; }
   .bet-row .bet-actions { gap: 2px; }.bet-row .bet-actions .icon-btn { width: 30px; height: 32px; }
   .bet-title { font-size: 14px; }.bet-number { font-size: 14px; }

@@ -1,7 +1,7 @@
 /* Curated UI translations. Stored enums and user-authored text stay untouched. */
 const I18n=(()=>{
   const english=/*__ENGLISH_CATALOG__*/{};
-  let language='de',currency='EUR';
+  let language='de',currency='EUR',oddsFormat='decimal';
   const originals=new WeakMap(),attributes=new WeakMap();
   const userContent='.bet-title,.bet-desc,.chosen-pick:not(.pick-missing),.combo-leg-main,.analysis-domain,#analysis-url,#native-data-path,code,input,textarea,[data-user-text]';
   const patterns=/*__ENGLISH_PATTERNS__*/[];
@@ -60,7 +60,7 @@ const I18n=(()=>{
   const locale=()=>language==='en'?'en-GB':'de-DE';
   function setLanguage(next){const changed=language!==(next==='en'?'en':'de');language=next==='en'?'en':'de';document.documentElement.lang=language;if(changed)localize();return changed;}
   function originalAttribute(node,name){const current=node.getAttribute(name),old=attributes.get(node)?.[name];return old&&current===old.last?old.source:current;}
-  return {originalAttribute,t,localize,setLanguage,get language(){return language;},locale,
+  return {setOddsFormat(value){oddsFormat=value==='american'?'american':'decimal';},get oddsFormat(){return oddsFormat;},odds:value=>oddsFormat==='american'?AurumOdds.format(value,oddsFormat):new Intl.NumberFormat(locale(),{minimumFractionDigits:2,maximumFractionDigits:4}).format(Number(String(value).replace(',','.'))),originalAttribute,t,localize,setLanguage,get language(){return language;},locale,
     setCurrency(next){const selected=Core.isCurrency(next)?next:'EUR',changed=currency!==selected;currency=selected;return changed;},
     get currency(){return currency;},
     number:(value,options={})=>new Intl.NumberFormat(locale(),options).format(value),

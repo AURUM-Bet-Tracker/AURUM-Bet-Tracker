@@ -7,7 +7,7 @@ Every bet. Every result.
 
 Windows 10/11 · 64-bit · Deutsch / English · Free · Open source (MIT)
 
-**Version v0.1.0-beta.14** · [Release notes](../RELEASE_NOTES.md)
+**Version v0.1.0-beta.15** · [Release notes](../RELEASE_NOTES.md)
 
 AURUM is a local journal for singles and accumulators. Record your selections, review your results and use the calendar to see how individual days, months and the year have developed.
 
@@ -59,9 +59,9 @@ modify your bets. Save the PNG and upload it yourself to your channel or feed.
 
 1. Open **[Releases](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases)**, select a version and download **AURUM.exe**. If supplied as a ZIP, extract it first.
 2. Run **AURUM.exe**; no installer is needed.
-3. Choose your language, accent and currency, then start your journal.
+3. Choose your language, currency, odds format and accent, then start your journal.
 
-Microsoft Edge WebView2 Runtime must be installed. It is the Microsoft component that displays the app interface. If it is missing, use the [official Microsoft download page](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section). New users see onboarding. Demo mode in Settings uses separate example data. The journal works offline; external research websites require internet access. This beta is unsigned.
+Microsoft Edge WebView2 Runtime must be installed. It is the Microsoft component that displays the app interface. If it is missing, use the [official Microsoft download page](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section). New users start setup in English and choose their language, currency, odds format and accent. Demo mode in Settings uses separate example data. The journal works offline; external research websites require internet access. This beta is unsigned.
 
 <details>
 <summary>Setup and first-bet screenshots</summary>
@@ -78,7 +78,7 @@ These are example screens from the app interface, not Windows security dialogs.
 
 AURUM Beta 14 is **unsigned**. SmartScreen can warn when an app has little download or publisher reputation. That warning alone does not determine whether a file is safe. [Microsoft’s explanation](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/).
 
-1. Download **AURUM.exe** from the [official Beta 14 release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.14). Check the repository and version before opening it.
+1. Download **AURUM.exe** from the [official Beta 15 release](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/releases/tag/v0.1.0-beta.15). Check the repository and version before opening it.
 2. If Windows shows an unrecognised-app warning, choose **More info** to inspect the file details. If you have checked where the download came from, trust it and choose to proceed, **Run anyway** may be available. Do not disable your security software.
 3. If antivirus software names a specific threat, stop and [report the exact detection](https://github.com/LowkeyPicks/AURUM-Bet-Tracker/issues) rather than assuming it is a reputation warning.
 
@@ -90,10 +90,10 @@ The release includes **SHA256SUMS.txt**. In the folder containing your download,
 Get-FileHash .\AURUM.exe -Algorithm SHA256
 ```
 
-Compare the entire hash with the release checksum. For **v0.1.0-beta.14 / AURUM.exe**, it is:
+Compare the entire hash with the release checksum. For **v0.1.0-beta.15 / AURUM.exe**, it is:
 
 ```text
-3e906374f5772c08c30ea18dccfd0cf11fef3a7d189abcb3bb81b153bbf2ace5
+c7a9a8c6608ae6e491acf88ce3198de35ff9b97d34472f371877ee83becc87b9
 ```
 
 A matching hash confirms that your file has the published bytes. It is not a digital signature or a malware-free certificate. If the hash differs, do not run that file; download it again from the official release.
@@ -108,7 +108,7 @@ The normal journal is stored separately from the executable:
 
 Before updating, fully close AURUM and copy your existing data folder as a precaution. Beta 13 moves the complete previous `AURUM . Wettjournal` folder, or the older `AURUM-Desktop`, to `%LOCALAPPDATA%\AURUM-Bet-Tracker` before opening data files. Bets, backups, counters, ladders, drafts, settings, research bookmarks and browser profiles remain together. There is no file-by-file merge. If several nonempty roots exist, startup lists the paths and changes none of them. A failed rename preserves the original folder and does not start a fresh empty journal. Empty older siblings do not block a single real data folder.
 
-After migration, use the new EXE: older executables still look in their old directory. The journal remains format 5; no currency conversion or financial recalculation occurs. Complete JSON backups are available in Settings from Beta 13. See [data-folder migration](DATA_LOCATION.md) for all cases. Studio previews and PNG exports do not write bets. Demo exports are labeled as example data.
+After migration, use the new EXE: older executables still look in their old directory. New journal saves use format 6, which Beta 14 and older cannot open. Keep the original full backup. No currency conversion occurs. Complete JSON backups are available in Settings from Beta 13. See [data-folder migration](DATA_LOCATION.md) for all cases. Studio previews and PNG exports do not write bets. Demo exports are labeled as example data.
 
 Private test folders, including `%LOCALAPPDATA%\AURUM Testlabor Eingabe`, remain separate. This public build does not automatically adopt their data. If needed, export a complete backup in the test build and deliberately import it into the normal app; preview the replacement scope first.
 

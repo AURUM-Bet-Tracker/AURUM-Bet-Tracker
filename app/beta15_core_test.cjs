@@ -1,0 +1,11 @@
+const A=require('node:assert/strict'),C=require('./ui/core.js'),O=require('./ui/odds-core.js'),S=require('./ui/statistics-core.js');
+const leg=(id,sport)=>({id,event:id,sport,market:C.isBasketball(sport)?'Punkte':'Tore',side:'over',line:'2.5',selection:'Over 2.5',status:'won',odds:'1.5'});
+const combo=(id,sports)=>C.validateBet({id,type:'combo',date:'2026-12-17',stakeCents:5000,legs:sports.map((sport,i)=>leg(id+i,sport))});
+const pure=combo('pure',['Basketball','NBA']),mixed=combo('mixed',['Basketball','Fußball']);
+A.equal(C.betSport(pure),'Basketball');A.equal(C.betSport(mixed),'Gemischte Kombi');A.equal(C.matchesSport(pure,'Basketball'),true);A.equal(C.matchesSport(mixed,'Basketball'),false);A.equal(S.select([pure,mixed],{sport:'Basketball'}).length,1);A.equal(S.breakdown([pure,mixed]).reduce((n,r)=>n+r.profit,0),C.stats([pure,mixed]).profit);
+for(const [input,expected] of [['-200','1.5'],['−111','1.9009'],['+100','2'],['-100','2'],['+150','2.5'],['150','2.5'],['100','2'],['+99900','1000']])A.equal(O.parse(input,'american'),expected);
+for(const input of ['-50','+99','0','Infinity','NaN','-9999999','+99901'])A.equal(O.parse(input,'american'),null);
+A.equal(O.format('1.32','american'),'−313');A.equal(O.format('1.5','american'),'−200');A.equal(O.format('2.5','american'),'+150');A.equal(O.format('1','american'),'—');A.notEqual(O.format(1.555555,'american'),'—');
+const legacy={...pure};delete legacy.settledDate;A.equal(C.reportingBets([legacy],'settled').length,1);const settled=C.validateBet({...pure,id:'with-legacy-date',settledDate:'2026-12-18'});A.equal(C.reportingBets([settled],'settled')[0].date,'2026-12-17');A.equal(settled.date,'2026-12-17');A.throws(()=>C.validateBet({...pure,settledDate:'2026-02-30'}));
+const project=C.validateBackup({app:'AURUM',version:5,currency:'EUR',bets:[pure,settled],oddsFormat:'american',dateBasis:'settled',entryDefaults:{sport:'Basketball',kind:'player'}});A.equal(project.version,6);A.equal(project.oddsFormat,'american');A.equal(project.dateBasis,'bet');A.equal(project.bets[1].settledDate,'2026-12-18');A.deepEqual(project.entryDefaults,{sport:'Basketball',kind:'player'});A.equal(C.profit(project.bets[0]),C.profit(pure));
+console.log('PASS Beta15 sports grouping, exact US/decimal conversion, bet-date reports, preserved optional legacy metadata and lossless schema migration.');

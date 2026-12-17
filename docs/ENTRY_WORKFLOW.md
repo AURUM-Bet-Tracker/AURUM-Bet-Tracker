@@ -68,3 +68,9 @@ local accessible explanation. Whole-leg error borders are removed. A corrected
 input clears without saving; a filesystem error remains a general save error.
 The same single-bet assembly is used for submitting and checking corrections.
 Bet accounting, schemas and the separate test data directory are unchanged.
+
+## Private Test 15
+
+A saved entry remembers its sport and match/player context for the next normal New bet action, as well as Save & next. **Copy as a new bet** creates a fresh ID, uses today’s bet date, clears settlement date/manual outcome, and keeps prices/selections available for review. A copied accumulator has new leg IDs and open leg results. No reusable input-template feature is added.
+
+Linked Player Props open their exact journal bet; for accumulator legs the matching leg is focused. A tracker-only prop can prefill a new incomplete journal entry. This does not automatically create a journal bet, remove the original observation, or settle a counter.

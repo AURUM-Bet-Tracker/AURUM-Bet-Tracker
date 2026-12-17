@@ -129,7 +129,7 @@ func (s *Store) Save(data string, expected string, recoverCorrupt bool) (Snapsho
 			}
 			_ = json.Unmarshal(current, &before)
 			_ = json.Unmarshal([]byte(data), &after)
-			if before.Version >= 1 && before.Version < after.Version && after.Version <= 5 {
+			if before.Version >= 1 && before.Version < after.Version && after.Version <= 6 {
 				if err := AtomicWrite(filepath.Join(backups, fmt.Sprintf("migration-v%d-", before.Version)+now.Format("20060102-150405.000000000")+".json"), current); err != nil {
 					return Snapshot{}, fmt.Errorf("Sicherung vor Formatumstellung fehlgeschlagen: %w", err)
 				}
@@ -217,29 +217,32 @@ type leg struct {
 	Legs      json.RawMessage `json:"legs"`
 }
 type bet struct {
-	EventType      string `json:"eventType,omitempty"`
-	HomeTeam       string `json:"homeTeam,omitempty"`
-	AwayTeam       string `json:"awayTeam,omitempty"`
-	Type           string `json:"type"`
-	Legs           []leg  `json:"legs"`
-	OddsMode       string `json:"oddsMode"`
-	OddsPrecision  *int   `json:"oddsPrecision"`
-	ManualOdds     string `json:"manualOdds"`
-	SettlementMode string `json:"settlementMode"`
-	ID             string `json:"id"`
-	Date           string `json:"date"`
-	Event          string `json:"event"`
-	Selection      string `json:"selection"`
-	Sport          string `json:"sport"`
-	Status         string `json:"status"`
-	Stake          int64  `json:"stakeCents"`
-	Odds           string `json:"odds"`
-	Market         string `json:"market"`
-	Side           string `json:"side"`
-	Line           string `json:"line"`
-	Manual         *int64 `json:"profitOverrideCents"`
-	Bookmaker      string `json:"bookmaker"`
-	Notes          string `json:"notes"`
+	SettledDate      string `json:"settledDate,omitempty"`
+	BookedOdds       string `json:"bookedOdds,omitempty"`
+	SettlementReason string `json:"settlementReason,omitempty"`
+	EventType        string `json:"eventType,omitempty"`
+	HomeTeam         string `json:"homeTeam,omitempty"`
+	AwayTeam         string `json:"awayTeam,omitempty"`
+	Type             string `json:"type"`
+	Legs             []leg  `json:"legs"`
+	OddsMode         string `json:"oddsMode"`
+	OddsPrecision    *int   `json:"oddsPrecision"`
+	ManualOdds       string `json:"manualOdds"`
+	SettlementMode   string `json:"settlementMode"`
+	ID               string `json:"id"`
+	Date             string `json:"date"`
+	Event            string `json:"event"`
+	Selection        string `json:"selection"`
+	Sport            string `json:"sport"`
+	Status           string `json:"status"`
+	Stake            int64  `json:"stakeCents"`
+	Odds             string `json:"odds"`
+	Market           string `json:"market"`
+	Side             string `json:"side"`
+	Line             string `json:"line"`
+	Manual           *int64 `json:"profitOverrideCents"`
+	Bookmaker        string `json:"bookmaker"`
+	Notes            string `json:"notes"`
 }
 
 func Validate(data []byte) error {
@@ -252,12 +255,14 @@ func Validate(data []byte) error {
 		Bets         []bet           `json:"bets"`
 		Currency     string          `json:"currency"`
 		StakePresets json.RawMessage `json:"stakePresetsCents"`
+		OddsFormat   string          `json:"oddsFormat"`
+		DateBasis    string          `json:"dateBasis"`
 	}
 	if err := json.Unmarshal(data, &document); err != nil {
 		return fmt.Errorf("Ungültiges JSON: %w", err)
 	}
-	if document.App != "AURUM" || (document.Version < 1 || document.Version > 5) || document.Bets == nil {
-		return errors.New("Unbekanntes Datenformat. Diese Version unterstützt AURUM-Datenformat 1 bis 5; vorhandene Daten werden nicht überschrieben.")
+	if document.App != "AURUM" || (document.Version < 1 || document.Version > 6) || document.Bets == nil {
+		return errors.New("Unbekanntes Datenformat. Diese Version unterstützt AURUM-Datenformat 1 bis 6; vorhandene Daten werden nicht überschrieben.")
 	}
 	if document.Version >= 4 {
 		switch document.Currency {
@@ -280,6 +285,12 @@ func Validate(data []byte) error {
 			}
 			seen[value] = true
 		}
+	}
+	if document.OddsFormat != "" && document.OddsFormat != "decimal" && document.OddsFormat != "american" {
+		return errors.New("Ungültiges Quotenformat")
+	}
+	if document.DateBasis != "" && document.DateBasis != "bet" && document.DateBasis != "settled" {
+		return errors.New("Ungültige Datumsbasis")
 	}
 	if len(document.Bets) > MaxBets {
 		return errors.New("Maximal 50.000 Wetten pro Journal")
@@ -315,6 +326,22 @@ func Validate(data []byte) error {
 }
 
 func validateRecord(b bet) error {
+	if b.SettledDate != "" {
+		d, e := time.Parse("2006-01-02", b.SettledDate)
+		if e != nil || d.Format("2006-01-02") != b.SettledDate || b.SettledDate < "1900-01-01" || b.SettledDate > "2200-12-31" || b.Status == "pending" {
+			return errors.New("Ungültiges Abrechnungsdatum")
+		}
+	}
+	if b.BookedOdds != "" {
+		q, e := strconv.ParseFloat(b.BookedOdds, 64)
+		if e != nil || !oddsPattern.MatchString(b.BookedOdds) || q < 1 || q > 1000 {
+			return errors.New("Ungültige gebuchte Quote")
+		}
+	}
+	if b.SettlementReason != "" && b.SettlementReason != "cashout" && b.SettlementReason != "adjustment" {
+		return errors.New("Ungültiger Abrechnungsgrund")
+	}
+
 	switch b.EventType {
 	case "":
 		if b.HomeTeam != "" || b.AwayTeam != "" {
@@ -332,6 +359,14 @@ func validateRecord(b bet) error {
 		return errors.New("Unbekannter Wettbezug")
 	}
 
+	if b.SettlementReason != "" {
+		if b.Manual == nil || b.Status != "won" && b.Status != "lost" {
+			return errors.New("Abrechnungsgrund benötigt eine manuelle W/L-Abrechnung")
+		}
+		if b.SettlementReason == "cashout" && (*b.Manual < -b.Stake || *b.Manual > 0 && b.Status != "won" || *b.Manual < 0 && b.Status != "lost") {
+			return errors.New("Cashout-Ergebnis passt nicht zum Nettobetrag")
+		}
+	}
 	date, err := time.Parse("2006-01-02", b.Date)
 	if err != nil || date.Year() < 1900 || date.Year() > 2200 {
 		return errors.New("Ungültiges Wett-Datum")
